@@ -3,7 +3,7 @@
 import React, { useId, useMemo, useState } from "react";
 import { parseStrictFiniteNumber, type LeagueId } from "@pitchlab/contracts";
 import { SofascoreTabs, type SofascoreTabItem } from "../../components/ui/primitives";
-import { TeamBadge } from "../../sports";
+import { TeamBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
 import { PersonAvatar } from "../club/team/PersonAvatar";
 import type { OddsFormat } from "../types";

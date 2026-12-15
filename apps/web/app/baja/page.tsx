@@ -1,5 +1,5 @@
 import "../public-surfaces.css";
-import "../community-v2.css";
+import "../baja.css";
 import React from "react";
 import type { Metadata } from "next";
 import { PublicSiteShell } from "@pitchlab/ui/public-shell";

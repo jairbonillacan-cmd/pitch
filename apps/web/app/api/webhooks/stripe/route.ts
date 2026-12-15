@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createSanitizedErrorPayload, parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { createDb, type Db } from "@pitchlab/db";
 import { cancelTrialEmails } from "../../../../src/server/account-emails";
 import {
   processStripeEvent,
@@ -18,6 +17,7 @@ import {
   trustedClientIp,
 } from "../../../../src/server/request-security";
 import { hashIpForAudit, logSecurityEvent } from "../../../../src/server/safe-logger";
+import { serverDb } from "../../../../src/server/session-user";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,8 +36,6 @@ const StripeEventEnvelopeSchema = z.object({
     object: z.record(z.string(), z.unknown()),
   }),
 });
-
-let db: Db | null = null;
 
 async function readBoundedPayloadText(
   request: Request,
@@ -168,7 +166,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
-  const activeDb = (db ??= createDb(url));
+  const activeDb = serverDb(url);
+  if (!activeDb) {
+    return NextResponse.json({ error: "Error de configuración" }, { status: 503, headers: WEBHOOK_HEADERS });
+  }
   try {
     const result = await processStripeEvent(activeDb, parsedEvent.data, {
       getInvoiceFeeCentavos: stripeFeeFetcher(apiKey),

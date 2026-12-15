@@ -7,9 +7,9 @@ import {
   SofascoreTabs,
   type SofascoreTabItem,
 } from "../../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
-import { LivePickProgressBar } from "../../atomic";
+import { LivePickProgressBar } from "../../atomic/LivePickProgressBar";
 import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MatchTicketCard } from "../../components/MatchTicketCard";

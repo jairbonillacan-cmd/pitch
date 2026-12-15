@@ -79,7 +79,11 @@ describe("GET /api/handles/suggest", () => {
     } as unknown as PitchLabAuth;
     resetAuthForTests(sessionStub);
 
-    const authRes = await GET(new Request("http://localhost:9998/api/handles/suggest"));
+    const authRes = await GET(
+      new Request("http://localhost:9998/api/handles/suggest", {
+        headers: { cookie: "better-auth.session_token=test" },
+      }),
+    );
     expect(authRes.status).toBe(200);
     const authBody = (await authRes.json()) as { suggestions: string[] };
     expect(authBody.suggestions).toEqual(["maria_tejada", "maria", "m_tejada"]);
@@ -109,7 +113,11 @@ describe("GET /api/handles/suggest", () => {
     } as unknown as PitchLabAuth;
     resetAuthForTests(sessionStub);
 
-    const res = await GET(new Request("http://localhost:9998/api/handles/suggest?name=Ana+Pro"));
+    const res = await GET(
+      new Request("http://localhost:9998/api/handles/suggest?name=Ana+Pro", {
+        headers: { cookie: "better-auth.session_token=test" },
+      }),
+    );
     expect(res.status).toBe(200);
     const body = (await res.json()) as { suggestions: string[] };
     expect(body.suggestions[0]).toBe("ana_pro");

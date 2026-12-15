@@ -1,11 +1,30 @@
 import { findNationalTeamDef, isNationalCompetition } from "@pitchlab/contracts/client";
 import { BZZOIRO_TEAM_IDS } from "./bzzoiro-teams.generated";
 import {
-  NATIONAL_COMPETITION_ASSETS,
-  NATIONAL_COUNTRY_SLUGS,
-} from "./national-assets.generated";
+  BZZOIRO_IMAGE_BASE_URL,
+  BZZOIRO_LEAGUE_IDS,
+  ESPN_IMAGE_BASE_URL,
+  getBzzoiroLeagueEmblemUrl,
+  getBzzoiroLeagueId,
+  getLocalLeagueEmblemPath,
+  getOfficialEspnLeagueLogoUrl,
+  hasLocalLeagueAsset,
+} from "./league-emblems";
+import { NATIONAL_COUNTRY_SLUGS } from "./national-assets.generated";
+import { resolvePersonPhotoUrl } from "./person-photo";
 
-export { BZZOIRO_TEAM_IDS };
+export {
+  BZZOIRO_IMAGE_BASE_URL,
+  BZZOIRO_LEAGUE_IDS,
+  BZZOIRO_TEAM_IDS,
+  ESPN_IMAGE_BASE_URL,
+  getBzzoiroLeagueEmblemUrl,
+  getBzzoiroLeagueId,
+  getLocalLeagueEmblemPath,
+  getOfficialEspnLeagueLogoUrl,
+  hasLocalLeagueAsset,
+  resolvePersonPhotoUrl,
+};
 
 const LOCAL_LEAGUE_SPEC: Readonly<
   Record<string, { readonly rev: number; readonly slugs: ReadonlySet<string> }>
@@ -113,21 +132,11 @@ function lookupLocalTeamSpec(key: string): { readonly league: string; readonly s
   return { league, slug, rev: spec.rev };
 }
 
-export function hasLocalLeagueAsset(leagueId: string): boolean {
-  return Object.prototype.hasOwnProperty.call(LOCAL_LEAGUE_SPEC, leagueId);
-}
-
 export function hasLocalTeamAsset(league: string, slug?: string): boolean {
   const cleanSlug = slug ? slug : league.split(".")[1] ?? "";
   const leagueId = slug ? league : league.split(".")[0] ?? league;
   const spec = LOCAL_LEAGUE_SPEC[leagueId];
   return Boolean(spec && spec.slugs.has(cleanSlug));
-}
-
-export function getLocalLeagueEmblemPath(league: string): string {
-  const spec = LOCAL_LEAGUE_SPEC[league];
-  const rev = spec ? `r${spec.rev}` : league === "premier-league" ? "r2" : "r1";
-  return `/brand/sports/${league}/${rev}/svg/${league}.svg`;
 }
 
 export function getLocalTeamEmblemPath(league: string, slug: string): string {
@@ -136,9 +145,6 @@ export function getLocalTeamEmblemPath(league: string, slug: string): string {
   const rev = spec ? `r${spec.rev}` : league === "premier-league" ? "r2" : "r1";
   return `/brand/sports/${league}/${rev}/svg/${cleanSlug}.svg`;
 }
-
-export const BZZOIRO_IMAGE_BASE_URL = "https://sports.bzzoiro.com/img";
-export const ESPN_IMAGE_BASE_URL = "/brand/official";
 
 export function getOfficialEspnTeamLogoUrl(league: string, slug?: string): string | null {
   const target = resolveEmblemTarget(league, slug);
@@ -164,69 +170,8 @@ export function getOfficialEspnTeamLogoUrl(league: string, slug?: string): strin
   }
   return null;
 }
-const LOCAL_CLUB_COMPETITION_ASSETS: ReadonlySet<string> = new Set([
-  "concacaf-champions",
-  "leagues-cup",
-]);
-export function getOfficialEspnLeagueLogoUrl(league: string): string | null {
-  if (league === "nfl" || league === "nhl" || league === "mlb") {
-    return `${ESPN_IMAGE_BASE_URL}/${league}/${league}.png`;
-  }
-  if (NATIONAL_COMPETITION_ASSETS.has(league) || LOCAL_CLUB_COMPETITION_ASSETS.has(league)) {
-    return `${ESPN_IMAGE_BASE_URL}/competitions/${league}.png`;
-  }
-  return null;
-}
-export const BZZOIRO_LEAGUE_IDS: Readonly<Record<string, number>> = {
-  "liga-mx": 19,
-  "premier-league": 1,
-  laliga: 3,
-  "la-liga": 3,
-  bundesliga: 5,
-  "serie-a": 4,
-  "ligue-1": 6,
-  mls: 18,
-  "champions-league": 7,
-  "europa-league": 8,
-  "conference-league": 83,
-  "uefa-super-cup": 90,
-  libertadores: 32,
-  sudamericana: 33,
-  "caf-champions": 29,
-  "liga-argentina": 85,
-  brasileirao: 9,
-  "brasileirao-b": 34,
-  "copa-do-brasil": 35,
-  "primera-a-colombia": 80,
-  "copa-colombia": 81,
-  "primera-chile": 111,
-  "ligapro-ecuador": 112,
-  "liga-1-peru": 113,
-  championship: 12,
-  "fa-cup": 39,
-  "carabao-cup": 40,
-  "segunda-espana": 38,
-  "copa-del-rey": 41,
-  "liga-f": 36,
-  "bundesliga-2": 94,
-  "dfb-pokal": 43,
-  "serie-b": 100,
-  "coppa-italia": 42,
-  "ligue-2": 89,
-  "coupe-de-france": 44,
-  eredivisie: 10,
-  "liga-portugal": 2,
-  "pro-league-belgica": 14,
-  "super-lig": 11,
-  "saudi-pro-league": 17,
-  "j1-league": 49,
-  nba: 1,
-};
 const BZZOIRO_TEAM_IMAGE_SEGMENT: Readonly<Record<string, string>> = {
   nba: "basketball/team",
-};
-const BZZOIRO_LEAGUE_IMAGE_SEGMENT: Readonly<Record<string, string>> = {
-  nba: "basketball/league",
 };
 const LEAGUE_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "la-liga": ["la-liga", "laliga"],
@@ -290,17 +235,6 @@ export function buildBzzoiroTeamEmblemUrlById(
   const segment = BZZOIRO_TEAM_IMAGE_SEGMENT[canonicalLeague] ?? "team";
   return `${BZZOIRO_IMAGE_BASE_URL}/${segment}/${bzzoiroTeamId}/?bg=transparent`;
 }
-export function getBzzoiroLeagueId(league: string): number | null {
-  const id = BZZOIRO_LEAGUE_IDS[league];
-  return typeof id === "number" && Number.isInteger(id) && id > 0 ? id : null;
-}
-export function getBzzoiroLeagueEmblemUrl(league: string): string | null {
-  const id = getBzzoiroLeagueId(league);
-  if (id === null) return null;
-  const canonicalLeague = league === "la-liga" ? "laliga" : league;
-  const segment = BZZOIRO_LEAGUE_IMAGE_SEGMENT[canonicalLeague] ?? "league";
-  return `${BZZOIRO_IMAGE_BASE_URL}/${segment}/${id}/?bg=transparent`;
-}
 export function isValidBzzoiroImageUrl(value: unknown): value is string {
   if (typeof value !== "string") return false;
   try {
@@ -348,33 +282,4 @@ export function getResolvedTeamEmblem(
     fallbackSrc: null,
     isExternal: false,
   };
-}
-export function resolvePersonPhotoUrl(photoKey?: string | null): string | null {
-  const raw = photoKey?.trim();
-  if (!raw) return null;
-  const playerMatch = /^pl-p:(\d{1,12})$/.exec(raw);
-  if (playerMatch) {
-    return `${BZZOIRO_IMAGE_BASE_URL}/player/${playerMatch[1]}/`;
-  }
-  const managerMatch = /^pl-m:(\d{1,12})$/.exec(raw);
-  if (managerMatch) {
-    return `${BZZOIRO_IMAGE_BASE_URL}/manager/${managerMatch[1]}/`;
-  }
-  if (/^\/brand\/official\/coaches\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|png|jpg)$/.test(raw)) {
-    return raw;
-  }
-  try {
-    const parsed = new URL(raw);
-    if (
-      parsed.protocol === "https:" &&
-      parsed.hostname === "sports.bzzoiro.com" &&
-      parsed.pathname.startsWith("/img/")
-    ) {
-      return raw;
-    }
-  } catch (err) {
-    void err;
-    return null;
-  }
-  return null;
 }

@@ -6,7 +6,7 @@ import {
   type LeagueId,
   type LeagueRegionKey,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -17,11 +17,11 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../sports";
-import { AtomicFormStrip, AtomicStatComparisonBar } from "../atomic";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
+import { AtomicFormStrip } from "../atomic/AtomicFormStrip";
+import { AtomicStatComparisonBar } from "../atomic/AtomicStatComparisonBar";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import { PlSelect } from "../components/PlSelect";
-import { shareH2hStoryCard } from "../components/share-story-card";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useClientJsonSwr } from "../hooks";
 import { usePlatformActions } from "../platform-provider";
@@ -666,7 +666,7 @@ export function CompareHubView({
                 disabled={!canShare}
                 onClick={() => {
                   if (mode === "equipos" && activeTeamComparison) {
-                    void shareH2hStoryCard({
+                    const payload = {
                       leagueLabel: activeTeamComparison.leagueLabel,
                       leftTitle: activeTeamComparison.teamA.name,
                       rightTitle: activeTeamComparison.teamB.name,
@@ -679,9 +679,12 @@ export function CompareHubView({
                         leftValue: m.valueA,
                         rightValue: m.valueB,
                       })),
-                    });
+                    };
+                    void import("../components/share-story-card").then(({ shareH2hStoryCard }) =>
+                      shareH2hStoryCard(payload),
+                    );
                   } else if (mode === "jugadores" && activePlayerComparison) {
-                    void shareH2hStoryCard({
+                    const payload = {
                       leagueLabel: activePlayerComparison.leagueLabel,
                       leftTitle: activePlayerComparison.playerA.name,
                       rightTitle: activePlayerComparison.playerB.name,
@@ -691,7 +694,10 @@ export function CompareHubView({
                         leftValue: m.valueA,
                         rightValue: m.valueB,
                       })),
-                    });
+                    };
+                    void import("../components/share-story-card").then(({ shareH2hStoryCard }) =>
+                      shareH2hStoryCard(payload),
+                    );
                   }
                 }}
               >

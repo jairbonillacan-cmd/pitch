@@ -1,27 +1,27 @@
-import {
-  getLocalLeagueEmblemPath,
-  getLocalTeamEmblemPath,
-  hasLocalLeagueAsset,
-  hasLocalTeamAsset,
+import { getLocalTeamEmblemPath, hasLocalTeamAsset } from "./bzzoiro";
+import { getLocalLeagueEmblemPath, hasLocalLeagueAsset } from "./league-emblems";
+
+export {
+  BZZOIRO_TEAM_IDS,
+  buildBzzoiroTeamEmblemUrlById,
+  getBzzoiroTeamEmblemUrl,
+  getBzzoiroTeamId,
+  getOfficialEspnTeamLogoUrl,
+  getResolvedTeamEmblem,
+  isValidBzzoiroImageUrl,
+  type ResolvedTeamEmblem,
 } from "./bzzoiro";
 
 export {
   BZZOIRO_IMAGE_BASE_URL,
   BZZOIRO_LEAGUE_IDS,
-  BZZOIRO_TEAM_IDS,
   ESPN_IMAGE_BASE_URL,
-  buildBzzoiroTeamEmblemUrlById,
   getBzzoiroLeagueEmblemUrl,
   getBzzoiroLeagueId,
-  getBzzoiroTeamEmblemUrl,
-  getBzzoiroTeamId,
   getOfficialEspnLeagueLogoUrl,
-  getOfficialEspnTeamLogoUrl,
-  getResolvedTeamEmblem,
-  isValidBzzoiroImageUrl,
-  resolvePersonPhotoUrl,
-  type ResolvedTeamEmblem,
-} from "./bzzoiro";
+} from "./league-emblems";
+
+export { resolvePersonPhotoUrl } from "./person-photo";
 
 export { getFaviconPath, getLogoPath, getMascotPath } from "./brand";
 
@@ -41,10 +41,21 @@ export function getLeagueEmblemPath(league: string): string {
   return getLocalLeagueEmblemPath(league);
 }
 
-type TeamColorsMap = Readonly<Record<string, { readonly colors: readonly [string, string] }>>;
+type TeamColorsMap = Readonly<Record<string, readonly [string, string]>>;
 
 let cachedTeamColorsMap: TeamColorsMap | null = null;
 let teamColorsLoadPromise: Promise<TeamColorsMap> | null = null;
+
+function hydrateTeamColors(raw: TeamColorsMap): TeamColorsMap {
+  const out: Record<string, readonly [string, string]> = {};
+  for (const [key, pair] of Object.entries(raw)) {
+    out[key] = [
+      pair[0].startsWith("#") ? pair[0] : `#${pair[0]}`,
+      pair[1].startsWith("#") ? pair[1] : `#${pair[1]}`,
+    ];
+  }
+  return out;
+}
 
 function lookupTeamColors(
   map: TeamColorsMap,
@@ -52,7 +63,7 @@ function lookupTeamColors(
   slug: string,
 ): readonly [string, string] | null {
   const cleanSlug = slug.includes(".") ? slug.split(".")[1]! : slug;
-  return map[`${league}.${cleanSlug}`]?.colors ?? null;
+  return map[`${league}.${cleanSlug}`] ?? null;
 }
 
 export function getCachedTeamColors(
@@ -71,9 +82,10 @@ export async function loadTeamColors(
     return lookupTeamColors(cachedTeamColorsMap, league, slug);
   }
   if (!teamColorsLoadPromise) {
-    teamColorsLoadPromise = import("./registry.generated").then((mod) => {
-      cachedTeamColorsMap = mod.TEAM_ASSETS;
-      return mod.TEAM_ASSETS;
+    teamColorsLoadPromise = import("./team-colors.generated").then((mod) => {
+      const hydrated = hydrateTeamColors(mod.TEAM_COLORS);
+      cachedTeamColorsMap = hydrated;
+      return hydrated;
     });
   }
   const map = await teamColorsLoadPromise;

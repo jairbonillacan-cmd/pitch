@@ -370,8 +370,6 @@
     animation: none;
   }
 }
-
-/* Native accessible controls (zero HeroUI / react-aria) */
 .switch {
   position: relative;
   display: inline-flex;

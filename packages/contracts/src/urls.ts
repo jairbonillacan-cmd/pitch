@@ -48,32 +48,62 @@ export function opaqueShortCode(rawId: string): string {
   return base36.slice(0, 6);
 }
 
+const URL_DIACRITICS_RE = /[\u0300-\u036f]/g;
+const URL_NON_ALNUM_RE = /[^a-z0-9]+/g;
+const URL_NON_ALNUM_DASH_RE = /[^a-z0-9-]+/g;
+const URL_EDGE_DASH_RE = /^-+|-+$/g;
+const URL_TRAILING_DASH_RE = /-+$/g;
+const URL_SHORT_CODE_TAIL_RE = /-([a-z0-9]{6})$/;
+const CLEAN_TEAM_SLUG_MEMO_MAX = 4_096;
+const CLEAN_TEAM_SLUG_MEMO_MAX_LEN = 160;
+const cleanTeamSlugMemo = new Map<string, string>();
+
+function foldSlugAscii(raw: string): string {
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw.charCodeAt(i) > 0x7f) {
+      return raw.normalize("NFD").replace(URL_DIACRITICS_RE, "").toLowerCase();
+    }
+  }
+  return raw.toLowerCase();
+}
+
 function compactTeamSlugPart(team: UrlTeamLike): string {
   const raw = (team.slug?.includes(".") ? team.slug.split(".").slice(1).join("-") : team.slug) ||
     team.shortName ||
     team.name;
-  const ascii = raw
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  const ascii = foldSlugAscii(raw)
+    .replace(URL_NON_ALNUM_RE, "-")
+    .replace(URL_EDGE_DASH_RE, "");
   const parts = ascii.split("-").filter(Boolean);
   const pruned = parts.length > 1 ? parts.filter((p) => !SLUG_NOISE.has(p)) : parts;
   const finalParts = pruned.length > 0 ? pruned : parts;
-  const joined = finalParts.join("-").slice(0, 14).replace(/-+$/g, "");
+  const joined = finalParts.join("-").slice(0, 14).replace(URL_TRAILING_DASH_RE, "");
   return joined || "team";
 }
 
 export function cleanTeamRouteSlug(rawTeamSlugOrId: string): string {
+  const cacheable = rawTeamSlugOrId.length <= CLEAN_TEAM_SLUG_MEMO_MAX_LEN;
+  if (cacheable) {
+    const cached = cleanTeamSlugMemo.get(rawTeamSlugOrId);
+    if (cached !== undefined) {
+      return cached;
+    }
+  }
   const trimmed = rawTeamSlugOrId.trim();
   const base = trimmed.includes(".") ? trimmed.split(".").slice(1).join("-") : trimmed;
-  return base
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  const cleaned = foldSlugAscii(base)
+    .replace(URL_NON_ALNUM_DASH_RE, "-")
+    .replace(URL_EDGE_DASH_RE, "");
+  if (cacheable) {
+    if (cleanTeamSlugMemo.size >= CLEAN_TEAM_SLUG_MEMO_MAX) {
+      const oldest = cleanTeamSlugMemo.keys().next().value;
+      if (oldest !== undefined) {
+        cleanTeamSlugMemo.delete(oldest);
+      }
+    }
+    cleanTeamSlugMemo.set(rawTeamSlugOrId, cleaned);
+  }
+  return cleaned;
 }
 
 export function canonicalGameSlug(game: UrlGameLike): string {
@@ -113,7 +143,7 @@ export function resolveGameBySlugOrId<T extends UrlGameLike>(
   const exactSlug = games.find((g) => canonicalGameSlug(g) === lower);
   if (exactSlug) return exactSlug;
 
-  const codeMatch = /-([a-z0-9]{6})$/.exec(lower);
+  const codeMatch = URL_SHORT_CODE_TAIL_RE.exec(lower);
   if (codeMatch) {
     const code = codeMatch[1]!;
     const byCode = games.filter((g) => opaqueShortCode(g.id) === code);

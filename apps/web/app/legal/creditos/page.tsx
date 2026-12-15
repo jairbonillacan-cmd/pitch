@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { LegalDocumentSurface } from "@pitchlab/ui/legal";
+import { LegalDocumentSurface } from "@pitchlab/ui/legal-document";
 
 export const revalidate = 3600;
 

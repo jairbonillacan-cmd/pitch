@@ -345,22 +345,6 @@ export class FootballEngine {
       .filter((c) => c.p > 0.05);
   }
 
-  /** Reparte el empate entre 1-0/0-1 para construir la matriz de combinadas. */
-  private cmbOT(P: number[], Q: number[]): number[][] {
-    const n = P.length + 1;
-    const M: number[][] = Array.from({ length: n }, () => new Array(n).fill(0));
-    for (let i = 0; i < P.length; i++)
-      for (let j = 0; j < Q.length; j++) {
-        const v = P[i]! * Q[j]!;
-        if (i !== j) M[i]![j]! += v;
-        else {
-          M[i + 1]![j]! += v / 2;
-          M[i]![j + 1]! += v / 2;
-        }
-      }
-    return M;
-  }
-
   /** Regla "FAVORITO CLARO · GANA + GOLES": la combinada ES el pick (Over 2.5/1.5). */
   private COMBOS(
     g: { h: string; a: string }, m: FbModel,

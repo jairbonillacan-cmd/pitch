@@ -70,8 +70,6 @@
   min-width: 0;
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
-  /* content-visibility recorta lo que sale de la caja: este margen deja espacio al hover
-     (sube 2 px) y al anillo de la tarjeta sin cambiar la rejilla. */
   padding: 6px;
   margin: -6px;
 }

@@ -3,10 +3,11 @@ import "../auth-surfaces.css";
 import React from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { createDb, normalizeCouponCode, validateCouponPreview, type Db } from "@pitchlab/db";
+import { normalizeCouponCode, validateCouponPreview } from "@pitchlab/db";
 import { CanjearCouponView, type CouponPreviewState } from "@pitchlab/ui/canjear";
-import { PlatformClientBridge } from "../../src/client/platform-client-bridge";
-import { loadPublicPlatformState } from "../../src/server/platform-data";
+import { AuthNavBridge } from "../../src/client/auth-nav-bridge";
+import { accountsEnabled } from "../../src/server/platform-data";
+import { serverDb } from "../../src/server/session-user";
 import { COUPON_ERROR_COPY } from "../../src/server/transfer-helpers";
 import { getViewerAccess } from "../../src/server/viewer-access";
 
@@ -17,8 +18,6 @@ export const metadata: Metadata = {
   description: "Activa tu suscripción de Pase PitchLab Ultra con tu código de cupón.",
   robots: { index: false, follow: false },
 };
-
-let cachedDb: Db | null = null;
 
 export default async function PublicCanjearPage({
   searchParams,
@@ -43,60 +42,56 @@ export default async function PublicCanjearPage({
     redirect(nextClubUrl);
   }
 
-  const state = await loadPublicPlatformState();
+  const isAccountsEnabled = accountsEnabled();
   let initialPreview: CouponPreviewState | null = null;
-  if (cleanCode && process.env.DATABASE_URL) {
+  if (cleanCode) {
     try {
-      cachedDb ??= createDb(process.env.DATABASE_URL);
-      const res = await validateCouponPreview(cachedDb, { code: cleanCode, userId: null });
-      initialPreview = res.valid
-        ? {
-            valid: true,
-            coupon: {
-              code: res.coupon.code,
-              days: res.coupon.days,
-              maxRedemptions: res.coupon.maxRedemptions,
-              expiresAtIso: res.coupon.expiresAt ? res.coupon.expiresAt.toISOString() : null,
-              isTransferCoupon: res.coupon.isTransferCoupon,
-              isPersonal: res.coupon.isPersonal,
-            },
-          }
-        : {
-            valid: false,
-            reason: res.reason,
-            error: COUPON_ERROR_COPY[res.reason]?.message ?? "Cupón no disponible.",
-            coupon: res.coupon
-              ? {
-                  code: res.coupon.code,
-                  days: res.coupon.days,
-                  maxRedemptions: res.coupon.maxRedemptions,
-                  expiresAtIso: res.coupon.expiresAt ? res.coupon.expiresAt.toISOString() : null,
-                  isTransferCoupon: res.coupon.isTransferCoupon,
-                  isPersonal: res.coupon.isPersonal,
-                }
-              : null,
-          };
+      const db = serverDb();
+      if (db) {
+        const res = await validateCouponPreview(db, { code: cleanCode, userId: null });
+        initialPreview = res.valid
+          ? {
+              valid: true,
+              coupon: {
+                code: res.coupon.code,
+                days: res.coupon.days,
+                maxRedemptions: res.coupon.maxRedemptions,
+                expiresAtIso: res.coupon.expiresAt ? res.coupon.expiresAt.toISOString() : null,
+                isTransferCoupon: res.coupon.isTransferCoupon,
+                isPersonal: res.coupon.isPersonal,
+              },
+            }
+          : {
+              valid: false,
+              reason: res.reason,
+              error: COUPON_ERROR_COPY[res.reason]?.message ?? "Cupón no disponible.",
+              coupon: res.coupon
+                ? {
+                    code: res.coupon.code,
+                    days: res.coupon.days,
+                    maxRedemptions: res.coupon.maxRedemptions,
+                    expiresAtIso: res.coupon.expiresAt ? res.coupon.expiresAt.toISOString() : null,
+                    isTransferCoupon: res.coupon.isTransferCoupon,
+                    isPersonal: res.coupon.isPersonal,
+                  }
+                : null,
+            };
+      }
     } catch (err) {
       void err;
     }
   }
 
   return (
-    <PlatformClientBridge
-      dataset={{ ...state.dataset, leagues: [], games: [] }}
-      initialRole={state.initialRole}
-      allowRoleSimulation={state.allowRoleSimulation}
-      accountsEnabled={state.accountsEnabled}
-      viewerVia={state.viewerVia}
-      paymentMode={state.paymentMode}
-      serverMonth1NoCardMode={state.serverMonth1NoCardMode}
-      viewerIdentity={state.viewerIdentity}
-    >
+    <AuthNavBridge accountsEnabled={isAccountsEnabled}>
       <CanjearCouponView
         mode="public"
         initialCode={cleanCode}
         initialPreview={initialPreview}
+        accountsEnabled={isAccountsEnabled}
+        hasAccountSession={false}
+        hasSession={access.fullAccess}
       />
-    </PlatformClientBridge>
+    </AuthNavBridge>
   );
 }

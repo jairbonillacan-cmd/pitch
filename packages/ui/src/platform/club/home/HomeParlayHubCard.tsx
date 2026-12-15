@@ -1,18 +1,12 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
-import type { LeagueId } from "@pitchlab/contracts";
-import { LeagueBadge } from "../../../sports";
+import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
+import type { LeagueId } from "@pitchlab/contracts/client";
+import { LeagueBadge } from "../../../league-badge";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
-import { useSafeEffect } from "../../hooks";
+import { useSafeEffect } from "../../hooks/useSafeEffect";
 import { handleRovingTablistKeyDown } from "../../navigation-helpers";
-import {
-  assessParlayRisk,
-  buildSmartAutoParlay,
-  computeParlaySummary,
-} from "../../parlay-engine";
 import {
   useParlayState,
   usePlatformActions,
@@ -27,7 +21,34 @@ import {
   leagueLogoOf,
   riskToneColor,
 } from "./home-view-helpers";
-import { OfficialDailyParlayCard } from "./OfficialDailyParlayCard";
+
+type ParlayEngineModule = typeof import("../../parlay-engine");
+
+let cachedParlayEngine: ParlayEngineModule | null = null;
+let parlayEnginePromise: Promise<ParlayEngineModule> | null = null;
+
+function loadParlayEngineModule(): Promise<ParlayEngineModule> {
+  if (cachedParlayEngine) return Promise.resolve(cachedParlayEngine);
+  if (!parlayEnginePromise) {
+    parlayEnginePromise = import("../../parlay-engine").then((mod) => {
+      cachedParlayEngine = mod;
+      return mod;
+    });
+  }
+  return parlayEnginePromise;
+}
+
+const loadOfficialDailyParlayCard = () =>
+  import("./OfficialDailyParlayCard").then((mod) => ({
+    default: mod.OfficialDailyParlayCard,
+  }));
+const LazyOfficialDailyParlayCard = lazy(loadOfficialDailyParlayCard);
+
+const LazyConfirmActionDialog = lazy(() =>
+  import("../../components/CoreOverlays").then((mod) => ({
+    default: mod.ConfirmActionDialog,
+  })),
+);
 
 const AUTO_PARLAY_QUICK_COUNTS = [2, 3, 4, 5, 6, 8, 10] as const;
 
@@ -58,9 +79,30 @@ export function HomeParlayHubCard({
   } = usePlatformActions();
   const { parlaySummary } = useParlayState();
   const [activeTab, setActiveTab] = useState<"custom" | "daily">("custom");
+  const [dailyTabVisited, setDailyTabVisited] = useState<boolean>(false);
   const [risk, setRisk] = useState<RiskBand>(riskPreference);
   const [autoCount, setAutoCount] = useState<number>(3);
   const [confirmClearOpen, setConfirmClearOpen] = useState<boolean>(false);
+  const [parlayEngine, setParlayEngine] = useState<ParlayEngineModule | null>(
+    () => cachedParlayEngine,
+  );
+  const ensureParlayEngine = useCallback(() => {
+    if (parlayEngine) return;
+    if (cachedParlayEngine) {
+      setParlayEngine(cachedParlayEngine);
+      return;
+    }
+    void loadParlayEngineModule().then((mod) => {
+      setParlayEngine(mod);
+    });
+  }, [parlayEngine]);
+  const selectTab = useCallback((next: "custom" | "daily") => {
+    if (next === "daily") {
+      void loadOfficialDailyParlayCard();
+      setDailyTabVisited(true);
+    }
+    setActiveTab(next);
+  }, []);
   const legs = parlaySummary.legs;
   const prevLegCountRef = useRef<number>(legs.length);
   const customPanelRef = useRef<HTMLDivElement | null>(null);
@@ -75,8 +117,8 @@ export function HomeParlayHubCard({
   useSafeEffect(() => {
     const customEl = customPanelRef.current;
     const dailyEl = dailyPanelRef.current;
-    const onCustomMatch = () => setActiveTab("custom");
-    const onDailyMatch = () => setActiveTab("daily");
+    const onCustomMatch = () => selectTab("custom");
+    const onDailyMatch = () => selectTab("daily");
     customEl?.addEventListener("beforematch", onCustomMatch);
     dailyEl?.addEventListener("beforematch", onDailyMatch);
     return () => {
@@ -96,30 +138,44 @@ export function HomeParlayHubCard({
       else dailyEl.removeAttribute("hidden");
     }
   }, [activeTab]);
+  useSafeEffect(() => {
+    if (legs.length > 0 && !parlayEngine) {
+      ensureParlayEngine();
+    }
+  }, [ensureParlayEngine, legs.length, parlayEngine]);
   const openGamesCount = useMemo(
     () => visibleGames.filter((g) => g.status !== "FT" && g.status !== "LIVE").length,
     [visibleGames],
   );
   const maxAutoLegs = Math.max(2, openGamesCount);
   const effectiveAutoCount = Math.min(maxAutoLegs, Math.max(2, autoCount));
-  const activeRiskInfo = useMemo(() => assessParlayRisk(parlaySummary), [parlaySummary]);
+  const activeRiskInfo = useMemo(
+    () => (parlayEngine ? parlayEngine.assessParlayRisk(parlaySummary) : null),
+    [parlayEngine, parlaySummary],
+  );
   const previewAutoRisk = useMemo(() => {
-    const previewLegs = buildSmartAutoParlay(visibleGames, {
+    if (!parlayEngine) return null;
+    const previewLegs = parlayEngine.buildSmartAutoParlay(visibleGames, {
       leagues: [],
       risk,
       legCount: effectiveAutoCount,
       allowSgp: false,
       viewerRole,
     });
-    return assessParlayRisk(computeParlaySummary(previewLegs, 1));
-  }, [visibleGames, risk, effectiveAutoCount, viewerRole]);
+    return parlayEngine.assessParlayRisk(parlayEngine.computeParlaySummary(previewLegs, 1));
+  }, [parlayEngine, visibleGames, risk, effectiveAutoCount, viewerRole]);
   const autoBuilderControls = (
-    <div className="pl-parlay-auto-box">
+    <div
+      className="pl-parlay-auto-box"
+      onPointerEnter={ensureParlayEngine}
+      onFocus={ensureParlayEngine}
+      onClick={ensureParlayEngine}
+    >
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold" style={{ color: "var(--pl-text-muted)" }}>
           Armar en automático
         </span>
-        {previewAutoRisk.weakestLeg ? (
+        {previewAutoRisk?.weakestLeg ? (
           <span
             className="text-[11px] font-bold num"
             style={{ color: riskToneColor(previewAutoRisk.tone) }}
@@ -225,9 +281,9 @@ export function HomeParlayHubCard({
           aria-selected={activeTab === "custom"}
           tabIndex={activeTab === "custom" ? 0 : -1}
           className="pl-parlay-hub-tab min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9"
-          onClick={() => setActiveTab("custom")}
+          onClick={() => selectTab("custom")}
           onKeyDown={(e) =>
-            handleRovingTablistKeyDown(e, ["custom", "daily"] as const, "custom", setActiveTab)
+            handleRovingTablistKeyDown(e, ["custom", "daily"] as const, "custom", selectTab)
           }
           {...(activeTab === "custom"
             ? ({ focusgroupstart: "" } as React.ButtonHTMLAttributes<HTMLButtonElement>)
@@ -243,9 +299,11 @@ export function HomeParlayHubCard({
           aria-selected={activeTab === "daily"}
           tabIndex={activeTab === "daily" ? 0 : -1}
           className="pl-parlay-hub-tab min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9"
-          onClick={() => setActiveTab("daily")}
+          onPointerEnter={() => void loadOfficialDailyParlayCard()}
+          onFocus={() => void loadOfficialDailyParlayCard()}
+          onClick={() => selectTab("daily")}
           onKeyDown={(e) =>
-            handleRovingTablistKeyDown(e, ["custom", "daily"] as const, "daily", setActiveTab)
+            handleRovingTablistKeyDown(e, ["custom", "daily"] as const, "daily", selectTab)
           }
           {...(activeTab === "daily"
             ? ({ focusgroupstart: "" } as React.ButtonHTMLAttributes<HTMLButtonElement>)
@@ -280,7 +338,9 @@ export function HomeParlayHubCard({
               <button
                 type="button"
                 className="pl-parlay-switch-cta"
-                onClick={() => setActiveTab("daily")}
+                onPointerEnter={() => void loadOfficialDailyParlayCard()}
+                onFocus={() => void loadOfficialDailyParlayCard()}
+                onClick={() => selectTab("daily")}
               >
                 <MaestroIcon name="sparkles" size={13} />
                 <span>Ver el parlay oficial del día</span>
@@ -324,6 +384,7 @@ export function HomeParlayHubCard({
                   );
                 })}
               </ul>
+              {activeRiskInfo ? (
               <div
                 className="rounded-xl p-3 flex flex-col gap-2"
                 style={{
@@ -371,6 +432,7 @@ export function HomeParlayHubCard({
                   </span>
                 ) : null}
               </div>
+              ) : null}
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="pl-home-stat">
                   <span>Probabilidad combinada</span>
@@ -415,15 +477,24 @@ export function HomeParlayHubCard({
                   Vaciar
                 </button>
               </div>
-              <ConfirmActionDialog
-                open={confirmClearOpen}
-                title={`¿Vaciar parlay de ${legs.length} selecciones?`}
-                description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
-                confirmLabel="Vaciar boleto"
-                onConfirm={clearParlay}
-                onCancel={() => setConfirmClearOpen(false)}
-              />
-              <details className="pl-parlay-auto-details">
+              {confirmClearOpen ? (
+                <Suspense fallback={null}>
+                  <LazyConfirmActionDialog
+                    open={confirmClearOpen}
+                    title={`¿Vaciar parlay de ${legs.length} selecciones?`}
+                    description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
+                    confirmLabel="Vaciar boleto"
+                    onConfirm={clearParlay}
+                    onCancel={() => setConfirmClearOpen(false)}
+                  />
+                </Suspense>
+              ) : null}
+              <details
+                className="pl-parlay-auto-details"
+                onToggle={(e) => {
+                  if (e.currentTarget.open) ensureParlayEngine();
+                }}
+              >
                 <summary className="pl-parlay-auto-summary">
                   <MaestroIcon name="layers" size={13} />
                   <span>Reemplazar con parlay automático</span>
@@ -442,15 +513,33 @@ export function HomeParlayHubCard({
         hidden={activeTab !== "daily"}
       >
         <div className="pl-parlay-hub-panel-body">
-          <OfficialDailyParlayCard
-            games={allGames}
-            selectedDay={selectedDay}
-            today={today}
-            isPastDay={isPastDay}
-            activeLeague={activeLeague}
-            embedded
-            onLoadedToParlay={() => setActiveTab("custom")}
-          />
+          {activeTab === "daily" || dailyTabVisited ? (
+            <Suspense
+              fallback={
+                <div
+                  className="pl-skel-card rounded-2xl p-4 space-y-2.5"
+                  style={{ minBlockSize: "260px" }}
+                  role="status"
+                  aria-busy="true"
+                  aria-label="Cargando parlay del día"
+                >
+                  <div className="pl-skel-bar h-5 w-40 rounded-md" />
+                  <div className="pl-skel-bar h-16 w-full rounded-xl" />
+                  <div className="pl-skel-bar h-16 w-full rounded-xl" />
+                </div>
+              }
+            >
+              <LazyOfficialDailyParlayCard
+                games={allGames}
+                selectedDay={selectedDay}
+                today={today}
+                isPastDay={isPastDay}
+                activeLeague={activeLeague}
+                embedded
+                onLoadedToParlay={() => selectTab("custom")}
+              />
+            </Suspense>
+          ) : null}
         </div>
       </div>
     </section>

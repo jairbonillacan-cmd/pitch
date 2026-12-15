@@ -5,17 +5,17 @@ import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import { formatOddsValue, pickReferenceDecimal } from "../access-guard";
 import { useMediaQuery, useSafeEffect } from "../hooks";
 import {
-  useOverlayState,
+  useModalOverlayState,
   usePlatformActions,
   usePlatformCore,
-} from "../platform-provider";
+} from "../platform-contexts";
 import { MaestroIcon } from "./MaestroIcon";
 import { TopLayerModalDialog } from "./TopLayerModalDialog";
 
 export function PickComposerModal(): React.JSX.Element | null {
   const { oddsFormat } = usePlatformCore();
   const { closeComposer, sealPickToJournal } = usePlatformActions();
-  const { composerPick } = useOverlayState();
+  const { composerPick } = useModalOverlayState();
   const [units, setUnits] = useState<number>(1.5);
   const [userDec, setUserDec] = useState<string>("1.95");
   const [oddsMode, setOddsMode] = useState<"observed" | "manual">("observed");

@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import type { LiveInPlayWinProb } from "@pitchlab/contracts";
 import { formatOddsValue } from "../access-guard";

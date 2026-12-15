@@ -7,7 +7,7 @@ import {
   type Team,
 } from "@pitchlab/contracts";
 import type { FootballTeamRateInput } from "@pitchlab/engines-reference";
-import { listAllTeamsForLeague, resolveCanonicalTeam, type CanonicalLeague } from "../mappings.js";
+import { listAllTeamsForLeague, resolveCanonicalTeam } from "../mappings.js";
 const OPENFOOTBALL_BASE = "https://raw.githubusercontent.com/openfootball/football.json/master";
 export const OPENFOOTBALL_PL_URL = `${OPENFOOTBALL_BASE}/2026-27/en.1.json`;
 export const OPENFOOTBALL_LALIGA_URL = `${OPENFOOTBALL_BASE}/2026-27/es.1.json`;

@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { formatOddsValue } from "../../access-guard";
 import { normalizeBookKey } from "../../bookmakers";
-import { MARKET_FAMILIES, MARKET_FAMILY_IDS } from "../../picks-catalog";
+import { MARKET_FAMILY_IDS } from "../../picks-catalog/catalog-types";
+import { MARKET_FAMILIES } from "../../picks-catalog/market-family-meta";
 import type { SavedScreenerView, ScreenerSportFilter, ScreenerWindowFilter } from "../../screener-views";
 import type { OddsFormat } from "../../types";
 import { SavedViewsBar } from "./SavedViewsBar";

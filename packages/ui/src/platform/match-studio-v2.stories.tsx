@@ -6,7 +6,6 @@ import { MatchContextPanel } from "./club/match/MatchContextPanel";
 import { MatchMarketsGrid } from "./club/match/MatchMarketsGrid";
 import { MatchSimulator } from "./club/match/MatchSimulator";
 import { MatchStudioClubView } from "./club/CoreMatchViews";
-import { ConfidenceChip } from "./components/ConfidenceChip";
 import { HomeMatchCard } from "./components/HomeMatchCard";
 import { WinningTicketDialog } from "./components/WinningTicketDialog";
 import { redactDatasetForVisitor } from "./access-guard";
@@ -220,8 +219,6 @@ export const TarjetaInicio = {
 };
 export const TarjetaInicioClaro = { ...TarjetaInicio, ...light };
 
-export const ChipConfianza = { render: () => <Provider><ConfidenceChip game={GAME} size="lg" /></Provider> };
-export const ChipConfianzaClaro = { ...ChipConfianza, ...light };
 
 export const AnalisisCortex = {
   render: () => (

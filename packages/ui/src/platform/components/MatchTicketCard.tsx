@@ -1,16 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   canonicalGameHref,
   canonicalTeamHref,
   formatOddsCaptureEs,
   sportHasDraw,
   sportScoringUnit,
-} from "@pitchlab/contracts";
-import { getTeamColors } from "@pitchlab/sports-assets";
+} from "@pitchlab/contracts/client";
+import { getCachedTeamColors, loadTeamColors } from "@pitchlab/sports-assets/client";
 import { Button, buttonVariants } from "../../components/ui/primitives";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports";
+import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports-badges";
 import {
   formatEdgePts,
   formatOddsValue,
@@ -18,6 +18,7 @@ import {
   pickReferenceDecimal,
 } from "../access-guard";
 import { shortDateLabel } from "../club/home/home-model";
+import { useSafeEffect } from "../hooks/useSafeEffect";
 import {
   useIsPickInParlay,
   useJournalEntries,
@@ -278,10 +279,41 @@ export const MatchTicketCard = React.memo(function MatchTicketCard({
   const unlockedMain = mainPick ? isPickUnlocked(mainPick, game.status, viewerRole) : false;
   const studioHref = canonicalGameHref(game.league, game);
 
-  const homeColors = getTeamColors(game.league, game.home.slug);
-  const awayColors = getTeamColors(game.league, game.away.slug);
-  const homePrimary = homeColors?.[0] ?? "var(--pl-aura-default-home)";
-  const awayPrimary = awayColors?.[0] ?? "var(--pl-aura-default-away)";
+  const [teamColorsPair, setTeamColorsPair] = useState<readonly [string, string]>(() => [
+    getCachedTeamColors(game.league, game.home.slug)?.[0] ?? "var(--pl-aura-default-home)",
+    getCachedTeamColors(game.league, game.away.slug)?.[0] ?? "var(--pl-aura-default-away)",
+  ]);
+
+  useSafeEffect(() => {
+    let cancelled = false;
+    const cachedHome = getCachedTeamColors(game.league, game.home.slug)?.[0];
+    const cachedAway = getCachedTeamColors(game.league, game.away.slug)?.[0];
+    if (cachedHome || cachedAway) {
+      setTeamColorsPair([
+        cachedHome ?? "var(--pl-aura-default-home)",
+        cachedAway ?? "var(--pl-aura-default-away)",
+      ]);
+      return undefined;
+    }
+    void Promise.all([
+      loadTeamColors(game.league, game.home.slug),
+      loadTeamColors(game.league, game.away.slug),
+    ])
+      .then(([homePair, awayPair]) => {
+        if (cancelled) return;
+        setTeamColorsPair([
+          homePair?.[0] ?? "var(--pl-aura-default-home)",
+          awayPair?.[0] ?? "var(--pl-aura-default-away)",
+        ]);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [game.league, game.home.slug, game.away.slug]);
+
+  const homePrimary = teamColorsPair[0];
+  const awayPrimary = teamColorsPair[1];
 
   const [ph, pd, pa] = game.x12 ?? [0, 0, 0];
   const splitProbs = hasDraw ? [ph, pd, pa] : [ph, pa];

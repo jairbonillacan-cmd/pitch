@@ -1,12 +1,20 @@
 const TZ = "America/Mexico_City";
 
+const LONG_DATE_FMT = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "long",
+  timeZone: TZ,
+});
+
+const LONG_DATE_YEAR_FMT = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: TZ,
+});
+
 export function formatLongDate(date: Date, withYear = false): string {
-  return new Intl.DateTimeFormat("es-MX", {
-    day: "numeric",
-    month: "long",
-    ...(withYear ? { year: "numeric" } : {}),
-    timeZone: TZ,
-  }).format(date);
+  return (withYear ? LONG_DATE_YEAR_FMT : LONG_DATE_FMT).format(date);
 }
 
 export function firstName(displayName: string | null | undefined): string | undefined {

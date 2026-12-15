@@ -1,80 +1,22 @@
-/* ==========================================================================
-   Capas: Tailwind v4 (sin preflight) + shadcn/ui (Mira, Base UI) + HeroUI v3 (solo la
-   parte gratuita) conviviendo con el CSS aprobado en D1. El orden importa: «legacy»
-   (tokens, D1 y el puente de variables) gana al tema de Tailwind y de HeroUI, y las
-   clases de los componentes (HeroUI y shadcn) ganan a «legacy» solo en esos componentes.
-   Reglas de convivencia: docs/design/UI_LIBRARIES.md.
-   ========================================================================== */
-/* «reset», «astryx-base» y «astryx-theme» son las capas de Astryx. Van antes de D1
-   («legacy»): el tema de Astryx trae reglas de encabezados que no deben pisar las
-   pantallas aprobadas. El puente «astryx-pitchlab» va después y pinta Astryx con los
-   tokens de la marca. */
 @layer theme, base, reset, astryx-base, astryx-theme, legacy, astryx-pitchlab, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "tw-animate-css";
 @import "@pitchlab/tokens/tokens.css" layer(legacy);
-
-/* HeroUI v3 (utilities/variants/theme/components) y Astryx quedan aislados a Storybook
-   (`packages/ui/.storybook/heroui-storybook.css` y `preview.ts`) tras migrar el 100 %
-   de los controles de producción a primitivas HTML/React nativas (native-controls.css). */
-
-/* Sistema visual PitchLab v4 (core compartido). Las hojas de superficie pública,
-   autenticación, tarjeta 3D, controles nativos, badges y kit editorial se cargan
-   únicamente en sus rutas (ADR-051) y todas en Storybook preview.ts. */
 @import "./pitchlab-v4.css" layer(components);
 
 @source "../../../packages/ui/src";
-@source not "../../../packages/ui/src/**/*.stories.tsx";
-@source not "../../../packages/ui/src/**/*.test.ts";
-@source not "../../../packages/ui/src/**/*.test.tsx";
-
-/* Tema oscuro de PitchLab = data-theme en <html> (no la clase .dark de shadcn). */
+@source not "../e2e";
+@source not "../tests";
+@source not "../scripts";
+@source not "../content";
+@source not "../public";
+@source not "../.turbo";
+@source not "../../../packages/ui/src/**/*.stories.*";
+@source not "../../../packages/ui/src/**/*.test.*";
+@source not "../../../packages/ui/src/platform/story-fixtures.ts";
+@source not "../../../packages/ui/.storybook";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-/* Variantes de estado de Base UI (de shadcn/tailwind.css). */
-@custom-variant data-open {
-  &:where([data-state="open"]),
-  &:where([data-open]:not([data-open="false"])) {
-    @slot;
-  }
-}
-@custom-variant data-closed {
-  &:where([data-state="closed"]),
-  &:where([data-closed]:not([data-closed="false"])) {
-    @slot;
-  }
-}
-@custom-variant data-active {
-  &:where([data-state="active"]),
-  &:where([data-active]:not([data-active="false"])) {
-    @slot;
-  }
-}
-@custom-variant data-pressed {
-  &:where([data-pressed]:not([data-pressed="false"])) {
-    @slot;
-  }
-}
-@custom-variant data-disabled {
-  &:where([data-disabled="true"]),
-  &:where([data-disabled]:not([data-disabled="false"])) {
-    @slot;
-  }
-}
-@custom-variant data-horizontal {
-  &:where([data-orientation="horizontal"]) {
-    @slot;
-  }
-}
-@custom-variant data-vertical {
-  &:where([data-orientation="vertical"]) {
-    @slot;
-  }
-}
-
-/* Variables de shadcn → tokens de la marca (nunca la paleta neutra por defecto). */
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
@@ -92,7 +34,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  /* Superficie seleccionada/activa (antes «accent» de shadcn; «accent» ahora es Pulso). */
   --color-surface-active: var(--surface-active);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
@@ -121,9 +62,6 @@
     --primary-foreground: var(--on-primary);
     --secondary: var(--surface-hover);
     --secondary-foreground: var(--text-primary);
-    /* «muted» y «accent» se comparten con HeroUI y usan SU significado: muted = texto
-       atenuado y accent = color de acción (Pulso). En shadcn el fondo sutil es
-       `bg-secondary` y la superficie activa `bg-surface-active`. */
     --muted: var(--text-muted);
     --muted-foreground: var(--text-secondary);
     --accent: var(--brand-primary);
@@ -137,13 +75,8 @@
     --chart-3: var(--success);
     --chart-4: var(--warning);
     --chart-5: var(--info);
-    /* md = radio de control de la marca (8 px). */
     --radius: calc(var(--radius-control) * 1.25);
   }
-
-  /* Puente HeroUI → tokens de PitchLab. Vive en «legacy», que gana a la capa «theme»
-     donde HeroUI declara su tema por defecto, así que aplica en oscuro y en claro sin
-     duplicar valores: los tokens ya cambian con data-theme. Nada de hex aquí. */
   :root {
     --surface: var(--surface-default);
     --surface-foreground: var(--text-primary);
@@ -170,14 +103,11 @@
     --success-foreground: var(--on-primary);
     --warning-foreground: var(--on-primary);
     --danger-foreground: var(--on-primary);
-    /* Elevación de la marca: borde en superficies, sombra solo en overlays. */
     --surface-shadow: none;
     --field-shadow: none;
     --overlay-shadow: var(--shadow-overlay);
   }
 }
-
-/* Sin preflight: solo los componentes shadcn reciben su reinicio de bordes. */
 @layer base {
   [data-slot],
   [data-slot]::before,
@@ -210,11 +140,6 @@
 }
 
 @layer legacy {
-/* ==========================================================================
-   PitchLab · D1 · proto.css (temas, tipografía, componentes y movimiento)
-   ========================================================================== */
-
-/* ---------- Scrollbars de marca (contraste >= 3:1 y respaldo legacy aislado) ---------- */
 html {
   color-scheme: dark light;
   --pl-scroll-track: color-mix(in srgb, var(--pl-stage-subtle) 65%, var(--pl-stage-bg));
@@ -275,8 +200,6 @@ html[data-theme="light"] {
     background: transparent;
   }
 }
-
-/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -384,8 +307,6 @@ html[data-theme="light"] .only-dark {
 html[data-theme="light"] .only-light {
   display: block;
 }
-
-/* ---------- Tipografía ---------- */
 .eyebrow {
   font-size: var(--type-caption);
   line-height: var(--line-caption);
@@ -416,13 +337,6 @@ html[data-theme="light"] .only-light {
   letter-spacing: var(--tracking-h3);
   margin: 0;
 }
-.numeric-hl {
-  font-size: var(--type-numeric-highlight);
-  line-height: var(--line-numeric-highlight);
-  font-weight: var(--weight-numeric-highlight);
-  letter-spacing: var(--tracking-numeric-highlight);
-  font-variant-numeric: tabular-nums lining-nums;
-}
 .small {
   font-size: var(--type-small);
   line-height: var(--line-small);
@@ -438,8 +352,6 @@ html[data-theme="light"] .only-light {
 .secondary {
   color: var(--text-secondary);
 }
-
-/* ---------- Botones ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -463,26 +375,11 @@ html[data-theme="light"] .only-light {
 .btn:active {
   transform: translateY(1px);
 }
-.btn-ghost {
-  background: transparent;
-  color: var(--text-secondary);
-}
-.btn-ghost:hover {
-  background: var(--surface-hover);
-  color: var(--text-primary);
-}
 .icon {
   width: 20px;
   height: 20px;
   flex: none;
 }
-.icon-24 {
-  width: 24px;
-  height: 24px;
-  flex: none;
-}
-
-/* ---------- Etiquetas ---------- */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -496,14 +393,6 @@ html[data-theme="light"] .only-light {
   color: var(--text-secondary);
   white-space: nowrap;
 }
-.tag-model {
-  color: var(--chart-model);
-  border-color: color-mix(in srgb, var(--chart-model) 40%, transparent);
-}
-.tag-info {
-  color: var(--info);
-  border-color: color-mix(in srgb, var(--info) 40%, transparent);
-}
 .dot {
   width: 6px;
   height: 6px;
@@ -514,8 +403,6 @@ html[data-theme="light"] .only-light {
 .fresh .dot {
   animation: pulse 2.4s var(--ease-out) infinite;
 }
-
-/* ---------- Emblemas y mascota ---------- */
 .badge {
   flex: none;
   display: grid;
@@ -526,13 +413,10 @@ html[data-theme="light"] .only-light {
   height: 100%;
   object-fit: contain;
 }
-/* Escudos PNG con tinta oscura sobre fondo transparente mantienen contorno nítido en tema oscuro. */
 :where(html:not([data-theme="light"])) .badge[data-emblem-source="external"] img,
 [data-theme="dark"] .badge[data-emblem-source="external"] img {
-  filter: drop-shadow(0 0 0.85px color-mix(in srgb, var(--canvas-light) 88%, transparent))
-    drop-shadow(0 1px 4px color-mix(in srgb, var(--canvas-light) 18%, transparent));
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--canvas-light) 88%, transparent));
 }
-/* El monograma oficial de Ligue 1 viene en tinta negra pura: se invierte a blanco nítido en modo oscuro. */
 :where(html:not([data-theme="light"])) .badge[data-emblem-kind="league"][data-emblem-league="ligue-1"][data-emblem-source="external"] img,
 [data-theme="dark"] .badge[data-emblem-kind="league"][data-emblem-league="ligue-1"][data-emblem-source="external"] img {
   filter: brightness(0) invert(1);
@@ -571,8 +455,6 @@ html[data-theme="light"] .only-light {
   width: 100%;
   height: auto;
 }
-
-/* ---------- Frescura ---------- */
 .fresh {
   display: inline-flex;
   align-items: center;
@@ -584,8 +466,6 @@ html[data-theme="light"] .only-light {
 .fresh .dot {
   color: var(--success);
 }
-
-/* ---------- Probabilidad (estilo PitchLab: corte a 45° y favorito en Pulso) ---------- */
 .pbar {
   position: relative;
   height: 10px;
@@ -657,8 +537,6 @@ html[data-theme="light"] .only-light {
 .psplit > span.lead {
   background: var(--brand-primary);
 }
-
-/* ---------- Tabla de mercados ---------- */
 .mtable {
   width: 100%;
   border-collapse: collapse;
@@ -703,29 +581,11 @@ html[data-theme="light"] .only-light {
     padding: 0 var(--space-2);
   }
 }
-
-/* ---------- Superficies y motivo ---------- */
 .panel {
   background: var(--surface-default);
   border: var(--border-width) solid var(--border-default);
   border-radius: var(--radius-panel);
 }
-.fieldgrid {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--border-default) 42%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--border-default) 42%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 32px 32px;
-}
-
-/* ---------- Selector de tema ---------- */
 .theme-btn .sun {
   display: none;
 }
@@ -739,16 +599,6 @@ html[data-theme="light"] .theme-btn .sun {
 :root[data-theme="light"] .theme-btn .moon,
 html[data-theme="light"] .theme-btn .moon {
   display: none;
-}
-
-/* ---------- Movimiento ---------- */
-.reveal {
-  transform: translateY(12px);
-  transition: transform 520ms var(--ease-out);
-  transition-delay: var(--d, 0ms);
-}
-.reveal.in {
-  transform: none;
 }
 @keyframes pulse {
   0%,
@@ -813,273 +663,9 @@ html[data-theme="light"] .theme-btn .moon {
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
   }
-  .reveal {
-    transform: none;
-  }
-}
-
-
-/* ---------- Diálogos (Base UI) ---------- */
-.pl-dialog {
-  transition: opacity var(--time-enter) var(--ease-out);
-}
-.pl-dialog[data-ending-style] {
-  opacity: 0;
-}
-
-/* Pantalla de arranque (LaunchScreen): entrada a la app y fallback de ruta.
-   Misma atmósfera que pitchlab.mx: fondo del escenario, orbes estáticos y
-   retícula de 32 px enmascarada. El único movimiento es el de la carga. */
-.dashboard-entry-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-}
-.pl-launch {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  color: var(--pl-text);
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-.pl-launch[data-variant="full"] {
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 24px;
-  background-color: var(--pl-stage-bg);
-}
-.pl-launch[data-variant="inline"] {
-  min-height: min(62vh, 560px);
-  padding: 48px 16px;
-}
-.pl-launch-atmo {
-  display: none;
-}
-.pl-launch-orb {
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(
-    closest-side,
-    var(--pl-launch-orb) 0%,
-    color-mix(in srgb, var(--pl-launch-orb) 44%, transparent) 48%,
-    transparent 100%
-  );
-  opacity: var(--pl-orb-opacity, 0.28);
-}
-.pl-launch-orb--violet {
-  --pl-launch-orb: var(--pl-orb-violet);
-  width: 680px;
-  height: 680px;
-  right: -180px;
-  top: -220px;
-}
-.pl-launch-orb--emerald {
-  --pl-launch-orb: var(--pl-orb-emerald);
-  width: 560px;
-  height: 560px;
-  left: 50%;
-  bottom: -320px;
-  translate: -20% 0;
-}
-.pl-launch-orb--sky {
-  --pl-launch-orb: var(--pl-orb-sky);
-  width: 480px;
-  height: 480px;
-  left: -180px;
-  top: 8%;
-  opacity: calc(var(--pl-orb-opacity, 0.28) * 0.6);
-}
-.pl-launch-fieldgrid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--pl-text) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--pl-text) 6%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 46% 42% at 50% 46%, rgb(0, 0, 0) 20%, transparent 78%);
-  mask-image: radial-gradient(ellipse 46% 42% at 50% 46%, rgb(0, 0, 0) 20%, transparent 78%);
-}
-.pl-launch-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.pl-launch-mark {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-}
-.pl-launch[data-variant="inline"] .pl-launch-mark {
-  width: 46px;
-  height: 46px;
-}
-.pl-launch-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  transform: rotate(-90deg);
-}
-.pl-launch-ring-track {
-  stroke: color-mix(in srgb, var(--pl-text) 10%, transparent);
-  stroke-width: 2.2;
-}
-.pl-launch-ring-arc {
-  stroke: var(--pl-brand);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-dasharray: 28 72;
-  stroke-dashoffset: 0;
-}
-.pl-launch[data-confirmed] .pl-launch-ring-arc {
-  stroke: var(--pl-success);
-  stroke-dasharray: 100 0;
-}
-.pl-launch-iso {
-  position: relative;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
-}
-.pl-launch[data-variant="inline"] .pl-launch-iso {
-  width: 20px;
-  height: 20px;
-}
-.pl-launch-iso path {
-  fill: var(--pl-brand);
-}
-.pl-launch-check {
-  position: absolute;
-  right: -2px;
-  bottom: -2px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--pl-success);
-  color: var(--pl-stage-bg);
-  box-shadow: 0 0 0 3px var(--pl-stage-bg);
-}
-.pl-launch-wordmark {
-  margin-top: 20px;
-  fill: var(--pl-text);
-}
-.pl-launch-status {
-  margin: 14px 0 0;
-  min-height: 20px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 20px;
-  color: var(--pl-text-muted);
-}
-.pl-launch[data-variant="inline"] .pl-launch-status {
-  margin-top: 12px;
-}
-.pl-launch-status-text {
-  display: inline-block;
-}
-.pl-launch-slow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 4px 10px;
-  margin: 20px 0 0;
-  min-height: 40px;
-  font-size: 13px;
-  color: var(--pl-text-secondary);
-  visibility: hidden;
-  opacity: 0;
-}
-.pl-launch-slow[data-visible] {
-  visibility: visible;
-  opacity: 1;
-}
-.pl-launch-slow button {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--pl-btn-primary-bg);
-  color: var(--pl-btn-primary-fg);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.pl-launch-slow button:hover {
-  background: var(--pl-btn-primary-hover);
-}
-.pl-launch-slow button:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 3px;
-}
-@media (max-width: 720px) {
-  .pl-launch-orb--violet { width: 420px; height: 420px; right: -200px; top: -160px; }
-  .pl-launch-orb--emerald { width: 360px; height: 360px; bottom: -220px; }
-  .pl-launch-orb--sky { display: none; }
-}
-@media (min-width: 768px) {
-  .pl-launch[data-variant="full"] .pl-launch-mark { width: 58px; height: 58px; }
-  .pl-launch[data-variant="full"] .pl-launch-iso { width: 25px; height: 25px; }
-  .pl-launch[data-variant="full"] .pl-launch-wordmark { height: 24px; width: 130px; margin-top: 22px; }
-  .pl-launch[data-variant="full"] .pl-launch-status { font-size: 13.5px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Nada parpadea: si la ruta responde en menos de 120 ms, no se llega a ver. */
-  .pl-launch-body {
-    animation: pl-launch-in 280ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
-  }
-  .pl-launch:not([data-confirmed]) .pl-launch-ring {
-    animation: pl-launch-spin 1.15s cubic-bezier(0.42, 0.14, 0.58, 0.86) infinite;
-  }
-  .pl-launch:not([data-confirmed]) .pl-launch-iso {
-    animation: pl-launch-pulse 1.8s ease-in-out infinite;
-  }
-  .pl-launch-status-text {
-    animation: pl-launch-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .pl-launch-slow {
-    transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 280ms;
-  }
-  .pl-launch-slow[data-visible] {
-    transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .pl-launch-check {
-    animation: pl-launch-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms both;
-  }
-}
-@keyframes pl-launch-in {
-  from { opacity: 0; }
-}
-@keyframes pl-launch-spin {
-  to { transform: rotate(270deg); }
-}
-@keyframes pl-launch-pulse {
-  0%, 100% { opacity: 0.92; scale: 1; }
-  50% { opacity: 0.62; scale: 0.95; }
-}
-@keyframes pl-launch-fade-up {
-  from { opacity: 0; translate: 0 4px; }
-}
-@keyframes pl-launch-pop {
-  from { scale: 0.3; opacity: 0; }
 }
 
 }
-
-/* Override Tailwind @layer utilities (.inline-block / .inline-flex) on ThemeToggle icons */
 [data-theme-toggle] {
   gap: 0;
 }

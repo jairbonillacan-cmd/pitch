@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import type { LeagueId } from "@pitchlab/contracts";
-import { TeamBadge } from "../../../sports";
+import { TeamBadge } from "../../../sports-badges";
 import type {
   MatchEnfrentamientosData,
   TeamRankingMetricRow,
@@ -402,7 +402,7 @@ export function MatchEnfrentamientosPanel({
           <div className="flex justify-center">
             <button
               type="button"
-              className="pl-btn-glass text-xs min-h-10 px-3.5 num"
+              className="pl-btn-glass text-xs min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-10 px-3.5 num"
               onClick={() => setShowAllRows((prev) => !prev)}
             >
               {showAllRows ? "Ver menos" : `Ver todos (${filteredHistory.length})`}

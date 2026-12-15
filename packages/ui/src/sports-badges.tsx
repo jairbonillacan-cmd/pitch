@@ -1,17 +1,27 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React from "react";
 import { type LeagueId } from "@pitchlab/contracts/client";
 import {
-  getBzzoiroLeagueEmblemUrl,
   getBzzoiroTeamEmblemUrl,
-  getLeagueEmblemPath,
-  getOfficialEspnLeagueLogoUrl,
   getOfficialEspnTeamLogoUrl,
   getResolvedTeamEmblem,
-  hasLeagueAsset,
 } from "@pitchlab/sports-assets/client";
-import { useSafeEffect } from "./platform/hooks/useSafeEffect";
+import {
+  EmblemGraphic,
+  initialsFromName,
+  useEmblemSurface,
+  type EmblemSourceResolution,
+  type EmblemSurface,
+} from "./league-badge";
+
+export {
+  EmblemSurfaceProvider,
+  LeagueBadge,
+  useEmblemSurface,
+  type EmblemSurface,
+} from "./league-badge";
+
 export {
   PBar,
   ProbBar,
@@ -20,106 +30,22 @@ export {
   parseUserOdds,
 } from "./public-badges";
 
-function initialsFromName(name: string | undefined, fallback: string): string {
-  const source = (name ?? "").trim() || fallback;
-  const words = source.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  if (words.length === 0) return source.slice(0, 3).toUpperCase();
-  if (words.length === 1) return words[0]!.slice(0, 3).toUpperCase();
-  return words
-    .slice(0, 3)
-    .map((word) => word[0]!.toUpperCase())
-    .join("");
-}
-
-const GENERIC_LEAGUE_CODES: Record<string, string> = {
-  "liga-mx": "LMX",
-  "premier-league": "PL",
-  laliga: "LL",
-  "la-liga": "LL",
-  "champions-league": "UCL",
-  "europa-league": "UEL",
-  "conference-league": "UECL",
-  mls: "MLS",
-  bundesliga: "BL",
-  "serie-a": "SA",
-  "ligue-1": "L1",
-  nfl: "NFL",
-  ncaaf: "NCAA",
-  nba: "NBA",
-  nhl: "NHL",
-  mlb: "MLB",
-  "concacaf-nations": "CNL",
-  "uefa-nations": "UNL",
-  amistosos: "INT",
-  "copa-del-mundo": "WC",
-  eliminatorias: "WCQ",
-  "copa-america": "CA",
-  eurocopa: "EUR",
-  "copa-oro": "GC",
-  "copa-africana": "CAN",
-  "copa-asiatica": "AFC",
-};
-
-const DARK_CONTRAST_LEAGUE_EMBLEMS: ReadonlySet<string> = new Set([
-  "champions-league",
-]);
-
-export type EmblemSurface = "public" | "app";
-
-const EmblemSurfaceContext = React.createContext<EmblemSurface>("public");
-
-export function EmblemSurfaceProvider({
-  surface,
-  children,
-}: {
-  surface: EmblemSurface;
-  children: React.ReactNode;
-}): React.JSX.Element {
-  return (
-    <EmblemSurfaceContext.Provider value={surface}>
-      {children}
-    </EmblemSurfaceContext.Provider>
-  );
-}
-
-export function useEmblemSurface(): EmblemSurface {
-  return React.useContext(EmblemSurfaceContext);
-}
-
-interface EmblemSourceResolution {
-  src: string | null;
-  fallbackSrc: string | null;
-  isExternal: boolean;
-}
-
-function resolveBadgeEmblem(params: {
-  kind: "team" | "league";
+function resolveTeamEmblem(params: {
   league: string;
-  slug?: string;
+  slug: string;
   logoUrl?: string | null;
   editorialOnly: boolean;
   surface: EmblemSurface;
 }): EmblemSourceResolution {
-  const { kind, league, slug = "", logoUrl, editorialOnly, surface } = params;
-  const localSvg =
-    kind === "team"
-      ? getResolvedTeamEmblem(league, slug, { editorialOnly: true }).src
-      : hasLeagueAsset(league)
-        ? getLeagueEmblemPath(league)
-        : null;
+  const { league, slug, logoUrl, editorialOnly, surface } = params;
 
   if (editorialOnly || surface !== "app") {
     return {
-      src: localSvg,
+      src: getResolvedTeamEmblem(league, slug, { editorialOnly: true }).src,
       fallbackSrc: null,
       isExternal: false,
     };
   }
-
-  const hasLocalSvgFallback =
-    league === "nfl" ||
-    league === "nhl" ||
-    league === "mlb";
 
   if (logoUrl === null) {
     return {
@@ -129,27 +55,20 @@ function resolveBadgeEmblem(params: {
     };
   }
 
-  const localOfficialFallback =
-    kind === "team"
-      ? getOfficialEspnTeamLogoUrl(league, slug)
-      : getOfficialEspnLeagueLogoUrl(league);
-  const bzzoiroUrl =
-    kind === "team"
-      ? getBzzoiroTeamEmblemUrl(league, slug)
-      : getBzzoiroLeagueEmblemUrl(league);
+  const hasLocalSvgFallback = league === "nfl" || league === "nhl" || league === "mlb";
+  const localOfficialFallback = getOfficialEspnTeamLogoUrl(league, slug);
+  const localSvg = hasLocalSvgFallback
+    ? getResolvedTeamEmblem(league, slug, { editorialOnly: true }).src
+    : null;
 
   const cleanUrl = typeof logoUrl === "string" ? logoUrl.trim() : "";
   if (cleanUrl) {
     const resolvedFallback =
       localOfficialFallback && localOfficialFallback !== cleanUrl
         ? localOfficialFallback
-        : hasLocalSvgFallback && localSvg && localSvg !== cleanUrl
+        : localSvg && localSvg !== cleanUrl
           ? localSvg
-          : kind === "league" && bzzoiroUrl && bzzoiroUrl !== cleanUrl
-            ? bzzoiroUrl
-            : kind === "league" && localSvg && localSvg !== cleanUrl
-              ? localSvg
-              : null;
+          : null;
     return {
       src: cleanUrl,
       fallbackSrc: resolvedFallback,
@@ -157,16 +76,12 @@ function resolveBadgeEmblem(params: {
     };
   }
 
-  const officialUrl =
-    kind === "team"
-      ? (bzzoiroUrl ?? localOfficialFallback)
-      : (localOfficialFallback ?? bzzoiroUrl);
+  const bzzoiroUrl = getBzzoiroTeamEmblemUrl(league, slug);
+  const officialUrl = bzzoiroUrl ?? localOfficialFallback;
 
   if (officialUrl) {
     const secondaryFallback =
-      officialUrl === bzzoiroUrl
-        ? (localOfficialFallback ?? (hasLocalSvgFallback || kind === "league" ? localSvg : null))
-        : (hasLocalSvgFallback || kind === "league" ? localSvg : null);
+      officialUrl === bzzoiroUrl ? (localOfficialFallback ?? localSvg) : localSvg;
     return {
       src: officialUrl,
       fallbackSrc:
@@ -176,214 +91,13 @@ function resolveBadgeEmblem(params: {
   }
 
   return {
-    src: hasLocalSvgFallback || kind === "league" ? localSvg : null,
+    src: localSvg,
     fallbackSrc: null,
     isExternal: false,
   };
 }
 
-function watchExternalEmblem(img: HTMLImageElement, fallback: () => void): () => void {
-  let timer: number | undefined;
-  let observer: IntersectionObserver | undefined;
-  let stopped = false;
-  const stop = () => {
-    stopped = true;
-    observer?.disconnect();
-    window.clearTimeout(timer);
-    img.removeEventListener("load", stop);
-    img.removeEventListener("error", stop);
-  };
-  const start = () => {
-    observer?.disconnect();
-    if (stopped || img.complete || timer !== undefined) return;
-    timer = window.setTimeout(() => {
-      stop();
-      if (img.isConnected && !img.complete) fallback();
-    }, 3000);
-  };
-  img.addEventListener("load", stop);
-  img.addEventListener("error", stop);
-  if (img.loading === "lazy" && typeof IntersectionObserver !== "undefined") {
-    observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) start();
-    });
-    observer.observe(img);
-  } else {
-    start();
-  }
-  return stop;
-}
-
-function EmblemGraphic({
-  resolved,
-  kind,
-  league,
-  initials,
-  title,
-  alt,
-  size,
-  decorative,
-  eager = false,
-  lowPriority = false,
-}: {
-  resolved: EmblemSourceResolution;
-  kind: "team" | "league";
-  league: string;
-  initials: string;
-  title?: string;
-  alt: string;
-  size: number;
-  decorative: boolean;
-  eager?: boolean;
-  lowPriority?: boolean;
-}): React.JSX.Element {
-  const resolutionKey = `${resolved.src ?? ""}|${resolved.fallbackSrc ?? ""}`;
-  const [failure, setFailure] = useState<{
-    key: string;
-    stage: "fallback" | "initials";
-  } | null>(null);
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-
-  const stage: "primary" | "fallback" | "initials" = !resolved.src
-    ? "initials"
-    : failure && failure.key === resolutionKey
-      ? failure.stage
-      : "primary";
-
-  const currentSrc =
-    stage === "primary"
-      ? resolved.src
-      : stage === "fallback"
-        ? resolved.fallbackSrc
-        : null;
-
-  const isCurrentExternal = Boolean(currentSrc && !currentSrc.startsWith("/"));
-  const isEmblemLoaded = Boolean(eager || (currentSrc && loadedSrc === currentSrc));
-
-  const advanceFallback = () => {
-    if (
-      stage === "primary" &&
-      resolved.fallbackSrc &&
-      resolved.fallbackSrc !== resolved.src
-    ) {
-      setFailure({ key: resolutionKey, stage: "fallback" });
-      return;
-    }
-    setFailure({ key: resolutionKey, stage: "initials" });
-  };
-
-  useSafeEffect(() => {
-    const img = imgRef.current;
-    if (!img || !currentSrc) return;
-    if (!img.complete) {
-      if (isCurrentExternal) return watchExternalEmblem(img, advanceFallback);
-      return;
-    }
-    if (
-      img.naturalWidth === 0 ||
-      (isCurrentExternal && (img.naturalWidth <= 1 || img.naturalHeight <= 1))
-    ) {
-      advanceFallback();
-      return;
-    }
-    setLoadedSrc((prev) => (prev === currentSrc ? prev : currentSrc));
-  }, [
-    currentSrc,
-    isCurrentExternal,
-    resolutionKey,
-    resolved.fallbackSrc,
-    resolved.src,
-    stage,
-  ]);
-
-  if (!currentSrc) {
-    const fallbackFontSize =
-      initials.length >= 3
-        ? Math.max(7, Math.round(size * 0.31))
-        : Math.max(8, Math.round(size * 0.38));
-    return (
-      <span
-        className="badge badge-fallback"
-        data-emblem-kind={kind}
-        data-emblem-league={league}
-        style={{ width: size, height: size, fontSize: fallbackFontSize, fontWeight: 700 }}
-        aria-hidden={decorative ? "true" : undefined}
-        role={decorative ? undefined : "img"}
-        aria-label={decorative ? undefined : alt || initials}
-        title={title}
-      >
-        {initials}
-      </span>
-    );
-  }
-
-  const needsDarkContrastPill =
-    kind === "league" &&
-    DARK_CONTRAST_LEAGUE_EMBLEMS.has(league) &&
-    (isCurrentExternal || currentSrc.startsWith("/brand/official/"));
-  const badgeClassName = needsDarkContrastPill
-    ? [
-        "badge",
-        "dark:rounded-full",
-        "dark:box-border",
-        "dark:overflow-hidden",
-        size >= 32 ? "dark:p-[4px]" : "dark:p-[2px]",
-        "dark:bg-[color-mix(in_oklab,var(--canvas-light)_92%,var(--border-default))]",
-        "dark:border",
-        "dark:border-solid",
-        "dark:border-[color-mix(in_oklab,var(--canvas-light)_45%,var(--border-default))]",
-      ].join(" ")
-    : "badge";
-
-  return (
-    <span
-      className={badgeClassName}
-      data-emblem-kind={kind}
-      data-emblem-source={
-        currentSrc.startsWith("/brand/official/")
-          ? "official"
-          : isCurrentExternal
-            ? "external"
-            : "editorial"
-      }
-      data-emblem-league={league}
-      data-emblem-loaded={isEmblemLoaded ? "true" : "false"}
-      data-emblem-dark-pill={needsDarkContrastPill ? "true" : undefined}
-      style={{ width: size, height: size }}
-      aria-hidden={decorative ? "true" : undefined}
-      title={title}
-    >
-      <img
-        key={currentSrc}
-        ref={imgRef}
-        src={currentSrc}
-        alt={decorative ? "" : alt}
-        width={size}
-        height={size}
-        loading={eager ? undefined : "lazy"}
-        fetchPriority={lowPriority ? "low" : undefined}
-        decoding="async"
-        referrerPolicy={isCurrentExternal ? "no-referrer" : undefined}
-        className={needsDarkContrastPill ? "dark:w-full dark:h-full dark:[filter:none]" : undefined}
-        onError={advanceFallback}
-        onLoad={(event) => {
-          if (
-            isCurrentExternal &&
-            (event.currentTarget.naturalWidth <= 1 ||
-              event.currentTarget.naturalHeight <= 1)
-          ) {
-            advanceFallback();
-            return;
-          }
-          setLoadedSrc(currentSrc);
-        }}
-      />
-    </span>
-  );
-}
-
-export function TeamBadge({
+export const TeamBadge = React.memo(function TeamBadge({
   league,
   slug,
   name,
@@ -403,8 +117,7 @@ export function TeamBadge({
   eager?: boolean;
 }): React.JSX.Element {
   const surface = useEmblemSurface();
-  const resolved = resolveBadgeEmblem({
-    kind: "team",
+  const resolved = resolveTeamEmblem({
     league,
     slug,
     logoUrl,
@@ -413,7 +126,8 @@ export function TeamBadge({
   });
   return (
     <EmblemGraphic
-      resolved={resolved}
+      src={resolved.src}
+      fallbackSrc={resolved.fallbackSrc}
       kind="team"
       league={league}
       initials={initialsFromName(name, slug)}
@@ -424,47 +138,4 @@ export function TeamBadge({
       eager={eager}
     />
   );
-}
-
-export function LeagueBadge({
-  league,
-  label,
-  logoUrl,
-  size = 24,
-  decorative = false,
-  editorialOnly = false,
-  eager = false,
-  lowPriority = false,
-}: {
-  league: LeagueId | string;
-  label?: string;
-  logoUrl?: string | null;
-  size?: number;
-  decorative?: boolean;
-  editorialOnly?: boolean;
-  eager?: boolean;
-  lowPriority?: boolean;
-}): React.JSX.Element {
-  const surface = useEmblemSurface();
-  const resolved = resolveBadgeEmblem({
-    kind: "league",
-    league,
-    logoUrl,
-    editorialOnly,
-    surface,
-  });
-  return (
-    <EmblemGraphic
-      resolved={resolved}
-      kind="league"
-      league={league}
-      initials={GENERIC_LEAGUE_CODES[league] ?? initialsFromName(label, league)}
-      title={label}
-      alt={label ?? ""}
-      size={size}
-      decorative={decorative}
-      eager={eager}
-      lowPriority={lowPriority}
-    />
-  );
-}
+});

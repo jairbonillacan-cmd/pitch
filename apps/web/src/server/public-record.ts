@@ -2,7 +2,6 @@ import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import {
   and,
   checkHandleFormat,
-  createDb,
   desc,
   eq,
   getUserPreferences,
@@ -24,8 +23,7 @@ import {
   type RecordEntry,
   type RecordStats,
 } from "@pitchlab/ui/record-stats";
-
-let recordDb: Db | undefined;
+import { serverDb } from "./session-user";
 
 const MAX_PUBLIC_RECORD_PICKS = 40;
 const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] as const;
@@ -63,8 +61,9 @@ export async function loadPublicRecord(
   if (!db) {
     const url = process.env.DATABASE_URL;
     if (!url) return null;
-    recordDb ??= createDb(url);
-    db = recordDb;
+    const resolved = serverDb(url);
+    if (!resolved) return null;
+    db = resolved;
   }
   const [user] = await db
     .select({ id: users.id, publicProfile: users.publicProfile })

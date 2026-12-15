@@ -1,18 +1,3 @@
-/**
- * Adaptador NFL para el pre-MVP (PREMVP-01 §H).
- *
- * Conecta las tasas canónicas de la temporada en curso con `NflEngine` (`../domain/engine-nfl.ts`)
- * sin alterar su matemática.
- *
- * Supuestos documentados:
- * 1. Sin baseline de temporada previa: se inicializa cada equipo con `[shortName, 0, 0]` (`kn = false`),
- *    activando el prior de promedio de liga integrado en `NflEngine` (`LGPF / 17 = 395 / 17 ≈ 23.24` pts/partido)
- *    con el freno de regresión al promedio `K = 6` (`w = n / (n + 6)`).
- * 2. Lesiones vacías (`injuries: []`) y sin cuotas de casas.
- * 3. Si `game.neutralSite` es `true`, se incluye el enfrentamiento en `NEUT` (`hf = 0.5`);
- *    en caso contrario aplica `HFA = 0.55`.
- * 4. Los textos de `steps` y `factors` cumplen FD-16 (sin nombres de proveedores ni de algoritmos).
- */
 import {
   asMarketKey,
   formatCutTimestamp,
@@ -74,8 +59,6 @@ export function computeNflTeamRates(
     constants,
   });
 
-  // Si no se pasaron filas crudas de resultados pero sí totales por equipo, sincronizamos standings
-  // con la misma ecuación exacta de NflEngine.build() (prior LGPF/17 y freno K=6).
   const standings = engine.standings;
   if (!completedResults || completedResults.length === 0) {
     const prior = constants.LGPF / 17;

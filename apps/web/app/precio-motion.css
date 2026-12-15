@@ -1,11 +1,4 @@
 @layer components {
-/*
-  Superficie y movimiento de /precio (PrecioPageSurface → .pl-lp--precio).
-  - Tarjeta 3D de titanio (ReferralCard3D) como protagonista visual junto a una tarjeta
-    de precio limpia con falso Liquid Glass (.glass-lens + .glass-ring.glass-ring--featured).
-  - Cero insignias extra, cero bordes arcoíris y cero backdrop-filter en la tarjeta de precio.
-  - Todo el movimiento espacial y continuo entra solo con prefers-reduced-motion: no-preference.
-*/
 
 @keyframes pl-precio-rise {
   from {
@@ -64,8 +57,6 @@ html[data-theme="light"] .pl-lp--precio {
   --pl-referral-horizon-glow: color-mix(in oklab, var(--pl-brand) 10%, transparent);
 }
 
-/* ---------- Escenario de la tarjeta 3D Pase PitchLab Ultra ---------- */
-
 .pl-lp-ultra-3d-stage {
   position: relative;
   width: 100%;
@@ -109,8 +100,6 @@ html[data-theme="light"] .pl-lp--precio {
   max-width: 492px;
   touch-action: pan-y;
 }
-
-/* Si el navegador cae al respaldo 2D sin WebGL, mantener borde metálico neutro (sin arcoíris) */
 .pl-lp--precio .pl-referral-card-fallback {
   margin: 12px 0;
   background: var(--pl-border-strong);
@@ -127,8 +116,6 @@ html[data-theme="light"] .pl-lp--precio {
   }
 }
 
-/* ---------- Tarjeta de precio: falso Liquid Glass limpio ---------- */
-
 .pl-lp--precio .pl-lp-pricing-card {
   position: relative;
 }
@@ -137,8 +124,6 @@ html[data-theme="light"] .pl-lp--precio {
   position: relative;
   z-index: 3;
 }
-
-/* ---------- Color atractivo en el precio ---------- */
 
 .pl-lp--precio .pl-lp-price-currency {
   color: var(--pl-brand);
@@ -166,8 +151,6 @@ html[data-theme="light"] .pl-lp--precio .pl-lp-price-amount {
     var(--brand-accent, var(--pl-brand)) 100%
   );
 }
-
-/* ---------- «Ultra» con espectro animado (igual que en /i/[code]) ---------- */
 
 .pl-lp-ultra-word {
   --pl-in-oklab: ;
@@ -215,8 +198,6 @@ html[data-theme="light"] .pl-lp-ultra-word {
     color: CanvasText;
   }
 }
-
-/* ---------- Animaciones activas solo cuando el usuario acepta movimiento ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .pl-lp-ultra-word {

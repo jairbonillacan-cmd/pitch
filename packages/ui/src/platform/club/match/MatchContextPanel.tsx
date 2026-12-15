@@ -13,7 +13,7 @@ import {
   type LiveSide,
   type StandingRow,
 } from "@pitchlab/contracts";
-import { TeamBadge } from "../../../sports";
+import { TeamBadge } from "../../../sports-badges";
 import { PersonAvatar } from "../team/PersonAvatar";
 import {
   AtomicAveragePositionsPitch,

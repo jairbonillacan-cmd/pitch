@@ -2,7 +2,7 @@
 
 import React, { useId, useMemo, useRef, useState } from "react";
 import type { LeagueId } from "@pitchlab/contracts";
-import { LeagueBadge } from "../../../sports";
+import { LeagueBadge } from "../../../sports-badges";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { TopLayerModalDialog } from "../../components/TopLayerModalDialog";
 import { useSafeEffect } from "../../hooks";

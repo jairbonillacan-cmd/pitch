@@ -10,6 +10,10 @@ import {
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
 import { isHardBlockedAvailabilityV6 } from "@pitchlab/spacetime/v6";
+import {
+  selectNearestLineEntry as pickNearestLine,
+  selectPlayableCanonicalLine as selectPlayableLine,
+} from "./line-selection";
 import { scorePlayablePick } from "@pitchlab/ui/pick-quality-ranker";
 import { catalogPickItemToMatchPick, type MatchPicksCatalog } from "@pitchlab/ui/picks-catalog";
 import type {
@@ -891,52 +895,6 @@ function decimalToAmericanOdds(decimal: number): number {
   const safe = Math.max(1.01, decimal);
   if (safe >= 2.0) return Math.round((safe - 1) * 100);
   return -Math.round(100 / (safe - 1));
-}
-
-function pickNearestLine<T extends { readonly line: number }>(
-  lines: readonly T[],
-  targetLine: number,
-): T | null {
-  if (lines.length === 0) return null;
-  let best = lines[0]!;
-  let bestDist = Math.abs(best.line - targetLine);
-  for (let i = 1; i < lines.length; i += 1) {
-    const cand = lines[i]!;
-    const dist = Math.abs(cand.line - targetLine);
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = cand;
-    }
-  }
-  return best;
-}
-
-function selectPlayableLine<
-  T extends { readonly line: number; readonly pOver: number | null; readonly fairOverDecimal: number | null },
->(lines: readonly T[]): T | null {
-  const valid = lines.filter(
-    (l): l is T & { readonly pOver: number; readonly fairOverDecimal: number } =>
-      typeof l.pOver === "number" &&
-      Number.isFinite(l.pOver) &&
-      typeof l.fairOverDecimal === "number" &&
-      Number.isFinite(l.fairOverDecimal),
-  );
-  if (valid.length === 0) return null;
-  const playable = valid.filter(
-    (l) => l.fairOverDecimal >= 1.55 && l.fairOverDecimal <= 2.6,
-  );
-  const pool = playable.length > 0 ? playable : valid;
-  let best = pool[0]!;
-  let bestDist = Math.abs(best.pOver - 0.56);
-  for (let i = 1; i < pool.length; i += 1) {
-    const cand = pool[i]!;
-    const dist = Math.abs(cand.pOver - 0.56);
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = cand;
-    }
-  }
-  return best;
 }
 
 function collectTeamSlugAliases(

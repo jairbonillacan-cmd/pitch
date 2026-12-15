@@ -26,11 +26,11 @@ import {
   type SoccerPropFamilyV4,
   type UnitProbability as SpacetimeUnitProbability,
 } from "@pitchlab/spacetime/v5";
-import clubGoalsArtifactJson from "@pitchlab/spacetime/data/model_club_goals_v5_0_candidate.json";
-import epistemicArtifactJson from "@pitchlab/spacetime/data/model_epistemic_conformal_v5_1_candidate.json";
-import hierarchicalPropsArtifactJson from "@pitchlab/spacetime/data/model_hierarchical_props_v5_0_candidate.json";
-import inplayArtifactJson from "@pitchlab/spacetime/data/model_inplay_early_payout_v5_0_candidate.json";
-import intlGoalsArtifactJson from "@pitchlab/spacetime/data/model_intl_goals_v5_0_candidate.json";
+import type { default as ClubGoalsArtifactJson } from "@pitchlab/spacetime/data/model_club_goals_v5_0_candidate.json";
+import type { default as EpistemicArtifactJson } from "@pitchlab/spacetime/data/model_epistemic_conformal_v5_1_candidate.json";
+import type { default as HierarchicalPropsArtifactJson } from "@pitchlab/spacetime/data/model_hierarchical_props_v5_0_candidate.json";
+import type { default as InplayArtifactJson } from "@pitchlab/spacetime/data/model_inplay_early_payout_v5_0_candidate.json";
+import type { default as IntlGoalsArtifactJson } from "@pitchlab/spacetime/data/model_intl_goals_v5_0_candidate.json";
 import type {
   EarlyPayoutSummaryView,
   EpistemicBandView,
@@ -41,6 +41,7 @@ import type {
   PlatformMarketRow,
   SgpCopulaAuditView,
 } from "@pitchlab/ui/types";
+import { readSpacetimeDataJson } from "./snapshots-config";
 import {
   evaluateNflMatchServerV6,
   evaluatePlayerLinkedSgpV6,
@@ -63,45 +64,79 @@ function toArtifactStatus(raw: string): "candidate" | "production" {
   return raw === "production" ? "production" : "candidate";
 }
 
-const epistemicArtifact: EpistemicConformalArtifactV51 = {
-  schema_version: epistemicArtifactJson.schema_version,
-  status: toArtifactStatus(epistemicArtifactJson.status),
-  production_activated: epistemicArtifactJson.production_activated,
-  holdout_cut_utc: epistemicArtifactJson.holdout_cut_utc,
-  holdout_sealed_untouched: epistemicArtifactJson.holdout_sealed_untouched,
-  sports: {
-    soccer: epistemicArtifactJson.sports.soccer,
-    nfl: epistemicArtifactJson.sports.nfl,
-    multisport: epistemicArtifactJson.sports.multisport,
-  },
-};
+let epistemicArtifactMemo: EpistemicConformalArtifactV51 | null = null;
 
-const inplayWeights = inplayArtifactJson.soccer.minute_bucket_weights_6;
-const inplayArtifact: InPlayEarlyPayoutArtifactV5 = {
-  ...inplayArtifactJson,
-  status: toArtifactStatus(inplayArtifactJson.status),
-  soccer: {
-    ...inplayArtifactJson.soccer,
-    minute_bucket_weights_6: [
-      inplayWeights[0] ?? 0.126799,
-      inplayWeights[1] ?? 0.143104,
-      inplayWeights[2] ?? 0.167323,
-      inplayWeights[3] ?? 0.164121,
-      inplayWeights[4] ?? 0.169973,
-      inplayWeights[5] ?? 0.22868,
-    ],
-  },
-  points_sports_early_payout: {
-    nfl: { ...inplayArtifactJson.points_sports_early_payout.nfl, trigger_lead: 17 },
-    nba: { ...inplayArtifactJson.points_sports_early_payout.nba, trigger_lead: 20 },
-    mlb: { ...inplayArtifactJson.points_sports_early_payout.mlb, trigger_lead: 5 },
-  },
-};
+function getEpistemicArtifact(): EpistemicConformalArtifactV51 {
+  if (!epistemicArtifactMemo) {
+    const epistemicArtifactJson = readSpacetimeDataJson<typeof EpistemicArtifactJson>(
+      "model_epistemic_conformal_v5_1_candidate.json",
+    );
+    epistemicArtifactMemo = {
+      schema_version: epistemicArtifactJson.schema_version,
+      status: toArtifactStatus(epistemicArtifactJson.status),
+      production_activated: epistemicArtifactJson.production_activated,
+      holdout_cut_utc: epistemicArtifactJson.holdout_cut_utc,
+      holdout_sealed_untouched: epistemicArtifactJson.holdout_sealed_untouched,
+      sports: {
+        soccer: epistemicArtifactJson.sports.soccer,
+        nfl: epistemicArtifactJson.sports.nfl,
+        multisport: epistemicArtifactJson.sports.multisport,
+      },
+    };
+  }
+  return epistemicArtifactMemo;
+}
 
-const hierarchicalPropsArtifact: HierarchicalPropsModelArtifactV5 = {
-  ...hierarchicalPropsArtifactJson,
-  status: toArtifactStatus(hierarchicalPropsArtifactJson.status),
-};
+let inplayArtifactMemo: InPlayEarlyPayoutArtifactV5 | null = null;
+
+function getInplayArtifact(): InPlayEarlyPayoutArtifactV5 {
+  if (inplayArtifactMemo !== null) {
+    return inplayArtifactMemo;
+  }
+  const inplayArtifactJson = readSpacetimeDataJson<typeof InplayArtifactJson>(
+    "model_inplay_early_payout_v5_0_candidate.json",
+  );
+  const inplayWeights = inplayArtifactJson.soccer.minute_bucket_weights_6;
+  const built: InPlayEarlyPayoutArtifactV5 = {
+    ...inplayArtifactJson,
+    status: toArtifactStatus(inplayArtifactJson.status),
+    soccer: {
+      ...inplayArtifactJson.soccer,
+      minute_bucket_weights_6: [
+        inplayWeights[0] ?? 0.126799,
+        inplayWeights[1] ?? 0.143104,
+        inplayWeights[2] ?? 0.167323,
+        inplayWeights[3] ?? 0.164121,
+        inplayWeights[4] ?? 0.169973,
+        inplayWeights[5] ?? 0.22868,
+      ],
+    },
+    points_sports_early_payout: {
+      nfl: { ...inplayArtifactJson.points_sports_early_payout.nfl, trigger_lead: 17 },
+      nba: { ...inplayArtifactJson.points_sports_early_payout.nba, trigger_lead: 20 },
+      mlb: { ...inplayArtifactJson.points_sports_early_payout.mlb, trigger_lead: 5 },
+    },
+  };
+  inplayArtifactMemo = built;
+  return built;
+}
+
+let hierarchicalPropsArtifactMemo: HierarchicalPropsModelArtifactV5 | null = null;
+
+function getHierarchicalPropsArtifact(): HierarchicalPropsModelArtifactV5 {
+  if (hierarchicalPropsArtifactMemo !== null) {
+    return hierarchicalPropsArtifactMemo;
+  }
+  const hierarchicalPropsArtifactJson = readSpacetimeDataJson<
+    typeof HierarchicalPropsArtifactJson
+  >("model_hierarchical_props_v5_0_candidate.json");
+  const built: HierarchicalPropsModelArtifactV5 = {
+    ...hierarchicalPropsArtifactJson,
+    status: toArtifactStatus(hierarchicalPropsArtifactJson.status),
+  };
+  hierarchicalPropsArtifactMemo = built;
+  return built;
+}
 
 const INTERNATIONAL_LEAGUE_IDS = new Set<string>([
   "concacaf-nations",
@@ -223,6 +258,9 @@ export function resolveSoccerGoalsParamsV5(league: string): SoccerGoalsCalibrati
     INTERNATIONAL_LEAGUE_IDS.has(league) ||
     COMPETITION_BY_ID[league]?.region === "national-teams";
   if (isInternational) {
+    const intlGoalsArtifactJson = readSpacetimeDataJson<typeof IntlGoalsArtifactJson>(
+      "model_intl_goals_v5_0_candidate.json",
+    );
     return {
       scope: "international",
       rhoPrior: intlGoalsArtifactJson.default_rho,
@@ -230,6 +268,9 @@ export function resolveSoccerGoalsParamsV5(league: string): SoccerGoalsCalibrati
       rhoDrawBlendWeight: intlGoalsArtifactJson.rho_draw_blend_weight,
     };
   }
+  const clubGoalsArtifactJson = readSpacetimeDataJson<typeof ClubGoalsArtifactJson>(
+    "model_club_goals_v5_0_candidate.json",
+  );
   return {
     scope: "club",
     rhoPrior: clubGoalsArtifactJson.default_rho,
@@ -582,7 +623,7 @@ function buildMatchDetailV5Uncached(
       effectiveSampleGames: Math.max(10, 26 - Math.min(10, absencesCount * 2)),
       seasonProgress: 0.55,
       sport: "soccer",
-      calibrationArtifact: epistemicArtifact,
+      calibrationArtifact: getEpistemicArtifact(),
     });
 
     const facts = buildVerifiedMatchFactSheet({
@@ -973,7 +1014,7 @@ function buildMatchDetailV5Uncached(
       pAway,
       effectiveSampleGames: 16,
       sport: "nfl",
-      calibrationArtifact: epistemicArtifact,
+      calibrationArtifact: getEpistemicArtifact(),
     });
 
     const facts = buildVerifiedMatchFactSheet({
@@ -1357,7 +1398,7 @@ function buildMatchDetailV5Uncached(
       pAway: livePAway,
       effectiveSampleGames: msSport === "mlb" ? 60 : 40,
       sport: "multisport",
-      calibrationArtifact: epistemicArtifact,
+      calibrationArtifact: getEpistemicArtifact(),
     });
 
     const facts = buildVerifiedMatchFactSheet({
@@ -1437,7 +1478,7 @@ function buildMatchDetailV5Uncached(
     pAway: livePAway,
     effectiveSampleGames: msSport === "mlb" ? 50 : 32,
     sport: "multisport",
-    calibrationArtifact: epistemicArtifact,
+    calibrationArtifact: getEpistemicArtifact(),
   });
   const facts = buildVerifiedMatchFactSheet({
     matchId: game.id,
@@ -1513,7 +1554,7 @@ export function evaluateLiveInPlaySoccerV5(params: {
     ...(typeof params.corePAway === "number" && Number.isFinite(params.corePAway)
       ? { corePAway: params.corePAway }
       : {}),
-    artifact: inplayArtifact,
+    artifact: getInplayArtifact(),
   });
 
   return {
@@ -1558,7 +1599,7 @@ export function evaluateLiveInPlayNflV5(params: {
     pregameExpectedMargin: Math.max(-35, Math.min(35, params.pregameExpectedMargin)),
     pregameExpectedTotal: Math.max(20, Math.min(85, params.pregameExpectedTotal)),
     possession: params.possession ?? "neutral",
-    artifact: inplayArtifact,
+    artifact: getInplayArtifact(),
   });
 
   return {
@@ -1646,7 +1687,7 @@ export interface SoccerPlayerPropProjectionV5 {
 export function projectSoccerPlayerPropV5(
   input: SoccerPlayerPropInputV4,
 ): SoccerPlayerPropProjectionV5 {
-  const out = projectSoccerPlayerPropOutlookV5(input, hierarchicalPropsArtifact);
+  const out = projectSoccerPlayerPropOutlookV5(input, getHierarchicalPropsArtifact());
   return {
     propFamily: out.propFamily,
     posCluster: out.posCluster,

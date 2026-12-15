@@ -1,16 +1,3 @@
-/**
- * PitchLab Conformal Epistemic Uncertainty Engine (`v5.0` · `EXP_V56`) —
- * Cuantifica para cada probabilidad emitida un intervalo epistémico calibrado al `90%`
- * `[pLower90, pUpper90]` en espacio Logit (`0 < pLower90 < pPoint < pUpper90 < 1`),
- * integrando:
- *   1. Tamaño efectivo de muestra histórica (`effectiveSampleGames`),
- *   2. Divergencia epistémica entre familias de modelos (`|pLogit - pGbm|`),
- *   3. Shocks estructurales (`newCoachOrQb`, `seasonProgress`, `missingKeyStarters`),
- *   4. Factor de escala Split-Conformal (`conformalScale90`) calibrado fuera de muestra (`< 2025-02-02`).
- *
- * Cero campos de apuesta (`stake`, `kelly`, `ev`, `tier`).
- */
-
 import { clamp, sigmoid } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
 
@@ -75,13 +62,6 @@ export interface EpistemicUncertaintyInputV5 {
   readonly calibrationArtifact?: EpistemicConformalArtifactV51 | null;
 }
 
-/**
- * Calcula la banda epistémica calibrada al 90% combinando:
- *  1. **Inductive Venn-Abers (`[p0, p1]`)** aprendido en `VAL <= 2019` (cuando se aporta `calibrationArtifact`),
- *  2. **Envolvente Calibrada en Espacio Logit** alimentada por `(effectiveSampleGames, pSubModelA, pSubModelB)` reales
- *     y `calibrated_logit_scale_90` calibrado fuera de muestra (`OOS empirical coverage >= 88%-92%`),
- * garantizando `0.001 <= pLower90 <= pPoint <= pUpper90 <= 0.999`.
- */
 export function computeConformalEpistemicBandV5(
   input: EpistemicUncertaintyInputV5,
 ): EpistemicProbabilityBandV5 {
@@ -131,7 +111,7 @@ export function computeConformalEpistemicBandV5(
       spCal.venn_abers_bins[spCal.venn_abers_bins.length - 1]!;
     vaP0 = clamp(bin.p0_lower, 0.001, p);
     vaP1 = clamp(bin.p1_upper, p, 0.999);
-    // Combinar envoltura Venn-Abers + envolvente logística calibrada manteniendo pLo <= p <= pHi
+
     pLo = clamp(Math.min(pLo, vaP0), 0.001, p);
     pHi = clamp(Math.max(pHi, vaP1), p, 0.999);
   }

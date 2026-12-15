@@ -3,6 +3,7 @@ import "../native-controls.css";
 import "../sofascore-kit.css";
 import "../shell-ergonomics.css";
 import "../club-home-shared.css";
+import path from "node:path";
 import React from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
@@ -20,14 +21,16 @@ import {
   loadClubShellViewerState,
   shouldDeferLayoutDataset,
 } from "../../src/server/club-shell-viewer";
-import { loadClubPlatformState, loadMonth1Flag } from "../../src/server/platform-data";
+import { loadMonth1Flag } from "../../src/server/runtime-flags";
 import {
   playerExistsInSnapshots,
   teamExistsInSnapshots,
 } from "../../src/server/team-profile";
 import {
+  getCachedFileMtimeMs,
   loadLeagueSnapshotEnvelope,
   PRODUCT_LEAGUES,
+  readShellIndexEntryFast,
   type ProductLeague,
 } from "../../src/server/snapshots";
 import { getViewerAccess } from "../../src/server/viewer-access";
@@ -77,6 +80,15 @@ export default async function ClubAppLayout({
     redirect(`/signup?paso=2&via=cuenta&next=${encodeURIComponent(safeNext)}`);
   }
 
+  let shellIndexLoaded = false;
+  let shellIndex: ReturnType<typeof readShellIndexEntryFast> = null;
+  const getShellIndex = () => {
+    if (!shellIndexLoaded) {
+      shellIndexLoaded = true;
+      shellIndex = readShellIndexEntryFast();
+    }
+    return shellIndex;
+  };
   const envelopeMemo = new Map<
     ProductLeague,
     ReturnType<typeof loadLeagueSnapshotEnvelope>
@@ -88,18 +100,27 @@ export default async function ClubAppLayout({
     envelopeMemo.set(league, loaded);
     return loaded;
   };
+  const resolveGameInLeague = (league: ProductLeague, gameSlugOrId: string) => {
+    const idx = getShellIndex();
+    const entry = idx?.leagues[league];
+    if (idx && entry?.state === "ready" && entry.data) {
+      const latestMtime = getCachedFileMtimeMs(path.join(idx.root, league, "latest.json"));
+      if (latestMtime > 0 && latestMtime <= idx.mtime) {
+        const fastFound = resolveGameBySlugOrId(entry.data.games, gameSlugOrId);
+        if (fastFound) return fastFound;
+      }
+    }
+    const env = getEnvelope(league);
+    return env.data ? resolveGameBySlugOrId(env.data.games, gameSlugOrId) : null;
+  };
 
   const routeCheck = resolveClubRoute(rawClubPath, {
     isLeague: isProductLeague,
-    gameExists: (league, gameSlugOrId) => {
-      if (!isProductLeague(league)) return false;
-      const env = getEnvelope(league);
-      return env.data ? resolveGameBySlugOrId(env.data.games, gameSlugOrId) !== null : false;
-    },
+    gameExists: (league, gameSlugOrId) =>
+      isProductLeague(league) && resolveGameInLeague(league, gameSlugOrId) !== null,
     canonicalGameHrefFor: (league, gameSlugOrId) => {
       if (!isProductLeague(league)) return null;
-      const env = getEnvelope(league);
-      const found = env.data ? resolveGameBySlugOrId(env.data.games, gameSlugOrId) : null;
+      const found = resolveGameInLeague(league, gameSlugOrId);
       return found ? canonicalGameHref(league, found) : null;
     },
     teamExists: teamExistsInSnapshots,
@@ -130,7 +151,7 @@ export default async function ClubAppLayout({
         access,
         serverMonth1NoCardMode,
       })
-    : await loadClubPlatformState("member", {
+    : await (await import("../../src/server/platform-data")).loadClubPlatformState("member", {
         access,
         serverMonth1NoCardMode,
       });
@@ -141,9 +162,6 @@ export default async function ClubAppLayout({
   const showExpiredPassGate =
     passExpired &&
     !isAllowedRecoveryRoute(safeNext);
-  const ExpiredPassGateComponent = showExpiredPassGate
-    ? (await import("@pitchlab/ui/expired-pass")).ExpiredPassGate
-    : null;
 
   return (
     <PlatformClientBridge
@@ -157,25 +175,18 @@ export default async function ClubAppLayout({
       serverMonth1NoCardMode={state.serverMonth1NoCardMode}
       viewerIdentity={state.viewerIdentity}
     >
-      {ExpiredPassGateComponent ? (
-        <ExpiredPassGateComponent
-          memberHandle={state.viewerIdentity?.handle ?? null}
-          paymentMode={state.paymentMode}
-        />
-      ) : (
-        <ClubShellBridge
-          expiredPassGate={
-            passExpired
-              ? {
-                  memberHandle: state.viewerIdentity?.handle ?? null,
-                  paymentMode: state.paymentMode,
-                }
-              : null
-          }
-        >
-          {children}
-        </ClubShellBridge>
-      )}
+      <ClubShellBridge
+        expiredPassGate={
+          passExpired
+            ? {
+                memberHandle: state.viewerIdentity?.handle ?? null,
+                paymentMode: state.paymentMode,
+              }
+            : null
+        }
+      >
+        {showExpiredPassGate ? null : children}
+      </ClubShellBridge>
     </PlatformClientBridge>
   );
 }

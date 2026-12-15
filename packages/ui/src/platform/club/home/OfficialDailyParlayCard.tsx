@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import type { LeagueId } from "@pitchlab/contracts";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import {

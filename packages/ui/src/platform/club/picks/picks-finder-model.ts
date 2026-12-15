@@ -13,15 +13,15 @@ import type { MaestroIconName } from "../../components/MaestroPrimitives";
 import type { MarketCategoryIconName } from "../../components/PackSportIcons";
 import type { LivePickProgressItem } from "../../live/live-pick-progress";
 import {
-  MARKET_FAMILIES,
   MARKET_FAMILY_IDS,
-  gradeCatalogPick,
   type CatalogPickItem,
   type MarketFamilyId,
   type PickDirection,
   type PickSettlementStatus,
   type PlayerPropMeta,
-} from "../../picks-catalog";
+} from "../../picks-catalog/catalog-types";
+import { gradeCatalogPick } from "../../picks-catalog/evidence-engine";
+import { MARKET_FAMILIES } from "../../picks-catalog/market-family-meta";
 import type {
   ScreenerBandFilter,
   ScreenerKindFilter,
@@ -627,120 +627,6 @@ export function formatValueThresholdForOdds(
     return `Justo ${formatOddsValue(item.pick.fairDecimal, oddsFormat)}`;
   }
   return `Tiene valor si tu casa paga ${formatOddsValue(minValueOdds, oddsFormat)} o más`;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function parseLiveDirectionValue(value: unknown): "over" | "under" | "handicap" {
-  if (value === "under" || value === "handicap") return value;
-  return "over";
-}
-
-function parseAsianState(value: unknown): LiveAsianPickState | null {
-  if (
-    value === "won_full" ||
-    value === "won_half" ||
-    value === "push" ||
-    value === "lost_half" ||
-    value === "lost_full"
-  ) {
-    return value;
-  }
-  return null;
-}
-
-function parseStarterAlert(value: unknown): LivePickLineupAlert {
-  return value === "titular_en_banca" ? "titular_en_banca" : null;
-}
-
-function parseLiveTrackedLeg(raw: unknown): LiveTrackedLegView | null {
-  if (!isRecord(raw)) return null;
-  const pickId = typeof raw.pickId === "string" ? raw.pickId : "";
-  const gameId = typeof raw.gameId === "string" ? raw.gameId : "";
-  const pickLabel = typeof raw.pickLabel === "string" ? raw.pickLabel : "";
-  const matchLabel = typeof raw.matchLabel === "string" ? raw.matchLabel : "";
-  const actualValue = parseStrictFiniteNumber(raw.actualValue);
-  const targetLine = parseStrictFiniteNumber(raw.targetLine);
-  const projectedFinal = parseStrictFiniteNumber(raw.projectedFinal);
-  if (!pickId || !pickLabel || actualValue === null || targetLine === null) {
-    return null;
-  }
-  return {
-    pickId,
-    gameId,
-    leagueLabel: typeof raw.leagueLabel === "string" ? raw.leagueLabel : "",
-    matchLabel,
-    pickLabel,
-    href: typeof raw.href === "string" && raw.href.startsWith("/") ? raw.href : "/app",
-    clockLabel: typeof raw.clockLabel === "string" ? raw.clockLabel : "En vivo",
-    actualValue,
-    targetLine,
-    unitLabel: typeof raw.unitLabel === "string" ? raw.unitLabel : "",
-    direction: parseLiveDirectionValue(raw.direction),
-    projectedFinal: projectedFinal ?? actualValue,
-    asianState: parseAsianState(raw.asianState),
-    starterAlert: parseStarterAlert(raw.starterAlert),
-    starterAlertDetail: typeof raw.starterAlertDetail === "string" ? raw.starterAlertDetail : null,
-  };
-}
-
-function parseLiveTrackedPick(raw: unknown): LiveTrackedPickView | null {
-  if (!isRecord(raw)) return null;
-  const id = typeof raw.id === "string" ? raw.id : "";
-  const pickId = typeof raw.pickId === "string" ? raw.pickId : id;
-  const gameId = typeof raw.gameId === "string" ? raw.gameId : "";
-  const pickLabel = typeof raw.pickLabel === "string" ? raw.pickLabel : "";
-  const matchLabel = typeof raw.matchLabel === "string" ? raw.matchLabel : "";
-  const actualValue = parseStrictFiniteNumber(raw.actualValue);
-  const targetLine = parseStrictFiniteNumber(raw.targetLine);
-  const projectedFinal = parseStrictFiniteNumber(raw.projectedFinal);
-  if (!id || !pickLabel || actualValue === null || targetLine === null) {
-    return null;
-  }
-  const rawLegs = Array.isArray(raw.legs) ? raw.legs : [];
-  const legs: LiveTrackedLegView[] = [];
-  for (const legRaw of rawLegs) {
-    const parsedLeg = parseLiveTrackedLeg(legRaw);
-    if (parsedLeg) legs.push(parsedLeg);
-  }
-  return {
-    id,
-    pickId,
-    gameId,
-    pickKind: raw.pickKind === "parlay" ? "parlay" : "single",
-    leagueLabel: typeof raw.leagueLabel === "string" ? raw.leagueLabel : "",
-    matchLabel,
-    pickLabel,
-    href: typeof raw.href === "string" && raw.href.startsWith("/") ? raw.href : "/app",
-    clockLabel: typeof raw.clockLabel === "string" ? raw.clockLabel : "En vivo",
-    actualValue,
-    targetLine,
-    unitLabel: typeof raw.unitLabel === "string" ? raw.unitLabel : "",
-    direction: parseLiveDirectionValue(raw.direction),
-    projectedFinal: projectedFinal ?? actualValue,
-    asianState: parseAsianState(raw.asianState),
-    starterAlert: parseStarterAlert(raw.starterAlert),
-    starterAlertDetail: typeof raw.starterAlertDetail === "string" ? raw.starterAlertDetail : null,
-    hitLocked: raw.hitLocked === true,
-    legs,
-  };
-}
-
-export function parseLiveTrackedPicksPayload(raw: unknown): ParsedLiveTrackedPayload | null {
-  if (!isRecord(raw) || !Array.isArray(raw.items)) return null;
-  const items: LiveTrackedPickView[] = [];
-  for (const entry of raw.items) {
-    const parsed = parseLiveTrackedPick(entry);
-    if (parsed) items.push(parsed);
-  }
-  const nextPoll =
-    raw.nextPollSeconds === null ? null : parseStrictFiniteNumber(raw.nextPollSeconds);
-  return {
-    nextPollSeconds: nextPoll,
-    items,
-  };
 }
 
 export function safeParseTimestamp(iso: string): number {

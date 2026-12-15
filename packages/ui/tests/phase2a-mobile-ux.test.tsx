@@ -684,6 +684,7 @@ describe("Fase 2A · UX Móvil App-Like, diálogos nativos y contratos PWA", () 
     vi.stubGlobal("ResizeObserver", MiniResizeObserver);
 
     const root = createRoot(container as unknown as Element);
+    try {
     await act(async () => {
       root.render(
         <PlatformProvider dataset={STORY_DATASET} initialRole="member">
@@ -696,6 +697,14 @@ describe("Fase 2A · UX Móvil App-Like, diálogos nativos y contratos PWA", () 
 
     const trigger = container.querySelector("[data-profile-menu-trigger]");
     const profileMenu = container.querySelector('[aria-label="Menú de tu cuenta"]');
+    expect(trigger).not.toBeNull();
+    expect(profileMenu).not.toBeNull();
+    expect(profileMenu!.querySelector(".pl-profile-menu-head")).toBeNull();
+
+    await act(async () => {
+      dispatchPointerEvent(trigger!, "pointerdown", { pointerId: 0, clientY: 0 });
+    });
+
     const dragZone = profileMenu?.querySelector(".pl-profile-menu-sheet-top.pl-sheet-drag-zone");
     const profileHead = profileMenu?.querySelector(".pl-profile-menu-head");
     const closeBtn = profileMenu?.querySelector(".pl-profile-menu-close");
@@ -703,8 +712,6 @@ describe("Fase 2A · UX Móvil App-Like, diálogos nativos y contratos PWA", () 
     const notifMenu = container.querySelector(".pl-notif-menu");
     const notifDragZone = notifMenu?.querySelector(".pl-profile-menu-sheet-top.pl-sheet-drag-zone");
     const notifCloseBtn = notifMenu?.querySelector(".pl-profile-menu-close");
-    expect(trigger).not.toBeNull();
-    expect(profileMenu).not.toBeNull();
     expect(profileMenu!.classList.contains("pl-profile-menu")).toBe(true);
     expect(profileMenu!.classList.contains("pl-notif-menu")).toBe(false);
     expect(dragZone).not.toBeNull();
@@ -822,9 +829,11 @@ describe("Fase 2A · UX Móvil App-Like, diálogos nativos y contratos PWA", () 
     await act(async () => {
       dispatchPointerEvent(dragZone!, "pointerdown", { clientY: 12, pointerId: 8 });
     });
-    await act(async () => {
-      root.unmount();
-    });
+    } finally {
+      await act(async () => {
+        root.unmount();
+      });
+    }
     await act(async () => {
       dispatchPointerEvent(win, "pointermove", { clientY: 165, pointerId: 8 });
       dispatchPointerEvent(win, "pointerup", { clientY: 165, pointerId: 8 });

@@ -1,3 +1,5 @@
+import { roundedRectPath as roundRect } from "./canvas-utils";
+
 export type TicketAspect = "4:5" | "9:16";
 export type TicketTone = "success" | "warning" | "danger" | "neutral";
 
@@ -91,23 +93,6 @@ function truncateTextToWidth(
     out = `${out.slice(0, -2)}…`;
   }
   return out;
-}
-
-function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-): void {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 
 function drawLegListTicket(

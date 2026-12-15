@@ -9,7 +9,6 @@ import {
   parseMatchPage,
   parseTeamPage,
   type ParsedCompetition,
-  type ParsedFormRow,
   type ParsedMatch,
   type ParsedTeam,
 } from "./parse.js";
@@ -176,8 +175,8 @@ function readCaptureTime(metaPath: string, cachePath: string): string {
     try {
       const meta = JSON.parse(readFileSync(metaPath, "utf8")) as { retrievedAt?: string };
       if (meta.retrievedAt) return meta.retrievedAt;
-    } catch {
-      // Metadato ilegible: se cae a la fecha del archivo, que sigue siendo prueba de captura.
+    } catch (err) {
+      void err;
     }
   }
   try {

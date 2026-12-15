@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSanitizedErrorPayload } from "@pitchlab/contracts";
 import {
   FLAG_AI_ENABLED,
   FLAG_MONTH1_NO_CARD,
@@ -8,7 +7,11 @@ import {
   recordAdminAudit,
   setBoolFlag,
 } from "@pitchlab/db";
-import { withAdminMutation } from "../../../../src/server/api-guards";
+import {
+  invalidInputResponse,
+  readJsonBody,
+  withAdminMutation,
+} from "../../../../src/server/api-guards";
 import { invalidateMonth1FlagCache } from "../../../../src/server/platform-data";
 import { trialHashes } from "../../../../src/server/signup";
 
@@ -23,23 +26,6 @@ const updateFlagBodySchema = z
     value: z.boolean(),
   })
   .strict();
-
-function invalidInputResponse(code: string, message: string, status = 400): NextResponse {
-  const payload = createSanitizedErrorPayload(code, message);
-  return NextResponse.json(
-    { ok: false, error: payload.message, code: payload.code, message: payload.message },
-    { status },
-  );
-}
-
-async function readJsonBody(request: Request): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch (err) {
-    void err;
-    return null;
-  }
-}
 
 export const POST = withAdminMutation(
   { bucket: "admin-flags", limit: 30 },

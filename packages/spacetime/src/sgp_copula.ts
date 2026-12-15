@@ -1,14 +1,3 @@
-/**
- * PitchLab Institutional Same-Game Parlay (`SGP` / *Bet Builder*) Copula Engine (`v4.0` · `EXP_V48`) —
- * Motor determinista de cópulas Gaussianas multivariadas mediante integración Quasi-Monte Carlo
- * de baja discrepancia (`Secuencia de Halton`, `N = 2,048` nodos, `< 0.5 ms`, `0` varianza aleatoria)
- * con cuantiles racionales exactos de Acklam (`Φ⁻¹`), factorización de Cholesky (`L Lᵀ = Σ`)
- * y auditoría de sobre-margen oculto de casas de apuestas (`SgpHiddenTaxAudit`).
- *
- * Paridad IEEE-754 `< 1e-13` garantizada frente a `run_sgp_copula_experiment.py`.
- * Cero campos de dimensionamiento (`stake`, `kelly`, `ev`, `tier`).
- */
-
 import { clamp } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
 
@@ -43,9 +32,9 @@ export interface SgpCopulaPriorsArtifactV4 {
 export interface SgpLegInput {
   readonly legId: string;
   readonly factor: string;
-  /** Probabilidad marginal calibrada en `(0.001, 0.999)`. */
+
   readonly marginalProbability: number;
-  /** `+1` si el evento ocurre en la cola superior del factor (`Over`, `Home`); `-1` en cola inferior (`Under`, `Away`). */
+
   readonly direction: 1 | -1;
 }
 
@@ -68,9 +57,6 @@ export interface SgpCopulaEvaluation {
   readonly bookQuoteAudit: SgpHiddenTaxAudit | null;
 }
 
-/**
- * Punto determinista `index >= 1` de la secuencia de baja discrepancia de Halton en base prima `base`.
- */
 export function haltonScalar(index: number, base: number): number {
   let f = 1.0;
   let r = 0.0;
@@ -83,10 +69,6 @@ export function haltonScalar(index: number, base: number): number {
   return r;
 }
 
-/**
- * Aproximación racional de Peter J. Acklam para `Φ⁻¹(p)` (error relativo `< 1.15e-9` en todo `(0, 1)`).
- * Operaciones elementales idénticas en Python y TypeScript para paridad `< 1e-15`.
- */
 export function acklamNormalQuantile(pIn: number): number {
   const p = clamp(pIn, 1e-12, 1.0 - 1e-12);
 
@@ -140,9 +122,6 @@ export function acklamNormalQuantile(pIn: number): number {
   );
 }
 
-/**
- * Descomposición de Cholesky inferior `L` (`L Lᵀ = Σ` con amortiguación diagonal `1e-10` por seguridad numérica).
- */
 export function choleskyLowerExact(matrix: readonly (readonly number[])[]): number[][] {
   const n = matrix.length;
   const L: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0.0));
@@ -198,9 +177,6 @@ export function auditSportsbookSgpQuote(
   });
 }
 
-/**
- * Evalúa la probabilidad conjunta de `2..8` selecciones del mismo partido usando Cópula Gaussiana + QMC Halton.
- */
 export function evaluateSameGameParlayCopula(params: {
   readonly sport: "soccer" | "nfl";
   readonly legs: readonly SgpLegInput[];
@@ -224,7 +200,6 @@ export function evaluateSameGameParlayCopula(params: {
     return ix;
   });
 
-  // Extraer submatriz de correlación `K x K` (con encogimiento `0.999` fuera de diagonal si dos patas comparten factor)
   const subCorr: number[][] = Array.from({ length: kLegs }, (_, r) =>
     Array.from({ length: kLegs }, (__, c) => {
       if (r === c) return 1.0;
@@ -263,7 +238,6 @@ export function evaluateSameGameParlayCopula(params: {
     accJoint += prodHit;
   }
 
-  // Cota de Fréchet-Hoeffding `[max(0, sum(p) - K + 1), min(p)]`
   let sumP = 0.0;
   let minP = 1.0;
   for (let m = 0; m < kLegs; m += 1) {
@@ -298,10 +272,6 @@ export function evaluateSameGameParlayCopula(params: {
     bookQuoteAudit: audit,
   });
 }
-
-// ============================================================================
-// PitchLab Student-t Heavy-Tail Copula & Player-Linked SGP v5.0 (`EXP_V55`)
-// ============================================================================
 
 export const SGP_COPULA_V5_SCHEMA_VERSION = "sgp_copula_v5.0.0" as const;
 
@@ -400,10 +370,6 @@ function regularizedIncompleteBeta(a: number, b: number, x: number): number {
   return 1.0 - (bt * betaCfLentz(b, a, 1.0 - x)) / b;
 }
 
-/**
- * Cuantil Student-t exacto mediante inversión 1D (60 pasos de bisección sobre Beta Incompleta Regularizada `I_x(nu/2, 1/2)`).
- * Error `< 1e-11` vs `scipy.stats.t.ppf` incluso en colas extremas (`nu = 4, p = 0.002`) y paridad `< 1e-14` Python <-> TS.
- */
 export function studentTQuantileExact(pIn: number, dfNu: number): number {
   const p = clamp(pIn, 1e-12, 1.0 - 1e-12);
   const nu = Math.max(dfNu, 2.0);
@@ -438,9 +404,6 @@ function standardNormalCdfExact(x: number): number {
   return 0.5 * (1.0 + erfApprox);
 }
 
-/**
- * Escala radial determinista `sqrt(nu / W)` con `W ~ ChiSquare(nu)` vía transformación de Wilson-Hilferty.
- */
 export function studentTRadialScaleFromUniform(uIn: number, dfNu: number): number {
   const nu = Math.max(dfNu, 3.5);
   if (nu >= 500.0) return 1.0;
@@ -456,10 +419,6 @@ export interface StudentTSgpEvaluationV5 extends SgpCopulaEvaluation {
   readonly degreesOfFreedomNu: number;
 }
 
-/**
- * Evalúa SGPs de `2..8` patas mediante Cópula `Student-t` determinista (`Halton QMC` + primo radial `K+1`),
- * capturando dependencia real en colas extremas (`lambda_U > 0` en goleadas, expulsiones y prórrogas).
- */
 export function evaluateStudentTSameGameParlayV5(params: {
   readonly sport: "soccer" | "nfl";
   readonly legs: readonly SgpLegInput[];
@@ -528,7 +487,7 @@ export function evaluateStudentTSameGameParlayV5(params: {
       const tCoord = zCor * radScale;
       prodHit *= smoothStepLogistic(dirs[m]! * tCoord - thresholdsT[m]!, bw);
     }
-    // Integración analítica Rao-Blackwell (Genz 1992) en la última pata `K-1` -> sesgo QMC `< 0.04 pp`
+
     let zPrefix = 0.0;
     for (let j = 0; j < lastIdx; j += 1) {
       zPrefix += lastRowL[j]! * uZ[j]!;
@@ -585,11 +544,6 @@ export interface SoccerPlayerLinkedSgpResultV5 {
   readonly bookQuoteAudit: SgpHiddenTaxAudit | null;
 }
 
-/**
- * Superposición estructural exacta de Poisson (Teorema de Raikov) para *Bet Builders* `Jugador + Partido`:
- * Descompone `G_team = G_player + G_teammates` de modo que condicionar a `G_player = k >= 1` añade
- * mecánicamente `k` goles al marcador del equipo del jugador antes de integrar `G_teammates` vs `G_opp`.
- */
 export function evaluatePlayerLinkedSgpV5(params: {
   readonly pPlayerAnytimeGoal: number;
   readonly teamExpectedGoals: number;
@@ -597,7 +551,7 @@ export function evaluatePlayerLinkedSgpV5(params: {
   readonly teamOutcome: "team_win" | "team_win_or_draw" | "any";
   readonly matchTotalOverLine?: number | null;
   readonly offeredCombinedDecimalOdds?: number | null;
-  /** Factor opcional Dixon-Coles `rho` en marcadores bajos `(0-0, 1-0, 0-1, 1-1)` (default `0.0` retrocompatible). */
+
   readonly dixonColesRho?: number;
 }): SoccerPlayerLinkedSgpResultV5 {
   const pPlayer = clamp(params.pPlayerAnytimeGoal, 0.002, 0.95);
@@ -614,7 +568,6 @@ export function evaluatePlayerLinkedSgpV5(params: {
     return 1.0;
   };
 
-  // Intensidad efectiva del jugador acotada físicamente al 88% del ataque total de su equipo
   const muPlayerRaw = -Math.log(1.0 - pPlayer);
   const muPlayer = clamp(muPlayerRaw, 0.002, 0.88 * lamTeam);
   const lamRest = Math.max(0.04, lamTeam - muPlayer);
@@ -622,7 +575,6 @@ export function evaluatePlayerLinkedSgpV5(params: {
   const maxKPlayer = 6;
   const maxG = 10;
 
-  // Distribución condicional exacta `P(G_player = k | G_player >= 1) * pPlayer` para `k = 1..6`
   const rawPos = new Float64Array(maxKPlayer + 1);
   let p0P = Math.exp(-muPlayer);
   let prevP = p0P;
@@ -654,7 +606,6 @@ export function evaluatePlayerLinkedSgpV5(params: {
   const pmfOpp = buildPoissonPmf(lamOpp, maxG);
   const pmfTeamFull = buildPoissonPmf(lamTeam, maxG + maxKPlayer);
 
-  // Marginales no condicionales bajo `(lamTeam, lamOpp, dcRho)`
   let zFull = 0.0;
   let pTeamMarg = 0.0;
   let pTotMarg = 0.0;
@@ -681,7 +632,6 @@ export function evaluatePlayerLinkedSgpV5(params: {
   pTeamMarg *= invZFull;
   pTotMarg *= invZFull;
 
-  // Probabilidad conjunta estructural condicionando en `G_player = k >= 1` con ajuste `dcTau(gt, go)`
   let massPosDc = 0.0;
   let jointRawDc = 0.0;
   for (let k = 1; k <= maxKPlayer; k += 1) {

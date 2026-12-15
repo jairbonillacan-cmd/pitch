@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import {
   ResultadosPageSurface,
   selectProjectedResultadosBoard,
-} from "@pitchlab/ui/public-sections";
+} from "@pitchlab/ui/public-resultados";
 import { buildSportsEventListJsonLd, JsonLd } from "../../src/server/json-ld";
 import { loadResultadosViewProps } from "../../src/server/public-site-data";
 import { getSiteUrl } from "../../src/server/site-url";

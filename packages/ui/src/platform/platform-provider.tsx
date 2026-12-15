@@ -50,14 +50,13 @@ import type {
   LeagueFilter,
   SportFilter,
 } from "./club/home/home-model";
-import { INITIAL_SOCIAL_POSTS } from "./spacetime-catalog";
 import {
   DEFAULT_STORED_PREFS_V1,
   formatKickoffByTimezone,
   readStoredPrefs,
   writeStoredPrefs,
   type ServerProfileSummary,
-} from "./club/account/account-helpers";
+} from "./stored-prefs";
 import {
   DEFAULT_PREFERRED_BOOKS,
   sanitizePreferredBooks,
@@ -74,7 +73,7 @@ import {
   resetNotificationInboxStore,
   setNotificationInboxScope,
 } from "./notification-inbox-store";
-import { usePlatformSocial } from "./use-platform-social";
+import { isSocialFeedRoutePath, usePlatformSocial } from "./use-platform-social";
 import type {
   JournalEntry,
   MatchPick,
@@ -107,17 +106,21 @@ export {
 
 import {
   AuraStoreContext,
+  EMPTY_TOASTS,
   FollowAlertsContext,
   HomeNavFilterContext,
   JournalContext,
   OverlayStateContext,
   ParlayIdStoreContext,
   ParlayStateContext,
+  PlatformAccountMetaContext,
   PlatformActionsContext,
-  PlatformContext,
   PlatformCoreContext,
+  PlatformDatasetContext,
+  PlatformDisplayPrefsContext,
   PlatformSupplementSetterContext,
   SocialStateContext,
+  ToastContext,
   WatchlistContext,
   createAuraStore,
   createParlayIdStore,
@@ -128,21 +131,33 @@ import {
   useHomeNavFilter,
   useIsPickInParlay,
   useJournalEntries,
+  useModalOverlayState,
   useOptionalHomeNavFilter,
+  useOptionalPlatformAccountMeta,
   useOptionalPlatformActions,
   useOptionalPlatformCore,
+  useOptionalPlatformDataset,
+  useOptionalPlatformDisplayPrefs,
   useOverlayState,
   useParlayState,
+  usePlatformAccountMeta,
   usePlatformActions,
   usePlatformCore,
+  usePlatformDataset,
+  usePlatformDisplayPrefs,
   useSocialState,
+  useToasts,
   useWatchlistGameIds,
   type HomeNavFilterValue,
+  type ModalOverlayStateValue,
   type OverlayStateValue,
   type ParlayStateValue,
+  type PlatformAccountMetaValue,
   type PlatformActions,
   type PlatformContextValue,
   type PlatformCoreValue,
+  type PlatformDatasetValue,
+  type PlatformDisplayPrefsValue,
   type PlatformSupplementContextValue,
   type PlatformSupplementData,
   type ScopedPlatformSupplement,
@@ -156,21 +171,33 @@ export {
   useHomeNavFilter,
   useIsPickInParlay,
   useJournalEntries,
+  useModalOverlayState,
   useOptionalHomeNavFilter,
+  useOptionalPlatformAccountMeta,
   useOptionalPlatformActions,
   useOptionalPlatformCore,
+  useOptionalPlatformDataset,
+  useOptionalPlatformDisplayPrefs,
   useOverlayState,
   useParlayState,
+  usePlatformAccountMeta,
   usePlatformActions,
   usePlatformCore,
+  usePlatformDataset,
+  usePlatformDisplayPrefs,
   useSocialState,
+  useToasts,
   useWatchlistGameIds,
   type HomeNavFilterValue,
+  type ModalOverlayStateValue,
   type OverlayStateValue,
   type ParlayStateValue,
+  type PlatformAccountMetaValue,
   type PlatformActions,
   type PlatformContextValue,
   type PlatformCoreValue,
+  type PlatformDatasetValue,
+  type PlatformDisplayPrefsValue,
   type ServerAccountPreferencesSnapshot,
   type SocialStateValue,
 };
@@ -247,13 +274,30 @@ function scheduleIdleWrite(task: () => void): () => void {
   return () => window.clearTimeout(timerId);
 }
 
-function isSocialFeedRoutePath(pathname: string): boolean {
+function isReferralsRoutePath(pathname: string): boolean {
   const cleanPath = (pathname.split(/[?#]/, 1)[0] ?? "").replace(/\/+$/, "") || "/";
   return (
-    cleanPath === "/app/social" ||
-    cleanPath.startsWith("/app/social/") ||
-    /^\/app\/[^/]+\/g\/[^/]+$/.test(cleanPath)
+    cleanPath === "/app/account" ||
+    cleanPath.startsWith("/app/account/") ||
+    cleanPath === "/app/tipster" ||
+    cleanPath.startsWith("/app/tipster/") ||
+    cleanPath === "/app/admin" ||
+    cleanPath.startsWith("/app/admin/")
   );
+}
+
+function stringArraysEqual<T extends string>(a: readonly T[], b: readonly T[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
+function savedViewsEqual(a: readonly SavedScreenerView[], b: readonly SavedScreenerView[]): boolean {
+  if (a.length !== b.length) return false;
+  if (a.length === 0) return true;
+  return JSON.stringify(a) === JSON.stringify(b);
 }
 
 
@@ -377,27 +421,6 @@ function quickValidateParlayCandidate(
   return { ok: true, needsSgpEngine: sameGameCount > 0 };
 }
 
-function encodeParlayDraftPayload(
-  scope: string,
-  legs: readonly ParlayLeg[],
-  allowSgp: boolean,
-  now: number,
-): string {
-  return JSON.stringify({
-    scope,
-    allowSgp,
-    savedAt: now,
-    items: legs.map(({ pick }) => ({
-      id: pick.id,
-      gameId: pick.gameId,
-      market: pick.marketDecimal,
-      fair: pick.fairDecimal,
-      line: pick.line ?? null,
-      selection: pick.selectionKey,
-    })),
-  });
-}
-
 function useLazyParlayDraft(
   scope: string | null,
   games: readonly PlatformGame[] | null,
@@ -494,18 +517,35 @@ function useLazyParlayDraft(
 
   useIsomorphicLayoutEffect(() => {
     if (!ready || !scope || waiting.current || restored.current === legs) return;
+    if (legs.length > 0) {
+      let cancelled = false;
+      const savedAt = Date.now();
+      const activeScope = scope;
+      const snapshotLegs = legs;
+      const snapshotSgp = allowSgp;
+      void import("./parlay-draft")
+        .then(({ encodeDraft }) => {
+          if (cancelled || typeof window === "undefined") return;
+          try {
+            window.sessionStorage.setItem(
+              PARLAY_DRAFT_STORAGE_KEY,
+              encodeDraft(activeScope, snapshotLegs, snapshotSgp, savedAt),
+            );
+          } catch {
+            return;
+          }
+        })
+        .catch(() => undefined);
+      return () => {
+        cancelled = true;
+      };
+    }
     try {
-      if (legs.length > 0) {
-        window.sessionStorage.setItem(
-          PARLAY_DRAFT_STORAGE_KEY,
-          encodeParlayDraftPayload(scope, legs, allowSgp, Date.now()),
-        );
-      } else {
-        window.sessionStorage.removeItem(PARLAY_DRAFT_STORAGE_KEY);
-      }
+      window.sessionStorage.removeItem(PARLAY_DRAFT_STORAGE_KEY);
     } catch {
       return;
     }
+    return undefined;
   }, [ready, scope, legs, allowSgp]);
 
   return {
@@ -651,6 +691,7 @@ export function PlatformProvider({
   viewerIdentity: initialViewerIdentity = null,
   serverMonth1NoCardMode,
   initialWatchlistGameIds,
+  initialSocialPosts,
   initialShareTicket = null,
   initialCmdkOpen = false,
   onNavigate,
@@ -671,6 +712,7 @@ export function PlatformProvider({
   viewerIdentity?: ViewerIdentity | null;
   serverMonth1NoCardMode?: boolean;
   initialWatchlistGameIds?: readonly string[];
+  initialSocialPosts?: readonly SocialPost[];
   initialShareTicket?: ShareTicketPayload | null;
   initialCmdkOpen?: boolean;
   onNavigate?: (href: string) => void;
@@ -722,37 +764,59 @@ export function PlatformProvider({
   const upgradeHref = hasAccountSession ? "/app/account?tab=plan" : "/signup";
   const [oddsFormat, setOddsFormatState] = useState<OddsFormat>("american");
   const [journal, setJournal] = useState<JournalEntry[]>([]);
-  const [socialPosts, setSocialPosts] = useState<SocialPost[]>(() => [...INITIAL_SOCIAL_POSTS]);
+  const [socialPosts, setSocialPosts] = useState<SocialPost[]>(() =>
+    initialSocialPosts ? [...initialSocialPosts] : [],
+  );
+  const [socialActivated, setSocialActivated] = useState<boolean>(false);
+  const ensureSocialActivated = useCallback(() => {
+    setSocialActivated(true);
+  }, []);
+  const socialSeedLoadedRef = useRef<boolean>(Boolean(initialSocialPosts));
   const examplePicksAttachedRef = useRef<{ ns: boolean; ft: boolean }>({
     ns: false,
     ft: false,
   });
   useEffect(() => {
+    if (!socialActivated) return;
+    const needsSeed = !socialSeedLoadedRef.current;
     const hasNs = rawDataset.games.some((g) => g.status !== "FT");
     const hasFt = rawDataset.games.some((g) => g.status === "FT");
-    if (
-      (!hasNs || examplePicksAttachedRef.current.ns) &&
-      (!hasFt || examplePicksAttachedRef.current.ft)
-    ) {
-      return;
-    }
+    const needsAttach =
+      (hasNs && !examplePicksAttachedRef.current.ns) ||
+      (hasFt && !examplePicksAttachedRef.current.ft);
+    if (!needsSeed && !needsAttach) return;
     let cancelled = false;
     const snapshotGames = rawDataset.games;
-    void import("./community-examples")
-      .then(({ attachExamplePostPicks }) => {
+    const run = async () => {
+      const [seedMod, examplesMod] = await Promise.all([
+        needsSeed ? import("./social-seed") : Promise.resolve(null),
+        import("./community-examples"),
+      ]);
+      if (cancelled || typeof window === "undefined") return;
+      if (seedMod) socialSeedLoadedRef.current = true;
+      if (hasNs) examplePicksAttachedRef.current.ns = true;
+      if (hasFt) examplePicksAttachedRef.current.ft = true;
+      startTransition(() => {
         if (cancelled || typeof window === "undefined") return;
-        if (hasNs) examplePicksAttachedRef.current.ns = true;
-        if (hasFt) examplePicksAttachedRef.current.ft = true;
-        startTransition(() => {
-          if (cancelled || typeof window === "undefined") return;
-          setSocialPosts((prev) => attachExamplePostPicks(prev, snapshotGames));
+        setSocialPosts((prev) => {
+          const withSeed = seedMod
+            ? (() => {
+                const seen = new Set(prev.map((p) => p.id));
+                const missing = seedMod.INITIAL_SOCIAL_POSTS.filter((p) => !seen.has(p.id));
+                return missing.length > 0 ? [...prev, ...missing] : prev;
+              })()
+            : prev;
+          return hasNs || hasFt
+            ? examplesMod.attachExamplePostPicks(withSeed, snapshotGames)
+            : withSeed;
         });
-      })
-      .catch(() => undefined);
+      });
+    };
+    void run().catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, [rawDataset.games]);
+  }, [rawDataset.games, socialActivated]);
   const [socialOnServer, setSocialOnServer] = useState<boolean>(false);
   const [socialFeedPages, setSocialFeedPages] = useState<Record<string, SocialFeedPageState>>({});
   const socialFeedPagesRef = useRef<Record<string, SocialFeedPageState>>({});
@@ -784,14 +848,16 @@ export function PlatformProvider({
             }
           : item;
       setSocialPosts((posts) =>
-        posts.map((post) =>
-          post.isExample
-            ? post
-            : {
-                ...renameAuthor(post),
-                comments: post.comments.map(renameAuthor),
-              },
-        ),
+        posts.length === 0
+          ? posts
+          : posts.map((post) =>
+              post.isExample
+                ? post
+                : {
+                    ...renameAuthor(post),
+                    comments: post.comments.map(renameAuthor),
+                  },
+            ),
       );
     },
     [viewerIdentity],
@@ -948,7 +1014,10 @@ export function PlatformProvider({
               (id): id is LeagueId => typeof id === "string" && knownLeagueIds.has(id),
             );
             if (validLeagues.length > 0) {
-              setFavoriteLeaguesState(Array.from(new Set(validLeagues)));
+              const dedupedLeagues = Array.from(new Set(validLeagues));
+              setFavoriteLeaguesState((prev) =>
+                stringArraysEqual(prev, dedupedLeagues) ? prev : dedupedLeagues,
+              );
             }
           }
         } catch (err) {
@@ -959,8 +1028,10 @@ export function PlatformProvider({
       setUserTimezoneState(storedPrefs.timezone);
       setShowMxnBalanceState(storedPrefs.showMxnBalance);
       setUnitMxnState(storedPrefs.unitMxn);
-      setPreferredBooksState(sanitizePreferredBooks(storedPrefs.preferredBooks));
-      setSavedScreenerViewsState(readSavedScreenerViews());
+      const nextBooks = sanitizePreferredBooks(storedPrefs.preferredBooks);
+      setPreferredBooksState((prev) => (stringArraysEqual(prev, nextBooks) ? prev : nextBooks));
+      const nextViews = readSavedScreenerViews();
+      setSavedScreenerViewsState((prev) => (savedViewsEqual(prev, nextViews) ? prev : nextViews));
       const savedNoCard = window.localStorage.getItem("pl-month1-nocard");
       if (serverMonth1NoCardMode === undefined && savedNoCard === "0") {
         setMonth1NoCardMode(false);
@@ -1018,55 +1089,25 @@ export function PlatformProvider({
     setUserDataLoaded(true);
   }, []);
 
-  useEffect(() => {
-    if (!hasAccountSessionAuth) {
-      setMemberReferralsLoaded(true);
-      setServerPreferencesLoaded(false);
-      setServerPreferences(null);
-      return;
-    }
-    let active = true;
-    setMemberReferralsLoaded(false);
-    setServerPreferencesLoaded(false);
-    void (async () => {
-      const [watch, journalRes, prefsRes, refs] = await Promise.all([
-        getJson<{ gameIds?: string[]; follows?: { gameId: string; alerts: FollowAlerts }[] }>(
-          "/api/me/watchlist",
-        ).catch(() => null),
-        getJson<{ entries?: ServerJournalRow[] }>("/api/me/journal").catch(() => null),
-        getJson<{ preferences?: ServerAccountPreferencesSnapshot }>("/api/me/preferences").catch(
-          () => null,
-        ),
-        getJson<
-          ServerProfileSummary & {
-            referralCode?: string | null;
-            paidFriends?: number;
-            pendingFriends?: number;
-          }
-        >("/api/me/referrals").catch(() => null),
-      ]);
-      if (!active) return;
-      if (watch?.gameIds) setWatchlistGameIds(watch.gameIds);
-      if (Array.isArray(watch?.follows)) {
-        setFollowAlertsState(
-          sanitizeFollowAlerts(Object.fromEntries(watch.follows.map((f) => [f.gameId, f.alerts]))),
-        );
-      }
-      if (journalRes?.entries) setJournal(journalRes.entries.map(fromServerRow));
-      if (prefsRes?.preferences) {
-        setServerPreferences(prefsRes.preferences);
-        if (Array.isArray(prefsRes.preferences.preferredBooks)) {
-          const syncedBooks = sanitizePreferredBooks(prefsRes.preferences.preferredBooks);
-          setPreferredBooksState(syncedBooks);
-          writeStoredPrefs({ ...readStoredPrefs(), preferredBooks: syncedBooks });
+  const referralsInFlightRef = useRef<Promise<void> | null>(null);
+  const referralsScopeRef = useRef<string | null>(null);
+  const activeScopeRef = useRef<string>(currentScopeKey);
+  activeScopeRef.current = currentScopeKey;
+
+  const loadMemberReferrals = useCallback(async (): Promise<void> => {
+    if (!hasAccountSessionAuth) return;
+    const requestedScope = currentScopeKey;
+    if (referralsScopeRef.current === requestedScope) return;
+    if (referralsInFlightRef.current) return referralsInFlightRef.current;
+    const task = (async () => {
+      const refs = await getJson<
+        ServerProfileSummary & {
+          referralCode?: string | null;
+          paidFriends?: number;
+          pendingFriends?: number;
         }
-        if (Array.isArray(prefsRes.preferences.savedViews)) {
-          const syncedViews = sanitizeSavedScreenerViews(prefsRes.preferences.savedViews);
-          setSavedScreenerViewsState(syncedViews);
-          writeSavedScreenerViews(syncedViews);
-        }
-      }
-      setServerPreferencesLoaded(true);
+      >("/api/me/referrals").catch(() => null);
+      if (activeScopeRef.current !== requestedScope) return;
       if (refs) {
         const paid = typeof refs.paidFriends === "number" ? refs.paidFriends : 0;
         const pending = typeof refs.pendingFriends === "number" ? refs.pendingFriends : 0;
@@ -1081,22 +1122,132 @@ export function PlatformProvider({
           isTipster: Boolean(refs.isTipster),
         });
       }
+      referralsScopeRef.current = requestedScope;
       setMemberReferralsLoaded(true);
+    })().finally(() => {
+      if (referralsInFlightRef.current === task) {
+        referralsInFlightRef.current = null;
+      }
+    });
+    referralsInFlightRef.current = task;
+    return task;
+  }, [currentScopeKey, hasAccountSessionAuth]);
+
+  useEffect(() => {
+    referralsScopeRef.current = null;
+    referralsInFlightRef.current = null;
+    if (!hasAccountSessionAuth) {
+      setReferralPaidFriends(0);
+      setMemberReferralsSnapshot(null);
+      setMemberReferralsLoaded(true);
+      setServerPreferencesLoaded(false);
+      setServerPreferences(null);
+      return;
+    }
+    let active = true;
+    setMemberReferralsLoaded(false);
+    setServerPreferencesLoaded(false);
+    void (async () => {
+      const [watch, journalRes, prefsRes] = await Promise.all([
+        getJson<{ gameIds?: string[]; follows?: { gameId: string; alerts: FollowAlerts }[] }>(
+          "/api/me/watchlist",
+        ).catch(() => null),
+        getJson<{ entries?: ServerJournalRow[] }>("/api/me/journal").catch(() => null),
+        getJson<{ preferences?: ServerAccountPreferencesSnapshot }>("/api/me/preferences").catch(
+          () => null,
+        ),
+      ]);
+      if (!active) return;
+      if (watch?.gameIds) {
+        const syncedWatch = watch.gameIds;
+        setWatchlistGameIds((prev) => (stringArraysEqual(prev, syncedWatch) ? prev : syncedWatch));
+      }
+      if (Array.isArray(watch?.follows)) {
+        const syncedAlerts = sanitizeFollowAlerts(
+          Object.fromEntries(watch.follows.map((f) => [f.gameId, f.alerts])),
+        );
+        setFollowAlertsState((prev) =>
+          Object.keys(prev).length === 0 && Object.keys(syncedAlerts).length === 0
+            ? prev
+            : syncedAlerts,
+        );
+      }
+      if (journalRes?.entries) setJournal(journalRes.entries.map(fromServerRow));
+      if (prefsRes?.preferences) {
+        setServerPreferences(prefsRes.preferences);
+        if (Array.isArray(prefsRes.preferences.preferredBooks)) {
+          const syncedBooks = sanitizePreferredBooks(prefsRes.preferences.preferredBooks);
+          setPreferredBooksState((prev) =>
+            stringArraysEqual(prev, syncedBooks) ? prev : syncedBooks,
+          );
+          const currentStored = readStoredPrefs();
+          if (
+            !stringArraysEqual(sanitizePreferredBooks(currentStored.preferredBooks), syncedBooks)
+          ) {
+            writeStoredPrefs({ ...currentStored, preferredBooks: syncedBooks });
+          }
+        }
+        if (Array.isArray(prefsRes.preferences.savedViews)) {
+          const syncedViews = sanitizeSavedScreenerViews(prefsRes.preferences.savedViews);
+          setSavedScreenerViewsState((prev) =>
+            savedViewsEqual(prev, syncedViews) ? prev : syncedViews,
+          );
+          if (!savedViewsEqual(readSavedScreenerViews(), syncedViews)) {
+            writeSavedScreenerViews(syncedViews);
+          }
+        }
+      }
+      setServerPreferencesLoaded(true);
     })();
     return () => {
       active = false;
     };
-  }, [hasAccountSessionAuth]);
+  }, [currentScopeKey, hasAccountSessionAuth]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncForPath = (pathname: string) => {
+      if (isSocialFeedRoutePath(pathname)) {
+        ensureSocialActivated();
+      }
+      if (hasAccountSessionAuth && isReferralsRoutePath(pathname)) {
+        void loadMemberReferrals();
+      }
+    };
+    syncForPath(window.location.pathname);
+    const onPopState = () => syncForPath(window.location.pathname);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [ensureSocialActivated, hasAccountSessionAuth, loadMemberReferrals]);
+
+  const journalWriteArmedRef = useRef<boolean>(false);
+  const watchlistWriteArmedRef = useRef<boolean>(false);
+  const followAlertsWriteArmedRef = useRef<boolean>(false);
+  const ownPostsWriteArmedRef = useRef<boolean>(false);
+  const lastWrittenOwnPostsCountRef = useRef<number>(0);
+
   useEffect(() => {
     if (!userDataLoaded) return;
+    if (!journalWriteArmedRef.current) {
+      journalWriteArmedRef.current = true;
+      return;
+    }
     return scheduleIdleWrite(() => writeStored(STORAGE_KEYS.journal, journal.slice(0, 500)));
   }, [journal, userDataLoaded]);
   useEffect(() => {
     if (!userDataLoaded) return;
+    if (!watchlistWriteArmedRef.current) {
+      watchlistWriteArmedRef.current = true;
+      return;
+    }
     return scheduleIdleWrite(() => writeStored(STORAGE_KEYS.watchlist, watchlistGameIds));
   }, [watchlistGameIds, userDataLoaded]);
   useEffect(() => {
     if (!userDataLoaded) return;
+    if (!followAlertsWriteArmedRef.current) {
+      followAlertsWriteArmedRef.current = true;
+      return;
+    }
     return scheduleIdleWrite(() => {
       try {
         window.localStorage.setItem(STORAGE_KEYS.followAlerts, JSON.stringify(followAlerts));
@@ -1107,12 +1258,15 @@ export function PlatformProvider({
   }, [followAlerts, userDataLoaded]);
   useEffect(() => {
     if (!userDataLoaded || socialOnServer) return;
-    return scheduleIdleWrite(() =>
-      writeStored(
-        STORAGE_KEYS.ownPosts,
-        socialPosts.filter((p) => !p.isExample).slice(0, 100),
-      ),
-    );
+    const ownOnly = socialPosts.filter((p) => !p.isExample).slice(0, 100);
+    if (!ownPostsWriteArmedRef.current) {
+      ownPostsWriteArmedRef.current = true;
+      lastWrittenOwnPostsCountRef.current = ownOnly.length;
+      return;
+    }
+    if (ownOnly.length === 0 && lastWrittenOwnPostsCountRef.current === 0) return;
+    lastWrittenOwnPostsCountRef.current = ownOnly.length;
+    return scheduleIdleWrite(() => writeStored(STORAGE_KEYS.ownPosts, ownOnly));
   }, [socialPosts, userDataLoaded, socialOnServer]);
 
   useEffect(() => {
@@ -1879,6 +2033,7 @@ export function PlatformProvider({
     helpfulQueueRef,
     helpfulSnapshotRef,
     pushToast,
+    onSocialRequested: ensureSocialActivated,
   });
 
   const toggleWatchlistGame = useCallback(
@@ -1944,8 +2099,14 @@ export function PlatformProvider({
     (href: string) => {
       const safeHref = sanitizeInternalHref(href);
       if (!safeHref) return;
-      if (hasAccountSessionAuth && isSocialFeedRoutePath(safeHref)) {
-        refreshSocialFeed();
+      if (isSocialFeedRoutePath(safeHref)) {
+        ensureSocialActivated();
+        if (hasAccountSessionAuth) {
+          refreshSocialFeed();
+        }
+      }
+      if (hasAccountSessionAuth && isReferralsRoutePath(safeHref)) {
+        void loadMemberReferrals();
       }
       if (onNavigate) {
         onNavigate(safeHref);
@@ -1955,7 +2116,7 @@ export function PlatformProvider({
         window.location.assign(safeHref);
       }
     },
-    [hasAccountSessionAuth, onNavigate, refreshSocialFeed],
+    [ensureSocialActivated, hasAccountSessionAuth, loadMemberReferrals, onNavigate, refreshSocialFeed],
   );
 
   const prefetchRoute = useCallback(
@@ -2094,214 +2255,80 @@ export function PlatformProvider({
     navigateTo("/");
   }, [hasAccountSessionAuth, navigateTo, onLogoutOverride]);
 
-  const value = useMemo<PlatformContextValue>(
-    () => ({
-      rawDataset,
-      dataset,
-      viewerRole,
-      setViewerRole,
-      allowRoleSimulation,
-      accountsEnabled,
-      viewerVia: effectiveViewerVia,
-      paymentMode,
-      viewerIdentity,
-      hasAccountSession,
-      hasAccountSessionAuth,
-      upgradeHref,
-      updateViewerIdentity,
-      oddsFormat,
-      setOddsFormat,
-      auraColors: auraStore.get(),
-      setAuraFromGame,
-      parlayLegs,
-      allowSgp,
-      setAllowSgp,
-      parlayStakeUnits,
-      setParlayStakeUnits,
-      parlaySummary,
-      addPickToParlay,
-      removePickFromParlay,
-      clearParlay,
-      generateAutoParlay,
-      loadParlayPicks,
-      journal,
-      sealPickToJournal,
-      sealParlayToJournal,
-      exportJournalCsv,
-      socialPosts,
-      publishSocialPost,
-      addSocialComment,
-      deleteSocialComment,
-      toggleSocialCommentHelpful,
-      loadAllPostComments,
-      recordSocialPostCopy,
-      toggleSocialLike,
-      deleteSocialPost,
-      blockSocialAuthor,
-      refreshSocialFeed,
-      loadFollowingSocialPosts,
-      loadSocialPostsByAuthor,
-      loadMatchSocialPosts,
-      loadOlderSocialPosts,
-      socialFeedPages,
-      ensureSocialPostLoaded,
-      reportSocialContent,
-      socialOnServer,
-      blockedSpamAttempts,
-      watchlistGameIds,
-      toggleWatchlistGame,
-      followAlerts,
-      setFollowAlerts,
-      favoriteLeagues,
-      setFavoriteLeagues,
-      riskPreference,
-      setRiskPreference,
-      userTimezone,
-      setUserTimezone,
-      showMxnBalance,
-      setShowMxnBalance,
-      unitMxn,
-      setUnitMxn,
-      preferredBooks,
-      setPreferredBooks,
-      savedScreenerViews,
-      setSavedScreenerViews,
-      serverPreferences,
-      serverPreferencesLoaded,
-      updateServerPreferences,
-      referralPaidFriends,
-      memberReferralsSnapshot,
-      memberReferralsLoaded,
-      simulateFriendFirstPayment,
-      month1NoCardMode,
-      setMonth1NoCardMode: handleSetMonth1NoCard,
-      tipsterWeeklyPickOrigin,
-      setTipsterWeeklyPickOrigin,
-      selectedTipsterPickId,
-      setSelectedTipsterPickId,
-      composerPick,
-      openComposer: setComposerPick,
-      closeComposer: () => setComposerPick(null),
-      shareTicket,
-      openShareTicket: setShareTicket,
-      closeShareTicket: () => setShareTicket(null),
-      cmdkOpen,
-      setCmdkOpen,
-      betaPinOpen,
-      betaPinNextPath,
-      openBetaPin,
-      closeBetaPin,
-      submitBetaPin,
-      logoutSession,
-      toasts,
-      pushToast,
-      dismissToast,
-      setToastPaused,
-      navigateTo,
-      prefetchRoute,
-      requestFullShell,
-    }),
-    [
-      rawDataset,
-      dataset,
-      viewerRole,
-      setViewerRole,
-      allowRoleSimulation,
-      accountsEnabled,
-      effectiveViewerVia,
-      paymentMode,
-      viewerIdentity,
-      hasAccountSession,
-      hasAccountSessionAuth,
-      upgradeHref,
-      updateViewerIdentity,
-      oddsFormat,
-      setOddsFormat,
-      auraStore,
-      setAuraFromGame,
-      parlayLegs,
-      allowSgp,
-      parlayStakeUnits,
-      parlaySummary,
-      addPickToParlay,
-      removePickFromParlay,
-      clearParlay,
-      generateAutoParlay,
-      loadParlayPicks,
-      journal,
-      sealPickToJournal,
-      sealParlayToJournal,
-      exportJournalCsv,
-      socialPosts,
-      publishSocialPost,
-      addSocialComment,
-      deleteSocialComment,
-      toggleSocialCommentHelpful,
-      loadAllPostComments,
-      recordSocialPostCopy,
-      toggleSocialLike,
-      deleteSocialPost,
-      blockSocialAuthor,
-      refreshSocialFeed,
-      loadFollowingSocialPosts,
-      loadSocialPostsByAuthor,
-      loadMatchSocialPosts,
-      loadOlderSocialPosts,
-      socialFeedPages,
-      ensureSocialPostLoaded,
-      reportSocialContent,
-      socialOnServer,
-      blockedSpamAttempts,
-      watchlistGameIds,
-      toggleWatchlistGame,
-      followAlerts,
-      setFollowAlerts,
-      favoriteLeagues,
-      setFavoriteLeagues,
-      riskPreference,
-      setRiskPreference,
-      userTimezone,
-      setUserTimezone,
-      showMxnBalance,
-      setShowMxnBalance,
-      unitMxn,
-      setUnitMxn,
-      preferredBooks,
-      setPreferredBooks,
-      savedScreenerViews,
-      setSavedScreenerViews,
-      serverPreferences,
-      serverPreferencesLoaded,
-      updateServerPreferences,
-      referralPaidFriends,
-      memberReferralsSnapshot,
-      memberReferralsLoaded,
-      simulateFriendFirstPayment,
-      month1NoCardMode,
-      handleSetMonth1NoCard,
-      tipsterWeeklyPickOrigin,
-      selectedTipsterPickId,
-      composerPick,
-      shareTicket,
-      cmdkOpen,
-      betaPinOpen,
-      betaPinNextPath,
-      openBetaPin,
-      closeBetaPin,
-      submitBetaPin,
-      logoutSession,
-      toasts,
-      pushToast,
-      dismissToast,
-      setToastPaused,
-      navigateTo,
-      prefetchRoute,
-      requestFullShell,
-    ],
+  const openShareTicket = useCallback(
+    (payload: ShareTicketPayload) => {
+      setShareTicket(payload);
+      if (hasAccountSessionAuth) {
+        void loadMemberReferrals();
+      }
+    },
+    [hasAccountSessionAuth, loadMemberReferrals],
   );
 
-  const latestRef = useRef(value);
-  latestRef.current = value;
+  const currentActions: PlatformActions = {
+    setViewerRole,
+    updateViewerIdentity,
+    setOddsFormat,
+    setAuraFromGame,
+    setAllowSgp,
+    setParlayStakeUnits,
+    addPickToParlay,
+    removePickFromParlay,
+    clearParlay,
+    generateAutoParlay,
+    loadParlayPicks,
+    sealPickToJournal,
+    sealParlayToJournal,
+    exportJournalCsv,
+    publishSocialPost,
+    addSocialComment,
+    deleteSocialComment,
+    toggleSocialCommentHelpful,
+    loadAllPostComments,
+    recordSocialPostCopy,
+    toggleSocialLike,
+    deleteSocialPost,
+    blockSocialAuthor,
+    refreshSocialFeed,
+    loadFollowingSocialPosts,
+    loadSocialPostsByAuthor,
+    loadMatchSocialPosts,
+    loadOlderSocialPosts,
+    ensureSocialPostLoaded,
+    reportSocialContent,
+    toggleWatchlistGame,
+    setFollowAlerts,
+    setFavoriteLeagues,
+    setRiskPreference,
+    setUserTimezone,
+    setShowMxnBalance,
+    setUnitMxn,
+    setPreferredBooks,
+    setSavedScreenerViews,
+    updateServerPreferences,
+    loadMemberReferrals,
+    simulateFriendFirstPayment,
+    setMonth1NoCardMode: handleSetMonth1NoCard,
+    setTipsterWeeklyPickOrigin,
+    setSelectedTipsterPickId,
+    openComposer: setComposerPick,
+    closeComposer: () => setComposerPick(null),
+    openShareTicket,
+    closeShareTicket: () => setShareTicket(null),
+    setCmdkOpen,
+    openBetaPin,
+    closeBetaPin,
+    submitBetaPin,
+    logoutSession,
+    pushToast,
+    dismissToast,
+    setToastPaused,
+    navigateTo,
+    prefetchRoute,
+    requestFullShell,
+  };
+  const latestRef = useRef<PlatformActions>(currentActions);
+  latestRef.current = currentActions;
   const actions = useMemo<PlatformActions>(
     () => ({
       setViewerRole: (...args) => latestRef.current.setViewerRole(...args),
@@ -2344,6 +2371,7 @@ export function PlatformProvider({
       setPreferredBooks: (...args) => latestRef.current.setPreferredBooks(...args),
       setSavedScreenerViews: (...args) => latestRef.current.setSavedScreenerViews(...args),
       updateServerPreferences: (...args) => latestRef.current.updateServerPreferences(...args),
+      loadMemberReferrals: (...args) => latestRef.current.loadMemberReferrals(...args),
       simulateFriendFirstPayment: (...args) => latestRef.current.simulateFriendFirstPayment(...args),
       setMonth1NoCardMode: (...args) => latestRef.current.setMonth1NoCardMode(...args),
       setTipsterWeeklyPickOrigin: (...args) => latestRef.current.setTipsterWeeklyPickOrigin(...args),
@@ -2365,6 +2393,75 @@ export function PlatformProvider({
       requestFullShell: (...args) => latestRef.current.requestFullShell(...args),
     }),
     [],
+  );
+
+  const datasetValue = useMemo<PlatformDatasetValue>(
+    () => ({ rawDataset, dataset }),
+    [rawDataset, dataset],
+  );
+
+  const displayPrefsValue = useMemo<PlatformDisplayPrefsValue>(
+    () => ({
+      oddsFormat,
+      favoriteLeagues,
+      riskPreference,
+      userTimezone,
+      showMxnBalance,
+      unitMxn,
+      preferredBooks,
+      savedScreenerViews,
+      serverPreferences,
+      serverPreferencesLoaded,
+    }),
+    [
+      oddsFormat,
+      favoriteLeagues,
+      riskPreference,
+      userTimezone,
+      showMxnBalance,
+      unitMxn,
+      preferredBooks,
+      savedScreenerViews,
+      serverPreferences,
+      serverPreferencesLoaded,
+    ],
+  );
+
+  const accountMetaValue = useMemo<PlatformAccountMetaValue>(
+    () => ({
+      viewerRole,
+      allowRoleSimulation,
+      accountsEnabled,
+      viewerVia: effectiveViewerVia,
+      paymentMode,
+      viewerIdentity,
+      hasAccountSession,
+      hasAccountSessionAuth,
+      upgradeHref,
+      month1NoCardMode,
+      referralPaidFriends,
+      memberReferralsSnapshot,
+      memberReferralsLoaded,
+      tipsterWeeklyPickOrigin,
+      selectedTipsterPickId,
+    }),
+    [
+      viewerRole,
+      allowRoleSimulation,
+      accountsEnabled,
+      effectiveViewerVia,
+      paymentMode,
+      viewerIdentity,
+      hasAccountSession,
+      hasAccountSessionAuth,
+      upgradeHref,
+      month1NoCardMode,
+      referralPaidFriends,
+      memberReferralsSnapshot,
+      memberReferralsLoaded,
+      tipsterWeeklyPickOrigin,
+      selectedTipsterPickId,
+    ],
   );
 
   const core = useMemo<PlatformCoreValue>(
@@ -2502,9 +2599,9 @@ export function PlatformProvider({
       cmdkOpen,
       betaPinOpen,
       betaPinNextPath,
-      toasts,
+      toasts: EMPTY_TOASTS,
     }),
-    [composerPick, shareTicket, cmdkOpen, betaPinOpen, betaPinNextPath, toasts],
+    [composerPick, shareTicket, cmdkOpen, betaPinOpen, betaPinNextPath],
   );
 
   const [parlayIdStore] = useState(createParlayIdStore);
@@ -2525,39 +2622,39 @@ export function PlatformProvider({
     <AuthRuntimeProvider value={authRuntimeValue}>
       <PlatformSupplementSetterContext.Provider value={supplementContextValue}>
         <PlatformActionsContext.Provider value={actions}>
-          <PlatformCoreContext.Provider value={core}>
-            <ParlayIdStoreContext.Provider value={parlayIdStore}>
-              <ParlayStateContext.Provider value={parlayState}>
-                <SocialStateContext.Provider value={socialState}>
-                  <OverlayStateContext.Provider value={overlayState}>
-                    <JournalContext.Provider value={journal}>
-                      <WatchlistContext.Provider value={watchlistGameIds}>
-                        <FollowAlertsContext.Provider value={followAlerts}>
-                          <AuraStoreContext.Provider value={auraStore}>
-                            <HomeNavFilterContext.Provider value={homeNavFilter}>
-                              <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>
-                            </HomeNavFilterContext.Provider>
-                          </AuraStoreContext.Provider>
-                        </FollowAlertsContext.Provider>
-                      </WatchlistContext.Provider>
-                    </JournalContext.Provider>
-                  </OverlayStateContext.Provider>
-                </SocialStateContext.Provider>
-              </ParlayStateContext.Provider>
-            </ParlayIdStoreContext.Provider>
-          </PlatformCoreContext.Provider>
+          <PlatformDatasetContext.Provider value={datasetValue}>
+            <PlatformDisplayPrefsContext.Provider value={displayPrefsValue}>
+              <PlatformAccountMetaContext.Provider value={accountMetaValue}>
+                <PlatformCoreContext.Provider value={core}>
+                  <ParlayIdStoreContext.Provider value={parlayIdStore}>
+                    <ParlayStateContext.Provider value={parlayState}>
+                      <SocialStateContext.Provider value={socialState}>
+                        <OverlayStateContext.Provider value={overlayState}>
+                          <ToastContext.Provider value={toasts}>
+                            <JournalContext.Provider value={journal}>
+                              <WatchlistContext.Provider value={watchlistGameIds}>
+                                <FollowAlertsContext.Provider value={followAlerts}>
+                                  <AuraStoreContext.Provider value={auraStore}>
+                                    <HomeNavFilterContext.Provider value={homeNavFilter}>
+                                      {children}
+                                    </HomeNavFilterContext.Provider>
+                                  </AuraStoreContext.Provider>
+                                </FollowAlertsContext.Provider>
+                              </WatchlistContext.Provider>
+                            </JournalContext.Provider>
+                          </ToastContext.Provider>
+                        </OverlayStateContext.Provider>
+                      </SocialStateContext.Provider>
+                    </ParlayStateContext.Provider>
+                  </ParlayIdStoreContext.Provider>
+                </PlatformCoreContext.Provider>
+              </PlatformAccountMetaContext.Provider>
+            </PlatformDisplayPrefsContext.Provider>
+          </PlatformDatasetContext.Provider>
         </PlatformActionsContext.Provider>
       </PlatformSupplementSetterContext.Provider>
     </AuthRuntimeProvider>
   );
-}
-
-export function usePlatform(): PlatformContextValue {
-  const ctx = useContext(PlatformContext);
-  if (!ctx) {
-    throw new Error("usePlatform debe usarse dentro de <PlatformProvider>.");
-  }
-  return ctx;
 }
 
 export function PlatformGamesSupplement({
@@ -2577,8 +2674,8 @@ export function PlatformGamesSupplement({
   tipsterWeeklySlug?: string;
   children: React.ReactNode;
 }): React.JSX.Element {
-  const full = usePlatform();
   const core = usePlatformCore();
+  const baseDataset = usePlatformDataset();
   const supplementCtx = useContext(PlatformSupplementSetterContext);
   const registerSupplement = supplementCtx?.register;
   const activeSupplement = supplementCtx?.activeSupplement ?? null;
@@ -2636,18 +2733,18 @@ export function PlatformGamesSupplement({
         : { ...core, dataset: merge(core.dataset, true), rawDataset: merge(core.rawDataset, false) },
     [core, merge, reuseRootContext],
   );
-  const patchedFull = useMemo<PlatformContextValue>(
+  const patchedDataset = useMemo<PlatformDatasetValue>(
     () =>
       reuseRootContext
-        ? full
-        : { ...full, dataset: patchedCore.dataset, rawDataset: patchedCore.rawDataset },
-    [full, patchedCore, reuseRootContext],
+        ? baseDataset
+        : { dataset: patchedCore.dataset, rawDataset: patchedCore.rawDataset },
+    [baseDataset, patchedCore.dataset, patchedCore.rawDataset, reuseRootContext],
   );
 
   return (
-    <PlatformCoreContext.Provider value={patchedCore}>
-      <PlatformContext.Provider value={patchedFull}>{children}</PlatformContext.Provider>
-    </PlatformCoreContext.Provider>
+    <PlatformDatasetContext.Provider value={patchedDataset}>
+      <PlatformCoreContext.Provider value={patchedCore}>{children}</PlatformCoreContext.Provider>
+    </PlatformDatasetContext.Provider>
   );
 }
 

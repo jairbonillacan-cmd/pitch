@@ -36,7 +36,7 @@ import type {
   SpacetimeVsTipsterRow,
 } from "../types";
 
-export { PublicSharedPickSurface as PublicTipsterPickSurface } from "./AuthAndOnboardingSurfaces";
+export { PublicSharedPickSurface as PublicTipsterPickSurface } from "./PublicSharedPickSurface";
 
 const ENGINE_COLUMNS: readonly EditorialTableColumn<SpacetimeEngineSpec>[] = [
   {

@@ -1,6 +1,8 @@
 import "../../../../../../club-sports-pages.css";
 import "../../../../../../team-profile.css";
-import "../../../../../../atomic-kit.css";
+import "../../../../../../atomic-core.css";
+import "../../../../../../atomic-table.css";
+import "../../../../../../atomic-betlab.css";
 import "../../../../../../props-betlab.css";
 import "../../../../../../match-deep-panels.css";
 import type { Metadata } from "next";

@@ -19,13 +19,12 @@ describe("CSS dividido por ruta", () => {
   });
 
   it("el hub de liga carga la hoja base y el panorama en ese orden", () => {
-    for (const rel of ["app/[league]/page.tsx", "app/[league]/games/[gameId]/page.tsx"]) {
-      const src = read(rel);
-      const base = src.indexOf("sport-outlook.css");
-      const panorama = src.indexOf("sport-outlook-panorama.css");
-      expect(base).toBeGreaterThanOrEqual(0);
-      expect(panorama).toBeGreaterThan(base);
-    }
+    const src = read("app/[league]/page.tsx");
+    const base = src.indexOf("sport-outlook.css");
+    const panorama = src.indexOf("sport-outlook-panorama.css");
+    expect(base).toBeGreaterThanOrEqual(0);
+    expect(panorama).toBeGreaterThan(base);
+    expect(read("app/[league]/games/[gameId]/page.tsx")).not.toContain(".css");
   });
 
   it("las reglas del club que solo usan algunas páginas salen del layout", () => {
@@ -94,5 +93,107 @@ describe("CSS dividido por ruta", () => {
     expect(clubLegacy).not.toContain(".pl-header-overlay-link");
     expect(clubLegacy).not.toContain(".pl-more-sheet-dialog");
     expect(clubLegacy).not.toContain(".pl-more-sheet-inner");
+  });
+
+  it("launch-screen.css, account-v2.css, atomic-* y alerts/referees/standings se cargan por subconjunto exacto", () => {
+    expect(read("globals.css")).not.toContain("launch-screen.css");
+    expect(read("app/u/[handle]/page.tsx")).not.toContain("account-v2.css");
+    expect(fs.existsSync(path.join(APP, "atomic-kit.css"))).toBe(false);
+
+    for (const rel of [
+      "atomic-core.css",
+      "atomic-table.css",
+      "atomic-pitch.css",
+      "atomic-betlab.css",
+      "atomic-livebar.css",
+      "alerts.css",
+      "referees.css",
+      "standings-brackets.css",
+      "launch-screen.css",
+    ]) {
+      expect(read(rel).trimStart().startsWith("@layer components"), rel).toBe(true);
+    }
+
+    const home = read("app/page.tsx");
+    expect(home).toContain("atomic-core.css");
+    expect(home).not.toMatch(/atomic-(?:kit|table|pitch|betlab|livebar)\.css/);
+
+    for (const rel of ["app/comparar/page.tsx", "app/momios/page.tsx", "app/[league]/page.tsx"]) {
+      const src = read(rel);
+      expect(src, rel).toContain("atomic-core.css");
+      expect(src, rel).not.toMatch(/atomic-(?:kit|table|pitch|betlab|livebar)\.css/);
+    }
+
+    for (const rel of ["app/lab/page.tsx", "app/picks/page.tsx"]) {
+      const src = read(rel);
+      expect(src, rel).toContain("atomic-livebar.css");
+      expect(src, rel).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab)\.css/);
+    }
+
+    for (const rel of [
+      "app/props/page.tsx",
+      "app/[league]/t/[teamSlug]/page.tsx",
+      "app/[league]/t/[teamSlug]/p/[playerSlug]/page.tsx",
+    ]) {
+      const src = read(rel);
+      expect(src, rel).toContain("atomic-core.css");
+      expect(src, rel).toContain("atomic-table.css");
+      expect(src, rel).toContain("atomic-betlab.css");
+      expect(src, rel).not.toMatch(/atomic-(?:kit|pitch|livebar)\.css/);
+    }
+
+    const match = read("app/[league]/g/[gameSlug]/page.tsx");
+    expect(match).toContain("atomic-core.css");
+    expect(match).toContain("atomic-table.css");
+    expect(match).toContain("atomic-pitch.css");
+    expect(match).not.toMatch(/atomic-(?:kit|betlab|livebar)\.css/);
+
+    const alertas = read("app/alertas/page.tsx");
+    expect(alertas).toContain("alerts.css");
+    expect(alertas).not.toMatch(/(?:alerts-referees|referees|standings-brackets)\.css/);
+
+    for (const rel of ["app/[league]/arbitros/page.tsx", "app/[league]/r/[refereeSlug]/page.tsx"]) {
+      const src = read(rel);
+      expect(src, rel).toContain("referees.css");
+      expect(src, rel).not.toMatch(/(?:alerts-referees|alerts|standings-brackets)\.css/);
+    }
+
+    for (const rel of ["app/[league]/page.tsx", "app/[league]/t/[teamSlug]/page.tsx"]) {
+      const src = read(rel);
+      expect(src, rel).toContain("standings-brackets.css");
+      expect(src, rel).not.toMatch(/(?:alerts-referees|alerts|referees)\.css/);
+    }
+  });
+
+  it("las hojas secundarias del club se cargan de forma diferida sin @import bloqueante", () => {
+    expect(read("club-home.css")).not.toContain("club-home-detail.css");
+    expect(read("picks-screener.css")).not.toContain("picks-secondary.css");
+    const clubLegacy = read("club-legacy.css");
+    expect(clubLegacy).not.toContain("cmd-palette.css");
+    expect(clubLegacy).not.toContain("profile-menu.css");
+    expect(clubLegacy).not.toContain("notif-inbox.css");
+    expect(clubLegacy).toContain(".pl-bell-btn");
+    expect(clubLegacy).toContain(".pl-bell-count");
+
+    const clientRoot = path.resolve(APP, "../src/client");
+    const lazyCss = fs.readFileSync(path.join(clientRoot, "lazy-css.ts"), "utf8");
+    const bridge = fs.readFileSync(path.join(clientRoot, "platform-client-bridge.tsx"), "utf8");
+    expect(bridge).toContain("registerAllLazyCss()");
+    for (const [key, sheet] of [
+      ["home-detail", "club-home-detail.css"],
+      ["standings-brackets", "standings-brackets.css"],
+      ["atomic-table", "atomic-table.css"],
+      ["atomic-pitch", "atomic-pitch.css"],
+      ["atomic-livebar", "atomic-livebar.css"],
+      ["picks-secondary", "picks-secondary.css"],
+      ["cmd-palette", "cmd-palette.css"],
+      ["profile-menu", "profile-menu.css"],
+      ["notif-inbox", "notif-inbox.css"],
+    ] as const) {
+      expect(lazyCss, key).toContain(`"./css-chunks/${key}"`);
+      const wrapper = fs.readFileSync(path.join(clientRoot, `css-chunks/${key}.ts`), "utf8");
+      expect(wrapper, key).toContain(`"../../../app/${sheet}"`);
+      expect(fs.existsSync(path.join(APP, sheet)), sheet).toBe(true);
+    }
   });
 });

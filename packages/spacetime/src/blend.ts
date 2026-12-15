@@ -1,18 +1,3 @@
-/**
- * A28 (Ola 2 · Agente A4) — Combinación modelo-mercado en espacio logit (`p_final`),
- * comparación walk-forward de métodos de eliminación de margen (`proportional`, `power`, `shin`),
- * contracción empírica de `w` por tamaño muestral y apagado automático de segmentos sin ventaja
- * real del modelo (Regla Rectora #4).
- *
- * Paridad numérica estricta con `services/models/blend_calibration.py`:
- *   - De-vig 3 vías (`1x2`) y 2 vías (`moneyline`, `ah`, `ou`/`totals`, `btts`, `dnb`, `spread`): `|Δ| < 1e-9`
- *     (reutilizando íntegramente `src/domain/prediction/devig.ts`).
- *   - Mezcla en espacio logit (`blendLogit2Way`, `blendLogit3Way`, `blendLogitProbs`): `|Δ| < 1e-12`.
- *   - Bootstrap pareado determinista (`mulberry32` + cuantiles lineales Type-7): `|Δ| < 1e-12`.
- *
- * Todas las funciones son puras, deterministas y libres de efectos secundarios.
- */
-
 import {
   devig2Way,
   devigPower,
@@ -27,31 +12,22 @@ import { createMulberry32, quantileLinearSorted } from "./clv";
 
 export { InvalidOddsError };
 
-/** Versión de esquema del artefacto congelado `blend_weights_v3_1.json`. */
 export const BLEND_SCHEMA_VERSION = "blend_weights_v3.1.0";
 
-/** Recorte simétrico obligatorio de probabilidades antes de aplicar `logit(p)` (`[1e-6, 1 - 1e-6]`). */
 export const PROB_CLIP_EPS = 1e-6;
 
-/** Constante de contracción empírica hacia `w = 0.0` (mercado puro) en muestras pequeñas. */
 export const DEFAULT_N0_SHRINKAGE = 300;
 
-/** Paso de cuantización de la rejilla `w ∈ {0.00, 0.05, ..., 1.00}`. */
 export const BLEND_WEIGHT_STEP = 0.05;
 
-/** Umbral máximo `w_effective <= 0.05` (`w ≈ 0`) bajo el cual se apagan picks de modelo (Regla Rectora #4). */
 export const MAX_DISABLED_WEIGHT_THRESHOLD = 0.05;
 
-/** Mínimo de eventos pareados con cierre sharp (Pinnacle) para validar ventaja de modelo en el segmento. */
 export const MIN_PAIRED_CLOSING_FOR_ENABLEMENT = 100;
 
-/** Tolerancia mínima de mejora estricta en log-loss frente a `w = 0` (`p_mercado_sin_margen`). */
 export const MIN_LOG_LOSS_IMPROVEMENT_TOL = 1e-6;
 
-/** Los 3 métodos puros de eliminación de margen evaluados en walk-forward por el contrato A4. */
 export const CORE_DEVIG_METHODS = ["proportional", "power", "shin"] as const;
 
-/** Rejilla canónica de 21 puntos `[0.00, 0.05, 0.10, ..., 1.00]`. */
 export const BLEND_WEIGHT_GRID: readonly number[] = Object.freeze(
   Array.from({ length: 21 }, (_, idx) => Number.parseFloat((idx * 0.05).toFixed(2))),
 );
@@ -70,7 +46,6 @@ export type SupportedBlendMarket =
 
 export type BlendSignificanceLabel = "significativa" | "no significativa";
 
-/** Error de validación de entradas en mezcla logit, de-vig o política de segmento. */
 export class BlendValidationError extends Error {
   readonly code = "blend_validation_error" as const;
 
@@ -80,7 +55,6 @@ export class BlendValidationError extends Error {
   }
 }
 
-/** Métricas fuera de muestra de un método de de-vig frente al resultado real liquidado. */
 export interface DevigMethodMetrics {
   readonly log_loss: number | null;
   readonly log_loss_ci95: readonly [number, number] | null;
@@ -91,7 +65,6 @@ export interface DevigMethodMetrics {
   readonly significance_vs_proportional: BlendSignificanceLabel;
 }
 
-/** Resumen comparativo walk-forward de `proportional`, `power` y `shin` en un segmento `league × market`. */
 export interface DevigComparisonSummary {
   readonly n_events_evaluated: number;
   readonly best_method: CoreDevigMethod;
@@ -105,7 +78,6 @@ export interface DevigComparisonSummary {
   readonly shin: DevigMethodMetrics;
 }
 
-/** Entrada por segmento `"{league}::{market}"` en `blend_weights_v3_1.json` (Contrato A4 → A5). */
 export interface BlendSegmentEntry {
   readonly league: string;
   readonly market: string;
@@ -141,7 +113,6 @@ export interface BlendSegmentEntry {
   readonly disabled_reason: string | null;
 }
 
-/** Resumen global agregado en `blend_weights_v3_1.json`. */
 export interface BlendGlobalSummary {
   readonly n_segments_total: number;
   readonly n_segments_enabled: number;
@@ -154,7 +125,6 @@ export interface BlendGlobalSummary {
   readonly primary_1x2_and_ml?: Readonly<Record<string, unknown>>;
 }
 
-/** Esquema raíz de `blend_weights_v3_1.json`. */
 export interface BlendWeightsArtifact {
   readonly schema_version: string;
   readonly generated_at_utc: string;
@@ -171,7 +141,6 @@ export interface BlendWeightsArtifact {
   readonly segments: Readonly<Record<string, BlendSegmentEntry>>;
 }
 
-/** Parámetros para evaluar la Regla Rectora #4 sobre un segmento. */
 export interface ModelPicksGateInput {
   readonly w_effective: number;
   readonly closing_benchmark_available: boolean;
@@ -184,27 +153,24 @@ export interface ModelPicksGateInput {
   readonly min_ll_improvement?: number;
 }
 
-/** Resultado determinista de la Regla Rectora #4. */
 export interface ModelPicksGateResult {
   readonly model_picks_enabled: boolean;
   readonly disabled_reason: string | null;
 }
 
-/** Entrada de alto nivel para que `a5-picks` obtenga `p_final`, de-vig y estado del segmento. */
 export interface ComputeSegmentBlendInput {
   readonly artifact: BlendWeightsArtifact;
   readonly league: string;
   readonly market: string;
   readonly modelProbs: readonly number[] | Readonly<Record<string, number>>;
-  /** Probabilidades de mercado ya sin margen o cuotas decimales brutas a desvigorizar con `best_devig_method`. */
+
   readonly marketNoVigProbs?: readonly number[] | Readonly<Record<string, number>>;
   readonly marketRawOdds?: readonly number[] | Readonly<Record<string, number>>;
-  /** Permite sobrescribir `w` o `devigMethod` en simulaciones/tests manteniendo validación. */
+
   readonly overrideWeight?: number;
   readonly overrideDevigMethod?: CoreDevigMethod;
 }
 
-/** Salida enriquecida de combinación modelo-mercado lista para `a5-picks`. */
 export interface ComputeSegmentBlendResult {
   readonly segment_key: string;
   readonly segment_found: boolean;
@@ -222,10 +188,6 @@ export interface ComputeSegmentBlendResult {
   readonly model_picks_enabled: boolean;
   readonly disabled_reason: string | null;
 }
-
-// ---------------------------------------------------------------------------
-// Normalización de mercados y selecciones (3 vías y 2 vías)
-// ---------------------------------------------------------------------------
 
 const MARKET_CANONICAL_ALIASES: Readonly<Record<string, SupportedBlendMarket>> = {
   "1x2": "1x2",
@@ -264,7 +226,6 @@ const MARKET_SELECTIONS_MAP: Readonly<Record<SupportedBlendMarket, readonly stri
   btts: ["yes", "no"],
 };
 
-/** Normaliza el identificador de mercado soportando `1x2`, `moneyline`, `ah`, `ou`, `totals`, `btts`, `dnb` y `spread`. */
 export function canonicalizeBlendMarket(market: string): SupportedBlendMarket {
   if (typeof market !== "string" || market.trim().length === 0) {
     throw new BlendValidationError(`mercado inválido o vacío: ${String(market)}`);
@@ -277,13 +238,11 @@ export function canonicalizeBlendMarket(market: string): SupportedBlendMarket {
   return mapped;
 }
 
-/** Clave de segmento canónica en artefactos (`"ou"` se resuelve contra `"totals"` cuando corresponde). */
 export function normalizeArtifactMarketKey(market: string): SupportedBlendMarket {
   const canon = canonicalizeBlendMarket(market);
   return canon === "ou" ? "totals" : canon;
 }
 
-/** Construye la llave `"league::market"` usada en `blend_weights_v3_1.json`. */
 export function formatSegmentKey(league: string, market: string): string {
   if (typeof league !== "string" || league.trim().length === 0) {
     throw new BlendValidationError("league no puede ser vacío");
@@ -291,12 +250,10 @@ export function formatSegmentKey(league: string, market: string): string {
   return `${league.trim()}::${normalizeArtifactMarketKey(market)}`;
 }
 
-/** Indica si el mercado es de 3 vías (`1x2`) o 2 vías (binario). */
 export function isThreeWayMarket(market: string): boolean {
   return canonicalizeBlendMarket(market) === "1x2";
 }
 
-/** Devuelve el orden canónico de selecciones del mercado (`["home","draw","away"]`, `["home","away"]`, `["over","under"]`, `["yes","no"]`). */
 export function getMarketSelections(market: string): readonly string[] {
   const canon = canonicalizeBlendMarket(market);
   return MARKET_SELECTIONS_MAP[canon];
@@ -310,14 +267,6 @@ function assertCoreDevigMethod(method: string): asserts method is CoreDevigMetho
   }
 }
 
-// ---------------------------------------------------------------------------
-// De-vig 3 vías y 2 vías reutilizando `src/domain/prediction/devig.ts`
-// ---------------------------------------------------------------------------
-
-/**
- * Elimina el margen de un mercado de 3 vías (`1x2`) delegando en `devigProportional`,
- * `devigPower` o `devigShin` de `src/domain/prediction/devig.ts`.
- */
 export function devig3WayOdds(
   odds: readonly number[],
   method: CoreDevigMethod,
@@ -335,10 +284,6 @@ export function devig3WayOdds(
   return [res[0]!, res[1]!, res[2]!];
 }
 
-/**
- * Elimina el margen de un mercado binario de 2 vías (`moneyline`, `ah`, `ou`/`totals`, `btts`, `dnb`, `spread`)
- * delegando en `devig2Way` de `src/domain/prediction/devig.ts`.
- */
 export function devig2WayOdds(
   oddsPrimary: number,
   oddsOpposite: number,
@@ -392,10 +337,6 @@ function extractOrderedValues(
   throw new BlendValidationError(`${label}: formato de entrada inválido`);
 }
 
-/**
- * Desvigoriza cuotas decimales en cualquier mercado soportado de 3 vías (`1x2`) o 2 vías
- * (`moneyline`, `ah`, `ou`, `totals`, `btts`, `dnb`, `spread`), aceptando arreglo ordenado o mapa por selección.
- */
 export function devigMarketOdds(
   odds: readonly number[] | Readonly<Record<string, number>>,
   market: string,
@@ -413,7 +354,6 @@ export function devigMarketOdds(
   return [p0, p1];
 }
 
-/** Verifica si un vector de cuotas cumple el rango de plausibilidad de overround `[MIN_OVERROUND, MAX_OVERROUND]`. */
 export function isPlausibleMarketOverround(odds: readonly number[]): boolean {
   try {
     if (odds.length !== 2 && odds.length !== 3) return false;
@@ -428,11 +368,6 @@ export function isPlausibleMarketOverround(odds: readonly number[]): boolean {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Mezcla en espacio logit (`p_final`) con paridad exacta TS ↔ Python (`|Δ| < 1e-12`)
-// ---------------------------------------------------------------------------
-
-/** Recorta una probabilidad escalar finita al intervalo cerrado `[eps, 1 - eps]` (`eps = 1e-6`). */
 export function clipProbability(p: number, eps = PROB_CLIP_EPS): number {
   if (typeof p !== "number" || !Number.isFinite(p)) {
     throw new BlendValidationError(`probabilidad no finita: ${String(p)}`);
@@ -443,13 +378,11 @@ export function clipProbability(p: number, eps = PROB_CLIP_EPS): number {
   return Math.min(1 - eps, Math.max(eps, p));
 }
 
-/** Calcula `logit(clip(p, eps, 1 - eps)) = ln(pc) - ln(1 - pc)` con simetría exacta `logit(1 - pc) = -logit(pc)`. */
 export function logitClipped(p: number, eps = PROB_CLIP_EPS): number {
   const pc = clipProbability(p, eps);
   return Math.log(pc) - Math.log(1 - pc);
 }
 
-/** Función logística numéricamente estable `σ(z) = 1 / (1 + exp(-z))`. */
 export function sigmoid(z: number): number {
   if (typeof z !== "number" || !Number.isFinite(z)) {
     throw new BlendValidationError(`argumento no finito en sigmoid: ${String(z)}`);
@@ -488,18 +421,13 @@ function validateSimplexVector(probs: readonly number[], label: string): readonl
       `${label}: las probabilidades deben sumar 1 (suma recibida = ${sum.toFixed(6)})`,
     );
   }
-  // Si viene ligeramente desnormalizada (ej. redondeo a 4 decimales), proyectar al símplex; si ya suma ~1, conservar
+
   if (Math.abs(sum - 1) > 1e-14) {
     return probs.map((v) => Math.max(0, v) / sum);
   }
   return probs;
 }
 
-/**
- * Mezcla binaria en espacio logit (2 vías):
- *   `p_final = σ(w · logit(p_modelo) + (1 - w) · logit(p_mercado_sin_margen))`
- * sobre la selección primaria y `1 - p_final` para la opuesta, clipeando entradas a `[1e-6, 1 - 1e-6]`.
- */
 export function blendLogit2Way(
   pModelPrimary: number,
   pMarketNoVigPrimary: number,
@@ -518,14 +446,6 @@ export function blendLogit2Way(
   return [pPrimary, 1 - pPrimary];
 }
 
-/**
- * Fórmula unificada de mezcla en espacio logit para 2 y 3 vías:
- *   `u_k = σ(w · logit(p_modelo_k) + (1 - w) · logit(p_mercado_sin_margen_k))`
- *   `p_final_k = u_k / Σ_j u_j`
- *
- * Para `K = 2` con entradas en el símplex `[p, 1 - p]`, `logit(1 - p) = -logit(p)`, por lo que
- * `u_1 = σ(-a_0) = 1 - σ(a_0)` y `u_0 / (u_0 + u_1) === σ(a_0)` exactamente sin discontinuidad.
- */
 export function blendLogitProbs(
   modelProbs: readonly number[],
   marketNoVigProbs: readonly number[],
@@ -552,10 +472,6 @@ export function blendLogitProbs(
   return u.map((uk) => uk / sumU);
 }
 
-/**
- * Mezcla multiclase de 3 vías (`1x2`) componente a componente `u_k = σ(w · logit(p_m_k) + (1 - w) · logit(p_mkt_k))`
- * renormalizada en el símplex `p_final_k = u_k / (u_0 + u_1 + u_2)`.
- */
 export function blendLogit3Way(
   modelProbs: readonly number[],
   marketNoVigProbs: readonly number[],
@@ -569,14 +485,6 @@ export function blendLogit3Way(
   return [res[0]!, res[1]!, res[2]!];
 }
 
-// ---------------------------------------------------------------------------
-// Contracción empírica (`n0_shrinkage = 300`), cuantización y Regla Rectora #4
-// ---------------------------------------------------------------------------
-
-/**
- * Redondea un peso `w ∈ [0, 1]` al paso `step` (`0.05` por defecto) con desempate determinista
- * `floor(x / step + 0.5 + 1e-12)` idéntico en TypeScript y Python.
- */
 export function roundWeightToStep(value: number, step = BLEND_WEIGHT_STEP): number {
   const w = validateBlendWeight(value);
   if (!(step > 0 && step <= 1)) {
@@ -587,11 +495,6 @@ export function roundWeightToStep(value: number, step = BLEND_WEIGHT_STEP): numb
   return Number.parseFloat(rounded.toFixed(6));
 }
 
-/**
- * Contracción empírica hacia `0.0` (mercado puro) cuando hay pocos datos fuera de muestra:
- *   `w_shrunk_raw = w_oof_opt * (n_oos / (n_oos + n0_shrinkage))`
- * y redondeo determinista al paso `roundStep` (`0.05` por defecto).
- */
 export function shrinkBlendWeight(
   wOofOpt: number,
   nOos: number,
@@ -617,14 +520,6 @@ export function shrinkBlendWeight(
   };
 }
 
-/**
- * Evalúa la Regla Rectora #4 (Apagado automático de mercados sin ventaja demostrada del modelo):
- *   1. Si no existe benchmark sharp de cierre suficiente (`!closing_benchmark_available` o `n_paired < min_paired`),
- *      desactiva picks del modelo (`"insufficient_sharp_closing_benchmark"`).
- *   2. Si `w_effective <= 0.05` (`w ≈ 0`), desactiva picks del modelo (`"model_weight_near_zero_w_le_0_05"`).
- *   3. Si `p_final(w_effective)` no supera estrictamente a `w = 0` (`p_mercado_sin_margen`) en log-loss
- *      (incluyendo verificación walk-forward causal si está disponible), desactiva (`"blend_does_not_beat_open_market_novig"`).
- */
 export function evaluateModelPicksGate(input: ModelPicksGateInput): ModelPicksGateResult {
   const minPaired = input.min_paired_closing ?? MIN_PAIRED_CLOSING_FOR_ENABLEMENT;
   const maxDisabledW = input.max_disabled_weight ?? MAX_DISABLED_WEIGHT_THRESHOLD;
@@ -675,11 +570,6 @@ export function evaluateModelPicksGate(input: ModelPicksGateInput): ModelPicksGa
   };
 }
 
-// ---------------------------------------------------------------------------
-// Métricas Log-Loss y Bootstrap pareado determinista (`mulberry32`)
-// ---------------------------------------------------------------------------
-
-/** Log-loss categórico de un evento individual `−ln(clip(p[outcomeIdx], 1e-15, 1))`. */
 export function categoricalLogLoss(probs: readonly number[], outcomeIndex: number): number {
   if (!Number.isInteger(outcomeIndex) || outcomeIndex < 0 || outcomeIndex >= probs.length) {
     throw new BlendValidationError(
@@ -691,11 +581,6 @@ export function categoricalLogLoss(probs: readonly number[], outcomeIndex: numbe
   return -Math.log(pChosen);
 }
 
-/**
- * Bootstrap pareado determinista (`mulberry32` + cuantiles lineales Type-7) para diferencias
- * de pérdida `delta_i = lossA_i - lossB_i` (`>= 1000` remuestreos por contrato).
- * Paridad exacta (`|Δ| < 1e-12`) con `bootstrap_paired_loss_delta` en `services/models/blend_calibration.py`.
- */
 export function bootstrapPairedLossDelta(
   lossA: readonly number[],
   lossB: readonly number[],
@@ -779,15 +664,6 @@ export function bootstrapPairedLossDelta(
   };
 }
 
-// ---------------------------------------------------------------------------
-// Consumo limpio de `blend_weights_v3_1.json` para `a5-picks`
-// ---------------------------------------------------------------------------
-
-/**
- * Resuelve la política calibrada de un segmento `league::market` desde `blend_weights_v3_1.json`.
- * Si el segmento no fue observado en `walk_forward_dev`, retorna un fallback seguro con
- * `w_effective = 0.0`, `best_devig_method = "power"` y `model_picks_enabled = false`.
- */
 export function resolveBlendSegment(
   artifact: BlendWeightsArtifact,
   league: string,
@@ -856,11 +732,6 @@ export function resolveBlendSegment(
   };
 }
 
-/**
- * Calcula de principio a fin `p_mercado_sin_margen` (vía el `best_devig_method` calibrado del segmento)
- * y `p_final` en espacio logit (vía `w_effective`), devolviendo además la bandera `model_picks_enabled`
- * y `disabled_reason` lista para la puerta de segmento en `src/domain/prediction/picks.ts` (`a5-picks`).
- */
 export function computeSegmentBlendedProbs(input: ComputeSegmentBlendInput): ComputeSegmentBlendResult {
   const canonMarket = canonicalizeBlendMarket(input.market);
   const selections = getMarketSelections(canonMarket);

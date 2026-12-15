@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { DashboardEntryProvider } from "../src/client/dashboard-entry";
 import { PwaRuntimeMount } from "../src/client/pwa-runtime";
 import { DARK_THEME_COLOR, LIGHT_THEME_COLOR, THEME_INIT_SCRIPT } from "../src/theme-init-script";
 import "./globals.css";
@@ -72,7 +71,7 @@ export default function RootLayout({
       </head>
       <body>
         <PwaRuntimeMount />
-        <DashboardEntryProvider>{children}</DashboardEntryProvider>
+        {children}
       </body>
     </html>
   );

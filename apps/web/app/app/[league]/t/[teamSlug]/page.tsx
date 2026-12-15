@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLeagueCapability } from "@pitchlab/contracts";
@@ -13,10 +14,16 @@ import { getViewerAccess } from "../../../../../src/server/viewer-access";
 import "../../../../club-sports-pages.css";
 import "../../../../team-profile.css";
 import "../../../../referee-rigor.css";
-import "../../../../alerts-referees.css";
-import "../../../../atomic-kit.css";
+import "../../../../standings-brackets.css";
+import "../../../../atomic-core.css";
+import "../../../../atomic-table.css";
+import "../../../../atomic-betlab.css";
 
 export const dynamic = "force-dynamic";
+
+const getCachedTeamProfile = cache((league: string, teamSlug: string, fullAccess: boolean) =>
+  loadTeamProfile(league, teamSlug, { fullAccess }),
+);
 
 function resolveTab(raw: string | string[] | undefined): TeamProfileTab {
   const val = Array.isArray(raw) ? raw[0] : raw;
@@ -32,7 +39,7 @@ export async function generateMetadata({
   params: Promise<{ league: string; teamSlug: string }>;
 }): Promise<Metadata> {
   const { league, teamSlug } = await params;
-  const profile = loadTeamProfile(league, teamSlug, { fullAccess: false });
+  const profile = getCachedTeamProfile(league, teamSlug, false);
   if (!profile) {
     return { title: "Equipo no encontrado | PitchLab" };
   }
@@ -52,7 +59,7 @@ export default async function CanonicalTeamProfilePage({
   const { league, teamSlug } = await params;
   const resolvedSearch = searchParams ? await searchParams : undefined;
   const access = await getViewerAccess();
-  const profile = loadTeamProfile(league, teamSlug, { fullAccess: access.fullAccess });
+  const profile = getCachedTeamProfile(league, teamSlug, access.fullAccess);
 
   if (!profile) {
     notFound();

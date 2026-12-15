@@ -270,13 +270,16 @@ export function soccer57NormalCdfV60(x: number): number {
   return normalCdf(x);
 }
 
-export function nbMarginalPmfV60(
+let nbPmfScratchH = new Float64Array(DEFAULT_SOCCER_V60_MAX_GOALS + 1);
+let nbPmfScratchA = new Float64Array(DEFAULT_SOCCER_V60_MAX_GOALS + 1);
+
+function fillNbMarginalPmfV60(
+  out: Float64Array,
   mu: number,
   dispersionR: number,
-  maxGoals: number = DEFAULT_SOCCER_V60_MAX_GOALS,
+  maxGoals: number,
 ): Float64Array {
   const size = Math.trunc(maxGoals) + 1;
-  const out = new Float64Array(size);
   const m = clamp(mu, 0.005, 12.0);
   const r = clamp(dispersionR, 2.0, 500.0);
 
@@ -303,6 +306,14 @@ export function nbMarginalPmfV60(
     out[k] = (out[k] ?? 0.0) * invS;
   }
   return out;
+}
+
+export function nbMarginalPmfV60(
+  mu: number,
+  dispersionR: number,
+  maxGoals: number = DEFAULT_SOCCER_V60_MAX_GOALS,
+): Float64Array {
+  return fillNbMarginalPmfV60(new Float64Array(Math.trunc(maxGoals) + 1), mu, dispersionR, maxGoals);
 }
 
 function nbDcMargins1dV60(
@@ -426,9 +437,13 @@ export function solveDiagonalScoreMatrix4ParamV60(params: {
       const sh = sigmoid(uVal);
       const mh = clamp(tau * sh, 0.002, 11.5);
       const ma = clamp(tau * (1.0 - sh), 0.002, 11.5);
+      if (nbPmfScratchH.length < size) {
+        nbPmfScratchH = new Float64Array(size);
+        nbPmfScratchA = new Float64Array(size);
+      }
       const [ch, , ca] = nbDcMargins1dV60(
-        nbMarginalPmfV60(mh, rDisp, mg),
-        nbMarginalPmfV60(ma, rDisp, mg),
+        fillNbMarginalPmfV60(nbPmfScratchH, mh, rDisp, mg),
+        fillNbMarginalPmfV60(nbPmfScratchA, ma, rDisp, mg),
         mh,
         ma,
         rhoVal,
@@ -482,8 +497,12 @@ export function solveDiagonalScoreMatrix4ParamV60(params: {
 
     let rhoBlend = rp;
     if (wRb > 0.0) {
-      const pmfH0 = nbMarginalPmfV60(mh0, rDisp, mg);
-      const pmfA0 = nbMarginalPmfV60(ma0, rDisp, mg);
+      if (nbPmfScratchH.length < size) {
+        nbPmfScratchH = new Float64Array(size);
+        nbPmfScratchA = new Float64Array(size);
+      }
+      const pmfH0 = fillNbMarginalPmfV60(nbPmfScratchH, mh0, rDisp, mg);
+      const pmfA0 = fillNbMarginalPmfV60(nbPmfScratchA, ma0, rDisp, mg);
       const [, cd0, , invZ0] = nbDcMargins1dV60(pmfH0, pmfA0, mh0, ma0, 0.0, mg);
       const p00 = (pmfH0[0] ?? 0.0) * (pmfA0[0] ?? 0.0) * invZ0;
       const p11 = (pmfH0[1] ?? 0.0) * (pmfA0[1] ?? 0.0) * invZ0;
@@ -496,7 +515,10 @@ export function solveDiagonalScoreMatrix4ParamV60(params: {
     const rHi = Math.min(SAFE_RHO_MAX_V60, SAFE_TAU_BOUND_V60 / Math.max(mh0 * ma0, 1e-6), SAFE_TAU_BOUND_V60);
     const rhoEff = rLo <= rHi ? clamp(rhoBlend, rLo, rHi) : 0.0;
 
-    const uF = solveUSmooth(tau, rhoEff, Math.max(-8.5, uStar - 0.5), Math.min(8.5, uStar + 0.5), 6, 4);
+    const uF =
+      rhoEff === 0.0
+        ? uStar
+        : solveUSmooth(tau, rhoEff, Math.max(-8.5, uStar - 0.5), Math.min(8.5, uStar + 0.5), 6, 4);
     const shF = sigmoid(uF);
     const mhF = clamp(tau * shF, 0.002, 11.5);
     const maF = clamp(tau * (1.0 - shF), 0.002, 11.5);

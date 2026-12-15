@@ -1,7 +1,8 @@
+import "../../sofascore-kit.css";
 import "../../editorial-verificacion.css";
 import React from "react";
 import type { Metadata } from "next";
-import { LegalDocumentSurface, ResponsiblePlayControls } from "@pitchlab/ui/legal";
+import { JuegoResponsableLegalSurface } from "@pitchlab/ui/legal-juego-responsable";
 
 export const revalidate = 3600;
 
@@ -16,8 +17,7 @@ export const metadata: Metadata = {
 
 export default function JuegoResponsablePage(): React.JSX.Element {
   return (
-    <LegalDocumentSurface
-      slug="juego-responsable"
+    <JuegoResponsableLegalSurface
       eyebrow="Compromiso +18 · México"
       title="Juego responsable y uso informativo"
       lede={DESCRIPTION}
@@ -30,7 +30,6 @@ export default function JuegoResponsablePage(): React.JSX.Element {
           incentivar conductas de riesgo.
         </p>
       }
-      actionPanel={<ResponsiblePlayControls />}
       sections={[
         {
           id: "mayoria-edad-y-alcance",

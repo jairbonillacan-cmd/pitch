@@ -949,26 +949,6 @@
   initial-value: 0px;
 }
 
-@keyframes pl-hscroll-fade-start {
-  0% {
-    --pl-hscroll-start: 0px;
-  }
-  6%,
-  100% {
-    --pl-hscroll-start: 18px;
-  }
-}
-
-@keyframes pl-hscroll-fade-end {
-  0%,
-  94% {
-    --pl-hscroll-end: 18px;
-  }
-  100% {
-    --pl-hscroll-end: 0px;
-  }
-}
-
 @layer components {
   @supports (animation-timeline: scroll(self inline)) {
     @media (prefers-reduced-motion: no-preference) {

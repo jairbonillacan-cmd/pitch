@@ -12,6 +12,7 @@ import type {
   PlatformDataset,
   PlatformGame,
 } from "@pitchlab/ui/types";
+import { mxDayId } from "./perf-cache";
 import { isMarketFresh } from "./spacetime";
 
 export const CORE_SHELL_LEAGUES = new Set<string>(TIER1_LEAGUE_IDS);
@@ -90,36 +91,6 @@ export interface ExtendedShellPayload {
   readonly games: readonly (PlatformGame | ExtendedShellGameWire)[];
   readonly teams: NonNullable<PlatformDataset["teams"]>;
   readonly isRedactedForVisitor: boolean;
-}
-
-let cachedMxDayFormatter: Intl.DateTimeFormat | null | undefined;
-
-function getMxDayFormatter(): Intl.DateTimeFormat | null {
-  if (cachedMxDayFormatter !== undefined) return cachedMxDayFormatter;
-  try {
-    cachedMxDayFormatter = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Mexico_City",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    });
-  } catch (err) {
-    void err;
-    cachedMxDayFormatter = null;
-  }
-  return cachedMxDayFormatter;
-}
-
-export function mxDayId(date: Date): string {
-  const formatter = getMxDayFormatter();
-  if (formatter) {
-    try {
-      return formatter.format(date);
-    } catch (err) {
-      void err;
-    }
-  }
-  return date.toISOString().slice(0, 10);
 }
 
 export const INITIAL_SHELL_MAX_GAMES = 52;
@@ -223,9 +194,10 @@ export function enforceStage1ByteBudget(
 export function splitInitialShellDataset(
   slim: PlatformDataset,
   nowMs: number = Date.now(),
+  options?: { readonly onBeforeBudget?: (games: readonly PlatformGame[]) => void },
 ): PlatformDataset {
-  const todayStr = mxDayId(new Date(nowMs));
-  const tomorrowStr = mxDayId(new Date(nowMs + 86_400_000));
+  const todayStr = mxDayId(nowMs);
+  const tomorrowStr = mxDayId(nowMs + 86_400_000);
 
   const upcomingDays = Array.from(
     new Set(
@@ -321,6 +293,10 @@ export function splitInitialShellDataset(
     games: selected,
     teams: filterTeamsForGames(slim.teams, selected),
   };
+
+  if (options?.onBeforeBudget) {
+    options.onBeforeBudget(selected);
+  }
 
   return enforceStage1ByteBudget(stage1, slim.teams, promoGameIds);
 }
@@ -656,7 +632,22 @@ export function projectParlayExtendPayload(
     isRedactedForVisitor: isVisitorRedacted,
   };
 
-  if (Buffer.byteLength(JSON.stringify(payload), "utf8") > PARLAY_EXTEND_MAX_BYTES) {
+  const overheadBytes = Buffer.byteLength(
+    JSON.stringify({ ...payload, games: [] }),
+    "utf8",
+  );
+  const measureTotalBytes = (list: readonly ExtendedShellGameWire[]): number[] => {
+    const sizes: number[] = new Array<number>(list.length);
+    for (let i = 0; i < list.length; i += 1) {
+      sizes[i] = Buffer.byteLength(JSON.stringify(list[i]), "utf8");
+    }
+    return sizes;
+  };
+  let sizes = measureTotalBytes(gamesOut);
+  let totalBytes =
+    overheadBytes + sizes.reduce((acc, s) => acc + s, 0) + Math.max(0, gamesOut.length - 1);
+
+  if (totalBytes > PARLAY_EXTEND_MAX_BYTES) {
     gamesOut = gamesOut.map((g) => ({
       ...g,
       picks: g.picks.map((pk, idx) =>
@@ -664,66 +655,26 @@ export function projectParlayExtendPayload(
       ),
     }));
     payload = { ...payload, games: gamesOut };
+    sizes = measureTotalBytes(gamesOut);
+    totalBytes =
+      overheadBytes + sizes.reduce((acc, s) => acc + s, 0) + Math.max(0, gamesOut.length - 1);
   }
 
-  if (Buffer.byteLength(JSON.stringify(payload), "utf8") > PARLAY_EXTEND_MAX_BYTES) {
-    let low = 1;
-    let high = gamesOut.length;
+  if (totalBytes > PARLAY_EXTEND_MAX_BYTES && gamesOut.length > 0) {
+    let running = overheadBytes;
     let best = 1;
-    while (low <= high) {
-      const mid = (low + high) >> 1;
-      const candidate: ExtendedShellPayload = {
-        ...payload,
-        games: gamesOut.slice(0, mid),
-      };
-      if (Buffer.byteLength(JSON.stringify(candidate), "utf8") <= PARLAY_EXTEND_MAX_BYTES) {
-        best = mid;
-        low = mid + 1;
+    for (let i = 0; i < sizes.length; i += 1) {
+      running += sizes[i]! + (i > 0 ? 1 : 0);
+      if (running <= PARLAY_EXTEND_MAX_BYTES) {
+        best = i + 1;
       } else {
-        high = mid - 1;
+        break;
       }
     }
     payload = { ...payload, games: gamesOut.slice(0, best) };
   }
 
   return payload;
-}
-
-export function projectExtendShellDataset(
-  slim: PlatformDataset,
-  nowMs: number,
-): PlatformDataset {
-  const parlayHorizonMs = nowMs + 2 * 86_400_000;
-  return {
-    ...slim,
-    games: slim.games.map((g) => {
-      const isFinished = g.status === "FT";
-      const keptPicks = isFinished ? g.picks.slice(0, 2) : g.picks.slice(0, 4);
-      const hasPromoOpenPick = keptPicks.some(
-        (p) => Boolean(p.isDailyOpenPromo) || Boolean(p.isTipsterWeeklyOpen),
-      );
-      const lockedVisitorGame =
-        slim.isServerRedactedForVisitor && !isFinished && !hasPromoOpenPick;
-      const kickoffMs = Date.parse(g.kickoffUtc);
-      const canUseParlayWindow =
-        !isFinished &&
-        !lockedVisitorGame &&
-        (!Number.isFinite(kickoffMs) || kickoffMs <= parlayHorizonMs);
-      const overflowPicks = g.picks.slice(keptPicks.length);
-      const parlayCandidates = canUseParlayWindow
-        ? selectNeededParlayCandidates(
-            keptPicks,
-            [...overflowPicks, ...(g.parlayCandidates ?? [])],
-            nowMs,
-          )
-        : undefined;
-      return {
-        ...g,
-        picks: keptPicks,
-        ...(parlayCandidates ? { parlayCandidates } : { parlayCandidates: undefined }),
-      };
-    }),
-  };
 }
 
 export function projectShellPick(

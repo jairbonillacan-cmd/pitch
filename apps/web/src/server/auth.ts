@@ -14,12 +14,13 @@ import {
   authSession,
   authUser,
   authVerification,
-  createDb,
   users,
   type Db,
 } from "@pitchlab/db";
 
+import { isHostedRemoteEnvironment } from "./request-security";
 import { logSecurityEvent } from "./safe-logger";
+import { serverDb } from "./session-user";
 import { twitterCredentials, twitterUserInfo } from "./twitter";
 
 export type SendEmail = (to: string, subject: string, html: string, text?: string) => Promise<void>;
@@ -50,24 +51,7 @@ const consoleSender: SendEmail = async (to, subject, html) => {
 };
 
 export function isHostedRemote(): boolean {
-  const explicit = process.env.PITCHLAB_HOSTED?.trim().toLowerCase();
-  if (explicit === "1" || explicit === "true") return true;
-  if (explicit === "0" || explicit === "false") return false;
-  return Boolean(
-    process.env.VERCEL ||
-      process.env.K_SERVICE ||
-      process.env.FLY_APP_NAME ||
-      process.env.RAILWAY_ENVIRONMENT ||
-      process.env.RAILWAY_PROJECT_ID ||
-      process.env.RENDER ||
-      process.env.AWS_EXECUTION_ENV ||
-      process.env.ECS_CONTAINER_METADATA_URI ||
-      process.env.ECS_CONTAINER_METADATA_URI_V4 ||
-      process.env.CONTAINER_APP_NAME ||
-      process.env.WEBSITE_SITE_NAME ||
-      process.env.DO_APP_PLATFORM ||
-      process.env.COOLIFY_APP_ID,
-  );
+  return isHostedRemoteEnvironment();
 }
 
 const local9990Sender: SendEmail = async (to, subject, html) => {
@@ -323,8 +307,13 @@ export function getAuth(): PitchLabAuth | null {
 
   const pair = (id?: string, secretValue?: string) =>
     id && secretValue ? { clientId: id, clientSecret: secretValue } : undefined;
+  const activeDb = serverDb(url);
+  if (!activeDb) {
+    cached = null;
+    return cached;
+  }
   cached = createAuth({
-    db: createDb(url),
+    db: activeDb,
     secret,
     baseURL,
     sendEmail,

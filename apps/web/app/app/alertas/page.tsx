@@ -1,4 +1,4 @@
-import "../../alerts-referees.css";
+import "../../alerts.css";
 import React from "react";
 import type { Metadata } from "next";
 import { MARKET_FAMILY_IDS, type MarketFamilyId } from "@pitchlab/contracts";

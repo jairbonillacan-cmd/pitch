@@ -705,7 +705,7 @@ describe("Ola 7 · regresiones de seguridad, Cero-Fuga y APIs de parlays", () =>
       "packages/ui/src/platform/club/account/PlanTab.tsx",
       "packages/ui/src/platform/club/EditProfileDialog.tsx",
       "packages/ui/src/platform/club/SocialAndTipsterViews.tsx",
-      "packages/ui/src/platform/public/LoginSurfaceV4.tsx",
+      "packages/ui/src/platform/public/auth-requests.ts",
       "packages/ui/src/platform/public/TechAndPricingSurfaces.tsx",
     ]) {
       const src = readFileSync(resolve(REPO_ROOT, externalRedirectFile), "utf8");

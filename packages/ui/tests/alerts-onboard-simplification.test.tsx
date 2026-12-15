@@ -1022,7 +1022,9 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
     expect(onboardingPageSrc).toContain('import "../public-surfaces.css"');
     expect(onboardingPageSrc).toContain("state.dataset.leagues");
     expect(onboardingPageSrc).not.toMatch(/leagues:\s*\[\]/);
-    expect(onboardingPageSrc).toContain("games: []");
+    expect(onboardingPageSrc).toContain("AuthNavBridge");
+    expect(onboardingPageSrc).toContain("OnboardingSurfaceV4");
+    expect(onboardingPageSrc).not.toContain("PlatformClientBridge");
 
     expect(glossarySrc).not.toMatch(/\buse(?:Layout)?Effect\s*\(/);
     expect(glossarySrc).not.toMatch(/backdrop-filter|backdrop-blur/i);

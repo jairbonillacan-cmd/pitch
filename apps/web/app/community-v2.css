@@ -1,29 +1,6 @@
+@import "./baja.css";
+
 @layer components {
-
-.pl-profile-editor.modal__dialog,
-.pl-profile-editor.drawer__dialog {
-  background: var(--pl-stage-elevated);
-  color: var(--pl-text);
-  border: 1px solid var(--pl-border);
-  box-shadow: var(--pl-overlay-shadow);
-  padding: 1.5rem;
-  overscroll-behavior: contain;
-}
-
-.pl-profile-editor.modal__dialog {
-  width: min(100%, 31rem);
-  border-radius: 1rem;
-}
-
-.pl-profile-editor-drawer.drawer__content {
-  max-height: 100dvh;
-}
-
-.pl-profile-editor.drawer__dialog {
-  border-radius: 1rem 1rem 0 0;
-  padding: 0.75rem 1rem max(1rem, env(safe-area-inset-bottom));
-  overflow-y: auto;
-}
 
 .pl-profile-editor-title {
   margin: 0 0 1.25rem;
@@ -133,7 +110,6 @@
   justify-content: flex-end;
 }
 
-
 .pl-profile-editor button {
   min-height: 44px;
 }
@@ -145,14 +121,11 @@
   color: var(--pl-danger);
 }
 
-
 @media (max-width: 767px) {
   .pl-profile-editor-actions > button {
     flex: 1;
   }
 }
-
-/* ---------- Editar perfil: ligas favoritas y privacidad ---------- */
 .pl-profile-editor-section {
   display: grid;
   gap: 0.625rem;
@@ -229,7 +202,6 @@
   color: var(--pl-text-muted);
   font-size: 0.8125rem;
 }
-
 
 .pl-badge-modal {
   width: min(44rem, calc(100vw - 24px));
@@ -640,48 +612,6 @@
 
 .pl-prof-example-line {
   display: none;
-}
-
-.pl-prof-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-block-size: 44px;
-  min-inline-size: 44px;
-  padding: 0 18px;
-  border-radius: var(--radius-pill, 999px);
-  border: 1px solid var(--pl-border-strong);
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.pl-prof-btn--primary {
-  background: var(--pl-btn-primary-bg);
-  color: var(--pl-btn-primary-fg);
-  border-color: transparent;
-}
-
-.pl-prof-btn--primary:hover {
-  opacity: 0.92;
-}
-
-.pl-prof-btn--ghost {
-  background: var(--pl-surface);
-  color: var(--pl-text);
-  border-color: var(--pl-border-strong);
-}
-
-.pl-prof-btn--ghost:hover {
-  background: var(--pl-surface-hover);
 }
 
 .pl-prof a:focus-visible,

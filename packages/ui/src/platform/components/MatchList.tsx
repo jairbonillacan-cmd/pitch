@@ -1,8 +1,8 @@
 "use client";
 
-import { canonicalGameHref, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts";
+import { canonicalGameHref, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts/client";
 import React, { useState } from "react";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports";
+import { LeagueBadge, ProbSplit, TeamBadge } from "../../sports-badges";
 import { isPickUnlocked, isPreGameIntelUnlocked } from "../access-guard";
 import {
   longDayLabel,
@@ -10,13 +10,12 @@ import {
   shortDateLabel,
   type DayMatchGroup,
 } from "../club/home/home-model";
-import {
-  useIsPickInParlay,
-  usePlatformActions,
-  usePlatformCore,
-} from "../platform-provider";
-import type { MatchPick, PlatformGame } from "../types";
+import { usePlatformActions, usePlatformCore } from "../platform-provider";
+import type { PlatformGame } from "../types";
 import { MaestroIcon } from "./MaestroPrimitives";
+import { ParlayPickButton } from "./ParlayPickButton";
+
+export { ParlayPickButton };
 
 const DEFAULT_LIST_PAGE = 24;
 
@@ -58,31 +57,6 @@ export function formatCountsHint(
     parts.push(`Faltas ${game.counts.fouls.total.toFixed(1)}`);
   }
   return parts.length > 0 ? parts.join(" · ") : null;
-}
-
-export function ParlayPickButton({
-  pick,
-  matchLabel,
-  className = "pl-home-parlay-btn",
-}: {
-  readonly pick: MatchPick;
-  readonly matchLabel: string;
-  readonly className?: string;
-}): React.JSX.Element {
-  const { addPickToParlay, removePickFromParlay } = usePlatformActions();
-  const inParlay = useIsPickInParlay(pick.id);
-  return (
-    <button
-      type="button"
-      className={`${className} ${inParlay ? "is-on" : ""}`.trim()}
-      aria-pressed={inParlay}
-      aria-label={`${inParlay ? "Quitar del parlay" : "Agregar al parlay"}: ${pick.label}, ${matchLabel}`}
-      onClick={() => (inParlay ? removePickFromParlay(pick.id) : addPickToParlay(pick))}
-    >
-      <MaestroIcon name={inParlay ? "check" : "plus"} size={14} />
-      <span>{inParlay ? "En parlay" : "Parlay"}</span>
-    </button>
-  );
 }
 
 export const MatchListRow = React.memo(function MatchListRow({

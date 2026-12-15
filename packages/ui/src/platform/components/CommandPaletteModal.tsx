@@ -1,7 +1,10 @@
 "use client";
 
 import React, {
+  Suspense,
+  lazy,
   startTransition,
+  useCallback,
   useDeferredValue,
   useId,
   useMemo,
@@ -17,25 +20,29 @@ import {
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { SofascoreTabs, type SofascoreTabItem } from "../../components/ui/primitives";
 import {
-  useOverlayState,
+  useModalOverlayState,
+  usePlatformAccountMeta,
   usePlatformActions,
-  usePlatformCore,
+  usePlatformDataset,
 } from "../platform-provider";
 import { shortDateLabel } from "../club/home/home-model";
-import { TIPSTER_CREATORS } from "../spacetime-catalog";
-import { PersonAvatar } from "../club/team/PersonAvatar";
+import { TIPSTER_CREATORS } from "../tipster-creators";
 import {
   useClientJsonSwr,
   useDebouncedValue,
   useSafeEffect,
 } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
-import {
-  ExampleBadge,
-  MaestroIcon,
-  type MaestroIconName,
-} from "./MaestroPrimitives";
+import { MaestroIcon, type MaestroIconName } from "./MaestroIcon";
+import { ExampleBadge } from "./MaestroPrimitives";
 import { TopLayerModalDialog } from "./TopLayerModalDialog";
+import { ensureLazyCss } from "../lazy-css-registry";
+
+ensureLazyCss("cmd-palette");
+
+const LazyPersonAvatar = lazy(() =>
+  import("../club/team/PersonAvatar").then((m) => ({ default: m.PersonAvatar })),
+);
 
 type CommandScope = "all" | "teams" | "players" | "referees" | "games" | "leagues";
 
@@ -220,11 +227,22 @@ interface RefereesSearchResponse {
 
 export interface CommandPaletteModalProps {
   readonly initialQuery?: string;
+  readonly deferSecondaryOnMount?: boolean;
 }
 
 function normSearch(raw: string): string {
   return raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
+
+const INDEXED_QUICK_ROUTES = CLUB_COMMAND_VIEWS.map((item) => ({
+  item,
+  search: `${normSearch(item.label)} ${normSearch(item.subtitle)}`,
+}));
+
+const INDEXED_TIPSTER_CREATORS = TIPSTER_CREATORS.map((item) => ({
+  item,
+  search: `${normSearch(item.handle)} ${normSearch(item.name)} ${normSearch(item.specialty)} ${normSearch(item.promoCode)}`,
+}));
 
 function firstMatches<T>(index: readonly { item: T; search: string }[], query: string, limit: number): T[] {
   const matches: T[] = [];
@@ -254,10 +272,12 @@ function refereeTierTone(tier: CommandRefereeHit["tier"]): string {
 
 export function CommandPaletteModal({
   initialQuery = "",
+  deferSecondaryOnMount = false,
 }: CommandPaletteModalProps = {}): React.JSX.Element | null {
   const { setCmdkOpen } = usePlatformActions();
-  const { cmdkOpen } = useOverlayState();
+  const { cmdkOpen } = useModalOverlayState();
   const [rendered, setRendered] = useState<boolean>(cmdkOpen);
+  const handleClose = useCallback(() => setCmdkOpen(false), [setCmdkOpen]);
 
   useSafeEffect(() => {
     if (cmdkOpen) {
@@ -274,7 +294,7 @@ export function CommandPaletteModal({
   return (
     <TopLayerModalDialog
       open={cmdkOpen}
-      onClose={() => setCmdkOpen(false)}
+      onClose={handleClose}
       ariaLabel="Buscar en PitchLab"
       maxWidth="40rem"
       dialogClassName="pl-cmd-dialog"
@@ -283,7 +303,8 @@ export function CommandPaletteModal({
       {rendered || cmdkOpen ? (
         <CommandPaletteModalBody
           initialQuery={initialQuery}
-          onClose={() => setCmdkOpen(false)}
+          deferSecondaryOnMount={deferSecondaryOnMount}
+          onClose={handleClose}
         />
       ) : null}
     </TopLayerModalDialog>
@@ -292,16 +313,23 @@ export function CommandPaletteModal({
 
 function CommandPaletteModalBody({
   initialQuery,
+  deferSecondaryOnMount,
   onClose,
 }: {
   readonly initialQuery: string;
+  readonly deferSecondaryOnMount: boolean;
   readonly onClose: () => void;
 }): React.JSX.Element {
-  const { dataset, rawDataset, viewerRole, viewerIdentity, allowRoleSimulation } = usePlatformCore();
+  const { dataset, rawDataset } = usePlatformDataset();
+  const { viewerRole, viewerIdentity, allowRoleSimulation } = usePlatformAccountMeta();
   const { navigateTo, prefetchRoute, requestFullShell } = usePlatformActions();
   const [query, setQuery] = useState<string>(initialQuery);
   const [activeScope, setActiveScope] = useState<CommandScope>("all");
   const [activeHref, setActiveHref] = useState<string | null>(null);
+  const [showSecondary, setShowSecondary] = useState<boolean>(
+    () => !deferSecondaryOnMount || initialQuery.length > 0,
+  );
+  const prevInitialQueryRef = useRef<string>(initialQuery);
   const deferredQuery = useDeferredValue(query);
   const deferredScope = useDeferredValue(activeScope);
   const cmdUid = useId().replace(/:/g, "");
@@ -310,17 +338,23 @@ function CommandPaletteModalBody({
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
   useSafeEffect(() => {
-    setQuery(initialQuery);
-    setActiveScope("all");
-    setActiveHref(null);
-    const frame =
-      typeof window !== "undefined"
-        ? window.requestAnimationFrame(() => inputRef.current?.focus())
-        : null;
-    return () => {
-      if (frame !== null && typeof window !== "undefined") {
-        window.cancelAnimationFrame(frame);
+    if (prevInitialQueryRef.current !== initialQuery) {
+      prevInitialQueryRef.current = initialQuery;
+      setQuery(initialQuery);
+      setActiveScope("all");
+      setActiveHref(null);
+    }
+    if (typeof window === "undefined") return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      if (inputRef.current && document.activeElement !== inputRef.current) {
+        inputRef.current.focus();
       }
+      startTransition(() => {
+        setShowSecondary((prev) => (prev ? prev : true));
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
     };
   }, [initialQuery]);
 
@@ -346,7 +380,10 @@ function CommandPaletteModalBody({
     : activeScope === "referees" && !q ? "/api/search/referees?league=liga-mx&limit=6" : null;
 
   const viewerScope = `${viewerRole}:${viewerIdentity?.handle ?? "anon"}:${rawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
-  const policy = { viewerScope, debounceMs: 150, staleTimeMs: 25_000, ttlMs: 25_000 };
+  const policy = useMemo(
+    () => ({ viewerScope, debounceMs: 150, staleTimeMs: 25_000, ttlMs: 25_000 }),
+    [viewerScope],
+  );
   const playersRemote = useClientJsonSwr<PlayersSearchResponse>(playersUrl, policy);
   const refereesRemote = useClientJsonSwr<RefereesSearchResponse>(refereesUrl, policy);
   const teamsRemote = useClientJsonSwr<TeamsSearchResponse>(teamsUrl, policy);
@@ -467,6 +504,7 @@ function CommandPaletteModalBody({
 
   const canSeeAdmin = viewerRole === "admin" || allowRoleSimulation;
   const canSeeTipster = viewerRole === "tipster" || viewerRole === "admin" || allowRoleSimulation;
+  const includeSecondary = showSecondary || Boolean(deferredNq) || deferredScope !== "all";
   const { matchingTeams, matchingGames, matchingLeagues, matchingTipsters, quickRoutes } = useMemo(() => {
     const all = deferredScope === "all";
     const rawGames = all || deferredScope === "games"
@@ -485,18 +523,20 @@ function CommandPaletteModalBody({
       matchingTeams: deferredScope === "teams" || (all && deferredNq) ? firstMatches(indexedTeams, deferredNq, 8) : [],
       matchingGames: rawGames.map((game) => ({ game, href: canonicalGameHref(game.league, game) })),
       matchingLeagues: rawLeagues,
-      matchingTipsters: all
+      matchingTipsters: all && includeSecondary
         ? deferredNq
-          ? TIPSTER_CREATORS.filter((c) =>
-              [c.handle, c.name, c.specialty, c.promoCode].some((term) => normSearch(term).includes(deferredNq)))
+          ? firstMatches(INDEXED_TIPSTER_CREATORS, deferredNq, INDEXED_TIPSTER_CREATORS.length)
           : [...TIPSTER_CREATORS]
         : [],
-      quickRoutes: all ? CLUB_COMMAND_VIEWS.filter((r) =>
-        (r.href !== "/app/admin" || canSeeAdmin) &&
-        (r.href !== "/app/tipster" || canSeeTipster) &&
-        (!deferredNq || normSearch(r.label).includes(deferredNq) || normSearch(r.subtitle).includes(deferredNq))) : [],
+      quickRoutes: all && includeSecondary
+        ? INDEXED_QUICK_ROUTES.filter(({ item, search }) =>
+            (item.href !== "/app/admin" || canSeeAdmin) &&
+            (item.href !== "/app/tipster" || canSeeTipster) &&
+            (!deferredNq || search.includes(deferredNq)),
+          ).map(({ item }) => item)
+        : [],
     };
-  }, [deferredScope, deferredNq, canSeeAdmin, canSeeTipster, indexedTeams, indexedGames, indexedLeagues, dataset.games, dataset.leagues]);
+  }, [deferredScope, deferredNq, includeSecondary, canSeeAdmin, canSeeTipster, indexedTeams, indexedGames, indexedLeagues, dataset.games, dataset.leagues]);
 
   const displayTeams = useMemo(() => {
     const rows: CommandTeamRow[] = matchingTeams.map((t) => ({
@@ -553,7 +593,9 @@ function CommandPaletteModalBody({
 
   const resetSelection = () => {
     setActiveHref(null);
-    if (resultsRef.current) resultsRef.current.scrollTop = 0;
+    if (resultsRef.current && resultsRef.current.scrollTop !== 0) {
+      resultsRef.current.scrollTop = 0;
+    }
   };
   const retry = (
     <button
@@ -761,7 +803,9 @@ function CommandPaletteModalBody({
                       href={teamItem.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
@@ -808,18 +852,29 @@ function CommandPaletteModalBody({
                       href={playerItem.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
-                        <PersonAvatar
-                          photoKey={playerItem.photoKey}
-                          fallbackPhotoKey={playerItem.fallbackPhotoKey}
-                          role="player"
-                          size={26}
-                        />
+                        <Suspense
+                          fallback={
+                            <span
+                              className="inline-block size-[26px] shrink-0 rounded-full"
+                              aria-hidden="true"
+                            />
+                          }
+                        >
+                          <LazyPersonAvatar
+                            photoKey={playerItem.photoKey}
+                            fallbackPhotoKey={playerItem.fallbackPhotoKey}
+                            role="player"
+                            size={26}
+                          />
+                        </Suspense>
                         <span className="min-w-0">
                           <span className="block truncate font-semibold">{playerItem.name}</span>
                           <span
@@ -863,7 +918,9 @@ function CommandPaletteModalBody({
                       href={refItem.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
@@ -929,7 +986,9 @@ function CommandPaletteModalBody({
                       href={href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
@@ -940,12 +999,14 @@ function CommandPaletteModalBody({
                             league={g.league}
                             slug={g.home.slug}
                             name={g.home.name}
+                            logoUrl={g.home.logoUrl}
                             size={18}
                           />
                           <TeamBadge
                             league={g.league}
                             slug={g.away.slug}
                             name={g.away.name}
+                            logoUrl={g.away.logoUrl}
                             size={18}
                           />
                         </span>
@@ -955,7 +1016,12 @@ function CommandPaletteModalBody({
                       </span>
                       <span className="pl-cmd-row-meta num">
                         <span className="inline-flex items-center gap-1.5">
-                          <LeagueBadge league={g.league} label={g.leagueLabel} size={14} />
+                          <LeagueBadge
+                            league={g.league}
+                            label={g.leagueLabel}
+                            logoUrl={g.leagueLogoUrl}
+                            size={14}
+                          />
                           <span>
                             {g.leagueLabel} · {shortDateLabel(g.dayId)} ·{" "}
                             {g.status === "FT" ? "Final" : g.kickoffLocal}
@@ -990,7 +1056,9 @@ function CommandPaletteModalBody({
                       href={href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={
@@ -998,7 +1066,12 @@ function CommandPaletteModalBody({
                       }
                     >
                       <span className="flex items-center gap-2 min-w-0">
-                        <LeagueBadge league={lg.league} label={lg.label} size={18} />
+                        <LeagueBadge
+                          league={lg.league}
+                          label={lg.label}
+                          logoUrl={lg.logoUrl}
+                          size={18}
+                        />
                         <span className="truncate font-semibold">{lg.label}</span>
                       </span>
                       <span
@@ -1034,7 +1107,9 @@ function CommandPaletteModalBody({
                       href={href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}
@@ -1089,7 +1164,9 @@ function CommandPaletteModalBody({
                       href={item.href}
                       data-cmd-idx={idx}
                       data-active={active ? "true" : undefined}
-                      onMouseEnter={() => setActiveHref(orderedTargets[idx] ?? null)}
+                      onMouseEnter={() => {
+                        if (!active) setActiveHref(orderedTargets[idx] ?? null);
+                      }}
                       onPointerDown={prepareOption}
                       onClick={handleOptionClick}
                       className={active ? "pl-cmd-row is-active" : "pl-cmd-row"}

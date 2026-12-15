@@ -1,10 +1,8 @@
 import React from "react";
 import type { PlatformDataset } from "../types";
 import { SPACETIME_ENGINES, SPACETIME_METRICS_HEADLINE } from "../spacetime-catalog";
-import {
-  LandingMatchdayIsland,
-  PricingCardIsland,
-} from "./LandingCoreIslands";
+import { LandingMatchdayIsland } from "./LandingMatchdayIsland";
+import { PricingCardIsland } from "./PricingCardIsland";
 import { FaqSection } from "./LandingFaqSection";
 import { ClosingCtaSection, PublicSiteShell } from "./PublicSiteShell";
 import {
@@ -66,28 +64,48 @@ export function LandingSurface({
         </header>
         <div className="pl-clean-phones">
           <div className="pl-parallax-hero-bg" aria-hidden="true">
-            <img
+            <picture
               className="only-dark"
-              src="/landing/parallax-stadium-bg.webp"
-              srcSet="/landing/parallax-stadium-bg-760w.webp 760w, /landing/parallax-stadium-bg.webp 1480w"
-              sizes={HERO_BG_SIZES}
-              width={1480}
-              height={833}
-              fetchPriority="high"
-              decoding="async"
-              alt=""
-            />
-            <img
+              style={{ inlineSize: "100%", blockSize: "100%" }}
+            >
+              <source
+                type="image/avif"
+                srcSet="/landing/parallax-stadium-bg-760w.avif 760w, /landing/parallax-stadium-bg.avif 1480w"
+                sizes={HERO_BG_SIZES}
+              />
+              <img
+                className="only-dark"
+                src="/landing/parallax-stadium-bg.webp"
+                srcSet="/landing/parallax-stadium-bg-760w.webp 760w, /landing/parallax-stadium-bg.webp 1480w"
+                sizes={HERO_BG_SIZES}
+                width={1480}
+                height={833}
+                fetchPriority="high"
+                decoding="async"
+                alt=""
+              />
+            </picture>
+            <picture
               className="only-light"
-              src="/landing/parallax-hero-light.webp"
-              srcSet="/landing/parallax-hero-light-640w.webp 640w, /landing/parallax-hero-light.webp 1200w"
-              sizes={HERO_BG_SIZES}
-              width={1200}
-              height={900}
-              fetchPriority="low"
-              decoding="async"
-              alt=""
-            />
+              style={{ inlineSize: "100%", blockSize: "100%" }}
+            >
+              <source
+                type="image/avif"
+                srcSet="/landing/parallax-hero-light-640w.avif 640w, /landing/parallax-hero-light.avif 1200w"
+                sizes={HERO_BG_SIZES}
+              />
+              <img
+                className="only-light"
+                src="/landing/parallax-hero-light.webp"
+                srcSet="/landing/parallax-hero-light-640w.webp 640w, /landing/parallax-hero-light.webp 1200w"
+                sizes={HERO_BG_SIZES}
+                width={1200}
+                height={900}
+                fetchPriority="low"
+                decoding="async"
+                alt=""
+              />
+            </picture>
           </div>
           <div className="pl-clean-phones-grid" aria-hidden="true" />
           <picture className="pl-parallax-hero-phones">
@@ -104,16 +122,23 @@ export function LandingSurface({
         <div className="pl-lp-wrap">
           <div className="pl-parallax-stage">
             <div className="pl-parallax-layer pl-parallax-layer--bg" aria-hidden="true">
-              <img
-                src="/landing/parallax-stadium-bg.webp"
-                srcSet="/landing/parallax-stadium-bg-760w.webp 760w, /landing/parallax-stadium-bg.webp 1480w"
-                sizes={STADIUM_SIZES}
-                width={1480}
-                height={833}
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
+              <picture style={{ display: "block", inlineSize: "100%", blockSize: "100%" }}>
+                <source
+                  type="image/avif"
+                  srcSet="/landing/parallax-stadium-bg-760w.avif 760w, /landing/parallax-stadium-bg.avif 1480w"
+                  sizes={STADIUM_SIZES}
+                />
+                <img
+                  src="/landing/parallax-stadium-bg.webp"
+                  srcSet="/landing/parallax-stadium-bg-760w.webp 760w, /landing/parallax-stadium-bg.webp 1480w"
+                  sizes={STADIUM_SIZES}
+                  width={1480}
+                  height={833}
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              </picture>
             </div>
             <div className="pl-parallax-scrim" aria-hidden="true" />
             <div className="pl-parallax-layer pl-parallax-layer--ball" aria-hidden="true">

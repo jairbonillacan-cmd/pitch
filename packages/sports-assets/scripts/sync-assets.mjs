@@ -226,6 +226,24 @@ const existingRegistry = existsSync(registryOutPath)
 if (existingRegistry !== generatedTs) {
   writeFileSync(registryOutPath, generatedTs, "utf8");
 }
+
+const registryTeamColors = {};
+for (const [id, team] of Object.entries(registryTeams)) {
+  registryTeamColors[id] = [
+    team.colors[0].replace(/^#/, ""),
+    team.colors[1].replace(/^#/, ""),
+  ];
+}
+const teamColorsTs = `// Generado automáticamente por packages/sports-assets/scripts/sync-assets.mjs — NO EDITAR MANUALMENTE
+export const TEAM_COLORS: Readonly<Record<string, readonly [string, string]>> = ${JSON.stringify(registryTeamColors)};
+`;
+const teamColorsOutPath = join(SRC_DIR, "team-colors.generated.ts");
+const existingTeamColors = existsSync(teamColorsOutPath)
+  ? readFileSync(teamColorsOutPath, "utf8")
+  : "";
+if (existingTeamColors !== teamColorsTs) {
+  writeFileSync(teamColorsOutPath, teamColorsTs, "utf8");
+}
 console.log(
   `OK [@pitchlab/sports-assets]: ${Object.keys(registryTeams).length} equipos y ${Object.keys(registryLeagues).length} ligas sincronizados a apps/web/public/brand/`,
 );

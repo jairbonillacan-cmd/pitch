@@ -2,7 +2,9 @@
 
 import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
-import { TipsterVerifiedBadge, UltraTag } from "../components/MaestroPrimitives";
+import { TipsterVerifiedBadge } from "../components/BadgePrimitives";
+import { UltraTag } from "../components/MaestroPrimitives";
+import { scrollNearestIntoView as scrollAccountTabIntoView } from "../components/scroll-helpers";
 import {
   ACCOUNT_TAB_EVENT,
   AtmosphereStage,
@@ -10,7 +12,7 @@ import {
 } from "../components/ShellChrome";
 import { useSafeEffect } from "../hooks";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
-import { Avatar } from "./community-ui";
+import { Avatar } from "../components/UserAvatar";
 import {
   resolveSessionIdentity,
   type ServerProfileSummary,
@@ -105,25 +107,6 @@ export function resolveAccountTab(value: unknown): AccountTabKey | null {
   if (value === "preferencias") return "prefs";
   if (isAccountTabKey(value)) return value;
   return value === "cfdi" ? "plan" : null;
-}
-
-type NearestScrollIntoViewOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-function scrollAccountTabIntoView(element: HTMLElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollIntoViewOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
 }
 
 export interface MeReferralsPayload extends ServerReferralsData, ServerProfileSummary {}

@@ -33,7 +33,7 @@ vi.mock("../src/platform/platform-provider", async (importOriginal) => {
 
 import { PlatformProvider } from "../src/platform/platform-provider";
 import { CommandPaletteModal } from "../src/platform/components/CommandPaletteModal";
-import { ClubLayoutShell } from "../src/platform/components/ShellChrome";
+import { ClubLayoutShell, ProfileMenuBody } from "../src/platform/components/ShellChrome";
 
 function extractSection(html: string, marker: string, closingTag: string): string {
   const start = html.indexOf(marker);
@@ -228,7 +228,24 @@ describe("Navegación Limpia (Fase 1) · ShellChrome y CommandPaletteModal", () 
     };
 
     const html = renderShell("/app", { role: "member", viewerIdentity: identity });
-    const profileMenu = extractSection(html, 'aria-label="Menú de tu cuenta"', "</div></div></div></div>");
+    expect(html).toContain('aria-label="Menú de tu cuenta"');
+    const profileMenu = renderToStaticMarkup(
+      <PlatformProvider dataset={STORY_DATASET} initialRole="member" viewerIdentity={identity}>
+        <ProfileMenuBody
+          activePath="/app"
+          normalizedPath="/app"
+          profileMenuId="test-profile-menu"
+          ownHandle="carlos_vega"
+          profileHandle="@carlos_vega"
+          profileAvatarUrl={null}
+          showProfileAvatarImg={false}
+          profileInitials="CV"
+          profileGrad="var(--avatar-grad-1)"
+          onAvatarError={() => undefined}
+          onClose={() => undefined}
+        />
+      </PlatformProvider>,
+    );
 
     expect(profileMenu).toContain('<a href="/app/u/carlos_vega" class="pl-profile-menu-head pl-profile-menu-head--link"');
     expect(profileMenu).toContain("@carlos_vega");
@@ -255,7 +272,25 @@ describe("Navegación Limpia (Fase 1) · ShellChrome y CommandPaletteModal", () 
     expect(profileMenu).not.toContain("v0.0.1-alpha");
 
     const visitorHtml = renderShell("/app", { role: "visitor" });
+    const visitorMenu = renderToStaticMarkup(
+      <PlatformProvider dataset={STORY_DATASET} initialRole="visitor">
+        <ProfileMenuBody
+          activePath="/app"
+          normalizedPath="/app"
+          profileMenuId="test-profile-menu-visitor"
+          ownHandle=""
+          profileHandle="Invitado"
+          profileAvatarUrl={null}
+          showProfileAvatarImg={false}
+          profileInitials="IN"
+          profileGrad="var(--avatar-grad-1)"
+          onAvatarError={() => undefined}
+          onClose={() => undefined}
+        />
+      </PlatformProvider>,
+    );
     expect(visitorHtml).not.toContain("v0.0.1-alpha");
+    expect(visitorMenu).not.toContain("v0.0.1-alpha");
   });
 
   it("muestra exactamente las 5 pestañas primarias en el dock móvil sin botón ni hoja Explorar y conserva objetivos >= 44px en CSS", () => {

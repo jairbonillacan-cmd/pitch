@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
-import { isSafePublicLabel, type PlatformSport, type StandingFormToken } from "@pitchlab/contracts";
+import type { StandingFormToken } from "@pitchlab/contracts";
+import { isSafePublicLabel, type PlatformSport } from "@pitchlab/contracts/client";
 import {
   SofascoreCard,
   SofascoreEmptyState,
@@ -10,10 +11,14 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { AtomicFormStrip, AtomicStatComparisonBar } from "../atomic";
-import { TeamBadge } from "../../sports";
+import { AtomicFormStrip } from "../atomic/AtomicFormStrip";
+import { AtomicStatComparisonBar } from "../atomic/AtomicStatComparisonBar";
+import { TeamBadge } from "../../sports-badges";
 import { sanitizeInternalHref } from "../navigation-helpers";
 import { useOptionalPlatformActions } from "../platform-provider";
+import { ensureLazyCss } from "../lazy-css-registry";
+
+ensureLazyCss("standings-brackets");
 
 export type StandingsSplitKey = "total" | "home" | "away";
 export type StandingsZoneTone = "ucl" | "uel" | "uecl" | "warn" | "rel";

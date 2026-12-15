@@ -18,13 +18,12 @@ import {
   NoticeCard,
   StackedAvatars,
   TipsterBadge,
-  TipsterVerifiedBadge,
   UltraTag,
   UserBadges,
   VerifiedBadge,
-  VerifiedSeal,
   type MaestroIconName,
 } from "./components/MaestroPrimitives";
+import { TipsterVerifiedBadge, VerifiedSeal } from "./components/BadgePrimitives";
 import {
   CommandPaletteModal,
   ParlayFloatingDock,

@@ -10,7 +10,6 @@ import {
 import {
   LeagueHubClubView,
 } from "./club/league/LeagueHubClubView";
-import { ConfidenceChip } from "./components/ConfidenceChip";
 import { HomeMatchCard } from "./components/HomeMatchCard";
 import { MatchTicketCard } from "./components/MatchTicketCard";
 import { buildPlatformDataset } from "./match-picks-engine";
@@ -308,9 +307,6 @@ export const EstadoVacioSinPronosticoOscuro = {
   render: () => (
     <Shell>
       <div className="pl-stage p-6 space-y-6 max-w-4xl mx-auto">
-        <div className="flex items-center gap-3">
-          <ConfidenceChip game={EMPTY_GAME} size="lg" />
-        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <HomeMatchCard game={EMPTY_GAME} />
           <MatchTicketCard game={EMPTY_GAME} />

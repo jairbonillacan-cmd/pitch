@@ -429,8 +429,6 @@
   border-top: 1px solid var(--pl-row-rule);
   gap: 16px 24px;
 }
-
-/* Cero cajas individuales ("AI slop"): tira tipográfica editorial con divisores sutiles */
 [data-team-hero] .pl-ctx-stats > div,
 [data-team-averages-section] .pl-ctx-stats > div {
   background: transparent;
@@ -446,8 +444,6 @@
     border-left: 1px solid var(--pl-row-rule);
   }
 }
-
-/* ---------- Cuerpo de 2 columnas en Perfil de Equipo (Izq: Principal · Der: Partidos) ---------- */
 .pl-team-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -657,8 +653,6 @@
     gap: 5px;
   }
 }
-
-/* Tarjeta derecha compacta «Partidos» */
 .pl-tmr {
   border-radius: 18px;
   border: 1px solid var(--pl-card-border);
@@ -1067,8 +1061,6 @@
   }
 }
 
-/* ---------- Hero editorial de Perfil de Jugador ---------- */
-
 .pl-player-hero-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1193,9 +1185,6 @@
   color: var(--pl-text-muted);
   flex-shrink: 0;
 }
-
-
-/* ---------- Plantilla Editorial Unificada (Delanteros · Centrocampistas · Defensas · Porteros) ---------- */
 .pl-sq-sheet {
   padding: 8px 18px 16px;
   min-width: 0;
@@ -1354,7 +1343,6 @@ html[data-theme="dark"] .pl-sq-jersey {
 .pl-sq-col-weight {
   width: 74px;
 }
-
 
 .pl-sq-identity {
   display: flex;
@@ -1515,14 +1503,10 @@ html[data-theme="dark"] .pl-sq-jersey {
   }
 }
 
-
 .pl-sq-region {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
 }
-
-
-/* ---------- FormSquares: Últimas 5 en cuadros redondeados limpios ---------- */
 .pl-form-sq-row {
   display: inline-flex;
   align-items: center;
@@ -1566,7 +1550,6 @@ html[data-theme="dark"] .pl-sq-jersey {
   font-size: 0.6875rem;
 }
 
-.pl-form-sq-row--md .pl-form-sq,
 .pl-form-sq.is-md {
   inline-size: 22px;
   block-size: 22px;

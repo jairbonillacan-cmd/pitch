@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { useOverlayState, usePlatformActions } from "../platform-provider";
+import { useModalOverlayState, usePlatformActions } from "../platform-contexts";
 import { BetaPinModalBase } from "./BetaPinModalBase";
 
 export function BetaPinModal(): React.JSX.Element | null {
   const { closeBetaPin, submitBetaPin } = usePlatformActions();
-  const { betaPinOpen } = useOverlayState();
+  const { betaPinOpen } = useModalOverlayState();
 
   return (
     <BetaPinModalBase

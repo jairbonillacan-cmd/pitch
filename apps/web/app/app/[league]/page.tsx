@@ -3,8 +3,8 @@ import "../../league-hub.css";
 import "../../referee-rigor.css";
 import "../../sport-outlook.css";
 import "../../sport-outlook-panorama.css";
-import "../../alerts-referees.css";
-import "../../atomic-kit.css";
+import "../../standings-brackets.css";
+import "../../atomic-core.css";
 import React, { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { asLeagueId, COMPETITION_BY_ID } from "@pitchlab/contracts";
@@ -73,7 +73,7 @@ async function LeagueHubStreamContent({
     totalGames: leagueGames.length,
     upcomingCount,
     finishedCount,
-    standings: [...initialStandings],
+    standings: [],
   };
 
   return (

@@ -1,4 +1,4 @@
-import "../../atomic-kit.css";
+import "../../atomic-livebar.css";
 import "../../picks-evidence.css";
 import "../../picks-screener.css";
 import React, { Suspense } from "react";
@@ -24,6 +24,16 @@ import {
 import { getViewerAccess } from "../../../src/server/viewer-access";
 
 const SSR_MAX_PICKS_PER_CATALOG_GAME = 6;
+
+interface MemoizedSlimCatalogBundle {
+  readonly initialPicksOfTheDay: CatalogPickItem[];
+  readonly slimInitialCatalogs: Record<string, MatchPicksCatalog>;
+}
+
+const slimCatalogsMemo = new WeakMap<
+  Readonly<Record<string, MatchPicksCatalog>>,
+  MemoizedSlimCatalogBundle
+>();
 
 function slimCatalogPickForSsr(item: CatalogPickItem): CatalogPickItem {
   if (item.evidence.windows.length >= 3 && item.evidence.bullets.length > 1) {
@@ -132,6 +142,23 @@ function slimGameForPicksSsr(
   };
 }
 
+function getOrBuildSlimCatalogBundle(
+  initialCatalogs: Readonly<Record<string, MatchPicksCatalog>>,
+  hasCatalogs: boolean,
+): MemoizedSlimCatalogBundle {
+  const cached = slimCatalogsMemo.get(initialCatalogs);
+  if (cached) return cached;
+  const allCatalogPicks = Object.values(initialCatalogs).flatMap((catalog) => catalog.picks);
+  const initialPicksOfTheDay = selectPicksOfTheDay(allCatalogPicks, 3).map(slimCatalogPickForSsr);
+  const potdPickIds = new Set(initialPicksOfTheDay.map((item) => item.id));
+  const slimInitialCatalogs = hasCatalogs
+    ? slimCatalogsForSsr(initialCatalogs, potdPickIds)
+    : {};
+  const entry: MemoizedSlimCatalogBundle = { initialPicksOfTheDay, slimInitialCatalogs };
+  slimCatalogsMemo.set(initialCatalogs, entry);
+  return entry;
+}
+
 async function PicksScreenerStreamContent(): Promise<React.JSX.Element> {
   const access = await getViewerAccess();
   const isWarm =
@@ -154,12 +181,10 @@ async function PicksScreenerStreamContent(): Promise<React.JSX.Element> {
       : [];
   const rawSupplementalGames =
     slimExtra.length > 0 ? [...stage1.games, ...slimExtra] : stage1.games;
-  const allCatalogPicks = Object.values(initialCatalogs).flatMap((catalog) => catalog.picks);
-  const initialPicksOfTheDay = selectPicksOfTheDay(allCatalogPicks, 3).map(slimCatalogPickForSsr);
-  const potdPickIds = new Set(initialPicksOfTheDay.map((item) => item.id));
-  const slimInitialCatalogs = hasCatalogs
-    ? slimCatalogsForSsr(initialCatalogs, potdPickIds)
-    : initialCatalogs;
+  const { initialPicksOfTheDay, slimInitialCatalogs } = getOrBuildSlimCatalogBundle(
+    initialCatalogs,
+    hasCatalogs,
+  );
   const supplementalGames = hasCatalogs
     ? rawSupplementalGames.map((game) =>
         slimGameForPicksSsr(

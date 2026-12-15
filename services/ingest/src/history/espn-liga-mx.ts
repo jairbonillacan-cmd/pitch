@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { sha256 } from "./http.js";
@@ -134,9 +134,6 @@ function namesFromSummary(summary: unknown): Record<string, string> {
   }
   return names;
 }
-function seasonLabel(year: number): string {
-  return `${year}-${String((year + 1) % 100).padStart(2, "0")}`;
-}
 function dateDiff(a: string, b: string): number {
   return Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 86_400_000;
 }
@@ -227,7 +224,6 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
   const seasons = options.seasons ?? ESPN_LIGA_MX_SEASONS;
   const rawDir = join(options.rootDir, "data", "history", "raw", "espn", "liga-mx");
   const maxSummaries = options.maxSummaries ?? 400;
-  const concurrency = options.concurrency ?? 4;
   const teamsPayload = (await fetchJsonCached(`${ESPN_LIGA_MX_BASE}/teams`, join(rawDir, "teams.json"), {
     ...(options.offline ? { offline: true } : {}),
   })) as { sports?: Array<{ leagues?: Array<{ teams?: Array<{ team?: { id: string; displayName: string } }> }> }> } | null;
@@ -389,39 +385,4 @@ export async function buildEspnLigaMxStats(options: BuildEspnOptions): Promise<{
   );
   log(`[espn] dataset: ${allRows.length} partidos (${rows.length} de esta corrida, ${events.length} eventos)`);
   return { rows: allRows, matched, total: events.length, filePath, manifestPath };
-}
-export function compactEspnSummaries(rootDir: string): {
-  converted: number;
-  skipped: number;
-  beforeBytes: number;
-  afterBytes: number;
-} {
-  const directory = join(rootDir, "data", "history", "raw", "espn", "liga-mx", "summaries");
-  if (!existsSync(directory)) return { converted: 0, skipped: 0, beforeBytes: 0, afterBytes: 0 };
-  let converted = 0;
-  let skipped = 0;
-  let beforeBytes = 0;
-  let afterBytes = 0;
-  for (const name of readdirSync(directory)) {
-    if (!name.endsWith(".json")) continue;
-    const path = join(directory, name);
-    beforeBytes += statSync(path).size;
-    const payload = JSON.parse(readFileSync(path, "utf8")) as unknown;
-    if (payload && typeof payload === "object" && "stats" in payload && "names" in payload) {
-      skipped++;
-      afterBytes += statSync(path).size;
-      continue;
-    }
-    const compact = compactEspnSummary(payload);
-    if (!compact) {
-      skipped++;
-      afterBytes += statSync(path).size;
-      continue;
-    }
-    const body = JSON.stringify(compact);
-    writeFileSync(path, body, "utf8");
-    afterBytes += Buffer.byteLength(body);
-    converted++;
-  }
-  return { converted, skipped, beforeBytes, afterBytes };
 }

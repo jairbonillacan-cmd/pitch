@@ -2,7 +2,7 @@ import { asLeagueId, COMPETITION_BY_ID } from "@pitchlab/contracts";
 import {
   getBzzoiroLeagueEmblemUrl,
   getOfficialEspnLeagueLogoUrl,
-} from "@pitchlab/sports-assets";
+} from "@pitchlab/sports-assets/client";
 import type { ViewerIdentity } from "@pitchlab/ui/platform-provider";
 import type {
   PlatformDataset,
@@ -10,15 +10,16 @@ import type {
   ViewerRole,
 } from "@pitchlab/ui/types";
 import { paymentMode } from "./billing/payment-mode";
+import { mxDayId } from "./perf-cache";
+import type { LoadedPlatformState } from "./platform-data";
 import {
   accountsEnabled,
-  hasWarmInitialShellCache,
+  checkWarmInitialShellCache,
   loadMonth1Flag,
   previewToolsEnabled,
-  PRODUCT_LEAGUES,
-  type LoadedPlatformState,
-} from "./platform-data";
+} from "./runtime-flags";
 import { readShellLeagueIndexMetaFast } from "./snapshots";
+import { PRODUCT_LEAGUES } from "./snapshots-config";
 import { getViewerAccess, type ViewerAccess } from "./viewer-access";
 
 const PRODUCT_LEAGUE_SET: ReadonlySet<string> = new Set(PRODUCT_LEAGUES);
@@ -48,35 +49,6 @@ let cachedDeferredLeagues: {
   readonly key: string;
   readonly summaries: readonly PlatformLeagueSummary[];
 } | null = null;
-let cachedMxDayFormatter: Intl.DateTimeFormat | null | undefined;
-
-function getMxDayFormatter(): Intl.DateTimeFormat | null {
-  if (cachedMxDayFormatter !== undefined) return cachedMxDayFormatter;
-  try {
-    cachedMxDayFormatter = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Mexico_City",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    });
-  } catch (err) {
-    void err;
-    cachedMxDayFormatter = null;
-  }
-  return cachedMxDayFormatter;
-}
-
-function resolveMxDay(nowMs: number): string {
-  const formatter = getMxDayFormatter();
-  if (formatter) {
-    try {
-      return formatter.format(new Date(nowMs));
-    } catch (err) {
-      void err;
-    }
-  }
-  return new Date(nowMs).toISOString().slice(0, 10);
-}
 
 function windowBoundsForDay(todayIso: string): {
   readonly yesterdayIso: string;
@@ -125,7 +97,7 @@ export function buildDeferredLeagueSummaries(
   if (!metaEntry) {
     return baseLeagues;
   }
-  const mxDay = resolveMxDay(nowMs);
+  const mxDay = mxDayId(nowMs);
   const cacheKey = `${metaEntry.root}|${metaEntry.mtime}|${mxDay}`;
   if (cachedDeferredLeagues && cachedDeferredLeagues.key === cacheKey) {
     return cachedDeferredLeagues.summaries;
@@ -272,7 +244,7 @@ export function yieldForStreamFlush(options?: {
 }): Promise<void> {
   if (
     !options?.force &&
-    (options?.warm === true || (options?.warm === undefined && hasWarmInitialShellCache()))
+    (options?.warm === true || (options?.warm === undefined && checkWarmInitialShellCache()))
   ) {
     return Promise.resolve().then(() => undefined);
   }

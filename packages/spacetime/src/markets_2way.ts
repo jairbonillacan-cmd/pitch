@@ -1,13 +1,3 @@
-/**
- * A28 (Ola 3 · Agente A6) — Derivación exacta de mercados de 2 vías de fútbol desde la matriz
- * de marcadores Dixon-Coles (`dc_lam_home`, `dc_lam_away`, `dc_rho` / `PoissonDC._tau_matrix`),
- * liquidación y EV exactos para líneas asiáticas enteras, medias y partidas (`.25` y `.75`),
- * y Kelly ¼ exacto sobre loterías de 5 estados (`full_win / half_win / push / half_loss / full_loss`).
- *
- * Paridad numérica estricta `< 1e-12` frente a `services/models/markets_2way.py` y compatibilidad
- * directa con `src/domain/prediction/clv.ts` (`gradeMarketOutcome`, `settlePickPnl`) y `ledger.ts`.
- */
-
 import { blendLogit2Way, devigMarketOdds, type CoreDevigMethod } from "./blend";
 import type { SettlementOutcome } from "./ledger";
 
@@ -127,9 +117,9 @@ export interface AsianLineSettlementResult {
   readonly market: Canonical2WayMarket;
   readonly line: number | null;
   readonly selection: string;
-  /** Compatible directamente con `settlePickPnl` y `PickLedger.appendSettlement` (`"push"` en empate/línea exacta). */
+
   readonly outcome: SettlementOutcome;
-  /** Espejo 1:1 de `gradeMarketOutcome` en `clv.ts` (`"void"` cuando `diff === 0`). */
+
   readonly grade_outcome: SettlementOutcome;
   readonly bucket: AsianSettlementBucket;
   readonly is_push: boolean;
@@ -265,14 +255,6 @@ export function formatLineKey(line: number): string {
   return String(norm);
 }
 
-// ---------------------------------------------------------------------------
-// 1. Matriz exacta de marcadores Dixon-Coles (`PoissonDC._tau_matrix`)
-// ---------------------------------------------------------------------------
-
-/**
- * Construye la matriz `0..maxGoals` (`maxGoals >= 10`) con ajuste estructural `PoissonDC._tau_matrix`
- * en `(0,0), (0,1), (1,0), (1,1)` y renormaliza en orden fila-mayor para sumar exactamente `1.0`.
- */
 export function buildDixonColesScoreMatrix(
   lamHome: number,
   lamAway: number,
@@ -415,10 +397,6 @@ function finalizeSettlementProbs(
   });
 }
 
-/**
- * Deriva `{ p_full_win, p_half_win, p_push, p_half_loss, p_full_loss, p_effective_win }`
- * para cualquier selección y línea de `ah`, `dnb`, `ou`/`totals` o `btts`.
- */
 export function deriveSelectionSettlementProbs(
   matrix: readonly (readonly number[])[],
   market: string,
@@ -532,10 +510,6 @@ export function deriveSelectionSettlementProbs(
   return finalizeSettlementProbs(pFw, pHw, pPu, pHl, pFl);
 }
 
-/**
- * Deriva todos los mercados de 2 vías (`ah` `-1.0..+1.0`, `dnb`, `totals`/`ou` `1.5..3.5`, `btts`)
- * desde `lamHome`, `lamAway` y `rho` sobre la grilla `0..maxGoals` (`maxGoals >= 10`).
- */
 export function deriveAll2WayMarkets(
   lamHome: number,
   lamAway: number,
@@ -631,10 +605,6 @@ export function deriveAll2WayMarkets(
   });
 }
 
-// ---------------------------------------------------------------------------
-// 2. EV exacto, Kelly ¼ exacto de 5 estados y liquidación `settleAsianLine`
-// ---------------------------------------------------------------------------
-
 export function validateSettlementProbs(
   probs: Pick<
     AsianSettlementProbs,
@@ -660,10 +630,6 @@ export function validateSettlementProbs(
   return finalizeSettlementProbs(vals[0]!, vals[1]!, vals[2]!, vals[3]!, vals[4]!);
 }
 
-/**
- * Reescala `(p_full_win, p_half_win)` y `(p_full_loss, p_half_loss)` preservando `p_push` y la
- * proporción de media línea para que `p_effective_win` iguale exactamente a `pEffectiveTarget`.
- */
 export function retargetSettlementProbs(
   baseProbs: Pick<
     AsianSettlementProbs,
@@ -718,10 +684,6 @@ export function retargetSettlementProbs(
   );
 }
 
-/**
- * Fórmula exacta del EV por unidad apostada (Contrato A6 §2):
- * `ev = p_full_win * (price - 1) + p_half_win * 0.5 * (price - 1) - p_half_loss * 0.5 - p_full_loss * 1.0`.
- */
 export function computeAsianEv(
   settlementProbs: Pick<
     AsianSettlementProbs,
@@ -759,10 +721,6 @@ function asianLogGrowth(
   return g;
 }
 
-/**
- * Resuelve con Newton-bisección salvaguardado (`|Δ| < 1e-15`) la fracción óptima de Kelly
- * sobre la lotería exacta de 5 estados `(full_win, half_win, push, half_loss, full_loss)` y escala por `kellyFraction` (`0.25`).
- */
 export function solveExactAsianKelly(
   settlementProbs: Pick<
     AsianSettlementProbs,
@@ -935,10 +893,6 @@ export function evaluateAsianValueBet(
   });
 }
 
-/**
- * Liquida líneas enteras, medias y partidas (`.25` y `.75`) de `ah`, `dnb`, `ou`/`totals` y `btts`
- * con compatibilidad exacta frente a `clv.ts` (`gradeMarketOutcome`, `settlePickPnl`) y `clv_report.py`.
- */
 export function settleAsianLine(
   market: string,
   line: number | null,
@@ -1080,10 +1034,6 @@ export function settleAsianLine(
   });
 }
 
-// ---------------------------------------------------------------------------
-// 3. Resolución de configuración `markets_2way_config.json` y evaluación completa
-// ---------------------------------------------------------------------------
-
 export function resolve2WayMarketSegment(
   configArtifact: Markets2WayConfigArtifact,
   league: string,
@@ -1132,9 +1082,9 @@ export interface Evaluate2WayMarketCandidateInput {
   readonly lamAway: number;
   readonly rho?: number;
   readonly maxGoals?: number;
-  /** Cuotas decimales brutas de las 2 vías `[primaryOdds, oppositeOdds]` para eliminar el margen. */
+
   readonly marketPairRawOdds: readonly [number, number];
-  /** Cuota decimal ejecutable tomada en la selección evaluada. */
+
   readonly executionPriceDecimal: number;
   readonly sigmaP?: number;
   readonly uncertaintyPenaltyK?: number;
@@ -1183,7 +1133,6 @@ export function evaluate2WayMarketCandidate(input: Evaluate2WayMarketCandidateIn
   });
 }
 
-// Alias snake_case para compatibilidad cruzada directa en validadores
 export const settle_asian_line = settleAsianLine;
 export const build_dixon_coles_score_matrix = buildDixonColesScoreMatrix;
 export const derive_selection_settlement_probs = deriveSelectionSettlementProbs;

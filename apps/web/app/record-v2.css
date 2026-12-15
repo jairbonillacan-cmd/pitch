@@ -1,5 +1,4 @@
 @layer components {
-/* ---------- Boleto ganador para compartir ---------- */
 .pl-win-dialog {
   display: grid;
   gap: 14px;
@@ -33,7 +32,6 @@
   height: 100%;
   border-radius: 0;
 }
-
 
 .pl-hist-parlays-grid {
   display: grid;
@@ -73,8 +71,6 @@
   color: var(--pl-text-muted);
   background: var(--pl-surface);
 }
-
-/* ---------- Historial y Momios mobile-first ---------- */
 
 .pl-hist-score-pill {
   display: inline-flex;
@@ -1964,26 +1960,6 @@
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
-}
-
-@keyframes pl-hscroll-fade-start {
-  0% {
-    --pl-hscroll-start: 0px;
-  }
-  6%,
-  100% {
-    --pl-hscroll-start: 18px;
-  }
-}
-
-@keyframes pl-hscroll-fade-end {
-  0%,
-  94% {
-    --pl-hscroll-end: 18px;
-  }
-  100% {
-    --pl-hscroll-end: 0px;
-  }
 }
 
 @layer components {

@@ -9,7 +9,7 @@ import {
   parsePositiveDecimalOdds,
   parseStrictFiniteNumber,
   type MarketFamilyId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -26,7 +26,7 @@ import { useAbortableJson } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
 import { useOptionalPlatformActions, useOptionalPlatformCore } from "../platform-provider";
 import { BOOKMAKER_OPTIONS, formatCanonicalBookLabel } from "../bookmakers";
-import { MARKET_FAMILIES } from "../picks-catalog";
+import { MARKET_FAMILIES } from "../picks-catalog/market-family-meta";
 import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 

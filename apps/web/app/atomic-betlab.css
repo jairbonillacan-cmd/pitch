@@ -1,0 +1,293 @@
+@layer components {
+
+.pl-atom-betlab-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.pl-atom-betlab-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-inline-size: 0;
+}
+
+.pl-atom-betlab-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.pl-atom-betlab-line-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.pl-atom-betlab-line-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pl-border-strong);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.pl-atom-betlab-line-pill strong {
+  color: var(--pl-text);
+  font-weight: 850;
+}
+
+.pl-atom-betlab-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 30px;
+  min-block-size: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--pl-border-strong);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.pl-atom-betlab-step-btn:hover:not(:disabled) {
+  background: var(--pl-surface-hover);
+  border-color: var(--pl-brand);
+}
+
+.pl-atom-betlab-step-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pl-atom-betlab-rival {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  font-size: 0.75rem;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-betlab-rival-rank strong {
+  color: var(--pl-text);
+  font-weight: 850;
+}
+
+.pl-atom-betlab-rival-eb {
+  color: var(--pl-text-muted);
+  font-weight: 650;
+}
+
+.pl-atom-betlab-canvas {
+  inline-size: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  overflow: hidden;
+}
+
+.pl-atom-betlab-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.pl-atom-betlab-grid {
+  stroke: var(--pl-border);
+  stroke-width: 1;
+}
+
+.pl-atom-betlab-axis {
+  stroke: var(--pl-border-strong);
+  stroke-width: 1.2;
+}
+
+.pl-atom-betlab-axis-lbl {
+  fill: var(--pl-text-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.pl-atom-betlab-axis-min {
+  fill: var(--pl-info);
+  font-size: 8.5px;
+  font-weight: 750;
+}
+
+.pl-atom-betlab-bar.is-hit {
+  fill: var(--pl-success);
+}
+
+.pl-atom-betlab-bar.is-miss {
+  fill: var(--pl-danger);
+}
+
+.pl-atom-betlab-bar.is-push {
+  fill: var(--pl-warning);
+}
+
+.pl-atom-betlab-val-lbl {
+  fill: var(--pl-text);
+  font-size: 8.5px;
+  font-weight: 800;
+}
+
+.pl-atom-betlab-x-lbl {
+  fill: var(--pl-text-muted);
+  font-size: 8px;
+  font-weight: 650;
+}
+
+.pl-atom-betlab-threshold {
+  stroke: var(--pl-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.pl-atom-betlab-min-line {
+  fill: none;
+  stroke: var(--pl-info);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pl-atom-betlab-min-dot {
+  fill: var(--pl-surface);
+  stroke: var(--pl-info);
+  stroke-width: 1.6;
+}
+
+.pl-atom-betlab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.72rem;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-betlab-swatch {
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.pl-atom-betlab-swatch.is-hit { background: var(--pl-success); }
+.pl-atom-betlab-swatch.is-miss { background: var(--pl-danger); }
+
+.pl-atom-betlab-swatch.is-line {
+  inline-size: 14px;
+  block-size: 0;
+  border-radius: 0;
+  border-block-start: 2px dashed var(--pl-text);
+}
+
+.pl-atom-betlab-swatch.is-min {
+  inline-size: 14px;
+  block-size: 0;
+  border-radius: 0;
+  border-block-start: 2px solid var(--pl-info);
+}
+
+.pl-atom-betlab-xg-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pl-atom-betlab-xg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  font-size: 0.7rem;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-betlab-xg-lbl {
+  color: var(--pl-text-muted);
+  font-weight: 650;
+}
+
+.pl-atom-betlab-xg-badge strong {
+  color: var(--pl-text);
+  font-weight: 800;
+}
+
+.pl-atom-betlab-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 82px), 1fr));
+  gap: 8px;
+}
+
+.pl-atom-betlab-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  min-inline-size: 0;
+}
+
+.pl-atom-betlab-kpi.is-accent {
+  border-color: color-mix(in oklab, var(--pl-brand) 42%, var(--pl-border));
+  background: var(--pl-surface-active);
+}
+
+.pl-atom-betlab-kpi-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-betlab-kpi strong {
+  font-size: 0.9rem;
+  font-weight: 850;
+  line-height: 1.15;
+  color: var(--pl-text);
+}
+
+.pl-atom-betlab-kpi-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pl-text-secondary);
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-atom-betlab-step-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+}

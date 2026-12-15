@@ -48,8 +48,6 @@ import {
   collectPromoGameIds,
   compareLeagueKickoffPriority,
   compareShellGamePriority,
-  enforceStage1ByteBudget,
-  mxDayId,
   projectBaseExtendGame,
   projectParlayExtendPayload,
   projectShellGame,
@@ -66,12 +64,11 @@ export {
   type ExtendedShellPayload,
 };
 import { getViewerAccess, type ViewerAccess } from "./viewer-access";
-import { buildSpacetimeSignals } from "./spacetime";
+import { buildSpacetimeSignals, resolveLiveOutlooksFilePath } from "./spacetime";
 import { buildMatchDetailV5 } from "./spacetime-v5";
 import { resolveServerFrozenMainPick } from "./frozen-picks";
 import { applyOutlook, outlookDetailFor } from "./outlook";
-import { logSecurityEvent } from "./safe-logger";
-import { BoundedStampCache } from "./perf-cache";
+import { BoundedStampCache, mxDayId } from "./perf-cache";
 import {
   buildDerivedFootballFallbackRows,
   buildDerivedUsSportRows,
@@ -91,14 +88,7 @@ import {
   playerRecentGamesToLabBars,
   type CachedTeamHistoryEntry,
 } from "./pick-lab-bars";
-import {
-  createDb,
-  eq,
-  FLAG_MONTH1_NO_CARD,
-  getBoolFlag,
-  publicWeeklyPicks,
-  type Db,
-} from "@pitchlab/db";
+import { eq, publicWeeklyPicks } from "@pitchlab/db";
 import {
   findLeagueForGameIdInSnapshots,
   getCachedFileMtimeMs,
@@ -123,7 +113,16 @@ import {
   buildTeamsDirectoryFromEnvelopes,
   loadLeaguePlayerProps,
 } from "./team-profile";
-import { clearPropsExplorerCachesForTests } from "./props-explorer";
+import {
+  accountsEnabled,
+  invalidateMonth1FlagCache,
+  loadMonth1Flag,
+  previewToolsEnabled,
+  registerWarmInitialShellProbe,
+  runRegisteredPropsExplorerCacheClearers,
+} from "./runtime-flags";
+import { serverDb } from "./session-user";
+import { clearSnapshotSidecarsCachesForTests } from "./snapshot-sidecars";
 import {
   SAFE_ENTITY_ID_RE,
   buildTeamLabelLookup,
@@ -138,7 +137,14 @@ import {
   sanitizeServerPhotoKey,
 } from "./platform-history-candidates";
 
-export { PRODUCT_LEAGUES, type ProductLeague };
+export {
+  accountsEnabled,
+  invalidateMonth1FlagCache,
+  loadMonth1Flag,
+  previewToolsEnabled,
+  PRODUCT_LEAGUES,
+  type ProductLeague,
+};
 
 export interface LoadedPlatformState {
   dataset: PlatformDataset;
@@ -163,46 +169,6 @@ export async function loadViewerIdentity(): Promise<ViewerIdentity | null> {
     avatarUrl: profile.avatarUrl,
     referralCode: profile.referralCode,
   };
-}
-
-let flagDb: Db | null = null;
-const MONTH1_FLAG_TTL_MS = 60_000;
-let cachedMonth1Flag: {
-  readonly value: boolean;
-  readonly expiresAtMs: number;
-} | null = null;
-
-export function invalidateMonth1FlagCache(): void {
-  cachedMonth1Flag = null;
-}
-
-export async function loadMonth1Flag(): Promise<boolean | undefined> {
-  const url = process.env.DATABASE_URL;
-  if (!accountsEnabled() || !url) return undefined;
-  const nowMs = Date.now();
-  if (cachedMonth1Flag && nowMs < cachedMonth1Flag.expiresAtMs) {
-    return cachedMonth1Flag.value;
-  }
-  try {
-    flagDb ??= createDb(url);
-    const value = await getBoolFlag(flagDb, FLAG_MONTH1_NO_CARD, true);
-    cachedMonth1Flag = { value, expiresAtMs: nowMs + MONTH1_FLAG_TTL_MS };
-    return value;
-  } catch (err) {
-    logSecurityEvent("warn", "platform_preview_flag_read_failed", {
-      error: err instanceof Error ? err.message : String(err),
-    });
-    return cachedMonth1Flag?.value;
-  }
-}
-
-export function accountsEnabled(): boolean {
-  return Boolean(process.env.DATABASE_URL && process.env.BETTER_AUTH_SECRET);
-}
-
-export function previewToolsEnabled(viewerIsAdmin: boolean = false): boolean {
-  if (process.env.NODE_ENV !== "production") return true;
-  return process.env.PITCHLAB_PREVIEW_TOOLS === "1" && viewerIsAdmin;
 }
 
 const DATASET_WINDOW_MS = 15 * 60 * 1000;
@@ -306,8 +272,6 @@ interface DatasetMemoBundle {
   standingsByLeague: Map<string, StandingRow[]>;
   teamHistoryIndexByLeague: Map<string, Map<string, readonly CachedTeamHistoryEntry[]>>;
   enrichedMarketsByGameId: Map<string, EnrichedGameMarketsBundle>;
-  memberCompactCatalogByGameId: Map<string, MatchPicksCatalog>;
-  visitorCompactCatalogByGameId: Map<string, MatchPicksCatalog>;
   memberFullCatalogByGameId: Map<string, MatchPicksCatalog>;
   visitorFullCatalogByGameId: Map<string, MatchPicksCatalog>;
   teamLabelByLeagueAndCanon: Map<string, { readonly slug: string; readonly name: string; readonly shortName: string }>;
@@ -391,9 +355,7 @@ export function getPlatformDataFilesStamp(
   leagues: readonly ProductLeague[] = PRODUCT_LEAGUES,
 ): string {
   const snapStamp = getSnapshotsRootStamp(leagues);
-  const quotesMtime = getCachedFileMtimeMs(
-    path.resolve(resolveSnapshotsRoot(), "..", "odds_timeseries", "quotes_latest.json"),
-  );
+  const quotesMtime = getCachedQuotesMtimeMs();
   return `${snapStamp}|q:${quotesMtime}`;
 }
 
@@ -408,43 +370,220 @@ function eligibleCalendarGames(data: NonNullable<SnapshotEnvelope["data"]>, nowM
   return data.games.filter((g) => g.status === "FT" || (!stale && !isOverdueEvent(data.league, g.status, g.kickoffUtc, nowMs)));
 }
 
-function buildInputsFromEnvelopes(
-  envelopes: Readonly<Partial<Record<ProductLeague, SnapshotEnvelope>>>,
-  leaguesToBuild: readonly ProductLeague[],
-): RawLeagueInput[] {
-  const inputs: RawLeagueInput[] = [];
-  for (const leagueKey of leaguesToBuild) {
-    const env = envelopes[leagueKey];
-    if (env?.data) {
-      const snapshotGeneratedAt = env.data.generatedAt;
-      const eligible = eligibleCalendarGames(env.data, Date.now());
-      const signals = buildSpacetimeSignals(eligible);
-      const games = eligible.map((g) => {
-        const applied = applyOutlook(
-          g,
-          signals[g.id] ?? null,
-          undefined,
-          snapshotGeneratedAt,
-        );
-        if (applied.signal) signals[g.id] = applied.signal;
-        else delete signals[g.id];
-        return applied.match;
-      });
-      inputs.push({
-        league: env.data.league,
-        leagueLabel: env.data.leagueLabel,
-        leagueLogoUrl: env.data.logoUrl,
-        sport: env.data.sport,
-        season: env.data.season,
-        roundLabel: env.data.roundLabel,
-        generatedAt: env.data.generatedAt,
-        games,
-        standings: env.data.standings,
-        spacetime: signals,
-      });
+function buildSingleLeagueInput(envData: NonNullable<SnapshotEnvelope["data"]>, nowMs: number): RawLeagueInput {
+  const snapshotGeneratedAt = envData.generatedAt;
+  const eligible = eligibleCalendarGames(envData, nowMs);
+  const signals = buildSpacetimeSignals(eligible);
+  const games = eligible.map((g) => {
+    const applied = applyOutlook(
+      g,
+      signals[g.id] ?? null,
+      undefined,
+      snapshotGeneratedAt,
+    );
+    if (applied.signal) signals[g.id] = applied.signal;
+    else delete signals[g.id];
+    return applied.match;
+  });
+  return {
+    league: envData.league,
+    leagueLabel: envData.leagueLabel,
+    leagueLogoUrl: envData.logoUrl,
+    sport: envData.sport,
+    season: envData.season,
+    roundLabel: envData.roundLabel,
+    generatedAt: envData.generatedAt,
+    games,
+    standings: envData.standings,
+    spacetime: signals,
+  };
+}
+
+function getCachedQuotesMtimeMs(): number {
+  return getCachedFileMtimeMs(
+    path.resolve(resolveSnapshotsRoot(), "..", "odds_timeseries", "quotes_latest.json"),
+  );
+}
+
+function getCachedLiveOutlooksMtimeMs(): number {
+  return getCachedFileMtimeMs(resolveLiveOutlooksFilePath());
+}
+
+interface PerLeagueBuiltEntry {
+  readonly at: number;
+  readonly leagueSummary: PlatformDataset["leagues"][number];
+  readonly games: readonly PlatformGame[];
+  readonly generatedAt: string;
+}
+
+const perLeagueBuiltCache = new BoundedStampCache<PerLeagueBuiltEntry>(96);
+
+function stripPromoFlagsFromGame(g: PlatformGame): PlatformGame {
+  let changed = false;
+  for (const p of g.picks) {
+    if (p.isDailyOpenPromo || p.isTipsterWeeklyOpen || p.tipsterSlug) {
+      changed = true;
+      break;
     }
   }
-  return inputs;
+  if (!changed) return g;
+  return {
+    ...g,
+    picks: g.picks.map((p) => {
+      if (!p.isDailyOpenPromo && !p.isTipsterWeeklyOpen && !p.tipsterSlug) return p;
+      const next = { ...p };
+      delete next.isDailyOpenPromo;
+      delete next.isTipsterWeeklyOpen;
+      delete next.tipsterSlug;
+      return next;
+    }),
+  };
+}
+
+function buildPerLeagueStamp(
+  root: string,
+  leagueKey: ProductLeague,
+  envData: NonNullable<SnapshotEnvelope["data"]>,
+  quotesMtime: number,
+  liveOutlooksMtime: number,
+  mxDay: string,
+  enrichQuotes: boolean,
+): string {
+  const snapStamp = getSnapshotsRootStamp([leagueKey]);
+  const linesM = enrichQuotes
+    ? getCachedFileMtimeMs(path.join(root, leagueKey, "market-lines.json"))
+    : 0;
+  return `${enrichQuotes ? "q" : "nq"}|${snapStamp}|${envData.generatedAt}|${linesM}|${enrichQuotes ? quotesMtime : 0}|${liveOutlooksMtime}|${mxDay}`;
+}
+
+function getOrBuildSingleLeagueGamesEntry(
+  leagueKey: ProductLeague,
+  envData: NonNullable<SnapshotEnvelope["data"]>,
+  nowMs: number,
+  mxDay: string,
+  root: string,
+  quotesMtime: number,
+  liveOutlooksMtime: number,
+  enrichQuotes: boolean,
+): PerLeagueBuiltEntry {
+  const cacheKey = `${leagueKey}|${enrichQuotes ? "q" : "nq"}`;
+  const stamp = buildPerLeagueStamp(
+    root,
+    leagueKey,
+    envData,
+    quotesMtime,
+    liveOutlooksMtime,
+    mxDay,
+    enrichQuotes,
+  );
+  const cached = perLeagueBuiltCache.get(cacheKey, stamp);
+  if (cached && nowMs - cached.at < DATASET_WINDOW_MS) {
+    return cached;
+  }
+  const input = buildSingleLeagueInput(envData, nowMs);
+  const builtRaw = buildPlatformDataset([input]);
+  const built = enrichQuotes ? enrichDatasetWithBookQuotes(builtRaw, nowMs) : builtRaw;
+  const entry: PerLeagueBuiltEntry = {
+    at: nowMs,
+    leagueSummary: built.leagues[0]!,
+    games: built.games.map(stripPromoFlagsFromGame),
+    generatedAt: envData.generatedAt,
+  };
+  perLeagueBuiltCache.set(cacheKey, stamp, entry);
+  return entry;
+}
+
+function buildPlatformDatasetFromCachedLeagues(
+  envelopes: Readonly<Partial<Record<ProductLeague, SnapshotEnvelope>>>,
+  leaguesToBuild: readonly ProductLeague[],
+  nowMs: number,
+  enrichQuotes = true,
+): PlatformDataset {
+  const root = resolveSnapshotsRoot();
+  const mxDay = mxDayId(nowMs);
+  const quotesMtime = enrichQuotes ? getCachedQuotesMtimeMs() : 0;
+  const liveOutlooksMtime = getCachedLiveOutlooksMtimeMs();
+  const leagues: PlatformDataset["leagues"][number][] = [];
+  const games: PlatformGame[] = [];
+  let latestGen = "";
+
+  for (const leagueKey of leaguesToBuild) {
+    const envData = envelopes[leagueKey]?.data;
+    if (!envData) continue;
+    const entry = getOrBuildSingleLeagueGamesEntry(
+      leagueKey,
+      envData,
+      nowMs,
+      mxDay,
+      root,
+      quotesMtime,
+      liveOutlooksMtime,
+      enrichQuotes,
+    );
+    leagues.push(entry.leagueSummary);
+    for (const g of entry.games) {
+      games.push({ ...g });
+    }
+    if (entry.generatedAt > latestGen) {
+      latestGen = entry.generatedAt;
+    }
+  }
+
+  let promoIdx = -1;
+  let tipsterIdx = -1;
+  let firstWithPick = -1;
+  let secondUpcomingIdx = -1;
+  for (let i = 0; i < games.length; i += 1) {
+    const g = games[i]!;
+    if (firstWithPick < 0) firstWithPick = i;
+    if (g.status === "FT" || g.picks.length === 0) continue;
+    if (promoIdx < 0) {
+      promoIdx = i;
+      continue;
+    }
+    if (secondUpcomingIdx < 0) secondUpcomingIdx = i;
+    if (tipsterIdx < 0 && g.league === "nfl") {
+      tipsterIdx = i;
+    }
+  }
+  if (promoIdx < 0) promoIdx = firstWithPick;
+  if (tipsterIdx < 0) tipsterIdx = secondUpcomingIdx >= 0 ? secondUpcomingIdx : promoIdx;
+
+  let dailyPromoPickId = "";
+  let tipsterWeeklyPickId = "";
+  if (promoIdx >= 0) {
+    const promoGame = games[promoIdx]!;
+    if (promoGame.picks[0]) {
+      const clonedPicks = promoGame.picks.slice();
+      clonedPicks[0] = { ...clonedPicks[0]!, isDailyOpenPromo: true };
+      games[promoIdx] = { ...promoGame, picks: clonedPicks };
+      dailyPromoPickId = clonedPicks[0]!.id;
+    }
+  }
+  if (tipsterIdx >= 0) {
+    const tipsterGame = games[tipsterIdx]!;
+    const slot = tipsterIdx === promoIdx ? 1 : 0;
+    if (tipsterGame.picks[slot]) {
+      const clonedPicks = tipsterGame.picks.slice();
+      clonedPicks[slot] = {
+        ...clonedPicks[slot]!,
+        isTipsterWeeklyOpen: true,
+        tipsterSlug: "sofia-sem",
+      };
+      games[tipsterIdx] = { ...tipsterGame, picks: clonedPicks };
+      tipsterWeeklyPickId = clonedPicks[slot]!.id;
+    }
+  }
+
+  return {
+    generatedAt: latestGen || new Date(nowMs).toISOString(),
+    leagues,
+    games,
+    dailyPromoPickId,
+    tipsterWeeklyPickId,
+    tipsterWeeklySlug: "sofia-sem",
+    isServerRedactedForVisitor: false,
+  };
 }
 
 function createDatasetMemoBundle(params: {
@@ -514,8 +653,6 @@ function createDatasetMemoBundle(params: {
     standingsByLeague: new Map(),
     teamHistoryIndexByLeague: new Map(),
     enrichedMarketsByGameId: new Map(),
-    memberCompactCatalogByGameId: new Map(),
-    visitorCompactCatalogByGameId: new Map(),
     memberFullCatalogByGameId: new Map(),
     visitorFullCatalogByGameId: new Map(),
     teamLabelByLeagueAndCanon: buildTeamLabelLookup(params.value),
@@ -527,22 +664,81 @@ function createDatasetMemoBundle(params: {
 let datasetMemo: DatasetMemoBundle | null = null;
 let screenerSelectiveBundleMemo: DatasetMemoBundle | null = null;
 const screenerApiFastBundleCache = new BoundedStampCache<DatasetMemoBundle>(12);
+const screenerSelectedLeaguesCache = new BoundedStampCache<readonly ProductLeague[]>(16);
 const screenerApiWireCache = new BoundedStampCache<{
   readonly json: string;
   readonly bytes: Uint8Array<ArrayBuffer>;
 }>(128);
 const singleLeagueBundleCache = new BoundedStampCache<DatasetMemoBundle>(24);
+const finishedGamesCache = new BoundedStampCache<{
+  readonly at: number;
+  readonly games: PlatformGame[];
+}>(64);
+let stage1BaseSelectiveMemo: {
+  readonly key: string;
+  readonly at: number;
+  readonly stage1Base: PlatformDataset;
+  readonly miniBundle: DatasetMemoBundle;
+} | null = null;
 let stage1MemberSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let stage1VisitorSelectiveMemo: { readonly key: string; readonly at: number; readonly dataset: PlatformDataset } | null = null;
 let parlaySelectiveBundleMemo: DatasetMemoBundle | null = null;
-let propsSelectiveMemo: { readonly key: string; readonly at: number; readonly items: PlayerPropItem[] } | null = null;
+let parlaySelectiveLeagues: readonly ProductLeague[] = [];
+let parlaySelectiveLeaguesStamp = "";
+let propsSelectiveMemo: {
+  readonly key: string;
+  readonly diskStamp: string;
+  readonly selectedLeagues: readonly ProductLeague[];
+  readonly selectedStamp: string;
+  readonly sliceKey: string;
+  readonly mxDay: string;
+  readonly at: number;
+  readonly items: PlayerPropItem[];
+} | null = null;
+
+function diskStampWithoutSealVersions(fullStamp: string): string {
+  const parts = fullStamp.split("|");
+  for (let i = 2; i < parts.length; i += 1) {
+    const seg = parts[i]!;
+    if (seg.startsWith("q:")) continue;
+    const lastColon = seg.lastIndexOf(":");
+    if (lastColon > 0) {
+      parts[i] = seg.slice(0, lastColon);
+    }
+  }
+  return parts.join("|");
+}
+const COMPACT_CATALOG_CACHE_MAX = 512;
+const sharedMemberCompactCatalogCache = new BoundedStampCache<MatchPicksCatalog>(
+  COMPACT_CATALOG_CACHE_MAX,
+);
+const sharedVisitorCompactCatalogCache = new BoundedStampCache<MatchPicksCatalog>(
+  COMPACT_CATALOG_CACHE_MAX,
+);
 const publicPreviewSelectiveCache = new BoundedStampCache<{
   readonly at: number;
   readonly dataset: PlatformDataset;
 }>(12);
 const previewStaticCache = new BoundedStampCache<Omit<GamePreviewPayload, "detail" | "ok"> & { readonly staticDetail: PlatformGameDetail }>(256);
+const gameDetailStaticCache = new BoundedStampCache<PlatformGameDetail>(256);
 const previewWireCache = new BoundedStampCache<string>(256);
+const PICK_LAB_CACHE_TTL_MS = 5 * 60_000;
+const pickLabCache = new BoundedStampCache<{
+  readonly at: number;
+  readonly payload: PickLabResponsePayload;
+}>(256);
+const WARMUP_INITIAL_DELAY_MS = 600;
+const WARMUP_CHUNK_INTERVAL_MS = 250;
+const WARMUP_IDLE_GUARD_MS = 500;
 let backgroundFullDatasetWarmupScheduled = false;
+let backgroundWarmupGeneration = 0;
+let lastRequestActivityMs = 0;
+
+function recordRequestActivity(nowMs: number = Date.now()): void {
+  if (nowMs > lastRequestActivityMs) {
+    lastRequestActivityMs = nowMs;
+  }
+}
 
 export function hasWarmInitialShellCache(nowMs: number = Date.now()): boolean {
   if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS) {
@@ -557,11 +753,13 @@ export function hasWarmInitialShellCache(nowMs: number = Date.now()): boolean {
   return false;
 }
 
+registerWarmInitialShellProbe(hasWarmInitialShellCache);
+
 export function hasWarmSingleLeagueCache(
   league: ProductLeague,
   nowMs: number = Date.now(),
 ): boolean {
-  const mxDay = mxDayId(new Date(nowMs));
+  const mxDay = mxDayId(nowMs);
   if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
     return true;
   }
@@ -577,7 +775,7 @@ export function hasWarmParlayStreamCache(
   fullAccess: boolean,
   nowMs: number = Date.now(),
 ): boolean {
-  const mxDay = mxDayId(new Date(nowMs));
+  const mxDay = mxDayId(nowMs);
   if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
     return Boolean(fullAccess ? datasetMemo.parlayStreamMember : datasetMemo.parlayStreamVisitor);
   }
@@ -599,7 +797,7 @@ export function hasWarmScreenerCatalogsCache(
   fullAccess: boolean,
   nowMs: number = Date.now(),
 ): boolean {
-  const mxDay = mxDayId(new Date(nowMs));
+  const mxDay = mxDayId(nowMs);
   if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
     const map = fullAccess
       ? datasetMemo.screenerMemberCatalogsByMaxGames
@@ -627,36 +825,106 @@ function scheduleBackgroundFullDatasetWarmup(): void {
   ) {
     return;
   }
+  const startNow = Date.now();
+  if (datasetMemo && startNow - datasetMemo.at < DATASET_WINDOW_MS) {
+    return;
+  }
   backgroundFullDatasetWarmupScheduled = true;
-  const timer = setTimeout(() => {
-    backgroundFullDatasetWarmupScheduled = false;
+  const generation = backgroundWarmupGeneration;
+  const scheduleStep = (fn: () => void, delayMs: number): void => {
+    const timer = setTimeout(fn, delayMs);
+    if (typeof timer === "object" && timer !== null && "unref" in timer && typeof timer.unref === "function") {
+      timer.unref();
+    }
+  };
+
+  let cursor = 0;
+  const runNextChunk = (): void => {
+    if (generation !== backgroundWarmupGeneration) {
+      backgroundFullDatasetWarmupScheduled = false;
+      return;
+    }
+    let rescheduled = false;
     try {
+      const nowMs = Date.now();
+      const idleElapsed = nowMs - lastRequestActivityMs;
+      if (lastRequestActivityMs > 0 && idleElapsed < WARMUP_IDLE_GUARD_MS) {
+        rescheduled = true;
+        scheduleStep(
+          runNextChunk,
+          Math.max(WARMUP_CHUNK_INTERVAL_MS, WARMUP_IDLE_GUARD_MS - idleElapsed),
+        );
+        return;
+      }
+      const mxDay = mxDayId(nowMs);
+      if (datasetMemo && nowMs - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
+        backgroundFullDatasetWarmupScheduled = false;
+        return;
+      }
+      if (cursor < PRODUCT_LEAGUES.length) {
+        const leagueKey = PRODUCT_LEAGUES[cursor]!;
+        cursor += 1;
+        const loaded = loadSelectedLeagueSnapshots([leagueKey]);
+        const envData = loaded[leagueKey]?.data;
+        if (envData) {
+          getOrBuildSingleLeagueGamesEntry(
+            leagueKey,
+            envData,
+            nowMs,
+            mxDay,
+            resolveSnapshotsRoot(),
+            getCachedQuotesMtimeMs(),
+            getCachedLiveOutlooksMtimeMs(),
+            true,
+          );
+        }
+        rescheduled = true;
+        scheduleStep(runNextChunk, WARMUP_CHUNK_INTERVAL_MS);
+        return;
+      }
       getDatasetMemoBundle();
     } catch (err) {
       void err;
+      backgroundFullDatasetWarmupScheduled = false;
+    } finally {
+      if (!rescheduled && (cursor >= PRODUCT_LEAGUES.length || generation !== backgroundWarmupGeneration)) {
+        backgroundFullDatasetWarmupScheduled = false;
+      }
     }
-  }, 150);
-  if (typeof timer === "object" && timer !== null && "unref" in timer && typeof timer.unref === "function") {
-    timer.unref();
-  }
+  };
+
+  scheduleStep(runNextChunk, WARMUP_INITIAL_DELAY_MS);
 }
 
 export function clearPlatformDataCachesForTests(): void {
   datasetMemo = null;
   screenerSelectiveBundleMemo = null;
   screenerApiFastBundleCache.clear();
+  screenerSelectedLeaguesCache.clear();
   screenerApiWireCache.clear();
   singleLeagueBundleCache.clear();
+  finishedGamesCache.clear();
+  perLeagueBuiltCache.clear();
+  stage1BaseSelectiveMemo = null;
   stage1MemberSelectiveMemo = null;
   stage1VisitorSelectiveMemo = null;
   parlaySelectiveBundleMemo = null;
+  parlaySelectiveLeagues = [];
+  parlaySelectiveLeaguesStamp = "";
   propsSelectiveMemo = null;
+  sharedMemberCompactCatalogCache.clear();
+  sharedVisitorCompactCatalogCache.clear();
   publicPreviewSelectiveCache.clear();
   previewStaticCache.clear();
+  gameDetailStaticCache.clear();
   previewWireCache.clear();
+  pickLabCache.clear();
   backgroundFullDatasetWarmupScheduled = false;
+  backgroundWarmupGeneration += 1;
+  lastRequestActivityMs = 0;
   invalidateSnapshotsStampCache();
-  clearPropsExplorerCachesForTests();
+  runRegisteredPropsExplorerCacheClearers();
+  clearSnapshotSidecarsCachesForTests();
   clearPlatformHistoryCandidateCaches();
 }
 
@@ -672,11 +940,11 @@ function isDatasetMemoFresh(memo: DatasetMemoBundle | null, now: number, stamp: 
 function getDatasetMemoBundle(): DatasetMemoBundle {
   const now = Date.now();
   const stamp = getPlatformDataFilesStamp();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) return datasetMemo;
   const built = buildServerRawPlatformDatasetUncachedWithEnvelopes();
   const resolvedStamp = getPlatformDataFilesStamp();
-  datasetMemo = createDatasetMemoBundle({
+  const nextBundle = createDatasetMemoBundle({
     value: built.dataset,
     stamp: resolvedStamp,
     mxDay,
@@ -684,6 +952,25 @@ function getDatasetMemoBundle(): DatasetMemoBundle {
     envelopesByLeague: built.envelopes,
     at: now,
   });
+  if (
+    parlaySelectiveBundleMemo &&
+    parlaySelectiveBundleMemo.mxDay === mxDay &&
+    parlaySelectiveLeagues.length > 0 &&
+    (parlaySelectiveBundleMemo.stamp === resolvedStamp ||
+      (diskStampWithoutSealVersions(parlaySelectiveBundleMemo.stamp) ===
+        diskStampWithoutSealVersions(resolvedStamp) &&
+        getPlatformDataFilesStamp(parlaySelectiveLeagues) === parlaySelectiveLeaguesStamp)) &&
+    parlaySelectiveBundleMemo.value.dailyPromoPickId === nextBundle.value.dailyPromoPickId &&
+    parlaySelectiveBundleMemo.value.tipsterWeeklyPickId === nextBundle.value.tipsterWeeklyPickId
+  ) {
+    if (parlaySelectiveBundleMemo.parlayStreamMember) {
+      nextBundle.parlayStreamMember = parlaySelectiveBundleMemo.parlayStreamMember;
+    }
+    if (parlaySelectiveBundleMemo.parlayStreamVisitor) {
+      nextBundle.parlayStreamVisitor = parlaySelectiveBundleMemo.parlayStreamVisitor;
+    }
+  }
+  datasetMemo = nextBundle;
   return datasetMemo;
 }
 
@@ -762,19 +1049,61 @@ function ensureGameFormsForGames(
   }
 }
 
+function computePropsSliceKey(games: readonly PlatformGame[]): string {
+  const footballIds: string[] = [];
+  const nbaIds: string[] = [];
+  for (const g of games) {
+    if (g.status === "FT") continue;
+    if (g.sport === "football" && footballIds.length < 36) {
+      footballIds.push(g.id);
+    } else if (g.sport === "basketball" && g.league === "nba" && nbaIds.length < 24) {
+      nbaIds.push(g.id);
+    }
+    if (footballIds.length >= 36 && nbaIds.length >= 24) break;
+  }
+  return `${footballIds.join(",")}|${nbaIds.join(",")}`;
+}
+
+function populateBundlePlayerProps(bundle: DatasetMemoBundle, items: PlayerPropItem[]): void {
+  bundle.value.playerProps = items;
+  bundle.shellPlayerPropsMember = items;
+  bundle.playerPropsLoaded = true;
+  const index = new Map<string, PlayerPropItem[]>();
+  for (const prop of items) {
+    const list = index.get(prop.gameId);
+    if (list) list.push(prop);
+    else index.set(prop.gameId, [prop]);
+  }
+  bundle.playerPropsByGameId = index;
+}
+
+function isPropsSelectiveMemoReusable(
+  stamp: string,
+  mxDay: string,
+  nowMs: number,
+  targetGames?: readonly PlatformGame[],
+): PlayerPropItem[] | null {
+  const memo = propsSelectiveMemo;
+  if (!memo || memo.mxDay !== mxDay || nowMs - memo.at >= DATASET_WINDOW_MS) {
+    return null;
+  }
+  const stampMatches =
+    memo.key === `${stamp}|${mxDay}` ||
+    (memo.diskStamp === diskStampWithoutSealVersions(stamp) &&
+      getPlatformDataFilesStamp(memo.selectedLeagues) === memo.selectedStamp);
+  if (!stampMatches) return null;
+  if (targetGames && computePropsSliceKey(targetGames) !== memo.sliceKey) {
+    return null;
+  }
+  return memo.items;
+}
+
 function ensureBundlePlayerProps(bundle: DatasetMemoBundle): PlayerPropItem[] {
   if (!bundle.playerPropsLoaded) {
-    const items = loadLeaguePlayerProps(bundle.value.games);
-    bundle.value.playerProps = items;
-    bundle.shellPlayerPropsMember = items;
-    bundle.playerPropsLoaded = true;
-    const index = new Map<string, PlayerPropItem[]>();
-    for (const prop of items) {
-      const list = index.get(prop.gameId);
-      if (list) list.push(prop);
-      else index.set(prop.gameId, [prop]);
-    }
-    bundle.playerPropsByGameId = index;
+    const reusable = bundle.isFullDataset
+      ? isPropsSelectiveMemoReusable(bundle.stamp, bundle.mxDay, Date.now(), bundle.value.games)
+      : null;
+    populateBundlePlayerProps(bundle, reusable ?? loadLeaguePlayerProps(bundle.value.games));
   }
   return bundle.shellPlayerPropsMember ?? [];
 }
@@ -829,8 +1158,9 @@ function getInitialVisitorShell(bundle: DatasetMemoBundle): PlatformDataset {
 function buildStage1LeagueSummariesFromShellIndex(
   leaguesMap: Readonly<Record<string, SnapshotEnvelope>>,
   nowMs: number = Date.now(),
+  eligibleByLeague?: ReadonlyMap<ProductLeague, ReturnType<typeof eligibleCalendarGames>>,
 ): PlatformDataset["leagues"] {
-  const mxDay = mxDayId(new Date(nowMs));
+  const mxDay = mxDayId(nowMs);
   const startDate = new Date(`${mxDay}T00:00:00Z`);
   const validStart = !Number.isNaN(startDate.getTime());
   const yesterdayIso = validStart
@@ -847,7 +1177,8 @@ function buildStage1LeagueSummariesFromShellIndex(
     let upcomingCount = 0;
     let finishedCount = 0;
     let activeInWindow = false;
-    for (const g of eligibleCalendarGames(data, nowMs)) {
+    const eligible = eligibleByLeague?.get(leagueKey) ?? eligibleCalendarGames(data, nowMs);
+    for (const g of eligible) {
       if (g.status === "FT") {
         finishedCount += 1;
         continue;
@@ -887,22 +1218,37 @@ function buildStage1LeagueSummariesFromShellIndex(
   return summaries;
 }
 
-function buildSelectiveStage1ShellDataset(
-  fullAccess: boolean,
+function getOrBuildSelectiveStage1Base(
   nowMs: number,
   stamp: string,
   mxDay: string,
-): PlatformDataset | null {
+): {
+  readonly key: string;
+  readonly at: number;
+  readonly stage1Base: PlatformDataset;
+  readonly miniBundle: DatasetMemoBundle;
+} | null {
+  const memoKey = `${stamp}|${mxDay}`;
+  if (
+    stage1BaseSelectiveMemo &&
+    stage1BaseSelectiveMemo.key === memoKey &&
+    nowMs - stage1BaseSelectiveMemo.at < DATASET_WINDOW_MS
+  ) {
+    return stage1BaseSelectiveMemo;
+  }
   const shellIndex = readShellIndexEntryFast();
   if (!shellIndex) return null;
 
   const todayStr = mxDay;
-  const tomorrowStr = mxDayId(new Date(nowMs + 86_400_000));
+  const tomorrowStr = mxDayId(nowMs + 86_400_000);
   const upcomingDaysSet = new Set<string>();
+  const eligibleByLeague = new Map<ProductLeague, ReturnType<typeof eligibleCalendarGames>>();
   for (const lg of PRODUCT_LEAGUES) {
     const data = shellIndex.leagues[lg]?.data;
     if (!data) continue;
-    for (const g of eligibleCalendarGames(data, nowMs)) {
+    const eligible = eligibleCalendarGames(data, nowMs);
+    eligibleByLeague.set(lg, eligible);
+    for (const g of eligible) {
       if (g.status !== "FT" && g.day) {
         upcomingDaysSet.add(g.day);
       }
@@ -933,7 +1279,8 @@ function buildSelectiveStage1ShellDataset(
     const isCoreOrTier12 =
       CORE_SHELL_LEAGUES.has(lg) || (COMPETITION_BY_ID[lg]?.prestigeTier ?? 4) <= 2;
 
-    for (const g of eligibleCalendarGames(data, nowMs)) {
+    const eligible = eligibleByLeague.get(lg) ?? [];
+    for (const g of eligible) {
       if (g.status === "FT") continue;
       hasUpcoming = true;
       if (g.status === "LIVE") hasLive = true;
@@ -960,41 +1307,73 @@ function buildSelectiveStage1ShellDataset(
 
   const selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedLeagueSet.has(lg));
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
-  const rawSelected = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, nowMs, true);
   const stage1Base: PlatformDataset = {
     ...rawSelected,
     serverNowUtc: new Date(nowMs).toISOString(),
-    leagues: buildStage1LeagueSummariesFromShellIndex(shellIndex.leagues, nowMs),
+    leagues: buildStage1LeagueSummariesFromShellIndex(shellIndex.leagues, nowMs, eligibleByLeague),
     teams: buildTeamsDirectoryFromEnvelopes(selectedEnvelopes),
     playerProps: [],
   };
 
+  const resolvedStamp = getPlatformDataFilesStamp();
   const miniBundle = createDatasetMemoBundle({
     value: stage1Base,
-    stamp,
+    stamp: resolvedStamp,
     mxDay,
     isFullDataset: false,
     envelopesByLeague: selectedEnvelopes,
     at: nowMs,
   });
 
-  const accessDataset = fullAccess ? stage1Base : redactDatasetForVisitor(stage1Base);
-  const slim = withoutGameDetail(upcomingPlusRecentFinished(accessDataset, 12));
-  const stage1 = splitInitialShellDataset(slim, nowMs);
-  ensureGameFormsForGames(miniBundle, stage1.games);
-  const promoIds = collectPromoGameIds(
-    stage1.games,
-    stage1.dailyPromoPickId,
-    stage1.tipsterWeeklyPickId,
+  stage1BaseSelectiveMemo = {
+    key: `${resolvedStamp}|${mxDay}`,
+    at: nowMs,
+    stage1Base,
+    miniBundle,
+  };
+  return stage1BaseSelectiveMemo;
+}
+
+function buildSelectiveStage1ShellDataset(
+  fullAccess: boolean,
+  nowMs: number,
+  stamp: string,
+  mxDay: string,
+): { readonly key: string; readonly dataset: PlatformDataset } | null {
+  const baseEntry = getOrBuildSelectiveStage1Base(nowMs, stamp, mxDay);
+  if (!baseEntry) return null;
+
+  const accessDataset = fullAccess
+    ? baseEntry.stage1Base
+    : getRedactedMemo(baseEntry.miniBundle).dataset;
+  const horizon = upcomingPlusRecentFinished(accessDataset, 12);
+  const activeShellLeagues = new Set<string>([
+    ...CORE_SHELL_LEAGUES,
+    ...horizon.games.map((g) => g.league),
+  ]);
+  const filteredTeams = (horizon.teams ?? []).filter((t) => {
+    if (CORE_SHELL_LEAGUES.has(t.league)) return true;
+    if (!activeShellLeagues.has(t.league)) return false;
+    return (COMPETITION_BY_ID[t.league]?.prestigeTier ?? 4) <= 2;
+  });
+  const stage1 = splitInitialShellDataset(
+    { ...horizon, teams: filteredTeams },
+    nowMs,
+    {
+      onBeforeBudget: (selectedGames) => {
+        ensureGameFormsForGames(baseEntry.miniBundle, selectedGames);
+      },
+    },
   );
-  return enforceStage1ByteBudget(stage1, slim.teams, promoIds);
+  return { key: baseEntry.key, dataset: stage1 };
 }
 
 export function loadInitialShellDatasetForAccess(fullAccess: boolean): PlatformDataset {
   const now = Date.now();
+  recordRequestActivity(now);
   const stamp = getPlatformDataFilesStamp();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
     return fullAccess ? getInitialMemberShell(datasetMemo) : getInitialVisitorShell(datasetMemo);
   }
@@ -1010,13 +1389,12 @@ export function loadInitialShellDatasetForAccess(fullAccess: boolean): PlatformD
 
   const selective = buildSelectiveStage1ShellDataset(fullAccess, now, stamp, mxDay);
   if (selective) {
-    const resolvedMemoKey = `${getPlatformDataFilesStamp()}|${mxDay}`;
     if (fullAccess) {
-      stage1MemberSelectiveMemo = { key: resolvedMemoKey, at: now, dataset: selective };
+      stage1MemberSelectiveMemo = { key: selective.key, at: now, dataset: selective.dataset };
     } else {
-      stage1VisitorSelectiveMemo = { key: resolvedMemoKey, at: now, dataset: selective };
+      stage1VisitorSelectiveMemo = { key: selective.key, at: now, dataset: selective.dataset };
     }
-    return selective;
+    return selective.dataset;
   }
 
   const bundle = getDatasetMemoBundle();
@@ -1216,31 +1594,62 @@ function buildParlayStreamSupplementFromSlim(
     isRedactedForVisitor: projected.isRedactedForVisitor,
   };
 
-  if (Buffer.byteLength(JSON.stringify(supplement), "utf8") > PARLAY_STREAM_MAX_BYTES) {
-    gamesOut = gamesOut.map((g) => ({
-      ...g,
-      picks: g.picks.map((pk, idx) =>
-        idx >= 1 && pk.bookQuotes ? { ...pk, bookQuotes: undefined } : pk,
-      ),
-    }));
+  const overheadBytes = Buffer.byteLength(
+    JSON.stringify({ ...supplement, games: [] }),
+    "utf8",
+  );
+  const sizes: number[] = new Array<number>(gamesOut.length);
+  let sumBytes = 0;
+  for (let i = 0; i < gamesOut.length; i += 1) {
+    const len = Buffer.byteLength(JSON.stringify(gamesOut[i]), "utf8");
+    sizes[i] = len;
+    sumBytes += len;
+  }
+  let totalBytes = overheadBytes + sumBytes + Math.max(0, gamesOut.length - 1);
+
+  if (totalBytes > PARLAY_STREAM_MAX_BYTES) {
+    const stripped: PlatformGame[] = new Array<PlatformGame>(gamesOut.length);
+    sumBytes = 0;
+    for (let i = 0; i < gamesOut.length; i += 1) {
+      const g = gamesOut[i]!;
+      let hasExtraQuotes = false;
+      for (let j = 1; j < g.picks.length; j += 1) {
+        if (g.picks[j]?.bookQuotes) {
+          hasExtraQuotes = true;
+          break;
+        }
+      }
+      if (hasExtraQuotes) {
+        const nextGame: PlatformGame = {
+          ...g,
+          picks: g.picks.map((pk, idx) =>
+            idx >= 1 && pk.bookQuotes ? { ...pk, bookQuotes: undefined } : pk,
+          ),
+        };
+        stripped[i] = nextGame;
+        sizes[i] = Buffer.byteLength(JSON.stringify(nextGame), "utf8");
+      } else {
+        stripped[i] = g;
+      }
+      sumBytes += sizes[i]!;
+    }
+    gamesOut = stripped;
     supplement = { ...supplement, games: gamesOut };
+    totalBytes = overheadBytes + sumBytes + Math.max(0, gamesOut.length - 1);
   }
 
-  if (Buffer.byteLength(JSON.stringify(supplement), "utf8") > PARLAY_STREAM_MAX_BYTES) {
-    let low = Math.max(1, promoGameIds.size);
-    let high = gamesOut.length;
-    let best = Math.min(low, gamesOut.length);
-    while (low <= high) {
-      const mid = (low + high) >> 1;
-      const candidate: ParlayStreamSupplement = {
-        ...supplement,
-        games: gamesOut.slice(0, mid),
-      };
-      if (Buffer.byteLength(JSON.stringify(candidate), "utf8") <= PARLAY_STREAM_MAX_BYTES) {
-        best = mid;
-        low = mid + 1;
-      } else {
-        high = mid - 1;
+  if (totalBytes > PARLAY_STREAM_MAX_BYTES && gamesOut.length > 0) {
+    const minKeep = Math.min(Math.max(1, promoGameIds.size), gamesOut.length);
+    let running = overheadBytes;
+    let best = minKeep;
+    for (let i = 0; i < sizes.length; i += 1) {
+      running += sizes[i]! + (i > 0 ? 1 : 0);
+      if (i + 1 >= minKeep) {
+        if (running <= PARLAY_STREAM_MAX_BYTES) {
+          best = i + 1;
+        } else {
+          break;
+        }
       }
     }
     supplement = { ...supplement, games: gamesOut.slice(0, best) };
@@ -1278,7 +1687,16 @@ function getOrBuildSelectiveParlayBundle(
   stamp: string,
   mxDay: string,
 ): DatasetMemoBundle | null {
-  if (isDatasetMemoFresh(parlaySelectiveBundleMemo, nowMs, stamp, mxDay)) {
+  if (
+    parlaySelectiveBundleMemo &&
+    parlaySelectiveBundleMemo.mxDay === mxDay &&
+    nowMs - parlaySelectiveBundleMemo.at < DATASET_WINDOW_MS &&
+    (parlaySelectiveBundleMemo.stamp === stamp ||
+      (parlaySelectiveLeagues.length > 0 &&
+        diskStampWithoutSealVersions(parlaySelectiveBundleMemo.stamp) ===
+          diskStampWithoutSealVersions(stamp) &&
+        getPlatformDataFilesStamp(parlaySelectiveLeagues) === parlaySelectiveLeaguesStamp))
+  ) {
     return parlaySelectiveBundleMemo;
   }
   const shellIndex = readShellIndexEntryFast();
@@ -1338,8 +1756,7 @@ function getOrBuildSelectiveParlayBundle(
   if (selectedLeagueSet.size === 0) return null;
   const selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedLeagueSet.has(lg));
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
-  const rawSelected = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, nowMs, true);
   const baseDataset: PlatformDataset = {
     ...rawSelected,
     serverNowUtc: new Date(nowMs).toISOString(),
@@ -1348,6 +1765,8 @@ function getOrBuildSelectiveParlayBundle(
     playerProps: [],
   };
   const resolvedStamp = getPlatformDataFilesStamp();
+  parlaySelectiveLeagues = selectedLeagues;
+  parlaySelectiveLeaguesStamp = getPlatformDataFilesStamp(selectedLeagues);
   parlaySelectiveBundleMemo = createDatasetMemoBundle({
     value: baseDataset,
     stamp: resolvedStamp,
@@ -1362,8 +1781,9 @@ function getOrBuildSelectiveParlayBundle(
 
 export function loadParlayStreamSupplementForAccess(fullAccess: boolean): ParlayStreamSupplement {
   const now = Date.now();
+  recordRequestActivity(now);
   const stamp = getPlatformDataFilesStamp();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
     return getParlayStreamFromBundle(datasetMemo, fullAccess);
   }
@@ -1464,7 +1884,7 @@ export function loadSelectivePublicPreviewDataset(
   maxLeagues = 4,
 ): PlatformDataset | null {
   const now = Date.now();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (datasetMemo) {
     const fullStamp = getPlatformDataFilesStamp();
     if (isDatasetMemoFresh(datasetMemo, now, fullStamp, mxDay)) {
@@ -1522,8 +1942,7 @@ export function loadSelectivePublicPreviewDataset(
   }
 
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
-  const dataset = buildPlatformDataset(inputs);
+  const dataset = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, now, false);
   const result: PlatformDataset = {
     ...dataset,
     serverNowUtc: new Date(now).toISOString(),
@@ -1543,8 +1962,7 @@ function buildServerRawPlatformDatasetUncachedWithEnvelopes(): {
   readonly envelopes: Record<ProductLeague, SnapshotEnvelope>;
 } {
   const envelopes = loadAllActiveLeagueSnapshots();
-  const inputs = buildInputsFromEnvelopes(envelopes, PRODUCT_LEAGUES);
-  const dataset = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const dataset = buildPlatformDatasetFromCachedLeagues(envelopes, PRODUCT_LEAGUES, Date.now(), true);
 
   return {
     dataset: {
@@ -1560,7 +1978,7 @@ function buildServerRawPlatformDatasetUncachedWithEnvelopes(): {
 function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle {
   const now = Date.now();
   const fullStamp = datasetMemo ? getPlatformDataFilesStamp() : "";
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (datasetMemo && isDatasetMemoFresh(datasetMemo, now, fullStamp, mxDay)) {
     return datasetMemo;
   }
@@ -1602,8 +2020,7 @@ function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle 
   }
   const leaguesToLoad = PRODUCT_LEAGUES.filter((lg) => leaguesToLoadSet.has(lg));
   const selectedEnvelopes = loadSelectedLeagueSnapshots(leaguesToLoad);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, leaguesToLoad);
-  const rawBuilt = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const rawBuilt = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, leaguesToLoad, now, true);
 
   const targetLeagueGames = rawBuilt.games.filter((g) => g.league === league);
   const scopedGames = isPromoCandidateLeague
@@ -1669,11 +2086,6 @@ export function upcomingPlusRecentFinished(
   return { ...dataset, games: [...upcoming, ...recentFinished] };
 }
 
-async function redactedForViewer(): Promise<PlatformDataset> {
-  const bundle = getDatasetMemoBundle();
-  return (await hasAuthenticatedBetaSession()) ? bundle.value : getRedactedMemo(bundle).dataset;
-}
-
 function getGamePlayerProps(
   bundle: DatasetMemoBundle,
   gameId: string,
@@ -1711,10 +2123,79 @@ export function loadLeagueStandings(league: ProductLeague): StandingRow[] {
   return rows;
 }
 
+function slimBookQuotesCap<T extends { readonly isBest?: boolean }>(
+  quotes: readonly T[] | undefined,
+  cap = 2,
+): T[] | undefined {
+  if (!quotes || quotes.length <= cap) return quotes ? quotes.slice() : undefined;
+  const bestIdx = quotes.findIndex((q) => Boolean(q.isBest));
+  if (bestIdx <= 0) return quotes.slice(0, cap);
+  const out: T[] = [quotes[bestIdx]!];
+  for (let i = 0; i < quotes.length && out.length < cap; i += 1) {
+    if (i !== bestIdx) out.push(quotes[i]!);
+  }
+  return out;
+}
+
+function isLeagueHubMoneylinePick(pk: MatchPick): boolean {
+  const grp = pk.marketGroup.trim().toLowerCase();
+  return (
+    grp.includes("1x2") ||
+    grp.includes("ganador") ||
+    grp.includes("moneyline") ||
+    grp.includes("resultado")
+  );
+}
+
+function slimGameForLeagueHub(g: PlatformGame, hasSession: boolean): PlatformGame {
+  const { parlayCandidates: _pc, counts: _cnt, confidenceDetail: _cd, ...rest } = g;
+  void _pc;
+  void _cnt;
+  void _cd;
+  const hasOpenPromo = g.picks.some(
+    (p) => Boolean(p.isDailyOpenPromo || p.isTipsterWeeklyOpen),
+  );
+  const keepIntel = g.status !== "FT" && (hasSession || hasOpenPromo);
+  const ref = g.preGame?.matchContext?.referee;
+  const slimPreGame: PlatformGame["preGame"] = g.preGame
+    ? {
+        ...(g.preGame.isRedacted ? { isRedacted: true } : {}),
+        cortexSynthesis: keepIntel ? g.preGame.cortexSynthesis : "",
+        tacticalKeys: [],
+        lineupStatusLabel: "",
+        lineupsConfirmed60m: g.preGame.lineupsConfirmed60m,
+        confirmedLineups: null,
+        probableLineups: null,
+        absences: keepIntel ? g.preGame.absences : [],
+        moneyFlow: null,
+        ...(ref ? { matchContext: { referee: ref } } : {}),
+      }
+    : g.preGame;
+  const slimSpacetime = g.spacetime?.market
+    ? { ...g.spacetime, drivers: [], value: [] }
+    : null;
+  const slimPicks = g.picks.map((pk) => ({
+    ...pk,
+    rationale: "",
+    categoryLabel: "",
+    bookQuotes: isLeagueHubMoneylinePick(pk) ? slimBookQuotesCap(pk.bookQuotes, 2) : undefined,
+  }));
+  return {
+    ...rest,
+    picks: slimPicks,
+    preGame: slimPreGame,
+    spacetime: slimSpacetime,
+    markets: [],
+    headToHead: [],
+    factors: [],
+  };
+}
+
 export async function loadLeagueHubGames(
   league: ProductLeague,
   fullAccessOverride?: boolean,
 ): Promise<PlatformGame[]> {
+  recordRequestActivity();
   const [bundle, hasSession] = [
     getOrBuildSingleLeagueBundle(league),
     fullAccessOverride ?? (await hasAuthenticatedBetaSession()),
@@ -1729,37 +2210,89 @@ export async function loadLeagueHubGames(
   const dataset = hasSession ? bundle.value : getRedactedMemo(bundle).dataset;
   const games = dataset.games
     .filter((g) => g.league === league)
-    .map((g) => ({
-      ...g,
-      markets: [],
-      headToHead: [],
-      factors: [],
-    }));
+    .map((g) => slimGameForLeagueHub(g, hasSession));
   cacheMap.set(league, games);
   return games.slice();
 }
 
-export async function loadFinishedGames(league?: string): Promise<PlatformGame[]> {
-  const leagueKey = league ? toProductLeagueKey(league) : null;
-  if (leagueKey) {
-    const bundle = getOrBuildSingleLeagueBundle(leagueKey);
-    const dataset = (await hasAuthenticatedBetaSession()) ? bundle.value : getRedactedMemo(bundle).dataset;
-    return withoutGameDetail({
-      ...dataset,
-      games: dataset.games.filter((g) => g.status === "FT" && g.league === league),
-    }).games;
+export function loadFinishedPlatformGames(league?: ProductLeague): PlatformGame[] {
+  const now = Date.now();
+  const mxDay = mxDayId(now);
+  const cacheKey = league ?? "__all__";
+  if (datasetMemo && now - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
+    const fullStamp = getPlatformDataFilesStamp();
+    if (datasetMemo.stamp === fullStamp) {
+      const warmStamp = `dm|${fullStamp}`;
+      const warmHit = finishedGamesCache.get(cacheKey, warmStamp);
+      if (warmHit) return warmHit.games;
+      const filtered = datasetMemo.value.games.filter(
+        (g) => g.status === "FT" && (!league || g.league === league),
+      );
+      finishedGamesCache.set(cacheKey, warmStamp, { at: now, games: filtered });
+      return filtered;
+    }
   }
-  const dataset = await redactedForViewer();
-  return withoutGameDetail({
-    ...dataset,
-    games: dataset.games.filter((g) => g.status === "FT" && (!league || g.league === league)),
-  }).games;
+
+  const snapStamp = league ? getSnapshotsRootStamp([league]) : getSnapshotsRootStamp();
+  const cacheStamp = `${snapStamp}|${mxDay}`;
+  const cached = finishedGamesCache.get(cacheKey, cacheStamp);
+  if (cached && now - cached.at < DATASET_WINDOW_MS) {
+    return cached.games;
+  }
+
+  const targetLeagues: readonly ProductLeague[] = league ? [league] : PRODUCT_LEAGUES;
+  const envelopes: Readonly<Partial<Record<ProductLeague, SnapshotEnvelope>>> = league
+    ? loadSelectedLeagueSnapshots([league])
+    : loadAllActiveLeagueSnapshots();
+
+  const inputs: RawLeagueInput[] = [];
+  for (const lg of targetLeagues) {
+    const data = envelopes[lg]?.data;
+    if (!data || data.games.length === 0) continue;
+    const ftGames = data.games.filter((g) => g.status === "FT");
+    if (ftGames.length === 0) continue;
+    inputs.push({
+      league: data.league,
+      leagueLabel: data.leagueLabel,
+      leagueLogoUrl: data.logoUrl,
+      sport: data.sport,
+      season: data.season,
+      roundLabel: data.roundLabel,
+      generatedAt: data.generatedAt,
+      games: ftGames,
+      standings: data.standings,
+      spacetime: {},
+    });
+  }
+
+  const games =
+    inputs.length > 0 ? buildPlatformDataset(inputs).games.map(stripPromoFlagsFromGame) : [];
+  const resolvedStamp = `${league ? getSnapshotsRootStamp([league]) : getSnapshotsRootStamp()}|${mxDay}`;
+  finishedGamesCache.set(cacheKey, resolvedStamp, { at: now, games });
+  return games;
+}
+
+export async function loadFinishedGames(league?: string): Promise<PlatformGame[]> {
+  if (league) {
+    const leagueKey = toProductLeagueKey(league);
+    if (!leagueKey) return [];
+    const nowMs = Date.now();
+    return loadFinishedPlatformGames(leagueKey).map((g) =>
+      projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
+    );
+  }
+  const nowMs = Date.now();
+  return loadFinishedPlatformGames().map((g) =>
+    projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
+  );
 }
 
 export async function loadGameSummary(gameId: string): Promise<PlatformGame | null> {
   const hintedLeague = findLeagueForGameIdInSnapshots(gameId);
   const [bundle, hasSession] = await Promise.all([
-    Promise.resolve(hintedLeague ? getOrBuildSingleLeagueBundle(hintedLeague) : getDatasetMemoBundle()),
+    Promise.resolve().then(() =>
+      hintedLeague ? getOrBuildSingleLeagueBundle(hintedLeague) : getDatasetMemoBundle(),
+    ),
     hasAuthenticatedBetaSession(),
   ]);
   const rawGame = bundle.gamesById.get(gameId);
@@ -1778,22 +2311,19 @@ export async function loadGameSummary(gameId: string): Promise<PlatformGame | nu
 }
 
 export function loadShellPlayerProps(options?: { fullAccess?: boolean }): PlayerPropItem[] {
+  const now = Date.now();
+  recordRequestActivity(now);
   if (options && options.fullAccess === false) {
     return [];
   }
-  const now = Date.now();
   const stamp = getPlatformDataFilesStamp();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
     return ensureBundlePlayerProps(datasetMemo);
   }
-  const memoKey = `${stamp}|${mxDay}`;
-  if (
-    propsSelectiveMemo &&
-    propsSelectiveMemo.key === memoKey &&
-    now - propsSelectiveMemo.at < DATASET_WINDOW_MS
-  ) {
-    return propsSelectiveMemo.items;
+  const cachedSelective = isPropsSelectiveMemoReusable(stamp, mxDay, now);
+  if (cachedSelective) {
+    return cachedSelective;
   }
   const shellIndex = readShellIndexEntryFast();
   if (!shellIndex) {
@@ -1826,11 +2356,16 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
     return ensureBundlePlayerProps(bundle);
   }
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
-  const partialDataset = buildPlatformDataset(inputs);
+  const partialDataset = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, now, false);
   const items = loadLeaguePlayerProps(partialDataset.games);
+  const resolvedStamp = getPlatformDataFilesStamp();
   propsSelectiveMemo = {
-    key: `${getPlatformDataFilesStamp()}|${mxDay}`,
+    key: `${resolvedStamp}|${mxDay}`,
+    diskStamp: diskStampWithoutSealVersions(resolvedStamp),
+    selectedLeagues,
+    selectedStamp: getPlatformDataFilesStamp(selectedLeagues),
+    sliceKey: computePropsSliceKey(partialDataset.games),
+    mxDay,
     at: now,
     items,
   };
@@ -1839,22 +2374,60 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
 
 
 
+function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame): string {
+  const leagueKey = toProductLeagueKey(game.league);
+  const root = resolveSnapshotsRoot();
+  const leagueStamp = leagueKey ? getSnapshotsRootStamp([leagueKey]) : game.league;
+  const dir = path.join(root, game.league);
+  const linesM = getCachedFileMtimeMs(path.join(dir, "market-lines.json"));
+  const squadsM = getCachedFileMtimeMs(path.join(dir, "squads.json"));
+  const srM = getCachedFileMtimeMs(path.join(dir, "season-results.json"));
+  const quotesM = getCachedQuotesMtimeMs();
+  const outlooksM = getCachedLiveOutlooksMtimeMs();
+  let promoKey = "";
+  if (bundle.openPromoGameIds.has(game.id)) {
+    const matched = new Set<string>();
+    for (const id of bundle.openPromoPickIds) {
+      if (id.startsWith(`${game.id}__`) || id.startsWith(`${game.id}:`)) {
+        matched.add(id);
+      }
+    }
+    for (const pk of game.picks) {
+      if (pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) {
+        matched.add(pk.id);
+      }
+    }
+    promoKey = Array.from(matched).sort().join(",");
+  }
+  return `${leagueStamp}|${linesM}|${squadsM}|${srM}|${quotesM}|${outlooksM}|${game.status}|${promoKey}|${bundle.mxDay}`;
+}
+
 function getOrBuildEnrichedCatalogForGame(
   bundle: DatasetMemoBundle,
   game: PlatformGame,
   fullAccess: boolean,
   compact: boolean,
 ): MatchPicksCatalog {
-  const cacheMap = compact
-    ? fullAccess
-      ? bundle.memberCompactCatalogByGameId
-      : bundle.visitorCompactCatalogByGameId
-    : fullAccess
+  let sharedCompactCache: BoundedStampCache<MatchPicksCatalog> | null = null;
+  let sharedCompactKey = "";
+  let sharedCompactStamp = "";
+  let fullCacheMap: Map<string, MatchPicksCatalog> | null = null;
+
+  if (compact) {
+    sharedCompactCache = fullAccess
+      ? sharedMemberCompactCatalogCache
+      : sharedVisitorCompactCatalogCache;
+    sharedCompactKey = `${game.id}|${fullAccess ? "m" : "v"}`;
+    sharedCompactStamp = buildCompactCatalogStamp(bundle, game);
+    const existingShared = sharedCompactCache.get(sharedCompactKey, sharedCompactStamp);
+    if (existingShared) return existingShared;
+  } else {
+    fullCacheMap = fullAccess
       ? bundle.memberFullCatalogByGameId
       : bundle.visitorFullCatalogByGameId;
-
-  const existing = cacheMap.get(game.id);
-  if (existing) return existing;
+    const existing = fullCacheMap.get(game.id);
+    if (existing) return existing;
+  }
 
   const allowFull = fullAccess || game.status === "FT";
   const hasPromo = allowFull || bundle.openPromoGameIds.has(game.id);
@@ -1887,7 +2460,11 @@ function getOrBuildEnrichedCatalogForGame(
     compact,
   });
 
-  cacheMap.set(game.id, catalog);
+  if (sharedCompactCache) {
+    sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, catalog);
+  } else if (fullCacheMap) {
+    fullCacheMap.set(game.id, catalog);
+  }
   return catalog;
 }
 
@@ -1981,7 +2558,7 @@ const MAX_SCREENER_MEMO_BUCKETS = 32;
 function getOrBuildScreenerBundle(): DatasetMemoBundle {
   const now = Date.now();
   const stamp = getPlatformDataFilesStamp();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
     return datasetMemo;
   }
@@ -2050,8 +2627,7 @@ function getOrBuildScreenerBundle(): DatasetMemoBundle {
   }
 
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
-  const rawSelected = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, now, true);
   const value: PlatformDataset = {
     ...rawSelected,
     serverNowUtc: new Date(now).toISOString(),
@@ -2122,10 +2698,11 @@ function buildScreenerEntryFromGame(
 
 function getOrBuildScreenerApiFastBundle(
   sportFilter?: string,
-  tabFilter?: ScreenerTabFilter,
+  _tabFilter?: ScreenerTabFilter,
 ): DatasetMemoBundle {
+  void _tabFilter;
   const now = Date.now();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (datasetMemo && now - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
     const fullStamp = getPlatformDataFilesStamp();
     if (datasetMemo.stamp === fullStamp) {
@@ -2142,70 +2719,76 @@ function getOrBuildScreenerApiFastBundle(
     sportFilter && sportFilter !== "all" && sportFilter !== "todos"
       ? sportFilter.trim().toLowerCase()
       : "";
-  const scopeKey = `${normSport || "all"}|${tabFilter === "settled" ? "settled" : "default"}`;
+  const scopeKey = normSport || "all";
+  const selectionStamp = `${shellIndex.root}|${shellIndex.mtime}|${mxDay}`;
+  let selectedLeagues = screenerSelectedLeaguesCache.get(scopeKey, selectionStamp);
 
-  const selectedSet = new Set<ProductLeague>();
-  let promoCandidatesAdded = 0;
-  const liveCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-  const upcomingCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-  const finishedCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+  if (!selectedLeagues) {
+    const selectedSet = new Set<ProductLeague>();
+    let promoCandidatesAdded = 0;
+    const liveCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+    const upcomingCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+    const finishedCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
 
-  for (const lg of PRODUCT_LEAGUES) {
-    const data = shellIndex.leagues[lg]?.data;
-    if (!data || data.games.length === 0) continue;
-    if (normSport && data.sport.toLowerCase() !== normSport) continue;
+    for (const lg of PRODUCT_LEAGUES) {
+      const data = shellIndex.leagues[lg]?.data;
+      if (!data || data.games.length === 0) continue;
+      if (normSport && data.sport.toLowerCase() !== normSport) continue;
 
-    let hasUpcoming = false;
-    let hasLive = false;
-    let hasFinished = false;
-    for (const g of eligibleCalendarGames(data, now)) {
-      if (g.status === "FT") {
-        if (g.hasForecast !== false) {
-          hasFinished = true;
-          finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+      let hasUpcoming = false;
+      let hasLive = false;
+      let hasFinished = false;
+      for (const g of eligibleCalendarGames(data, now)) {
+        if (g.status === "FT") {
+          if (g.hasForecast !== false) {
+            hasFinished = true;
+            finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+          }
+          continue;
         }
-        continue;
+        hasUpcoming = true;
+        if (g.hasForecast === false) continue;
+        if (g.status === "LIVE") {
+          hasLive = true;
+          liveCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+        } else {
+          upcomingCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+        }
       }
-      hasUpcoming = true;
-      if (g.hasForecast === false) continue;
-      if (g.status === "LIVE") {
-        hasLive = true;
-        liveCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-      } else {
-        upcomingCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+
+      if (CORE_SHELL_LEAGUES.has(lg) && (hasUpcoming || hasLive || hasFinished)) {
+        selectedSet.add(lg);
+      }
+      if (hasUpcoming && promoCandidatesAdded < 3) {
+        selectedSet.add(lg);
+        promoCandidatesAdded += 1;
+      }
+      if (!normSport && lg === "nfl" && hasUpcoming) {
+        selectedSet.add(lg);
       }
     }
 
-    if (CORE_SHELL_LEAGUES.has(lg) && (hasUpcoming || hasLive || hasFinished)) {
-      selectedSet.add(lg);
+    liveCandidates.sort((a, b) =>
+      compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
+    );
+    for (const item of liveCandidates.slice(0, 12)) {
+      selectedSet.add(item.league);
     }
-    if (hasUpcoming && promoCandidatesAdded < 3) {
-      selectedSet.add(lg);
-      promoCandidatesAdded += 1;
+    upcomingCandidates.sort((a, b) =>
+      compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
+    );
+    for (const item of upcomingCandidates.slice(0, 18)) {
+      selectedSet.add(item.league);
     }
-    if (!normSport && lg === "nfl" && hasUpcoming) {
-      selectedSet.add(lg);
+    finishedCandidates.sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc));
+    for (const item of finishedCandidates.slice(0, 16)) {
+      selectedSet.add(item.league);
     }
+
+    selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedSet.has(lg));
+    screenerSelectedLeaguesCache.set(scopeKey, selectionStamp, selectedLeagues);
   }
 
-  liveCandidates.sort((a, b) =>
-    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
-  );
-  for (const item of liveCandidates.slice(0, 12)) {
-    selectedSet.add(item.league);
-  }
-  upcomingCandidates.sort((a, b) =>
-    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
-  );
-  for (const item of upcomingCandidates.slice(0, 18)) {
-    selectedSet.add(item.league);
-  }
-  finishedCandidates.sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc));
-  for (const item of finishedCandidates.slice(0, tabFilter === "settled" ? 16 : 8)) {
-    selectedSet.add(item.league);
-  }
-
-  const selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedSet.has(lg));
   if (selectedLeagues.length === 0) {
     return getDatasetMemoBundle();
   }
@@ -2213,13 +2796,11 @@ function getOrBuildScreenerApiFastBundle(
   const stamp = `${getPlatformDataFilesStamp(selectedLeagues)}|${mxDay}`;
   const cached = screenerApiFastBundleCache.get(scopeKey, stamp);
   if (cached && now - cached.at < DATASET_WINDOW_MS) {
-    scheduleBackgroundFullDatasetWarmup();
     return cached;
   }
 
   const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const inputs = buildInputsFromEnvelopes(selectedEnvelopes, selectedLeagues);
-  const rawSelected = enrichDatasetWithBookQuotes(buildPlatformDataset(inputs));
+  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, now, true);
   const value: PlatformDataset = {
     ...rawSelected,
     serverNowUtc: new Date(now).toISOString(),
@@ -2515,7 +3096,7 @@ function loadScreenerApiPageWithBundle(
   const hasMaxOdds = typeof params.maxOdds === "number" && Number.isFinite(params.maxOdds);
   const minOddsVal = hasMinOdds ? params.minOdds! : 1.01;
   const maxOddsVal = hasMaxOdds ? params.maxOdds! : Number.POSITIVE_INFINITY;
-  const plus2DaysStr = mxDayId(new Date(nowMs + 2 * 86_400_000));
+  const plus2DaysStr = mxDayId(nowMs + 2 * 86_400_000);
 
   let entries: readonly ScreenerCachedEntry[];
   let cachedUnfilteredPotd: readonly CatalogPickItem[] | null = null;
@@ -2720,8 +3301,61 @@ function loadScreenerApiPageWithBundle(
     return url;
   };
 
+  const evidenceWindowPriority = (win: string): number => {
+    if (win === "home_away" || win === "home" || win === "away") return 0;
+    if (win === "l5") return 1;
+    if (win === "l10") return 2;
+    if (win === "h2h") return 3;
+    if (win === "l20") return 4;
+    return 5;
+  };
+  const slimCatalogPickForApi = (item: CatalogPickItem): CatalogPickItem => {
+    if (item.isRedacted) {
+      return {
+        ...item,
+        evidence: {
+          windows: [],
+          xgSignal: null,
+          refereeSignal: null,
+          bullets: [],
+          avgObservedRatePct: null,
+        },
+        bookQuotes: undefined,
+      };
+    }
+    const rawWindows = item.evidence.windows;
+    const keptWindows =
+      rawWindows.length <= 3
+        ? rawWindows
+        : rawWindows
+            .slice()
+            .sort((a, b) => evidenceWindowPriority(a.window) - evidenceWindowPriority(b.window))
+            .slice(0, 3);
+    let remaining = Math.max(0, 3 - keptWindows.length);
+    const keptXg = remaining > 0 ? item.evidence.xgSignal : null;
+    if (keptXg) remaining -= 1;
+    const keptRef = remaining > 0 ? item.evidence.refereeSignal : null;
+    if (keptRef) remaining -= 1;
+    const keptBullets = remaining > 0 ? item.evidence.bullets.slice(0, remaining) : [];
+    const nextQuotes = slimBookQuotesCap(item.bookQuotes, 2);
+    return {
+      ...item,
+      evidence: {
+        windows: keptWindows,
+        xgSignal: keptXg,
+        refereeSignal: keptRef,
+        bullets: keptBullets,
+        avgObservedRatePct: item.evidence.avgObservedRatePct,
+      },
+      ...(nextQuotes !== undefined ? { bookQuotes: nextQuotes } : {}),
+    };
+  };
+
   for (const entry of slice) {
-    catalogs[entry.game.id] = entry.catalog;
+    catalogs[entry.game.id] = {
+      ...entry.catalog,
+      picks: entry.catalog.picks.map(slimCatalogPickForApi),
+    };
     const rawSafeGame = redactedGamesById
       ? (redactedGamesById.get(entry.game.id) ?? entry.game)
       : entry.game;
@@ -2748,7 +3382,9 @@ function loadScreenerApiPageWithBundle(
     };
   }
 
-  const picksOfTheDay = cachedUnfilteredPotd ?? selectPicksOfTheDay(potdPool, 3);
+  const picksOfTheDay = (cachedUnfilteredPotd ?? selectPicksOfTheDay(potdPool, 3)).map(
+    slimCatalogPickForApi,
+  );
   const leagueFacets = Array.from(leagueFacetMap.values());
 
   return {
@@ -2770,14 +3406,14 @@ function loadScreenerApiPageWithBundle(
 
 export function loadScreenerApiPage(params: ScreenerApiQueryParams): ScreenerExtendedApiResponse {
   const nowMs = Date.now();
-  const todayStr = mxDayId(new Date(nowMs));
+  const todayStr = mxDayId(nowMs);
   const { bundle, gameIdFilter } = resolveScreenerActiveBundle(params);
   return loadScreenerApiPageWithBundle(params, bundle, gameIdFilter, nowMs, todayStr);
 }
 
 export function loadScreenerApiSerializedJson(params: ScreenerApiQueryParams): string {
   const nowMs = Date.now();
-  const todayStr = mxDayId(new Date(nowMs));
+  const todayStr = mxDayId(nowMs);
   const { bundle, gameIdFilter } = resolveScreenerActiveBundle(params);
   const cacheKey = buildScreenerWireCacheKey(params, todayStr);
   const cacheStamp = `${bundle.stamp}|${bundle.isFullDataset ? "full" : "fast"}`;
@@ -2796,7 +3432,8 @@ export function loadScreenerApiSerializedBuffer(
   params: ScreenerApiQueryParams,
 ): Uint8Array<ArrayBuffer> {
   const nowMs = Date.now();
-  const todayStr = mxDayId(new Date(nowMs));
+  recordRequestActivity(nowMs);
+  const todayStr = mxDayId(nowMs);
   const { bundle, gameIdFilter } = resolveScreenerActiveBundle(params);
   const cacheKey = buildScreenerWireCacheKey(params, todayStr);
   const cacheStamp = `${bundle.stamp}|${bundle.isFullDataset ? "full" : "fast"}`;
@@ -2833,7 +3470,7 @@ function buildPlayerLabBars(
 
 function resolveBundleForGameId(gameId: string): DatasetMemoBundle {
   const now = Date.now();
-  const mxDay = mxDayId(new Date(now));
+  const mxDay = mxDayId(now);
   if (datasetMemo && now - datasetMemo.at < DATASET_WINDOW_MS && datasetMemo.mxDay === mxDay) {
     const fullStamp = getPlatformDataFilesStamp();
     if (datasetMemo.stamp === fullStamp && datasetMemo.gamesById.has(gameId)) {
@@ -2894,6 +3531,12 @@ export async function loadPickEvidenceLabData(
     rawGame = findGameForPickId(bundle, cleanId);
   }
   if (!rawGame) return null;
+
+  const labCacheKey = `${cleanId}|${fullAccess ? "1" : "0"}`;
+  const cachedLab = pickLabCache.get(labCacheKey, bundle.stamp);
+  if (cachedLab && Date.now() - cachedLab.at < PICK_LAB_CACHE_TTL_MS) {
+    return cachedLab.payload;
+  }
 
   const catalog = getOrBuildEnrichedCatalogForGame(bundle, rawGame, fullAccess, false);
   const pick = catalog.picks.find((p) => p.id === cleanId);
@@ -3092,7 +3735,7 @@ export async function loadPickEvidenceLabData(
     })
     .slice(0, 8);
 
-  return {
+  const payload: PickLabResponsePayload = {
     ok: true,
     pick,
     gameId: rawGame.id,
@@ -3124,6 +3767,8 @@ export async function loadPickEvidenceLabData(
     recentHistory,
     relatedPicks,
   };
+  pickLabCache.set(labCacheKey, bundle.stamp, { at: Date.now(), payload });
+  return payload;
 }
 
 function buildTeamFormTokens(
@@ -3222,7 +3867,7 @@ async function loadGameDetailInternal(
       unlockedPickIds: bundle.openPromoPickIds,
       ...catalogLimitOptions,
     });
-    return {
+    const visitorDetail: PlatformGameDetail = {
       markets: [],
       headToHead: game.headToHead,
       factors: [],
@@ -3232,6 +3877,8 @@ async function loadGameDetailInternal(
       playerPicks: [],
       injuries,
     };
+    gameDetailStaticCache.set(`${gameId}:${hasSession}`, bundle.stamp, visitorDetail);
+    return visitorDetail;
   }
 
   const enriched = getOrBuildEnrichedGameMarkets(bundle, game);
@@ -3260,28 +3907,71 @@ async function loadGameDetailInternal(
     sanitizePhotoKey: sanitizeServerPhotoKey,
   });
   const frozenMainPick = await frozenPromise;
-  return {
+  const staticFullDetail: PlatformGameDetail = {
     markets: enriched.markets,
     headToHead: game.headToHead,
     factors: game.factors,
     outlook: enriched.outlook,
     v5: enriched.v5,
-    frozenMainPick,
     picksCatalog,
     enrichedLineups,
     enfrentamientos,
     playerPicks,
     injuries,
   };
+  gameDetailStaticCache.set(`${gameId}:${hasSession}`, bundle.stamp, staticFullDetail);
+  return {
+    ...staticFullDetail,
+    frozenMainPick,
+  };
 }
 
 
 export async function loadGameDetail(gameId: string): Promise<PlatformGameDetail | null> {
+  recordRequestActivity();
+  const cleanId = gameId.trim();
   const [bundle, access] = await Promise.all([
-    Promise.resolve(resolveBundleForGameId(gameId)),
+    Promise.resolve().then(() => resolveBundleForGameId(cleanId)),
     getViewerAccess(),
   ]);
-  return loadGameDetailInternal(bundle, gameId, access.fullAccess);
+  const rawGame = bundle.gamesById.get(cleanId);
+  if (!rawGame) return null;
+  const allowFull = access.fullAccess || rawGame.status === "FT";
+  const cacheKey = `${cleanId}:${access.fullAccess}`;
+  const cachedFull = gameDetailStaticCache.get(cacheKey, bundle.stamp);
+  if (cachedFull) {
+    if (!allowFull) return cachedFull;
+    const frozenMainPick =
+      rawGame.status !== "FT" ? await resolveServerFrozenMainPick(rawGame) : null;
+    return { ...cachedFull, frozenMainPick };
+  }
+  const cachedPreview = previewStaticCache.get(cacheKey, bundle.stamp);
+  if (cachedPreview) {
+    if (!allowFull) {
+      const visitorDetail: PlatformGameDetail = {
+        ...cachedPreview.staticDetail,
+        markets: [],
+        enrichedLineups: cachedPreview.staticDetail.enrichedLineups,
+        playerPicks: [],
+        injuries: cachedPreview.injuries,
+      };
+      gameDetailStaticCache.set(cacheKey, bundle.stamp, visitorDetail);
+      return visitorDetail;
+    }
+    const frozenPromise =
+      rawGame.status !== "FT" ? resolveServerFrozenMainPick(rawGame) : Promise.resolve(null);
+    const enriched = getOrBuildEnrichedGameMarkets(bundle, rawGame);
+    const composedStatic: PlatformGameDetail = {
+      ...cachedPreview.staticDetail,
+      markets: enriched.markets,
+      outlook: enriched.outlook,
+      injuries: cachedPreview.injuries,
+    };
+    gameDetailStaticCache.set(cacheKey, bundle.stamp, composedStatic);
+    const frozenMainPick = await frozenPromise;
+    return { ...composedStatic, frozenMainPick };
+  }
+  return loadGameDetailInternal(bundle, cleanId, access.fullAccess);
 }
 
 async function loadGamePreviewPayloadWithResolved(
@@ -3451,6 +4141,7 @@ export async function loadGamePreviewSerializedJson(
   gameId: string,
   fullAccess: boolean,
 ): Promise<string | null> {
+  recordRequestActivity();
   const cleanId = gameId.trim();
   if (
     !cleanId ||
@@ -3506,24 +4197,26 @@ async function resolvePublicWeeklyPick(
   const url = process.env.DATABASE_URL;
   if (accountsEnabled() && url) {
     try {
-      flagDb ??= createDb(url);
-      const rows = await flagDb
-        .select({
-          unlockedPickId: publicWeeklyPicks.unlockedPickId,
-          gameId: publicWeeklyPicks.gameId,
-          publishedAt: publicWeeklyPicks.publishedAt,
-        })
-        .from(publicWeeklyPicks)
-        .where(eq(publicWeeklyPicks.publicSlug, clean));
-      if (rows.length > 0) {
-        const latest = rows
-          .slice()
-          .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())[0]!;
-        const exists = fullDataset.games.some(
-          (g) => g.id === latest.gameId && g.picks.some((p) => p.id === latest.unlockedPickId),
-        );
-        if (exists) {
-          return { unlockedPickId: latest.unlockedPickId, gameId: latest.gameId, slug: clean };
+      const db = serverDb(url);
+      if (db) {
+        const rows = await db
+          .select({
+            unlockedPickId: publicWeeklyPicks.unlockedPickId,
+            gameId: publicWeeklyPicks.gameId,
+            publishedAt: publicWeeklyPicks.publishedAt,
+          })
+          .from(publicWeeklyPicks)
+          .where(eq(publicWeeklyPicks.publicSlug, clean));
+        if (rows.length > 0) {
+          const latest = rows
+            .slice()
+            .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())[0]!;
+          const exists = fullDataset.games.some(
+            (g) => g.id === latest.gameId && g.picks.some((p) => p.id === latest.unlockedPickId),
+          );
+          if (exists) {
+            return { unlockedPickId: latest.unlockedPickId, gameId: latest.gameId, slug: clean };
+          }
         }
       }
     } catch (err) {

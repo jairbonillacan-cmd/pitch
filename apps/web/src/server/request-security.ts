@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createDb, incrementPgRateBucket, type Db } from "@pitchlab/db";
+import { incrementPgRateBucket, type Db } from "@pitchlab/db";
 import { logSecurityEvent } from "./safe-logger";
 import { serverDb } from "./session-user";
 
@@ -14,8 +14,6 @@ const LOCAL_LOOPBACK_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:
 const memoryStore = new Map<string, MemoryRateEntry>();
 let warnedMemoryFallback = false;
 let rateLimitDbOverride: Db | null = null;
-let cachedPgDb: Db | null = null;
-let cachedPgDbUrl = "";
 
 export function setRateLimitDbForTests(instance: Db | null): void {
   rateLimitDbOverride = instance;
@@ -24,8 +22,6 @@ export function setRateLimitDbForTests(instance: Db | null): void {
 export function resetRateLimitsForTests(): void {
   memoryStore.clear();
   warnedMemoryFallback = false;
-  cachedPgDb = null;
-  cachedPgDbUrl = "";
 }
 
 function parseFiniteNumericResult(raw: unknown, fallback: number): number {
@@ -47,11 +43,7 @@ function resolvePgRateLimitDb(explicitDb: Db | undefined, databaseUrl: string): 
   const existingSessionDb = serverDb("");
   if (existingSessionDb) return existingSessionDb;
   if (!databaseUrl) return null;
-  if (!cachedPgDb || cachedPgDbUrl !== databaseUrl) {
-    cachedPgDb = createDb(databaseUrl);
-    cachedPgDbUrl = databaseUrl;
-  }
-  return cachedPgDb;
+  return serverDb(databaseUrl);
 }
 
 function sanitizeIpCandidate(raw: string | null | undefined): string {
@@ -237,7 +229,7 @@ function pruneMemoryStore(nowMs: number): void {
   }
 }
 
-function isHostedRemoteEnvironment(): boolean {
+export function isHostedRemoteEnvironment(): boolean {
   const explicit = process.env.PITCHLAB_HOSTED?.trim().toLowerCase();
   if (explicit === "1" || explicit === "true") return true;
   if (explicit === "0" || explicit === "false") return false;

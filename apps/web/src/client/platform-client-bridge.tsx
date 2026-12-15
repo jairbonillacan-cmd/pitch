@@ -24,6 +24,9 @@ import type {
   ViewerRole,
   ViewerVia,
 } from "@pitchlab/ui/types";
+import { registerAllLazyCss } from "./lazy-css";
+
+registerAllLazyCss();
 
 type ShellTeamEntry = NonNullable<PlatformDataset["teams"]>[number];
 type ShellExtendScope = "base" | "parlays";

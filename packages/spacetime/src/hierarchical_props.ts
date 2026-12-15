@@ -1,16 +1,3 @@
-/**
- * PitchLab Hierarchical Props & Exposure v3.6 Candidate (`EXP_V41`) —
- * Motor jerárquico causal (`Poisson-Gamma -> Binomial Negativa`) para *player props* de Fútbol y NFL
- * con exposición esperada `E[M_{i,m}]`, cuantificación exacta del perk `sub_cover` (*Sustituto Cuenta*),
- * aislamiento Club vs Selección y guardia dimensional estricta `UnitProbability` en `(0, 1)`.
- *
- * Erradica por construcción los defectos comunes de modelado en props:
- *  - Prohibición total de probabilidades crudas `0%` o `100%` (`LL = +inf`) y de *cherry-picking* multi-ventana.
- *  - Imposibilidad en tiempo de compilación y runtime de restar escalas `[0..100] - [0..1]`.
- *  - `adjustedHitRate` real acoplado al ataque esperado del equipo, defensa rival y rigor arbitral EB.
- *  - Desmarginado adaptativo `devig2Way(..., "adaptive")` en pares completos y exponente de potencia en `Over-only`.
- */
-
 import { devig2Way, overround } from "./devig";
 import { clamp, normalCdf } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
@@ -19,10 +6,6 @@ export const HIERARCHICAL_PROPS_SCHEMA_VERSION = "hierarchical_props_v3.6.0" as 
 
 declare const UNIT_PROBABILITY_BRAND: unique symbol;
 
-/**
- * Probabilidad estrictamente canónica en el intervalo abierto `(0, 1)`.
- * Impide mezclar porcentajes `[0..100]` con probabilidades `[0..1]`.
- */
 export type UnitProbability = number & { readonly [UNIT_PROBABILITY_BRAND]: "UnitProbability" };
 
 export function toUnitProbability(p: number): UnitProbability {
@@ -129,7 +112,7 @@ export interface SoccerPlayerPropInput {
   readonly teamGoalFactor?: number;
   readonly oppDefFactor?: number;
   readonly refereeFactor?: number;
-  /** `1.0` mismo contexto; `0.25` puente auxiliar Club -> Selección. */
+
   readonly contextWeight?: number;
   readonly line?: number;
   readonly replacementRatePer90?: number | null;
@@ -196,10 +179,6 @@ export function nbProbOverExact(
   return { pOver, pUnder, pPush: 0.0 };
 }
 
-/**
- * Proyección jerárquica cerrada de *player prop* en fútbol.
- * Espejo operación por operación (`< 1e-13`) de `project_soccer_player_prop_exact` en Python.
- */
 export function projectSoccerPlayerPropOutlook(
   input: SoccerPlayerPropInput,
   artifact: HierarchicalPropsModelArtifact,
@@ -298,7 +277,6 @@ export function projectSoccerPlayerPropOutlook(
   );
   const pUnderCal = toUnitProbability(1.0 - pCal);
 
-  // Perk `sub_cover` (*Sustituto Cuenta*)
   const rep90 = input.replacementRatePer90 ?? 0.82 * priorRate;
   let pOverSubRaw = 0.0;
   let pPushSubRaw = 0.0;
@@ -342,9 +320,9 @@ export interface NFLPlayerPropInput {
   readonly gamesPlayed: number;
   readonly line: number;
   readonly oppDefenseFactor?: number;
-  /** Margen esperado del propio equipo (`expectedMargin` si es local, `-expectedMargin` si es visita). */
+
   readonly teamExpectedMargin?: number;
-  /** Total de puntos esperado por `Minkowski Totals v3.5`. */
+
   readonly gameExpectedTotal?: number;
 }
 
@@ -360,11 +338,6 @@ export interface NFLPlayerPropOutlook {
   readonly fairOddsUnder: FairOdds;
 }
 
-/**
- * Evolución jerárquica de `props.ts` acoplada al guion de `Minkowski v3.5` (`expectedTotal` y `teamExpectedMargin`).
- * Cuando un equipo se proyecta abajo en el marcador (`teamExpectedMargin < 0`), sube el volumen aéreo (`QB/WR/TE`)
- * y se comprime el acarreo terrestre (`RB`).
- */
 export function projectNflPlayerPropOutlook(
   input: NFLPlayerPropInput,
   artifact: HierarchicalPropsModelArtifact,
@@ -385,14 +358,13 @@ export function projectNflPlayerPropOutlook(
   const gameTot = clamp(input.gameExpectedTotal ?? totAnchor, 30.0, 64.0);
   const tempoMult = clamp(gameTot / totAnchor, 0.78, 1.28);
 
-  // `trailingPts > 0` cuando el equipo proyecta ir perdiendo
   const trailingPts = -(input.teamExpectedMargin ?? 0.0);
   const scriptMult = clamp(Math.exp(spec.script_trailing_slope * trailingPts), 0.78, 1.28);
 
   const muAdjusted = Math.max(0.05, ebMean * oppMult * tempoMult * scriptMult);
 
   if (spec.phi_dispersion !== undefined) {
-    // Mercado discreto de conteo (TDs, recepciones) con Binomial Negativa exacta
+
     const { pOver, pPush } = nbProbOverExact(muAdjusted, spec.phi_dispersion, input.line, 24);
     const act = Math.max(1.0 - pPush, 1e-9);
     const pCond = toUnitProbability(pOver / act);
@@ -409,7 +381,6 @@ export function projectNflPlayerPropOutlook(
     });
   }
 
-  // Mercado continuo de yardas con corrección de continuidad en líneas enteras
   const sd = Math.max(spec.min_sd ?? 12.0, (spec.cv_sd ?? 0.45) * muAdjusted);
   const isInt = Math.abs(input.line - Math.round(input.line)) < 1e-9;
   let pOverRaw: number;
@@ -449,7 +420,7 @@ export interface PropMarketComparison {
   readonly oneWayQuoteOnly: boolean;
   readonly pBookNoVig: UnitProbability;
   readonly bookOverround: number | null;
-  /** Diferencia informativa estrictamente en `(-1, 1)` — jamás mezcla `[0..100]` con `[0..1]`. */
+
   readonly probDeltaVsBookNoVig: number;
   readonly activePerks: readonly ("sub_cover" | "early_payout_2_goals")[];
 }
@@ -516,10 +487,6 @@ export function comparePropAgainstBookQuote(params: {
   });
 }
 
-// ============================================================================
-// PitchLab Hierarchical Props v4.0 (`EXP_V46`: Shots/SoT/Assists + Empirical sub_cover + Isotonic PAVA)
-// ============================================================================
-
 export const HIERARCHICAL_PROPS_V4_SCHEMA_VERSION = "hierarchical_props_v4.0.0" as const;
 
 export type SoccerPropFamilyV4 =
@@ -567,9 +534,6 @@ export interface HierarchicalPropsModelArtifactV4 {
   };
 }
 
-/**
- * Interpolador lineal monótono por tramos (`PAVA Isotonic Piecewise-Linear`) con paridad `< 1e-15` Python <-> TS.
- */
 export function evaluateIsotonicPiecewiseCalibration(
   pRaw: number,
   spec: IsotonicPiecewiseSpecV4,
@@ -609,7 +573,7 @@ export interface SoccerPlayerPropInputV4 {
   readonly line?: number;
   readonly replacementRatePer90?: number | null;
   readonly isLateKnockoutTie?: boolean;
-  /** Tipo explícito de eliminatoria `90'` limpio de tandas de penales (`v5.1`). */
+
   readonly knockoutLegType?: KnockoutLegTypeV5;
 }
 
@@ -730,7 +694,6 @@ export function projectSoccerPlayerPropOutlookV4(
   const pCal = evaluateIsotonicPiecewiseCalibration(pCondRaw, isoSpec);
   const pUnderCal = toUnitProbability(1.0 - pCal);
 
-  // Perk `sub_cover` empírico v4.0 (`fresh_legs_sub_multiplier * priorRate`)
   const rep90 =
     input.replacementRatePer90 ?? metricSpec.fresh_legs_sub_multiplier * priorRate;
   let pOverSubRaw = 0.0;
@@ -768,10 +731,6 @@ export function projectSoccerPlayerPropOutlookV4(
   });
 }
 
-// ============================================================================
-// PitchLab Hierarchical Props v5.0 (`EXP_V53`: Smooth Logit-Space Barycentric PAVA Spline + Multi-Threshold 1.5+)
-// ============================================================================
-
 export const HIERARCHICAL_PROPS_V5_SCHEMA_VERSION = "hierarchical_props_v5.0.0" as const;
 
 export interface LogitSpaceMonotoneSplineSpecV5 {
@@ -808,12 +767,6 @@ export interface HierarchicalPropsModelArtifactV5 {
   };
 }
 
-/**
- * Evaluador continuo monótono en espacio Logit (`Logit-Space PAVA Spline`):
- * Interpola linealmente `zeta(eta)` sobre nodos `eta = logit(pRaw)` y aplica `sigmoid(zeta)`.
- * Elimina al 100% el error de cuantización en probabilidades pequeñas (`p in [0.002, 0.06]`)
- * manteniendo paridad IEEE-754 `< 1e-15` Python <-> TypeScript.
- */
 export function evaluateLogitSpaceMonotoneSplineV5(
   pRaw: number,
   spec: LogitSpaceMonotoneSplineSpecV5,

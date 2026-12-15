@@ -9,12 +9,10 @@ import {
   LeagueHubClubView,
 } from "./club/league/LeagueHubClubView";
 import { PicksFinderClubView as MultiPicksClubView } from "./club/PicksFinderView";
-import {
-  AccountReferralsClubView,
-  BitacoraClubView,
-  FounderAdminClubView,
-  HistorialClubView,
-} from "./club/LedgerAccountAdminViews";
+import { AccountReferralsClubView } from "./club/AccountReferralsClubView";
+import { BitacoraClubView } from "./club/BitacoraClubView";
+import { FounderAdminClubView } from "./club/FounderAdminClubView";
+import { HistorialClubView } from "./club/HistorialClubView";
 import {
   MomiosExplorerClubView,
   ParlayBuilderClubView,

@@ -1,4 +1,3 @@
-export * from "./icons";
 export * from "./primitives";
 export * from "./sports";
 export * from "./dashboard-loading";

@@ -32,40 +32,6 @@
     }
   }
 
-.pl-more-leagues-all-btn {
-    appearance: none;
-    -webkit-appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-block-size: 44px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-      background-color var(--time-fast, 120ms) ease,
-      border-color var(--time-fast, 120ms) ease,
-      color var(--time-fast, 120ms) ease;
-  }
-
-.pl-more-leagues-all-btn:hover {
-    background: var(--pl-surface-hover);
-    border-color: var(--pl-border-strong);
-  }
-
-.pl-more-leagues-all-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
 @media (forced-colors: active) {
 .pl-header-nav-icon[aria-current="page"],
     .pl-header-nav-icon[data-active="true"],
@@ -477,17 +443,6 @@ html {
     color: var(--pl-on-primary);
   }
 
-.pl-more-pwa-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-  }
-
 @media (max-width: 1023px) {
     .pl-parlay-fab-wrap {
       left: auto;
@@ -574,13 +529,6 @@ dialog[data-league-category-sheet] {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    overscroll-behavior-y: contain;
-  }
-
-.pl-more-sheet-scroll {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
     overscroll-behavior-y: contain;
   }
 

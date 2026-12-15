@@ -1,6 +1,6 @@
 import React from "react";
 import { formatOddsCaptureEs } from "@pitchlab/contracts";
-import { PBar } from "../../sports";
+import { PBar } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
 import type { MatchOutlookSummary } from "../types";
 import { MaestroIcon } from "./MaestroPrimitives";

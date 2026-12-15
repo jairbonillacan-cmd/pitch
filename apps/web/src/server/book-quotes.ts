@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   COMPETITION_BY_ID,
@@ -33,6 +34,7 @@ import type {
   PlatformMarketRow,
 } from "@pitchlab/ui/types";
 import { getCachedFileMtimeMs } from "./snapshots";
+import { resolveSnapshotsRoot as resolveCachedSnapshotsRoot } from "./snapshots-config";
 import { isMarketFresh, teamScore } from "./spacetime";
 
 interface RawQuoteTick {
@@ -112,26 +114,136 @@ interface RawSnapshotMarketLinesFile {
   readonly lines?: readonly RawSnapshotMarketLine[];
 }
 
+const QUOTES_PATH_TTL_MS = 5_000;
+const QUOTES_LEAGUES_DISK_NAME = "pitchlab-quotes-leagues-v1.json";
+
+function quotesLeaguesDiskFile(): string {
+  return path.join(os.tmpdir(), QUOTES_LEAGUES_DISK_NAME);
+}
+const QUOTES_LEAGUE_TOKEN_RE = /"league"\s*:\s*"([^"]+)"/g;
+const KNOWN_FAST_LEDGER_LEAGUES: ReadonlySet<string> = new Set([
+  "bundesliga",
+  "premier-league",
+  "ligue-1",
+  "serie-a",
+  "liga-mx",
+  "laliga",
+]);
+let cachedQuotesPathEntry: {
+  readonly cwd: string;
+  readonly resolved: string | null;
+  readonly atMs: number;
+} | null = null;
+let cachedLedgerPresentLeagues: {
+  readonly path: string;
+  readonly stamp: string;
+  readonly leagues: ReadonlySet<string>;
+} | null = null;
+
 function resolveSnapshotsRoot(): string | null {
-  const candidates = [
-    path.resolve(process.cwd(), "data", "snapshots"),
-    path.resolve(process.cwd(), "..", "..", "data", "snapshots"),
-  ];
-  for (const p of candidates) {
-    if (existsSync(p)) return p;
+  return resolveCachedSnapshotsRoot();
+}
+
+function resolveQuotesPath(): string | null {
+  const cwd = process.cwd();
+  const useCache = process.env.VITEST !== "true" && process.env.NODE_ENV !== "test";
+  const nowMs = useCache ? Date.now() : 0;
+  if (
+    useCache &&
+    cachedQuotesPathEntry !== null &&
+    cachedQuotesPathEntry.cwd === cwd &&
+    nowMs - cachedQuotesPathEntry.atMs < QUOTES_PATH_TTL_MS
+  ) {
+    return cachedQuotesPathEntry.resolved;
+  }
+  const primary = path.resolve(cwd, "data", "odds_timeseries", "quotes_latest.json");
+  const fallback = path.resolve(cwd, "..", "..", "data", "odds_timeseries", "quotes_latest.json");
+  const resolved = existsSync(primary) ? primary : existsSync(fallback) ? fallback : null;
+  if (useCache) {
+    cachedQuotesPathEntry = { cwd, resolved, atMs: nowMs };
+  }
+  return resolved;
+}
+
+function readLedgerPresentLeaguesFromDisk(
+  quotesPath: string,
+  stamp: string,
+): ReadonlySet<string> | null {
+  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") return null;
+  if (
+    cachedLedgerPresentLeagues &&
+    cachedLedgerPresentLeagues.path === quotesPath &&
+    cachedLedgerPresentLeagues.stamp === stamp
+  ) {
+    return cachedLedgerPresentLeagues.leagues;
+  }
+  try {
+    const raw = JSON.parse(readFileSync(quotesLeaguesDiskFile(), "utf8")) as {
+      schemaVersion?: unknown;
+      path?: unknown;
+      stamp?: unknown;
+      leagues?: unknown;
+    };
+    if (
+      raw &&
+      raw.schemaVersion === 1 &&
+      raw.path === quotesPath &&
+      raw.stamp === stamp &&
+      Array.isArray(raw.leagues)
+    ) {
+      const leagues = new Set<string>();
+      for (const item of raw.leagues) {
+        if (typeof item === "string" && item.length > 0) leagues.add(item);
+      }
+      cachedLedgerPresentLeagues = { path: quotesPath, stamp, leagues };
+      return leagues;
+    }
+  } catch (err) {
+    void err;
   }
   return null;
 }
 
-function resolveQuotesPath(): string | null {
-  const candidates = [
-    path.resolve(process.cwd(), "data", "odds_timeseries", "quotes_latest.json"),
-    path.resolve(process.cwd(), "..", "..", "data", "odds_timeseries", "quotes_latest.json"),
-  ];
-  for (const p of candidates) {
-    if (existsSync(p)) return p;
+function writeLedgerPresentLeagues(
+  quotesPath: string,
+  stamp: string,
+  leagues: ReadonlySet<string>,
+): void {
+  cachedLedgerPresentLeagues = { path: quotesPath, stamp, leagues };
+  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") return;
+  try {
+    const diskFile = quotesLeaguesDiskFile();
+    const tmp = `${diskFile}.${process.pid}.tmp`;
+    writeFileSync(
+      tmp,
+      JSON.stringify({
+        schemaVersion: 1,
+        path: quotesPath,
+        stamp,
+        leagues: Array.from(leagues).sort(),
+      }),
+      "utf8",
+    );
+    renameSync(tmp, diskFile);
+  } catch (err) {
+    void err;
   }
-  return null;
+}
+
+function scanLedgerLeaguesFromRawText(rawText: string): Set<string> {
+  const leagues = new Set<string>();
+  QUOTES_LEAGUE_TOKEN_RE.lastIndex = 0;
+  let match: RegExpExecArray | null = QUOTES_LEAGUE_TOKEN_RE.exec(rawText);
+  while (match !== null) {
+    const token = match[1];
+    if (token) {
+      const appLeague =
+        QUOTE_LEAGUE_TO_APP[token] ?? (COMPETITION_BY_ID[token] ? token : undefined);
+      if (appLeague) leagues.add(appLeague);
+    }
+    match = QUOTES_LEAGUE_TOKEN_RE.exec(rawText);
+  }
+  return leagues;
 }
 
 export type BookLineMovementSignal = LineMovementSignal;
@@ -570,12 +682,15 @@ function finalizeBookQuoteList(items: readonly BookQuoteItem[]): BookQuoteItem[]
   });
 }
 
+const YMD_COMPACT_RE = /^(\d{8})$/;
+const YMD_ISO_RE = /(\d{4})-(\d{2})-(\d{2})/;
+
 function extractYmdFromToken(raw: string | undefined): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
-  const compact = /^(\d{8})$/.exec(trimmed);
+  const compact = YMD_COMPACT_RE.exec(trimmed);
   if (compact?.[1]) return compact[1];
-  const iso = /(\d{4})-(\d{2})-(\d{2})/.exec(trimmed);
+  const iso = YMD_ISO_RE.exec(trimmed);
   if (iso?.[1] && iso[2] && iso[3]) return `${iso[1]}${iso[2]}${iso[3]}`;
   return null;
 }
@@ -955,6 +1070,7 @@ function loadSnapshotMarketLinesForLeague(
 function getParsedLedgerQuotesByLeague(
   nowMs: number,
   hourBucket: number,
+  requestedLeagues?: readonly string[],
 ): Map<string, ParsedEventQuotes[]> | null {
   const quotesPath = resolveQuotesPath();
   if (!quotesPath) return null;
@@ -969,9 +1085,38 @@ function getParsedLedgerQuotesByLeague(
   ) {
     return ledgerCache.byLeague;
   }
+  const hasFilter = Boolean(requestedLeagues && requestedLeagues.length > 0);
+  if (hasFilter && requestedLeagues) {
+    const knownPresent = readLedgerPresentLeaguesFromDisk(quotesPath, stamp);
+    if (knownPresent && !requestedLeagues.some((lg) => knownPresent.has(lg))) {
+      return null;
+    }
+  }
   try {
-    const raw = JSON.parse(readFileSync(quotesPath, "utf8")) as RawQuotesLedger;
+    const rawText = readFileSync(quotesPath, "utf8");
+    if (
+      hasFilter &&
+      requestedLeagues &&
+      !requestedLeagues.some((lg) => KNOWN_FAST_LEDGER_LEAGUES.has(lg))
+    ) {
+      const scanned = scanLedgerLeaguesFromRawText(rawText);
+      writeLedgerPresentLeagues(quotesPath, stamp, scanned);
+      if (!requestedLeagues.some((lg) => scanned.has(lg))) {
+        return null;
+      }
+    }
+    const raw = JSON.parse(rawText) as RawQuotesLedger;
     const byLeague = Array.isArray(raw.ticks) ? parseQuotesLedgerTicks(raw.ticks, nowMs) : new Map();
+    const present = new Set<string>(byLeague.keys());
+    if (Array.isArray(raw.ticks)) {
+      for (const tick of raw.ticks) {
+        if (!tick?.league) continue;
+        const appLeague =
+          QUOTE_LEAGUE_TO_APP[tick.league] ?? (COMPETITION_BY_ID[tick.league] ? tick.league : undefined);
+        if (appLeague) present.add(appLeague);
+      }
+    }
+    writeLedgerPresentLeagues(quotesPath, stamp, present);
     ledgerCache = { path: quotesPath, stamp, hourBucket, byLeague };
     return byLeague;
   } catch (err) {
@@ -984,13 +1129,14 @@ function getParsedQuotesForLeagues(
   leagues: Iterable<string>,
   nowMs: number = Date.now(),
 ): Map<string, ParsedEventQuotes[]> {
-  const hourBucket = Math.floor(nowMs / 3_600_000);
-  const ledgerMap = getParsedLedgerQuotesByLeague(nowMs, hourBucket);
-  const snapshotsRoot = resolveSnapshotsRoot();
+  const leagueList = Array.from(new Set(leagues));
   const result = new Map<string, ParsedEventQuotes[]>();
+  if (leagueList.length === 0) return result;
+  const hourBucket = Math.floor(nowMs / 3_600_000);
+  const ledgerMap = getParsedLedgerQuotesByLeague(nowMs, hourBucket, leagueList);
+  const snapshotsRoot = resolveSnapshotsRoot();
 
-  for (const league of leagues) {
-    if (result.has(league)) continue;
+  for (const league of leagueList) {
     const fromLedger = ledgerMap?.get(league);
     const fromSnapshot = snapshotsRoot
       ? loadSnapshotMarketLinesForLeague(snapshotsRoot, league, nowMs, hourBucket)
@@ -1045,6 +1191,26 @@ function evaluateKickoffWindowMatch(
   return { ok: true, bonus: 0 };
 }
 
+const eventsByGameIdCache = new WeakMap<
+  readonly ParsedEventQuotes[],
+  ReadonlyMap<string, ParsedEventQuotes>
+>();
+
+function getEventsByGameIdMap(
+  candidates: readonly ParsedEventQuotes[],
+): ReadonlyMap<string, ParsedEventQuotes> {
+  const cached = eventsByGameIdCache.get(candidates);
+  if (cached) return cached;
+  const map = new Map<string, ParsedEventQuotes>();
+  for (const cand of candidates) {
+    if (cand.gameId && !map.has(cand.gameId)) {
+      map.set(cand.gameId, cand);
+    }
+  }
+  eventsByGameIdCache.set(candidates, map);
+  return map;
+}
+
 function findEventQuotesForGame(
   game: Pick<PlatformGame, "league" | "home" | "away"> & {
     readonly id?: string;
@@ -1057,7 +1223,7 @@ function findEventQuotesForGame(
   if (!candidates || candidates.length === 0) return null;
 
   if (game.id) {
-    const byId = candidates.find((cand) => cand.gameId === game.id);
+    const byId = getEventsByGameIdMap(candidates).get(game.id);
     if (byId) return byId;
   }
 
@@ -1325,7 +1491,14 @@ export function enrichMarketRowsWithBookQuotes(
   const byLeague = byLeagueOverride ?? getParsedQuotesForLeagues([game.league], nowMs);
   const ev = findEventQuotesForGame(game, byLeague);
   if (!ev) return [...rows];
+  return enrichMarketRowsWithEventQuotes(ev, rows, nowMs);
+}
 
+function enrichMarketRowsWithEventQuotes(
+  ev: ParsedEventQuotes,
+  rows: readonly PlatformMarketRow[],
+  nowMs: number,
+): PlatformMarketRow[] {
   return rows.map((row) => {
     if (!isValidSpacetimeProb(row.p)) return row;
     const key = buildLookupKey(row.market, row.selection, row.line, row.label);
@@ -1410,7 +1583,7 @@ export function enrichDatasetWithBookQuotes(
         : {}),
       markets:
         game.markets.length > 0
-          ? enrichMarketRowsWithBookQuotes(game, game.markets, nowMs, byLeague)
+          ? enrichMarketRowsWithEventQuotes(ev, game.markets, nowMs)
           : game.markets,
     };
   });

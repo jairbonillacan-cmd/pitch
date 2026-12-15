@@ -10,26 +10,6 @@
     background: var(--pl-surface-elevated);
   }
 
-  .pl-mdp-switcher-btn {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--pl-text-secondary);
-    border-radius: 7px;
-    padding: 7px 14px;
-    min-block-size: 36px;
-    font-size: 0.82rem;
-    font-weight: 650;
-    line-height: 1.1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition:
-      background-color 140ms ease,
-      color 140ms ease;
-  }
-
   .pl-mdp-switcher-btn:hover {
     color: var(--pl-text);
   }
@@ -976,16 +956,6 @@
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
-}
-
-@keyframes pl-hscroll-fade-end {
-  0%,
-  94% {
-    --pl-hscroll-end: 18px;
-  }
-  100% {
-    --pl-hscroll-end: 0px;
-  }
 }
 
 @layer components {

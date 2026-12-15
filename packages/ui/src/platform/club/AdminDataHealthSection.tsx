@@ -23,7 +23,7 @@ import {
   type SofascoreKpiItem,
   type SofascoreTabItem,
 } from "../../components/ui/primitives";
-import { LeagueBadge } from "../../sports";
+import { LeagueBadge } from "../../sports-badges";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
 import type { PlatformDataset } from "../types";
 

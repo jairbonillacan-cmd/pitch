@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -13,7 +13,6 @@ import {
 } from "../../../components/ui/primitives";
 import { CouponRedeemBox } from "../../components/CanjearCouponView";
 import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import { ACCOUNT_TAB_EVENT } from "../../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../../hooks";
 import { sanitizeInternalHref, triggerHaptic } from "../../navigation-helpers";
@@ -35,6 +34,12 @@ import {
   type SessionAccountIdentity,
 } from "./account-helpers";
 import { LazyReferralCard3D } from "./LazyReferralCard3D";
+
+const LazyConfirmActionDialog = lazy(() =>
+  import("../../components/CoreOverlays").then((mod) => ({
+    default: mod.ConfirmActionDialog,
+  })),
+);
 
 export type PlanStateOverride = "prueba" | "mensual" | "anual" | "sin_renovacion";
 
@@ -1987,66 +1992,80 @@ export function PlanTab({
           : "El cobro lo procesa Stripe; PitchLab no guarda tu tarjeta. Si cancelas, conservas el acceso hasta el final del periodo pagado y tus días a favor. Solo mayores de 18."}
       </p>
 
-      <ConfirmActionDialog
-        open={activeDialog === "cancel"}
-        title="¿Cancelar la renovación?"
-        description={`Al cancelar no se te vuelve a cobrar. Conservas acceso completo hasta el ${accessEndDate}, tus +${earnedDays} días a favor y tu bitácora cerrada.`}
-        cancelLabel="Cancelar"
-        confirmLabel="Cancelar renovación"
-        tone="danger"
-        onConfirm={confirmCancel}
-        onCancel={() => setActiveDialog(null)}
-      />
+      {activeDialog !== null || confirmCancelTransferOpen ? (
+        <Suspense fallback={null}>
+          {activeDialog === "cancel" ? (
+            <LazyConfirmActionDialog
+              open
+              title="¿Cancelar la renovación?"
+              description={`Al cancelar no se te vuelve a cobrar. Conservas acceso completo hasta el ${accessEndDate}, tus +${earnedDays} días a favor y tu bitácora cerrada.`}
+              cancelLabel="Cancelar"
+              confirmLabel="Cancelar renovación"
+              tone="danger"
+              onConfirm={confirmCancel}
+              onCancel={() => setActiveDialog(null)}
+            />
+          ) : null}
 
-      <ConfirmActionDialog
-        open={activeDialog === "reactivate"}
-        title="¿Reactivar la renovación?"
-        description={`Tu pase seguirá activo sin interrupción después del ${accessEndDate}, respetando tus días a favor.`}
-        cancelLabel="Cancelar"
-        confirmLabel="Reactivar renovación"
-        tone="brand"
-        onConfirm={confirmReactivate}
-        onCancel={() => setActiveDialog(null)}
-      />
+          {activeDialog === "reactivate" ? (
+            <LazyConfirmActionDialog
+              open
+              title="¿Reactivar la renovación?"
+              description={`Tu pase seguirá activo sin interrupción después del ${accessEndDate}, respetando tus días a favor.`}
+              cancelLabel="Cancelar"
+              confirmLabel="Reactivar renovación"
+              tone="brand"
+              onConfirm={confirmReactivate}
+              onCancel={() => setActiveDialog(null)}
+            />
+          ) : null}
 
-      <ConfirmActionDialog
-        open={activeDialog === "card"}
-        title="Cambiar tarjeta de pago"
-        description="Stripe procesa y resguarda tu tarjeta. Desde el portal de cobro puedes reemplazarla sin perder días de tu pase."
-        cancelLabel="Cancelar"
-        confirmLabel="Continuar"
-        tone="brand"
-        onConfirm={confirmCardChange}
-        onCancel={() => setActiveDialog(null)}
-      />
+          {activeDialog === "card" ? (
+            <LazyConfirmActionDialog
+              open
+              title="Cambiar tarjeta de pago"
+              description="Stripe procesa y resguarda tu tarjeta. Desde el portal de cobro puedes reemplazarla sin perder días de tu pase."
+              cancelLabel="Cancelar"
+              confirmLabel="Continuar"
+              tone="brand"
+              onConfirm={confirmCardChange}
+              onCancel={() => setActiveDialog(null)}
+            />
+          ) : null}
 
-      <ConfirmActionDialog
-        open={activeDialog === "switch"}
-        title={selectedCycle === "anual" ? "Cambiar a ciclo anual" : "Cambiar a ciclo mensual"}
-        description={
-          selectedCycle === "anual"
-            ? `Cambiar no pierde días: aplica en el siguiente corte (${accessEndDate}). Pagarás $${annualFormatted} MXN al año (ahorras $${savingsFormatted} MXN frente al mensual).`
-            : `Cambiar no pierde días: aplica en el siguiente corte (${accessEndDate}). Pagarás $${monthlyMxn} MXN al mes al terminar tu periodo actual.`
-        }
-        cancelLabel="Cancelar"
-        confirmLabel="Confirmar cambio"
-        tone="brand"
-        onConfirm={confirmCycleSwitch}
-        onCancel={() => setActiveDialog(null)}
-      />
+          {activeDialog === "switch" ? (
+            <LazyConfirmActionDialog
+              open
+              title={selectedCycle === "anual" ? "Cambiar a ciclo anual" : "Cambiar a ciclo mensual"}
+              description={
+                selectedCycle === "anual"
+                  ? `Cambiar no pierde días: aplica en el siguiente corte (${accessEndDate}). Pagarás $${annualFormatted} MXN al año (ahorras $${savingsFormatted} MXN frente al mensual).`
+                  : `Cambiar no pierde días: aplica en el siguiente corte (${accessEndDate}). Pagarás $${monthlyMxn} MXN al mes al terminar tu periodo actual.`
+              }
+              cancelLabel="Cancelar"
+              confirmLabel="Confirmar cambio"
+              tone="brand"
+              onConfirm={confirmCycleSwitch}
+              onCancel={() => setActiveDialog(null)}
+            />
+          ) : null}
 
-      <ConfirmActionDialog
-        open={confirmCancelTransferOpen}
-        title="¿Cancelar solicitud SPEI?"
-        description="Se anulará tu referencia pendiente actual. Podrás generar una nueva referencia cuando quieras."
-        cancelLabel="Cancelar"
-        confirmLabel="Cancelar solicitud"
-        tone="danger"
-        onConfirm={() => {
-          void handleCancelTransfer();
-        }}
-        onCancel={() => setConfirmCancelTransferOpen(false)}
-      />
+          {confirmCancelTransferOpen ? (
+            <LazyConfirmActionDialog
+              open
+              title="¿Cancelar solicitud SPEI?"
+              description="Se anulará tu referencia pendiente actual. Podrás generar una nueva referencia cuando quieras."
+              cancelLabel="Cancelar"
+              confirmLabel="Cancelar solicitud"
+              tone="danger"
+              onConfirm={() => {
+                void handleCancelTransfer();
+              }}
+              onCancel={() => setConfirmCancelTransferOpen(false)}
+            />
+          ) : null}
+        </Suspense>
+      ) : null}
 
       {allowRoleSimulation ? (
         <aside className="pl-acct-simulator" aria-label="Simulador de estado del plan">

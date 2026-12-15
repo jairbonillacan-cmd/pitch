@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { withSessionRead } from "../../../../src/server/api-guards";
+import { parseBoundedLimit, withSessionRead } from "../../../../src/server/api-guards";
 import { sanitizeQueryText } from "../../../../src/server/query-params";
 import {
   isProductLeagueKey,
@@ -13,13 +12,6 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const DEFAULT_LIMIT = 12;
-
-function parseBoundedLimit(raw: string | null): number {
-  if (!raw) return DEFAULT_LIMIT;
-  const parsed = parseStrictFiniteNumber(raw);
-  if (parsed === null) return DEFAULT_LIMIT;
-  return Math.max(1, Math.min(MAX_REFEREE_SEARCH_LIMIT, Math.round(parsed)));
-}
 
 function parseTierParam(raw: string | null): RefereeProfileTier | null | "invalid" {
   if (!raw) return null;
@@ -61,7 +53,12 @@ export const GET = withSessionRead(
       return NextResponse.json({ error: "Perfil arbitral no válido" }, { status: 400 });
     }
 
-    const limit = parseBoundedLimit(url.searchParams.get("limit"));
+    const limit = parseBoundedLimit(
+      url.searchParams.get("limit"),
+      DEFAULT_LIMIT,
+      MAX_REFEREE_SEARCH_LIMIT,
+      { rounding: "round" },
+    );
 
     if (q.length < 2 && !league && !parsedTier) {
       return NextResponse.json({ items: [] });

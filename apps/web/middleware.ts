@@ -1,10 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 import { CLUB_PROFILE_HANDLE_HEADER, CLUB_REQUEST_PATH_HEADER } from "./src/profile-path";
+import { isBetaPinEnabled, isForbiddenProdCookieSecret } from "./src/server/beta-pin-flag";
 import { THEME_INIT_SCRIPT } from "./src/theme-init-script";
 import { UNSUBSCRIBE_PATHNAME, getUnsubscribeCsp } from "./src/unsubscribe-csp.mjs";
 
 const BETA_COOKIE_NAME = "pl_beta";
+const CSP_PREFIX = "default-src 'self'; script-src 'self' 'nonce-";
+const MAX_HMAC_KEY_CACHE = 8;
+const TEXT_ENCODER = new TextEncoder();
 const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 const DYNAMIC_CSP_PREFIXES = [
   "/login",
@@ -19,46 +23,10 @@ const DYNAMIC_CSP_PREFIXES = [
   "/pricing/referral",
 ] as const;
 
-const FORBIDDEN_PROD_COOKIE_SECRETS: ReadonlySet<string> = new Set([
-  "reemplazar-con-secreto-aleatorio-de-32-caracteres-minimo",
-  "reemplaza-con-32-caracteres-aleatorios-minimo",
-  "dev-only-pitchlab-beta-cookie-secret-32chars",
-  "local-9990-pitchlab-beta-cookie-secret-32chars!",
-  "changeme-changeme-changeme-changeme-32",
-]);
-
-function isForbiddenProdCookieSecret(secret: string): boolean {
-  return (
-    FORBIDDEN_PROD_COOKIE_SECRETS.has(secret) ||
-    /^(reemplaz|replace[-_]|changeme|example[-_]|dev-only-|local-9990-|e2e-test-)/i.test(secret)
-  );
-}
-
-function isBetaPinEnabledEdge(): boolean {
-  const accountsOn = Boolean(process.env.DATABASE_URL && process.env.BETTER_AUTH_SECRET);
-  if (
-    process.env.NODE_ENV === "production" &&
-    accountsOn &&
-    process.env.PITCHLAB_ALLOW_BETA_PIN_IN_PROD !== "1"
-  ) {
-    return false;
-  }
-  if (process.env.NODE_ENV === "production") {
-    const code = (process.env.PITCHLAB_BETA_CODE ?? process.env.PREVIEW_ACCESS_CODE ?? "").trim();
-    const secret = (
-      process.env.PITCHLAB_COOKIE_SECRET ??
-      process.env.BETA_COOKIE_SECRET ??
-      ""
-    ).trim();
-    if (!code || secret.length < 32 || isForbiddenProdCookieSecret(secret)) {
-      return false;
-    }
-  }
-  return true;
-}
+const hmacKeyCache = new Map<string, Promise<CryptoKey>>();
 
 function resolveBetaSigningKeyEdge(): string | null {
-  if (!isBetaPinEnabledEdge()) return null;
+  if (!isBetaPinEnabled()) return null;
   const envCode = (process.env.PITCHLAB_BETA_CODE ?? process.env.PREVIEW_ACCESS_CODE ?? "").trim();
   const code = envCode || (process.env.NODE_ENV !== "production" ? "2026" : "");
   if (!code) return null;
@@ -83,16 +51,31 @@ function resolveBetaSigningKeyEdge(): string | null {
   return `${secret}|code:${code}`;
 }
 
+function getHmacSigningKeyEdge(secret: string): Promise<CryptoKey> {
+  const existing = hmacKeyCache.get(secret);
+  if (existing) return existing;
+  if (hmacKeyCache.size >= MAX_HMAC_KEY_CACHE) {
+    hmacKeyCache.clear();
+  }
+  const keyPromise = globalThis.crypto.subtle
+    .importKey(
+      "raw",
+      TEXT_ENCODER.encode(secret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["sign"],
+    )
+    .catch((err) => {
+      hmacKeyCache.delete(secret);
+      throw err;
+    });
+  hmacKeyCache.set(secret, keyPromise);
+  return keyPromise;
+}
+
 async function hmacSha256BytesEdge(secret: string, message: string): Promise<Uint8Array> {
-  const enc = new TextEncoder();
-  const key = await globalThis.crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const sig = await globalThis.crypto.subtle.sign("HMAC", key, enc.encode(message));
+  const key = await getHmacSigningKeyEdge(secret);
+  const sig = await globalThis.crypto.subtle.sign("HMAC", key, TEXT_ENCODER.encode(message));
   return new Uint8Array(sig);
 }
 
@@ -138,7 +121,7 @@ async function verifyBetaCookieTokenEdge(token: string | undefined): Promise<boo
 }
 
 async function hasValidBetaCookie(request: NextRequest): Promise<boolean> {
-  if (!isBetaPinEnabledEdge()) return false;
+  if (!isBetaPinEnabled()) return false;
   try {
     return await verifyBetaCookieTokenEdge(request.cookies.get(BETA_COOKIE_NAME)?.value);
   } catch (err) {
@@ -178,31 +161,56 @@ function generateCspNonce(): string {
 }
 
 let cachedThemeInitHash: string | null = null;
+let cachedThemeInitHashPromise: Promise<string> | null = null;
+let cachedDynamicCspSuffix: { readonly key: string; readonly suffix: string } | null = null;
 
 async function getThemeInitCspHash(): Promise<string> {
   if (cachedThemeInitHash) return cachedThemeInitHash;
-  const digest = await globalThis.crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(THEME_INIT_SCRIPT),
-  );
-  const bytes = new Uint8Array(digest);
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 1) {
-    binary += String.fromCharCode(bytes[i] ?? 0);
+  if (!cachedThemeInitHashPromise) {
+    cachedThemeInitHashPromise = globalThis.crypto.subtle
+      .digest("SHA-256", TEXT_ENCODER.encode(THEME_INIT_SCRIPT))
+      .then((digest) => {
+        const bytes = new Uint8Array(digest);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += 1) {
+          binary += String.fromCharCode(bytes[i] ?? 0);
+        }
+        cachedThemeInitHash = `sha256-${btoa(binary)}`;
+        return cachedThemeInitHash;
+      })
+      .catch((err) => {
+        cachedThemeInitHashPromise = null;
+        throw err;
+      });
   }
-  cachedThemeInitHash = `sha256-${btoa(binary)}`;
-  return cachedThemeInitHash;
+  return cachedThemeInitHashPromise;
 }
 
-async function buildDynamicCsp(nonce: string): Promise<string> {
+function getDynamicCspEnvKey(): string {
+  return [
+    process.env.NODE_ENV ?? "",
+    process.env.PITCHLAB_CAPTCHA_PROVIDER ?? "",
+    process.env.PITCHLAB_MEDIA_ORIGINS ?? "",
+    process.env.AVATAR_PUBLIC_BASE_URL ?? "",
+    process.env.S3_AVATAR_PUBLIC_BASE_URL ?? "",
+    process.env.S3_AVATAR_ENDPOINT ?? "",
+    process.env.GCS_AVATAR_PUBLIC_BASE_URL ?? "",
+  ].join("\0");
+}
+
+async function getDynamicCspSuffix(): Promise<string> {
+  const envKey = getDynamicCspEnvKey();
+  if (cachedDynamicCspSuffix && cachedDynamicCspSuffix.key === envKey) {
+    return cachedDynamicCspSuffix.suffix;
+  }
   const isDev = process.env.NODE_ENV !== "production";
   const captchaDisabled = process.env.PITCHLAB_CAPTCHA_PROVIDER?.trim().toLowerCase() === "none";
   const turnstileOrigin = captchaDisabled ? "" : " https://challenges.cloudflare.com";
   const themeHash = await getThemeInitCspHash();
 
-  const scriptSrc = isDev
-    ? `script-src 'self' 'nonce-${nonce}' '${themeHash}' 'strict-dynamic' 'unsafe-eval'${turnstileOrigin}`
-    : `script-src 'self' 'nonce-${nonce}' '${themeHash}' 'strict-dynamic'${turnstileOrigin}`;
+  const scriptTail = isDev
+    ? `' '${themeHash}' 'strict-dynamic' 'unsafe-eval'${turnstileOrigin}`
+    : `' '${themeHash}' 'strict-dynamic'${turnstileOrigin}`;
   const connectSrc = isDev
     ? `connect-src 'self' ws: wss:${turnstileOrigin}`
     : `connect-src 'self'${turnstileOrigin}`;
@@ -229,9 +237,8 @@ async function buildDynamicCsp(nonce: string): Promise<string> {
     ? "frame-src 'none'"
     : "frame-src https://challenges.cloudflare.com";
 
-  return [
-    "default-src 'self'",
-    scriptSrc,
+  const suffix = [
+    scriptTail,
     "style-src 'self' 'unsafe-inline'",
     imgSrc,
     "font-src 'self' data:",
@@ -244,6 +251,13 @@ async function buildDynamicCsp(nonce: string): Promise<string> {
     "form-action 'self'",
     "object-src 'none'",
   ].join("; ");
+  cachedDynamicCspSuffix = { key: envKey, suffix };
+  return suffix;
+}
+
+async function buildDynamicCsp(nonce: string): Promise<string> {
+  const suffix = await getDynamicCspSuffix();
+  return `${CSP_PREFIX}${nonce}${suffix}`;
 }
 
 function isDynamicCspRoute(pathname: string): boolean {

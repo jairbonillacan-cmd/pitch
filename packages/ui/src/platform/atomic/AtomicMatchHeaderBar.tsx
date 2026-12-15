@@ -3,7 +3,7 @@
 import React from "react";
 import type { LeagueId, LivePhase } from "@pitchlab/contracts";
 import { LIVE_PHASE_LABEL_ES, isLivePhaseActive } from "@pitchlab/contracts";
-import { TeamBadge } from "../../sports";
+import { TeamBadge } from "../../sports-badges";
 import { SportEventIcon, type SportEventIconKind } from "../components/SportEventIcons";
 
 export interface AtomicMatchHeaderTeam {

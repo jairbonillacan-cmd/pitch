@@ -176,7 +176,7 @@ export function MatchPlayerPicksBoard({
             e.preventDefault();
             navigateSafe(upgradeHref);
           }}
-          className="pl-btn-accent text-xs min-h-10 px-3.5 inline-flex items-center gap-1.5 no-underline"
+          className="pl-btn-accent text-xs min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-10 px-3.5 inline-flex items-center gap-1.5 no-underline"
         >
           <MaestroIcon name="unlock" size={13} />
           <span>{hasAccountSession ? "Activar Pase Ultra" : "Pase PitchLab Ultra"}</span>
@@ -208,7 +208,7 @@ export function MatchPlayerPicksBoard({
             </p>
             <button
               type="button"
-              className="pl-btn-glass text-xs min-h-10 px-3"
+              className="pl-btn-glass text-xs min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-10 px-3"
               onClick={() => {
                 setDirectionFilter("all");
                 setMetricFilter("all");

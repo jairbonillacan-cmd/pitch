@@ -2,38 +2,44 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { containsExternalLink } from "@pitchlab/contracts";
 import {
-  createDb,
   eq,
   followCounts,
   hasActivePaseTotal,
   listFollowing,
   SOCIAL_LIMITS,
   users,
-  type Db,
   type NewSocialPost,
   type SocialPickSnapshot,
 } from "@pitchlab/db";
 import { getAuth } from "./auth";
+import { hasBetterAuthSessionHint } from "./beta-pin-flag";
 import { profileIdForAuthUser } from "./member-data";
-import { isAdminEmail, requireMember } from "./session-user";
-
-let socialDb: Db | undefined;
+import { isAdminEmail, requireMember, serverDb } from "./session-user";
 
 type Member = Exclude<Awaited<ReturnType<typeof requireMember>>, { error: NextResponse }>;
 
 export async function requireSocialMember(request: Request): Promise<Member | { error: NextResponse }> {
   const member = await requireMember(request);
   if ("error" in member) return member;
-  const [profile] = await member.db
-    .select({ handle: users.handle })
-    .from(users)
-    .where(eq(users.id, member.userId))
-    .limit(1);
-  if (!profile?.handle) {
+  const handle = member.viewerSnapshot
+    ? member.viewerSnapshot.profile.handle
+    : ((
+        await member.db
+          .select({ handle: users.handle })
+          .from(users)
+          .where(eq(users.id, member.userId))
+          .limit(1)
+      )[0]?.handle ?? null);
+  if (!handle) {
     return { error: NextResponse.json({ error: "Termina tu registro para participar." }, { status: 403 }) };
   }
   const verifiedAdmin = member.emailVerified && isAdminEmail(member.email);
-  if (!verifiedAdmin && !(await hasActivePaseTotal(member.db, member.userId, new Date()))) {
+  const hasPass =
+    verifiedAdmin ||
+    (member.viewerSnapshot
+      ? member.viewerSnapshot.hasActivePass
+      : await hasActivePaseTotal(member.db, member.userId, new Date()));
+  if (!hasPass) {
     return { error: NextResponse.json({ error: "La comunidad es para socios con Pase vigente." }, { status: 403 }) };
   }
   return member;
@@ -127,15 +133,24 @@ export async function loadFollowInfo(
   handle: string,
 ): Promise<{ followers: number; following: number; viewerFollows: boolean } | null> {
   const url = process.env.DATABASE_URL;
-  const auth = getAuth();
   if (!url) return null;
-  socialDb ??= createDb(url);
-  const db = socialDb;
+  const db = serverDb(url);
+  if (!db) return null;
   const [target] = await db.select({ id: users.id }).from(users).where(eq(users.handle, handle.toLowerCase()));
   if (!target) return null;
   const counts = await followCounts(db, target.id);
   let viewerFollows = false;
-  const session = auth ? await auth.api.getSession({ headers: await headers() }).catch(() => null) : null;
+  let requestHeaders: Headers | null = null;
+  try {
+    requestHeaders = await headers();
+  } catch (err) {
+    void err;
+  }
+  const auth = requestHeaders && hasBetterAuthSessionHint(requestHeaders) ? getAuth() : null;
+  const session =
+    auth && requestHeaders
+      ? await auth.api.getSession({ headers: requestHeaders }).catch(() => null)
+      : null;
   if (session) {
     const viewerId = await profileIdForAuthUser(db, session.user.id);
     if (viewerId && viewerId !== target.id) {

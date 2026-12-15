@@ -74,6 +74,7 @@ export function LiveSportBallIcon({
       height={16}
       alt=""
       aria-hidden="true"
+      loading="lazy"
       decoding="async"
       draggable={false}
       className="pl-maestro-icon inline-block shrink-0"

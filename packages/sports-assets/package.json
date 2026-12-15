@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./brand": "./src/brand.ts",
-    "./client": "./src/client.ts"
+    "./client": "./src/client.ts",
+    "./league-emblems": "./src/league-emblems.ts",
+    "./person-photo": "./src/person-photo.ts"
   },
   "scripts": {
     "build": "node scripts/sync-assets.mjs && tsc --noEmit",

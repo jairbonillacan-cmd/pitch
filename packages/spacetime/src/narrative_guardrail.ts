@@ -1,13 +1,3 @@
-/**
- * PitchLab Deterministic Anti-Hallucination & Governance Guardrail (`v4.0` · `EXP_V49`) —
- * Compilador de hoja de hechos verificados (`VerifiedMatchFactSheet`) y validador determinista
- * (`validateNarrativeAgainstFactSheet`) que erradica por construcción:
- *  1. Inversiones de favorito en resúmenes generados por LLM.
- *  2. Promesas de certeza prohibidas (`"100% seguro"`, `"garantizado"`, `"lock"`, `"sin riesgo"`).
- *  3. Recomendaciones de dimensionamiento o apuesta (`stake`, `kelly`, `unidades`, `bankroll`).
- *  4. Porcentajes numéricos alucinados que se desvíen `> 1.0 pp` de la probabilidad publicada.
- */
-
 export type GuardrailViolationCode =
   | "favorite_inversion"
   | "forbidden_certainty_claim"
@@ -127,9 +117,9 @@ function checkTeamCitedPercentages(
   const tEsc = escapeRegExp(teamName);
   const oRe = new RegExp(escapeRegExp(otherTeamName), "i");
   const truePct = trueProb * 100.0;
-  // Patrón 1: "<Equipo> ... 62.5%" o "<Equipo> ... 62,5%" (sin cruzar cláusulas, `:` ni otro equipo/empate)
+
   const afterRe = new RegExp(`${tEsc}[^.\\n;:]{0,36}?(\\d{1,3}(?:[.,]\\d+)?)\\s*%`, "gi");
-  // Patrón 2: "62.5% de <Equipo>" o "62,5% para <Equipo>"
+
   const beforeRe = new RegExp(`(\\d{1,3}(?:[.,]\\d+)?)\\s*%\\s*(?:de|para|a\\s+favor\\s+de)\\s+${tEsc}`, "gi");
 
   const checkedSpans = new Set<number>();
@@ -137,7 +127,7 @@ function checkTeamCitedPercentages(
     let m: RegExpExecArray | null;
     while ((m = re.exec(text)) !== null) {
       if (!m[1]) continue;
-      // Evitar doble conteo si "frente a", "empate" o el rival aparecen entre el nombre y el porcentaje
+
       if (re === afterRe && (/\bfrente\s+a\b/i.test(m[0]) || /\bempate\b/i.test(m[0]) || oRe.test(m[0]))) {
         continue;
       }
@@ -171,7 +161,6 @@ export function validateNarrativeAgainstFactSheet(
     }
   }
 
-  // Bloqueo explícito de cualquier probabilidad espuria `100%` o `100.0%` / `100,0%` o `0%` (sin falso positivo en `52.0%`)
   const extremePctRe = /(?<![\d.,])(100(?:[.,]0+)?|0(?:[.,]0+)?)\s*%/g;
   if (extremePctRe.test(text)) {
     violations.push({
@@ -189,7 +178,6 @@ export function validateNarrativeAgainstFactSheet(
     }
   }
 
-  // Detección determinista de inversión de favorito en narrativas LLM
   if (facts.favoriteSide !== "balanced" && facts.underdogTeam) {
     const uEsc = escapeRegExp(facts.underdogTeam);
     const invPatterns = [
@@ -208,7 +196,6 @@ export function validateNarrativeAgainstFactSheet(
     }
   }
 
-  // Verificación integral de porcentajes (favorito, no-favorito, empate y Over, con `.` o `,` decimal)
   checkTeamCitedPercentages(text, facts.homeTeam, facts.awayTeam, facts.pHome, violations);
   checkTeamCitedPercentages(text, facts.awayTeam, facts.homeTeam, facts.pAway, violations);
 
@@ -267,13 +254,6 @@ export interface MathematicalInvariantCheckInput {
   }[];
 }
 
-/**
- * Audita invariantes algebraicos inviolables antes de publicar cualquier payload:
- *  1. Suma de probabilidades `1X2` / `ML` == 1.0 (`< 1e-6`),
- *  2. Dominancia estocástica `P(Early Payout Win) >= P(Regular Win)`,
- *  3. Anidamiento epistémico `0 < pLower90 <= pPoint <= pUpper90 < 1`,
- *  4. Cotas de Fréchet-Hoeffding en cualquier SGP.
- */
 export function validateMatchMathematicalInvariants(
   input: MathematicalInvariantCheckInput,
 ): GuardrailAuditResult {

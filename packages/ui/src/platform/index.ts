@@ -62,7 +62,13 @@ export {
 } from "./club/match/MatchTabs";
 export * from "./club/ParlayAndQuantViews";
 export * from "./club/SocialAndTipsterViews";
-export * from "./club/LedgerAccountAdminViews";
+export * from "./club/ClubTechView";
+export * from "./club/HistorialClubView";
+export * from "./club/BitacoraClubView";
+export * from "./club/AnalystProfileClubView";
+export * from "./club/AccountReferralsClubView";
+export * from "./club/AdminPaymentsCouponsSection";
+export * from "./club/FounderAdminClubView";
 export * from "./club/AdminDataHealthSection";
 export * from "./club/account/account-helpers";
 export * from "./record-stats";

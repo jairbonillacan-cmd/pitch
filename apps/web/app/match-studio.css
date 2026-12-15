@@ -1,5 +1,4 @@
 @layer components {
-/* ---------- Chip de confianza con explicación ---------- */
 .pl-conf-chip {
   position: relative;
   display: inline-flex;
@@ -75,9 +74,6 @@
   height: 100%;
   border-radius: 999px;
 }
-
-
-/* ---------- Ficha del partido: análisis Cortex IA ---------- */
 .pl-cortex {
   border-radius: 22px;
   padding: 20px 22px;
@@ -100,29 +96,8 @@
   color: var(--engine-cortex);
   background: color-mix(in oklab, var(--engine-cortex) 14%, transparent);
 }
-@keyframes pl-cortex-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.5);
-    opacity: 0.55;
-  }
-}
-
-@keyframes pl-cortex-blink {
-  to {
-    visibility: hidden;
-  }
-}
-/* ---------- Lectura de Cortex por secciones (evidencia junto al texto) ---------- */
 .pl-cortex {
   container: pl-cortex / inline-size;
-}
-@container pl-cortex (min-width: 640px) {
-  /* «Qué podría cambiarlo» y una sección que quedaría sola en su fila van a todo el ancho. */
 }
 .pl-cortex-sec-text {
   margin: 0;
@@ -247,8 +222,6 @@
   height: 100%;
   border-radius: 999px;
 }
-
-/* ---------- Cortex IA estilo dos bloques: Pronóstico + Análisis editorial ---------- */
 .pl-cortex-stack {
   display: grid;
   gap: 16px;
@@ -484,8 +457,6 @@
   font-weight: 600;
   color: var(--pl-text-muted);
 }
-
-/* ---------- Ficha del partido: votación y simulador ---------- */
 .pl-poll,
 .pl-sim {
   border-radius: 22px;
@@ -694,8 +665,6 @@
   color: var(--pl-text-muted);
   white-space: nowrap;
 }
-
-/* ---------- Ficha del partido: contexto ---------- */
 .pl-ctx {
   display: grid;
   gap: 16px;
@@ -783,16 +752,12 @@
     grid-column: 1 / -1;
   }
 }
-
-/* ---------- Ficha del partido: rejilla principal ---------- */
 .pl-studio-duo {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 16px;
   align-items: start;
 }
-
-/* ---------- Mercados agrupados y derivados del motor (Punto 5) ---------- */
 .pl-mkt-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1035,11 +1000,6 @@
   min-height: 44px;
 }
 
-
-/* ==========================================================================
-   Ficha del partido (Hero 360° + Riel rápido + 5 pestañas accesibles)
-   ========================================================================== */
-
 .pl-match-crumb {
   min-width: 0;
   margin-bottom: -6px;
@@ -1089,8 +1049,6 @@
   font-weight: 700;
   max-width: min(36ch, 100%);
 }
-
-/* ---------- Hero principal del partido (#000000 sobre #111114) ---------- */
 .pl-match-hero {
   position: relative;
   display: grid;
@@ -1300,8 +1258,6 @@
     gap: 8px 14px;
   }
 }
-
-/* ---------- Área en 2 columnas: Riel persistente + Workspace de pestañas ---------- */
 .pl-match-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1441,7 +1397,6 @@
   padding: 0;
   list-style: none;
 }
-/* Eventos por tiempo planos editoriales (ADR-054): sin tarjetas individuales apiladas */
 .pl-rail-event {
   display: flex;
   align-items: center;
@@ -1668,13 +1623,10 @@
 }
 #day-chips {
   scrollbar-width: none;
-  -ms-overflow-style: none;
 }
 #day-chips::-webkit-scrollbar {
   display: none;
 }
-
-/* Factores en Resumen */
 .pl-factors-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
@@ -1696,8 +1648,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-
-/* Pestaña ¿Dónde está el dinero? */
 .pl-dinero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1777,9 +1727,6 @@
   font-size: 0.75rem;
   color: var(--pl-text-secondary);
 }
-
-
-/* Pestaña Números */
 .pl-num-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1885,8 +1832,6 @@
   background: var(--pl-surface);
   color: var(--pl-text-muted);
 }
-
-/* Contexto: bajas y tabla */
 .pl-ctx-absences {
   list-style: none;
   margin: 0;
@@ -1914,27 +1859,16 @@
 .pl-ctx-standing-highlight {
   background: color-mix(in srgb, var(--pl-brand) 10%, transparent);
 }
-
-
-/* ==========================================================================
-   Gráfica compacta de movimiento de línea (`MatchMoneyPanel`)
-   ========================================================================== */
 .pl-odds-move-card {
   background: var(--pl-surface-elevated);
   border: 1px solid var(--pl-card-border);
 }
-
-
-/* ---------- MatchContextPanel: ficha de árbitro + tiempos ---------- */
 .pl-ctx-referee-stats {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 6px;
 }
-
-
-/* 5) MLB Probable Pitchers + Star Favorite Button + Props Explorer */
 .pl-pitchers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1951,9 +1885,6 @@
   background: var(--pl-surface-2);
   border: 1px solid var(--pl-card-border);
 }
-
-
-/* 7) Pestañas de partido y liga visibles sin recorte en 320px–480px */
 @media (max-width: 479px) {
   .pl-match-tabs {
     gap: 8px;
@@ -1985,8 +1916,6 @@
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 280px;
 }
-
-/* Tablero de Picks con Evidencia real (ADR-054) */
 .pl-ev-filters {
   display: flex;
   align-items: center;
@@ -2196,7 +2125,6 @@
   flex-wrap: wrap;
   gap: 6px;
 }
-
 
 @media (max-width: 767px), (pointer: coarse) {
   .pl-match-share-btn,

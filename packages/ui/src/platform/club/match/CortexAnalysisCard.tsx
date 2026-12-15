@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { TeamBadge } from "../../../sports";
+import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { usePlatformCore } from "../../platform-provider";

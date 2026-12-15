@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
+import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets/person-photo";
 import { usePackIconBase } from "../../../pack-icon-theme";
-import { useEmblemSurface } from "../../../sports";
+import { useEmblemSurface } from "../../../league-badge";
 import { ProgressiveImage } from "../../components/ProgressiveImage";
-import { useSafeEffect } from "../../hooks";
+import { useSafeEffect } from "../../hooks/useSafeEffect";
 
 const EXTERNAL_BZZOIRO_IMG_RE = /^https:\/\/sports\.bzzoiro\.com\/img\//i;
 

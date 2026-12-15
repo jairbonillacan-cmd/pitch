@@ -55,10 +55,11 @@ export {
 
 export {
   MARKET_FAMILIES,
-  buildMatchPicksCatalog,
   getMarketFamiliesForSport,
   getMarketFamilySpec,
-} from "./market-families";
+} from "./market-family-meta";
+
+export { buildMatchPicksCatalog } from "./market-families";
 
 export {
   buildCatalogPickEvidence,

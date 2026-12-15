@@ -9,7 +9,7 @@ import {
   type SecurityAbuseKind,
   type SecurityAbuseSeverity,
 } from "@pitchlab/db";
-import { withAdminMutation } from "../../../../src/server/api-guards";
+import { parseBoundedLimit, withAdminMutation } from "../../../../src/server/api-guards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,14 +42,6 @@ const SAFE_DETAIL_KEYS: readonly string[] = [
 ];
 
 const FORBIDDEN_KEY_RE = /token|secret|password|cookie|auth|clabe|email|phone|key/i;
-
-function parseBoundedLimit(request: Request, defaultLimit: number): number {
-  const raw = new URL(request.url).searchParams.get("limit");
-  if (raw === null || raw.trim() === "") return defaultLimit;
-  const parsed = parseStrictFiniteNumber(raw);
-  if (parsed === null || !Number.isInteger(parsed)) return defaultLimit;
-  return Math.max(1, Math.min(MAX_ABUSE_EVENTS_LIMIT, parsed));
-}
 
 function parseKindFilter(raw: string | null): SecurityAbuseKind | null {
   if (!raw) return null;
@@ -124,7 +116,9 @@ export const GET = withAdminMutation(
   { bucket: "admin-security-abuse", allowGet: true, limit: 60 },
   async ({ request, user }) => {
     const searchParams = new URL(request.url).searchParams;
-    const limit = parseBoundedLimit(request, MAX_ABUSE_EVENTS_LIMIT);
+    const limit = parseBoundedLimit(request, MAX_ABUSE_EVENTS_LIMIT, MAX_ABUSE_EVENTS_LIMIT, {
+      requireInteger: true,
+    });
     const kindFilter = parseKindFilter(searchParams.get("kind"));
     const severityFilter = parseSeverityFilter(searchParams.get("severity"));
 

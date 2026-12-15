@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { cn } from "cn";
+import { joinClasses } from "./join-classes";
 
 export type ButtonHierarchy = "primary" | "secondary" | "ghost";
 export type ButtonTone = "default" | "danger";
@@ -13,7 +13,7 @@ export type ButtonVariant =
 export type ButtonSize = "default" | "sm" | "lg" | "tall" | "icon" | "icon-sm";
 
 const buttonStyleVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer no-underline items-center justify-center gap-2 rounded-md border border-transparent bg-clip-padding font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 cursor-pointer no-underline items-center justify-center gap-2 border outline-none select-none whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       hierarchy: {
@@ -35,9 +35,11 @@ const buttonStyleVariants = cva(
           "min-h-11 min-w-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-9 [@media(min-width:768px)_and_(pointer:fine)]:min-w-9 [@media(min-width:768px)_and_(pointer:fine)]:size-9",
       },
       shape: {
+        default: "rounded-md",
         pill: "rounded-(--radius-pill)",
       },
       appearance: {
+        default: "bg-clip-padding font-semibold",
         d1: "bg-clip-border font-[number:var(--weight-button)]",
       },
     },
@@ -46,14 +48,15 @@ const buttonStyleVariants = cva(
         hierarchy: "primary",
         tone: "default",
         class:
-          "bg-primary text-primary-foreground hover:bg-primary/90 [&_[data-icon=arrow]]:transition-transform hover:[&_[data-icon=arrow]]:translate-x-[3px]",
+          "border-transparent bg-primary text-primary-foreground hover:bg-primary/90 [&_[data-icon=arrow]]:transition-transform hover:[&_[data-icon=arrow]]:translate-x-[3px]",
       },
       {
         hierarchy: "primary",
         tone: "danger",
-        class: "bg-destructive text-primary-foreground hover:bg-destructive/90",
+        class: "border-transparent bg-destructive text-primary-foreground hover:bg-destructive/90",
       },
       {
+        appearance: "default",
         hierarchy: "secondary",
         tone: "default",
         class:
@@ -69,25 +72,27 @@ const buttonStyleVariants = cva(
         hierarchy: "ghost",
         tone: "default",
         class:
-          "bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
+          "border-transparent bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
       },
       {
         hierarchy: "ghost",
         tone: "danger",
         class:
-          "bg-transparent text-destructive hover:bg-destructive/15 hover:text-destructive",
+          "border-transparent bg-transparent text-destructive hover:bg-destructive/15 hover:text-destructive",
       },
       {
         appearance: "d1",
         hierarchy: "secondary",
         tone: "default",
-        class: "border-input bg-card hover:bg-secondary",
+        class: "border-input bg-card text-secondary-foreground hover:bg-secondary",
       },
     ],
     defaultVariants: {
       hierarchy: "primary",
       tone: "default",
       size: "default",
+      shape: "default",
+      appearance: "default",
     },
   },
 );
@@ -210,7 +215,7 @@ function Button({
   ...props
 }: ButtonProps): React.JSX.Element {
   const resolved = resolveButtonVariant(variant, tone);
-  const computedClassName = cn(
+  const computedClassName = joinClasses(
     buttonVariants({ variant, tone, size, shape, appearance, className }),
   );
 
@@ -281,7 +286,7 @@ function Button({
       "data-slot": "button",
       "data-hierarchy": resolved.hierarchy,
       "data-tone": resolved.tone,
-      className: cn(computedClassName, renderClassName),
+      className: joinClasses(computedClassName, renderClassName),
       style: style || renderStyle ? { ...style, ...renderStyle } : undefined,
       ref: mergeRefs(ref, renderRef),
       onClick: (event: React.MouseEvent<HTMLButtonElement>) => {

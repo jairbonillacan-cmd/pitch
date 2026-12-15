@@ -18,7 +18,7 @@ import {
   type LiveScoreboardEntry,
   type LiveTeamStats,
 } from "@pitchlab/contracts";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked, isPreGameIntelUnlocked } from "../../access-guard";
 import {
   AtomicFormStrip,
@@ -35,6 +35,7 @@ import { useClientJsonSwr, useMediaQuery, useSafeEffect } from "../../hooks";
 import { LiveScoreTelemetry } from "../../live/LiveScoreTelemetry";
 import { useLiveMatch } from "../../live/live-store";
 import { sanitizeInternalHref, setActiveSharedTransition } from "../../navigation-helpers";
+import { ensureLazyCss } from "../../lazy-css-registry";
 import {
   isConservativeChalkPick,
   partitionPlayableAndConservative,
@@ -67,6 +68,11 @@ import {
 import type { LeagueStandingsSplitsData } from "../StandingsBracketsSection";
 import { longDayLabel } from "./home-model";
 import { formatGameKickoffTime, formatLiveChipPhase } from "./home-view-helpers";
+
+ensureLazyCss("home-detail");
+ensureLazyCss("atomic-table");
+ensureLazyCss("atomic-pitch");
+ensureLazyCss("atomic-livebar");
 
 const LazyMomentumChart = lazy(() =>
   import("../../live/live-charts").then((m) => ({ default: m.MomentumChart })),
@@ -1789,7 +1795,7 @@ export function HomeMatchDetailPanel({
                           e.preventDefault();
                           navigateSafe(upgradeHref);
                         }}
-                        className="pl-btn-accent text-xs min-h-10 px-3 inline-flex items-center gap-1.5 no-underline self-start"
+                        className="pl-btn-accent text-xs min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-10 px-3 inline-flex items-center gap-1.5 no-underline self-start"
                       >
                         <MaestroIcon name="unlock" size={12} />
                         <span>{hasAccountSession ? "Activar Pase Ultra" : "Pase PitchLab Ultra"}</span>

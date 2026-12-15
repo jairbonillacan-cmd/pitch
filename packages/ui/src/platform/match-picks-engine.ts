@@ -350,6 +350,7 @@ function assembleMatchPick(input: {
 function buildMatchPicksAndParlayCandidates(
   match: MatchAnalysis,
   signal: SpacetimeSignal | null,
+  precomputedRows?: ReturnType<typeof rowsWithSpacetime>,
 ): { picks: MatchPick[]; parlayCandidates: MatchPick[] } {
   const hasForecast =
     match.hasForecast !== false &&
@@ -357,7 +358,7 @@ function buildMatchPicksAndParlayCandidates(
   if (!hasForecast) return { picks: [], parlayCandidates: [] };
   const pointsBased = match.sport === "american-football" || match.sport === "basketball";
   const unit = sportScoringUnit(match.sport);
-  const allRows = rowsWithSpacetime(match, signal);
+  const allRows = precomputedRows ?? rowsWithSpacetime(match, signal);
   const matchLabel = `${match.home.shortName} vs ${match.away.shortName}`;
   const confScore = match.confidence?.score ?? null;
   const proj = projectionFor(match, signal);
@@ -826,12 +827,13 @@ function extractGoalLine(
 function buildPlatformMarkets(
   match: MatchAnalysis,
   signal: SpacetimeSignal | null,
+  precomputedRows?: ReturnType<typeof rowsWithSpacetime>,
 ): PlatformMarketRow[] {
   const hasForecast =
     match.hasForecast !== false &&
     Boolean(signal || match.x12 || match.projection || match.outcomes.length > 0);
   if (!hasForecast) return [];
-  const rows = rowsWithSpacetime(match, signal);
+  const rows = precomputedRows ?? rowsWithSpacetime(match, signal);
   const coreRows = rows.filter((entry) => !COUNT_MARKET_KEYS.has(entry.row.market.toLowerCase()));
   const countRows = rows.filter((entry) => COUNT_MARKET_KEYS.has(entry.row.market.toLowerCase()));
   const source =
@@ -915,10 +917,11 @@ export function buildPlatformDataset(inputs: readonly RawLeagueInput[]): Platfor
               ? "media"
               : "baja"
           : null);
-      const markets = buildPlatformMarkets(m, signal);
+      const sharedRows = hasForecast ? rowsWithSpacetime(m, signal) : undefined;
+      const markets = buildPlatformMarkets(m, signal, sharedRows);
       const goalLine = extractGoalLine(markets);
       const resolvedLeagueLogo = m.leagueLogoUrl ?? leagueInput.leagueLogoUrl;
-      const { picks, parlayCandidates } = buildMatchPicksAndParlayCandidates(m, signal);
+      const { picks, parlayCandidates } = buildMatchPicksAndParlayCandidates(m, signal, sharedRows);
       games.push({
         id: m.id,
         league: m.league,

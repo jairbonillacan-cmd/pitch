@@ -1,6 +1,6 @@
 import React, { memo, useMemo, useState } from "react";
 import type { PlatformSport } from "@pitchlab/contracts";
-import { parseUserOdds } from "../../../sports";
+import { parseUserOdds } from "../../../sports-badges";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { publicEngineLabel } from "../../engine-label";
 import {

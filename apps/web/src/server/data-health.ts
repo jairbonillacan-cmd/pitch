@@ -11,11 +11,9 @@ import {
   isOverdueEvent,
   isLeagueHealthyForUi,
   isTier1League,
-  LeagueInjuriesFileSchema,
   LeagueSnapshotSchema,
   LINEUP_ENRICHMENT_FRESHNESS_HOURS,
   readMarketLinesOddsInput,
-  readSquadsObservation,
   summarizeDataHealthCells,
   summarizeTier2LeagueHealth,
   type DataHealthReport,
@@ -25,6 +23,11 @@ import {
   type LeagueTier,
   type UiVisibilityPolicy,
 } from "@pitchlab/contracts";
+import { getCachedFileMtimeMs } from "./perf-cache";
+import {
+  loadCachedLeagueInjuries,
+  loadCachedSquadsObservation,
+} from "./snapshot-sidecars";
 import {
   LEAGUE_LABELS,
   PRODUCT_LEAGUES,
@@ -61,8 +64,30 @@ function resolveRepoRoot(): string {
   return path.resolve(snapshotsRoot, "../..");
 }
 
+const DATA_HEALTH_CACHE_TTL_MS = 60_000;
+
+let cachedDataHealthReport: {
+  readonly key: string;
+  readonly at: number;
+  readonly report: DataHealthReport;
+} | null = null;
+
+function computeDataHealthSnapshotsStamp(snapshotsRoot: string): string {
+  const parts: string[] = [
+    snapshotsRoot,
+    String(getCachedFileMtimeMs(path.join(snapshotsRoot, "shell-index.json"))),
+  ];
+  for (const league of PRODUCT_LEAGUES) {
+    const dir = path.join(snapshotsRoot, league);
+    parts.push(
+      `${league}:${getCachedFileMtimeMs(path.join(dir, "latest.json"))}:${getCachedFileMtimeMs(path.join(dir, "injuries.json"))}:${getCachedFileMtimeMs(path.join(dir, "market-pulse.json"))}`,
+    );
+  }
+  return parts.join("|");
+}
+
 function readJsonIfExists<T>(filePath: string): T | null {
-  if (!fs.existsSync(filePath)) return null;
+  if (getCachedFileMtimeMs(filePath) <= 0) return null;
   try {
     return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
   } catch (err) {
@@ -201,7 +226,9 @@ function withoutLineupEscalation(row: LeagueDataHealthRow): LeagueDataHealthRow 
   };
 }
 
-export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHealthReport {
+export function loadServerDataHealthReport(nowMsArg?: number): DataHealthReport {
+  const isExplicitNow = nowMsArg !== undefined;
+  const nowMs = nowMsArg ?? Date.now();
   const repoRoot = resolveRepoRoot();
   const snapshotsRoot = path.join(repoRoot, "data", "snapshots");
   const persistedPath = path.join(repoRoot, "data", "health", "data-health.json");
@@ -214,6 +241,22 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
     "data",
     "live_matchday_v3_snapshot.json",
   );
+  const bypassCache = isExplicitNow || process.env.VITEST === "true";
+  let cacheKey = "";
+  if (!bypassCache) {
+    const minuteBucket = Math.floor(nowMs / DATA_HEALTH_CACHE_TTL_MS);
+    const quotesStamp = getCachedFileMtimeMs(quotesPath);
+    const persistedStamp = getCachedFileMtimeMs(persistedPath);
+    const liveOutlooksStamp = getCachedFileMtimeMs(liveOutlooksPath);
+    cacheKey = `${repoRoot}|${computeDataHealthSnapshotsStamp(snapshotsRoot)}|${quotesStamp}|${persistedStamp}|${liveOutlooksStamp}|${minuteBucket}`;
+    if (
+      cachedDataHealthReport &&
+      cachedDataHealthReport.key === cacheKey &&
+      nowMs - cachedDataHealthReport.at < DATA_HEALTH_CACHE_TTL_MS
+    ) {
+      return cachedDataHealthReport.report;
+    }
+  }
 
   const persistedRaw = readJsonIfExists<unknown>(persistedPath);
   const persistedParsed = persistedRaw ? DataHealthReportSchema.safeParse(persistedRaw) : null;
@@ -337,12 +380,9 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       calendarioCell.status === "ok" &&
       Boolean(snapParsed?.success && snapParsed.data.games.length > 0 && upcomingInLeague === 0);
 
-    const injuriesFile = path.join(snapshotsRoot, leagueKey, "injuries.json");
-    const injRaw = readJsonIfExists<unknown>(injuriesFile);
-    const injParsed = injRaw ? LeagueInjuriesFileSchema.safeParse(injRaw) : null;
+    const inj = loadCachedLeagueInjuries(leagueKey, snapshotsRoot);
     let bajasCell: LeagueDataTypeCell;
-    if (injParsed?.success) {
-      const inj = injParsed.data;
+    if (inj) {
       const ageHours = computeDataAgeHours(inj.observedAt, nowMs);
       const prevErr = prevRow?.cells.bajas.lastError ?? null;
       const noPublicFeed = inj.coverageStatus === "no_public_feed";
@@ -498,9 +538,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
       };
     }
 
-    const squads = readSquadsObservation(
-      readJsonIfExists<unknown>(path.join(snapshotsRoot, leagueKey, "squads.json")),
-    );
+    const squads = loadCachedSquadsObservation(leagueKey, snapshotsRoot);
     const alineacionesCell = buildLineupEnrichmentCell({
       observedAtUtc: squads.observedAtUtc,
       teamsCount: squads.teamsCount,
@@ -558,7 +596,7 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
         ? "degraded"
         : "ok";
 
-  return {
+  const report: DataHealthReport = {
     schemaVersion: 1,
     generatedAtUtc: new Date(nowMs).toISOString(),
     overallStatus,
@@ -576,6 +614,10 @@ export function loadServerDataHealthReport(nowMs: number = Date.now()): DataHeal
     activeIncidents,
     tier2Summary: summarizeTier2LeagueHealth(leagues),
   };
+  if (!bypassCache && cacheKey) {
+    cachedDataHealthReport = { key: cacheKey, at: nowMs, report };
+  }
+  return report;
 }
 
 export function evaluateLeagueUiVisibility(
@@ -605,12 +647,12 @@ export function evaluateLeagueUiVisibility(
 }
 
 export function loadServerLeagueUiVisibility(
-  nowMs: number = Date.now(),
+  nowMs?: number,
 ): Readonly<Record<ProductLeague, LeagueUiVisibilityEntry>> {
   return evaluateLeagueUiVisibility(loadServerDataHealthReport(nowMs));
 }
 
-export function listUiVisibleLeagues(nowMs: number = Date.now()): readonly ProductLeague[] {
+export function listUiVisibleLeagues(nowMs?: number): readonly ProductLeague[] {
   const visibility = loadServerLeagueUiVisibility(nowMs);
   return PRODUCT_LEAGUES.filter((leagueKey) => visibility[leagueKey].visibleInUi);
 }

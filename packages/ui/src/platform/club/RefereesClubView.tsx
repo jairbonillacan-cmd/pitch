@@ -14,7 +14,7 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge } from "../../sports";
+import { LeagueBadge } from "../../sports-badges";
 import { useOptionalPlatformActions } from "../platform-provider";
 import { runWithViewTransition, sanitizeInternalHref } from "../navigation-helpers";
 import { MaestroIcon } from "../components/MaestroPrimitives";

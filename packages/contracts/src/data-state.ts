@@ -76,21 +76,6 @@ export function ok<T>(data: T, meta: DataMeta): DataState<T> {
   };
 }
 
-export function empty<T>(meta: Partial<DataMeta> = {}): DataState<T> {
-  const provenance = meta.provenance ?? "derived";
-  assertNotDemoInProduction(provenance);
-  return {
-    status: "empty",
-    data: null,
-    provenance,
-    isDemo: provenance === "demo",
-    source: meta.source,
-    observedAt: meta.observedAt,
-    asOf: meta.asOf,
-    staleAfter: meta.staleAfter,
-  };
-}
-
 export function failed<T>(error: { code: ApiErrorCode; message: string }): DataState<T> {
   return {
     status: "error",

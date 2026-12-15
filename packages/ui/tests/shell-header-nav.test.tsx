@@ -1,4 +1,6 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { Writable } from "node:stream";
+import type React from "react";
+import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { asLeagueId } from "@pitchlab/contracts";
 import { clearClientJsonCache, writeClientJsonCache } from "../src/platform/hooks/useClientJsonCache";
@@ -6,6 +8,30 @@ import { PlatformProvider } from "../src/platform/platform-provider";
 import { CommandPaletteModal } from "../src/platform/components/PlatformOverlays";
 import { ClubLayoutShell } from "../src/platform/components/ShellChrome";
 import { STORY_DATASET } from "../src/platform/story-fixtures";
+
+async function renderHtmlAsync(element: React.ReactElement): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    const writable = new Writable({
+      write(chunk, _enc, cb) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        cb();
+      },
+    });
+    const { pipe } = renderToPipeableStream(element, {
+      onAllReady() {
+        pipe(writable);
+      },
+      onError(err) {
+        reject(err);
+      },
+    });
+    writable.on("finish", () =>
+      resolve(Buffer.concat(chunks).toString("utf8").replace(/<!--\s*-->/g, "")),
+    );
+    writable.on("error", reject);
+  });
+}
 
 describe("ClubLayoutShell header navigation", () => {
   it("renderiza la barra superior limpia de 5 pestañas primarias sin aside lateral ni mega-menú", () => {
@@ -64,8 +90,8 @@ describe("ClubLayoutShell header navigation", () => {
     expect(picksSubHtml).toContain('href="/app/picks" aria-current="page" data-active="true"');
   });
 
-  it("muestra la tira de deportes en el header solo en /app y la oculta en partido o jugador", () => {
-    const homeHtml = renderToStaticMarkup(
+  it("muestra la tira de deportes en el header solo en /app y la oculta en partido o jugador", async () => {
+    const homeHtml = await renderHtmlAsync(
       <PlatformProvider dataset={STORY_DATASET} initialRole="member">
         <ClubLayoutShell activePath="/app">
           <div>Inicio</div>

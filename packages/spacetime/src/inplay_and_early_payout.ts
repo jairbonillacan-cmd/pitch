@@ -1,22 +1,3 @@
-/**
- * PitchLab Early-Payout Passage-Time DP & In-Play Spacetime v5.0 (`EXP_V54`) —
- *
- * 1. `evaluateSoccerEarlyPayoutAndInPlay`:
- *    Programación Dinámica exacta sobre `90` pasos de `1` minuto en el espacio de estados
- *    `(golesLocal, golesVisita, mascaraPagoAnticipado2Goles)` (`11 x 11 x 4 = 484` estados, `< 0.15 ms`, `0` azar),
- *    integrando:
- *      - Perfil temporal empírico `minuteBucketWeights6` aprendido de `goalscorers.csv` (`< 2025-02-02`),
- *      - Multiplicadores causales de expulsión tipo Markov-Hawkes (`ownRedRateMult`, `oppRedRateMult`),
- *      - Valor matemático exacto de *Pago Anticipado +2 Goles* (`max_t (G_H(t) - G_A(t)) >= 2 U G_H(90) > G_A(90)`),
- *        incluyendo la probabilidad de doble cobro (`pBothSidesTriggerEarlyPayout`).
- *
- * 2. `evaluatePointsSportEarlyPayout` & `evaluateNflInPlayState`:
- *    Principio de reflexión de movimiento Browniano con deriva calibrado para `NFL (+17 pts)`,
- *    `NBA (+20 pts)` y `MLB (+5 carreras)`, más motor `In-Play` NFL en tiempo continuo.
- *
- * Cero campos de apuesta (`stake`, `kelly`, `ev`, `tier`). Paridad IEEE-754 `< 1e-13` frente a Python.
- */
-
 import { clamp, normalCdf } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
 import { acklamNormalQuantile } from "./sgp_copula";
@@ -38,11 +19,11 @@ export interface InPlayEarlyPayoutArtifactV5 {
     readonly own_red_card_rate_mult: number;
     readonly opp_red_card_rate_mult: number;
     readonly second_half_trailing_push: number;
-    /** Empírico `v5.1`: freno ligero empatado al 2H (`|h-a| == 0`). */
+
     readonly second_half_tied_damping?: number;
-    /** Empírico `v5.1`: apertura táctica bilateral cuando `|h-a| >= 1` en 2H. */
+
     readonly second_half_lead_openness?: number;
-    /** Empírico `v5.1`: peso de prior Gamma-Poisson para tempo residual en vivo (`curMin > 0`). */
+
     readonly tempo_gamma_prior_weight?: number;
     readonly max_goals_dp: number;
   };
@@ -69,7 +50,7 @@ export interface SoccerEarlyPayoutAndInPlayInput {
   readonly redCardsAway?: number;
   readonly homeAlreadyHit2GoalLead?: boolean;
   readonly awayAlreadyHit2GoalLead?: boolean;
-  /** Ancla opcional pre-partido (`curMin === 0`) a la matriz 4-Param para garantizar `P_EP >= P_win` algebraicamente (`A1`). */
+
   readonly corePHome?: number;
   readonly corePDraw?: number;
   readonly corePAway?: number;
@@ -108,10 +89,6 @@ export interface SoccerEarlyPayoutAndInPlayResult {
   };
 }
 
-/**
- * Resuelve de forma exacta en `90 - currentMinute` pasos de 1 minuto la distribución conjunta de
- * `(G_H(90), G_A(90), I(max_t(G_H-G_A)>=2), I(max_t(G_A-G_H)>=2))`.
- */
 export function evaluateSoccerEarlyPayoutAndInPlay(
   input: SoccerEarlyPayoutAndInPlayInput,
 ): SoccerEarlyPayoutAndInPlayResult {
@@ -152,7 +129,6 @@ export function evaluateSoccerEarlyPayoutAndInPlay(
   const leadOpen = cfg.second_half_lead_openness ?? 0.0;
   const tempoPriorW = cfg.tempo_gamma_prior_weight ?? 0.0;
 
-  // Actualización suave Gamma-Poisson de tempo observado en vivo (`curMin > 0`, `D4`)
   let liveTempoMult = 1.0;
   if (curMin > 0 && tempoPriorW > 0.0) {
     let elapsedShare = 0.0;
@@ -162,6 +138,24 @@ export function evaluateSoccerEarlyPayoutAndInPlay(
     const expElapsed = (muH0 + muA0) * elapsedShare;
     liveTempoMult = clamp((tempoPriorW + (h0 + a0)) / Math.max(tempoPriorW + expElapsed, 1e-6), 0.78, 1.28);
   }
+
+  const stepProbs = new Float64Array(30);
+  const tiedDm = Math.max(0.65, 1.0 + tiedDamp);
+  const trailMult = 1.0 + trailPush;
+  const legacyLeadMult = Math.max(0.5, 1.0 - 0.5 * trailPush);
+  const writeRegime = (slot: number, dhVal: number, daVal: number): void => {
+    const off = slot * 6;
+    const p0H = Math.exp(-dhVal);
+    const p1H = dhVal * p0H;
+    const p0A = Math.exp(-daVal);
+    const p1A = daVal * p0A;
+    stepProbs[off] = p0H;
+    stepProbs[off + 1] = p1H;
+    stepProbs[off + 2] = Math.max(0.0, 1.0 - p0H - p1H);
+    stepProbs[off + 3] = p0A;
+    stepProbs[off + 4] = p1A;
+    stepProbs[off + 5] = Math.max(0.0, 1.0 - p0A - p1A);
+  };
 
   for (let m = curMin; m < 90; m += 1) {
     const bIdx = Math.min(5, Math.floor(m / 15));
@@ -173,71 +167,71 @@ export function evaluateSoccerEarlyPayoutAndInPlay(
 
     dpNext.fill(0.0);
     const isSecondHalf = m >= 45;
+    if (!isSecondHalf) {
+      writeRegime(2, baseDh, baseDa);
+    } else if (useV51Physics) {
+      writeRegime(2, baseDh * tiedDm, baseDa * tiedDm);
+      const open1 = 1.0 + leadOpen;
+      const open2 = 1.0 + leadOpen * 2;
+      writeRegime(1, baseDh * (open1 * trailMult), baseDa * open1);
+      writeRegime(3, baseDh * open1, baseDa * (open1 * trailMult));
+      writeRegime(0, baseDh * (open2 * trailMult), baseDa * open2);
+      writeRegime(4, baseDh * open2, baseDa * (open2 * trailMult));
+    } else {
+      writeRegime(2, baseDh, baseDa);
+      writeRegime(1, baseDh * trailMult, baseDa * legacyLeadMult);
+      writeRegime(3, baseDh * legacyLeadMult, baseDa * trailMult);
+    }
 
     for (let h = 0; h < gSize; h += 1) {
+      const nh0 = h;
+      const nh1 = h + 1 < maxG ? h + 1 : maxG;
+      const nh2 = h + 2 < maxG ? h + 2 : maxG;
+      const rowBase = h * gSize;
       for (let a = 0; a < gSize; a += 1) {
-        const baseCell = (h * gSize + a) * 4;
-        const cellMass = dp[baseCell]! + dp[baseCell + 1]! + dp[baseCell + 2]! + dp[baseCell + 3]!;
-        if (cellMass <= 1e-18) continue;
+        const baseCell = (rowBase + a) * 4;
+        const p0 = dp[baseCell]!;
+        const p1 = dp[baseCell + 1]!;
+        const p2 = dp[baseCell + 2]!;
+        const p3 = dp[baseCell + 3]!;
+        if (p0 + p1 + p2 + p3 <= 1e-18) continue;
 
-        let dh = baseDh;
-        let da = baseDa;
+        let slot = 2;
         if (isSecondHalf) {
-          if (useV51Physics) {
-            const absDiff = Math.abs(h - a);
-            if (absDiff === 0) {
-              const dm = Math.max(0.65, 1.0 + tiedDamp);
-              dh *= dm;
-              da *= dm;
-            } else {
-              const openScale = 1.0 + leadOpen * Math.min(absDiff, 2);
-              if (h < a) {
-                dh *= openScale * (1.0 + trailPush);
-                da *= openScale;
-              } else {
-                da *= openScale * (1.0 + trailPush);
-                dh *= openScale;
-              }
-            }
-          } else if (h !== a) {
-            if (h < a) {
-              dh *= 1.0 + trailPush;
-              da *= Math.max(0.5, 1.0 - 0.5 * trailPush);
-            } else {
-              da *= 1.0 + trailPush;
-              dh *= Math.max(0.5, 1.0 - 0.5 * trailPush);
-            }
-          }
+          const diff = h - a;
+          if (diff < 0) slot = useV51Physics && diff <= -2 ? 0 : 1;
+          else if (diff > 0) slot = useV51Physics && diff >= 2 ? 4 : 3;
         }
+        const off = slot * 6;
+        const p0H = stepProbs[off]!;
+        const p1H = stepProbs[off + 1]!;
+        const p2H = stepProbs[off + 2]!;
+        const p0A = stepProbs[off + 3]!;
+        const p1A = stepProbs[off + 4]!;
+        const p2A = stepProbs[off + 5]!;
 
-        const p0H = Math.exp(-dh);
-        const p1H = dh * p0H;
-        const p2H = Math.max(0.0, 1.0 - p0H - p1H);
-
-        const p0A = Math.exp(-da);
-        const p1A = da * p0A;
-        const p2A = Math.max(0.0, 1.0 - p0A - p1A);
-
-        const phStep = [p0H, p1H, p2H];
-        const paStep = [p0A, p1A, p2A];
+        const na0 = a;
+        const na1 = a + 1 < maxG ? a + 1 : maxG;
+        const na2 = a + 2 < maxG ? a + 2 : maxG;
 
         for (let mask = 0; mask < 4; mask += 1) {
-          const pState = dp[baseCell + mask]!;
+          const pState = mask === 0 ? p0 : mask === 1 ? p1 : mask === 2 ? p2 : p3;
           if (pState <= 1e-18) continue;
 
           for (let gh = 0; gh <= 2; gh += 1) {
-            const phg = phStep[gh]!;
+            const phg = gh === 0 ? p0H : gh === 1 ? p1H : p2H;
             if (phg <= 0.0) continue;
-            const nh = Math.min(maxG, h + gh);
+            const nh = gh === 0 ? nh0 : gh === 1 ? nh1 : nh2;
+            const nhRow = nh * gSize;
             for (let ga = 0; ga <= 2; ga += 1) {
-              const pag = paStep[ga]!;
+              const pag = ga === 0 ? p0A : ga === 1 ? p1A : p2A;
               if (pag <= 0.0) continue;
-              const na = Math.min(maxG, a + ga);
+              const na = ga === 0 ? na0 : ga === 1 ? na1 : na2;
               let nMask = mask;
               if (nh - na >= 2) nMask |= 1;
               if (na - nh >= 2) nMask |= 2;
-              dpNext[(nh * gSize + na) * 4 + nMask] =
-                dpNext[(nh * gSize + na) * 4 + nMask]! + pState * phg * pag;
+              const dst = (nhRow + na) * 4 + nMask;
+              dpNext[dst] = dpNext[dst]! + pState * phg * pag;
             }
           }
         }
@@ -286,8 +280,6 @@ export function evaluateSoccerEarlyPayoutAndInPlay(
     }
   }
 
-  // Invariante algebraico `A1`: si estamos pre-partido y existe ancla 4-Param `(corePHome, corePDraw, corePAway)`,
-  // sumamos el lift estricto no negativo `P_DP(hit +2 & not win FT)` sobre `corePWin` (`P(A U B) >= P(A)` exacto!).
   let outPHome = pHome;
   let outPDraw = pDraw;
   let outPAway = pAway;
@@ -367,10 +359,6 @@ export interface PointsSportEarlyPayoutResult {
   readonly fairOddsAwayEarlyPayout: FairOdds;
 }
 
-/**
- * Principio de reflexión para movimiento Browniano con deriva `M(t) = mu*t + sigma*W(t)`:
- * `P(max_{t in [0,1]} M(t) >= b_eff, M(1) <= 0) = exp(2 * mu * b_eff / sigma^2) * Phi((-2 * b_eff - mu) / sigma)`.
- */
 export function evaluatePointsSportEarlyPayout(params: {
   readonly sport: "nfl" | "nba" | "mlb";
   readonly pHomeWin: number;

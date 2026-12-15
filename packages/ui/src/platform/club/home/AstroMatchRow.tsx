@@ -10,11 +10,13 @@ import {
   type LeagueId,
   type LiveScoreboardEntry,
 } from "@pitchlab/contracts/client";
-import { LeagueBadge, TeamBadge } from "../../../sports-badges";
+import { LeagueBadge } from "../../../league-badge";
+import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked } from "../../access-guard";
 import { AtomicFormStrip, parseAtomicForm } from "../../atomic/AtomicFormStrip";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { ParlayPickButton } from "../../components/MatchList";
+import { ParlayPickButton } from "../../components/ParlayPickButton";
+import { prefetchClientJson } from "../../hooks/useClientJsonCache";
 import { setActiveSharedTransition } from "../../navigation-helpers";
 import { selectHeadlineMatchPick } from "../../pick-quality-ranker";
 import { usePlatformActions, usePlatformCore } from "../../platform-provider";
@@ -220,6 +222,18 @@ export const AstroMatchRow = React.memo(function AstroMatchRow({
       ? `${mainPick.label} · ${activeScore.home}–${activeScore.away}`
       : null;
 
+  const handlePrefetchMatch = () => {
+    if (isDesktopViewportNow() && onSelectGame) {
+      void prefetchClientJson(`/api/games/${encodeURIComponent(game.id)}/preview`, {
+        cacheKey: `preview:${viewerRole}:${hasAccountSession ? "1" : "0"}:${game.id}`,
+        staleTimeMs: 30_000,
+        ttlMs: 180_000,
+      });
+      return;
+    }
+    prefetchRoute(studioHref);
+  };
+
   return (
     <article
       className={`pl-astro-row pl-home-md-row ${live ? "is-live" : ""} ${isFinished ? "is-finished" : ""} ${isSelected ? "is-selected" : ""}`.trim()}
@@ -232,8 +246,8 @@ export const AstroMatchRow = React.memo(function AstroMatchRow({
       <div className="pl-home-md-row-grid">
         <a
           href={studioHref}
-          onPointerEnter={() => prefetchRoute(studioHref)}
-          onTouchStart={() => prefetchRoute(studioHref)}
+          onPointerEnter={handlePrefetchMatch}
+          onTouchStart={handlePrefetchMatch}
           onClick={handleActivateMatch}
           data-card-open=""
           aria-current={isSelected ? "true" : undefined}

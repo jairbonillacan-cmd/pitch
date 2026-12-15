@@ -7,7 +7,6 @@ import {
   canonicalTeamHref,
   findNationalTeamDef,
   isNationalCompetition,
-  LeagueSquadsFileSchema,
   sportForLeague,
   sportHasDraw,
   sportScoringUnit,
@@ -16,7 +15,7 @@ import {
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
 import { unambiguousNbaSeeds, type NbaPlayerPropSeed } from "@pitchlab/ingest/providers/bzzoiro-nba-rich";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
+import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets/client";
 import type { PlatformGame, PlayerPropItem } from "@pitchlab/ui/types";
 import { resolveTeamVenueGeo } from "@pitchlab/ui/team-venues";
 import type {
@@ -36,6 +35,13 @@ import type {
   TeamUpcomingFixtureRow,
   TeamVenueInfo,
 } from "@pitchlab/ui/team-profile";
+import { BoundedStampCache, readTailLines } from "./perf-cache";
+import {
+  clearSnapshotSidecarsCachesForTests,
+  loadCachedLeagueInjuriesRaw,
+  loadCachedLeagueSquads,
+  loadCachedSeasonResults,
+} from "./snapshot-sidecars";
 import {
   getCachedFileMtimeMs,
   LEAGUE_LABELS,
@@ -54,17 +60,6 @@ interface SnapshotTeamRef {
   name: string;
   shortName: string;
   code: string;
-}
-
-interface InjuriesFilePayload {
-  entries?: Array<{
-    teamId?: string;
-    player?: string;
-    position?: string;
-    status?: string;
-    detail?: string;
-    reportedAt?: string;
-  }>;
 }
 
 interface HistoryJsonlEntry {
@@ -217,6 +212,9 @@ const ENGINE_BY_SPORT: Readonly<Record<PlatformSport, string>> = {
 };
 
 const historyCache = new Map<string, { mtimeMs: number; entries: HistoryJsonlEntry[] }>();
+const datedFileListCache = new BoundedStampCache<readonly string[]>(64);
+const datedSnapshotsCache = new BoundedStampCache<readonly LeagueSnapshot[]>(64);
+const teamInjuriesByLeagueCache = new BoundedStampCache<ReadonlyMap<string, readonly TeamInjuryItem[]>>(64);
 
 export function isProductLeague(raw: string): raw is ProductLeague {
   return (PRODUCT_LEAGUES as readonly string[]).includes(raw);
@@ -254,35 +252,20 @@ interface SeasonResultEntry {
   neutralSite?: boolean;
 }
 
-const seasonResultsCache = new Map<string, { mtimeMs: number; entries: SeasonResultEntry[] }>();
-
 function loadSeasonResultsEntries(league: ProductLeague): SeasonResultEntry[] {
-  const fullPath = path.join(resolveSnapshotsRoot(), league, "season-results.json");
-  const mtimeMs = getCachedFileMtimeMs(fullPath);
-  if (mtimeMs <= 0) return [];
-
-  const cached = seasonResultsCache.get(fullPath);
-  if (cached && cached.mtimeMs === mtimeMs) return cached.entries;
-
-  try {
-    const raw = JSON.parse(fs.readFileSync(fullPath, "utf8")) as {
-      matches?: SeasonResultEntry[];
-    };
-    const entries = Array.isArray(raw.matches)
-      ? raw.matches.filter(
-          (m) =>
-            m &&
-            typeof m.date === "string" &&
-            typeof m.homeScore === "number" &&
-            typeof m.awayScore === "number",
-        )
-      : [];
-    seasonResultsCache.set(fullPath, { mtimeMs, entries });
-    return entries;
-  } catch (err) {
-    logSecurityEvent("warn", "team_profile_season_results_read_failed", { league, error: err });
-    return [];
-  }
+  const rows = loadCachedSeasonResults(league);
+  if (rows.length === 0) return [];
+  return rows.map((row) => ({
+    id: row.id ?? "",
+    date: row.date,
+    startTime: row.startTime ?? "",
+    round: row.round ?? null,
+    homeTeam: row.homeTeam,
+    awayTeam: row.awayTeam,
+    homeScore: row.homeScore,
+    awayScore: row.awayScore,
+    ...(row.neutralSite !== undefined ? { neutralSite: row.neutralSite } : {}),
+  }));
 }
 
 function loadRecentHistoryEntries(league: ProductLeague): HistoryJsonlEntry[] {
@@ -295,9 +278,10 @@ function loadRecentHistoryEntries(league: ProductLeague): HistoryJsonlEntry[] {
   if (cached && cached.mtimeMs === mtimeMs) return cached.entries;
 
   try {
-    const raw = fs.readFileSync(fullPath, "utf8");
-    const lines = raw.trim().split(/\r?\n/);
-    const tail = filename === "international.jsonl" ? lines : lines.slice(-900);
+    const tail =
+      filename === "international.jsonl"
+        ? fs.readFileSync(fullPath, "utf8").trim().split(/\r?\n/)
+        : readTailLines(fullPath, 900, 524_288);
     const parsed: HistoryJsonlEntry[] = [];
     for (const line of tail) {
       if (!line) continue;
@@ -397,23 +381,38 @@ function buildTeamMap(snapshot: LeagueSnapshot): {
 
 function loadLeagueDatedSnapshots(league: ProductLeague, latest: LeagueSnapshot): LeagueSnapshot[] {
   const dir = path.join(resolveSnapshotsRoot(), league);
-  if (!fs.existsSync(dir)) return [latest];
+  const dirMtime = getCachedFileMtimeMs(dir);
+  if (dirMtime <= 0) return [latest];
   try {
-    const dated = fs
-      .readdirSync(dir)
-      .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-      .sort()
-      .slice(-8);
-    const out: LeagueSnapshot[] = [latest];
+    const dirStamp = String(dirMtime);
+    let dated = datedFileListCache.get(dir, dirStamp);
+    if (!dated) {
+      dated = fs
+        .readdirSync(dir)
+        .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+        .sort()
+        .slice(-8);
+      datedFileListCache.set(dir, dirStamp, dated);
+    }
+    if (dated.length === 0) return [latest];
+    const filesStamp = dated
+      .map((file) => `${file}:${getCachedFileMtimeMs(path.join(dir, file))}`)
+      .join("|");
+    const cachedSnaps = datedSnapshotsCache.get(dir, filesStamp);
+    if (cachedSnaps) {
+      return [latest, ...cachedSnaps];
+    }
+    const parsed: LeagueSnapshot[] = [];
     for (const file of dated) {
       try {
         const raw = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as LeagueSnapshot;
-        if (raw && Array.isArray(raw.games)) out.push(raw);
+        if (raw && Array.isArray(raw.games)) parsed.push(raw);
       } catch (err) {
         logSecurityEvent("warn", "team_profile_dated_snapshot_invalid", { league, file, error: err });
       }
     }
-    return out;
+    datedSnapshotsCache.set(dir, filesStamp, parsed);
+    return [latest, ...parsed];
   } catch (err) {
     logSecurityEvent("warn", "team_profile_snapshots_list_failed", { league, error: err });
     return [latest];
@@ -421,25 +420,36 @@ function loadLeagueDatedSnapshots(league: ProductLeague, latest: LeagueSnapshot)
 }
 
 function loadTeamInjuries(league: ProductLeague, teamId: string): TeamInjuryItem[] {
-  const file = path.join(resolveSnapshotsRoot(), league, "injuries.json");
-  if (!fs.existsSync(file)) return [];
-  try {
-    const payload = JSON.parse(fs.readFileSync(file, "utf8")) as InjuriesFilePayload;
-    const entries = payload.entries ?? [];
-    return entries
-      .filter((e) => e.teamId === teamId && e.player)
-      .slice(0, 12)
-      .map((e) => ({
-        player: e.player!.trim(),
+  const root = resolveSnapshotsRoot();
+  const file = path.join(root, league, "injuries.json");
+  const mtimeMs = getCachedFileMtimeMs(file);
+  if (mtimeMs <= 0) return [];
+  const stamp = String(mtimeMs);
+  let byTeam = teamInjuriesByLeagueCache.get(file, stamp);
+  if (!byTeam) {
+    const payload = loadCachedLeagueInjuriesRaw(league, root);
+    const grouped = new Map<string, TeamInjuryItem[]>();
+    for (const e of payload?.entries ?? []) {
+      if (!e.teamId || !e.player) continue;
+      let list = grouped.get(e.teamId);
+      if (!list) {
+        list = [];
+        grouped.set(e.teamId, list);
+      }
+      if (list.length >= 12) continue;
+      list.push({
+        player: e.player.trim(),
         position: e.position?.trim() || null,
         status: e.status?.trim() || "Reportado",
         detail: e.detail?.trim() || null,
         reportedAt: formatIsoUpdatedEs(e.reportedAt),
-      }));
-  } catch (err) {
-    logSecurityEvent("warn", "team_profile_injuries_read_failed", { league, error: err });
-    return [];
+      });
+    }
+    byTeam = grouped;
+    teamInjuriesByLeagueCache.set(file, stamp, byTeam);
   }
+  const items = byTeam.get(teamId);
+  return items ? items.slice() : [];
 }
 
 function computeSplitRecord(rows: InternalFinishedGame[], teamCanon: string): TeamSplitRecord {
@@ -1379,25 +1389,9 @@ export function loadTeamProfile(
   };
 }
 
-const squadsCache = new Map<string, { mtimeMs: number; data: LeagueSquadsFile }>();
-
 export function loadRawLeagueSquads(leagueRaw: string): LeagueSquadsFile | null {
   if (!isProductLeague(leagueRaw)) return null;
-  const filePath = path.join(resolveSnapshotsRoot(), leagueRaw, "squads.json");
-  const mtimeMs = getCachedFileMtimeMs(filePath);
-  if (mtimeMs <= 0) return null;
-  try {
-    const cached = squadsCache.get(leagueRaw);
-    if (cached && cached.mtimeMs === mtimeMs) return cached.data;
-    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
-    const parsed = LeagueSquadsFileSchema.safeParse(raw);
-    if (!parsed.success) return null;
-    squadsCache.set(leagueRaw, { mtimeMs, data: parsed.data });
-    return parsed.data;
-  } catch (err) {
-    void err;
-    return null;
-  }
+  return loadCachedLeagueSquads(leagueRaw);
 }
 
 function mapSquadEntryToSummary(
@@ -1748,9 +1742,9 @@ let nbaPropsFileCache: { mtimeMs: number; seeds: NbaPlayerPropSeed[] } | null = 
 
 function readCachedNbaPropSeeds(): NbaPlayerPropSeed[] {
   const nbaFile = path.join(resolveSnapshotsRoot(), "nba", "player-props.json");
-  if (!fs.existsSync(nbaFile)) return [];
+  const mtimeMs = getCachedFileMtimeMs(nbaFile);
+  if (mtimeMs <= 0) return [];
   try {
-    const mtimeMs = fs.statSync(nbaFile).mtimeMs;
     if (nbaPropsFileCache && nbaPropsFileCache.mtimeMs === mtimeMs) {
       return nbaPropsFileCache.seeds;
     }
@@ -1967,10 +1961,12 @@ function leagueStandingsMetaStamp(league: ProductLeague): string {
 
 export function clearTeamProfileCachesForTests(): void {
   historyCache.clear();
-  seasonResultsCache.clear();
-  squadsCache.clear();
+  datedFileListCache.clear();
+  datedSnapshotsCache.clear();
+  teamInjuriesByLeagueCache.clear();
   standingsMetaCache.clear();
   nbaPropsFileCache = null;
+  clearSnapshotSidecarsCachesForTests();
 }
 
 export function hasWarmLeagueStandingsMetaCache(leagueRaw: string): boolean {

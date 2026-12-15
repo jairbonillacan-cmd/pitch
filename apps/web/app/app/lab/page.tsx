@@ -2,7 +2,7 @@ import "../../club-account-pages.css";
 import "../../badges.css";
 import "../../daily-calendar.css";
 import "../../record-v2.css";
-import "../../atomic-kit.css";
+import "../../atomic-livebar.css";
 import React from "react";
 import { BitacoraClubView } from "@pitchlab/ui/record";
 

@@ -10,10 +10,10 @@ import {
 import { useSafeEffect } from "../hooks";
 import { triggerHaptic } from "../navigation-helpers";
 import {
-  useOverlayState,
+  useModalOverlayState,
   usePlatformActions,
   usePlatformCore,
-} from "../platform-provider";
+} from "../platform-contexts";
 import type { ShareTicketLegItem, ShareTicketPayload } from "../platform-storage";
 import type { OddsFormat } from "../types";
 import { MaestroIcon } from "./MaestroIcon";
@@ -127,7 +127,7 @@ function formatTicketLegMetrics(
 }
 
 export function ShareTicketModal(): React.JSX.Element | null {
-  const { shareTicket } = useOverlayState();
+  const { shareTicket } = useModalOverlayState();
   const {
     viewerRole,
     oddsFormat,

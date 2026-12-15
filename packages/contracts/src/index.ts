@@ -11,8 +11,6 @@ export * from "./market-pulse-pure";
 export * from "./market-pulse";
 export * from "./pick-grading";
 export * from "./format";
-export * from "./freshness";
-export * from "./brand/social";
 export * from "./view-models";
 export * from "./external-links";
 export * from "./profiles";

@@ -2,17 +2,17 @@ import "../../club-account-pages.css";
 import "../../badges.css";
 import "../../referral-card.css";
 import "../../account-v2.css";
-import React from "react";
-import { headers } from "next/headers";
-import { createDb, eq, myReferrals, tipsterProfiles, users, type Db } from "@pitchlab/db";
+import React, { Suspense } from "react";
+import { eq, myReferrals, users } from "@pitchlab/db";
 import {
   AccountReferralsClubView,
   type AccountTabKey,
   type MeReferralsPayload,
 } from "@pitchlab/ui/account";
-import { getAuth } from "../../../src/server/auth";
-import { profileIdForAuthUser } from "../../../src/server/member-data";
+import { AccountSkeleton } from "@pitchlab/ui/route-skeletons";
 import { loadMemberPlanSummary, type MemberPlanSummary } from "../../../src/server/member-plan";
+import { serverDb } from "../../../src/server/session-user";
+import { getViewerAccess, getViewerAccountUserId } from "../../../src/server/viewer-access";
 
 function parseAccountTab(value: unknown): AccountTabKey {
   if (value === "preferencias") return "prefs";
@@ -21,50 +21,49 @@ function parseAccountTab(value: unknown): AccountTabKey {
   return "plan";
 }
 
-let cachedDb: Db | null = null;
-
 async function loadInitialAccountSnapshots(): Promise<{
   referrals: MeReferralsPayload | null;
   plan: MemberPlanSummary | null;
 }> {
-  const url = process.env.DATABASE_URL;
-  const auth = getAuth();
-  if (!url || !auth) {
+  const db = serverDb();
+  if (!db) {
     return { referrals: null, plan: null };
   }
   try {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session) {
+    const access = await getViewerAccess();
+    if (access.via !== "account") {
       return { referrals: null, plan: null };
     }
-    cachedDb ??= createDb(url);
-    const userId = await profileIdForAuthUser(cachedDb, session.user.id);
+    const userId = await getViewerAccountUserId();
     if (!userId) {
       return { referrals: null, plan: null };
     }
-    const [referrals, [u], [tipster], plan] = await Promise.all([
-      myReferrals(cachedDb, userId),
-      cachedDb
-        .select({
-          handle: users.handle,
-          displayName: users.displayName,
-          email: users.email,
-        })
-        .from(users)
-        .where(eq(users.id, userId)),
-      cachedDb
-        .select({ userId: tipsterProfiles.userId })
-        .from(tipsterProfiles)
-        .where(eq(tipsterProfiles.userId, userId)),
-      loadMemberPlanSummary(cachedDb, userId),
+    const referralsPromise = myReferrals(db, userId);
+    const userRowPromise = db
+      .select({
+        displayName: users.displayName,
+        email: users.email,
+        createdAt: users.createdAt,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1)
+      .then((rows) => rows[0] ?? null);
+    const [referrals, u, plan] = await Promise.all([
+      referralsPromise,
+      userRowPromise,
+      loadMemberPlanSummary(db, userId, new Date(), undefined, {
+        referrals: referralsPromise,
+        user: userRowPromise,
+      }),
     ]);
     return {
       referrals: {
         ...referrals,
-        handle: u?.handle ?? null,
-        displayName: u?.displayName ?? null,
+        handle: access.profile?.handle ?? null,
+        displayName: u?.displayName ?? access.profile?.displayName ?? null,
         email: u?.email ?? null,
-        isTipster: Boolean(tipster),
+        isTipster: access.isTipster,
       },
       plan,
     };
@@ -72,6 +71,24 @@ async function loadInitialAccountSnapshots(): Promise<{
     void err;
     return { referrals: null, plan: null };
   }
+}
+
+async function AccountSnapshotsContent({
+  initialTab,
+  checkoutNotice,
+}: {
+  initialTab: AccountTabKey;
+  checkoutNotice: "success" | "cancelled" | null;
+}): Promise<React.JSX.Element> {
+  const { referrals, plan } = await loadInitialAccountSnapshots();
+  return (
+    <AccountReferralsClubView
+      initialTab={initialTab}
+      initialServerReferrals={referrals}
+      initialServerPlan={plan}
+      checkoutNotice={checkoutNotice}
+    />
+  );
 }
 
 export default async function ClubAccountPage({
@@ -89,14 +106,9 @@ export default async function ClubAccountPage({
   const initialTab = parseAccountTab(rawTab);
   const checkoutNotice =
     rawPago === "ok" ? "success" : rawPago === "cancelado" ? "cancelled" : null;
-  const { referrals, plan } = await loadInitialAccountSnapshots();
-
   return (
-    <AccountReferralsClubView
-      initialTab={initialTab}
-      initialServerReferrals={referrals}
-      initialServerPlan={plan}
-      checkoutNotice={checkoutNotice}
-    />
+    <Suspense fallback={<AccountSkeleton />}>
+      <AccountSnapshotsContent initialTab={initialTab} checkoutNotice={checkoutNotice} />
+    </Suspense>
   );
 }

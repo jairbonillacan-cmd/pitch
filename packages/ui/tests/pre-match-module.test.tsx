@@ -1,4 +1,6 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { Writable } from "node:stream";
+import type React from "react";
+import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
 import { MatchStudioClubView } from "../src/platform/club/CoreMatchViews";
@@ -6,6 +8,30 @@ import { PreMatchModule } from "../src/platform/club/match/PreMatchModule";
 import { buildPlatformDataset } from "../src/platform/match-picks-engine";
 import { PlatformProvider } from "../src/platform/platform-provider";
 import type { FrozenMainPickSnapshot, PlatformGame } from "../src/platform/types";
+
+async function renderHtmlAsync(element: React.ReactElement): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    const writable = new Writable({
+      write(chunk, _enc, cb) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        cb();
+      },
+    });
+    const { pipe } = renderToPipeableStream(element, {
+      onAllReady() {
+        pipe(writable);
+      },
+      onError(err) {
+        reject(err);
+      },
+    });
+    writable.on("finish", () =>
+      resolve(Buffer.concat(chunks).toString("utf8").replace(/<!--\s*-->/g, "")),
+    );
+    writable.on("error", reject);
+  });
+}
 
 const row = (market: string, selection: string, label: string, p: number, line?: number) => ({
   market: asMarketKey(market),
@@ -200,12 +226,13 @@ describe("PreMatchModule («Antes del partido»): estados de componente", () => 
     expect(html).toContain('data-lineup-slot="off"');
   });
 
-  it("integra MatchCommunityPoll una sola vez dentro de la ficha y oculta el módulo en partidos FT", () => {
-    const preGameStudioHtml = renderToStaticMarkup(
+  it("integra MatchCommunityPoll una sola vez dentro de la ficha y oculta el módulo en partidos FT", async () => {
+    const preGameStudioHtml = await renderHtmlAsync(
       <PlatformProvider dataset={DATASET} initialRole="member">
         <MatchStudioClubView
           leagueId={asLeagueId("liga-mx")}
           gameId={BASE_GAME.id}
+          initialTab="resumen"
         />
       </PlatformProvider>,
     );
@@ -219,11 +246,12 @@ describe("PreMatchModule («Antes del partido»): estados de componente", () => 
       status: "FT",
       score: { home: 2, away: 1 },
     };
-    const finishedStudioHtml = renderToStaticMarkup(
+    const finishedStudioHtml = await renderHtmlAsync(
       <PlatformProvider dataset={{ ...DATASET, games: [finishedGame] }} initialRole="member">
         <MatchStudioClubView
           leagueId={asLeagueId("liga-mx")}
           gameId={finishedGame.id}
+          initialTab="resumen"
         />
       </PlatformProvider>,
     );

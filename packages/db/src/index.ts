@@ -5,6 +5,7 @@ export * from "./billing";
 export {
   createDb,
   withDbTransaction,
+  type CreateDbOptions,
   type DbExecutor,
   type DbTransaction,
 } from "./client";

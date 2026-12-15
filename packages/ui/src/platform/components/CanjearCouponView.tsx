@@ -1,17 +1,37 @@
 "use client";
 
-import React, { useCallback, useId, useRef, useState } from "react";
+import React, { Suspense, lazy, useCallback, useId, useRef, useState } from "react";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
+import { useAuthSurfaceRuntime } from "../auth-runtime-context";
 import { useSafeEffect } from "../hooks";
-import { usePlatformActions, usePlatformCore } from "../platform-provider";
-import { lookupPreviewCoupon, redeemPreviewCoupon } from "../preview-spei-store";
-import { MaestroIcon } from "./MaestroPrimitives";
 import {
-  AtmosphereStage,
-  ClubWorkspaceShell,
-  PublicFooterV4,
-  PublicHeaderV4,
-} from "./ShellChrome";
+  useOptionalPlatformActions,
+  useOptionalPlatformCore,
+} from "../platform-contexts";
+import { lookupPreviewCoupon, redeemPreviewCoupon } from "../preview-spei-store";
+import { PublicSiteShell } from "../public/PublicSiteShell";
+import {
+  StandaloneToastViewport,
+  useStandaloneToast,
+  type StandaloneToastTone,
+} from "../public/standalone-toast";
+import { MaestroIcon } from "./MaestroIcon";
+
+const LazyClubCanjearShell = lazy(() =>
+  import("./ShellChrome").then((m) => ({
+    default: function ClubCanjearShell({
+      children,
+    }: {
+      children: React.ReactNode;
+    }): React.JSX.Element {
+      return (
+        <m.AtmosphereStage>
+          <m.ClubWorkspaceShell activePath="/app/account">{children}</m.ClubWorkspaceShell>
+        </m.AtmosphereStage>
+      );
+    },
+  })),
+);
 
 export interface CouponPreviewState {
   valid: boolean;
@@ -71,6 +91,7 @@ export function CouponRedeemBox({
   initialCode = "",
   onRedeemed,
   compact = false,
+  accountsEnabledOverride,
   hasAccountSessionOverride,
   storyResultOverride,
 }: {
@@ -81,6 +102,7 @@ export function CouponRedeemBox({
     newAccessUntilIso: string | null;
   }) => void;
   compact?: boolean;
+  accountsEnabledOverride?: boolean;
   hasAccountSessionOverride?: boolean;
   storyResultOverride?: {
     status: "idle" | "redeemed" | "error";
@@ -89,9 +111,26 @@ export function CouponRedeemBox({
     newAccessUntilIso?: string | null;
   };
 }): React.JSX.Element {
-  const { accountsEnabled, hasAccountSessionAuth } = usePlatformCore();
-  const { pushToast } = usePlatformActions();
-  const effectiveAccountSession = hasAccountSessionOverride ?? hasAccountSessionAuth;
+  const platformCore = useOptionalPlatformCore();
+  const platformActions = useOptionalPlatformActions();
+  const authRuntime = useAuthSurfaceRuntime(
+    accountsEnabledOverride ?? platformCore?.accountsEnabled,
+  );
+  const { toast, showToast, dismissToast } = useStandaloneToast();
+  const accountsEnabled =
+    accountsEnabledOverride ?? platformCore?.accountsEnabled ?? authRuntime.accountsEnabled;
+  const effectiveAccountSession =
+    hasAccountSessionOverride ?? platformCore?.hasAccountSessionAuth ?? false;
+  const pushToast = useCallback(
+    (text: string, tone: StandaloneToastTone = "default") => {
+      if (platformActions) {
+        platformActions.pushToast(text, tone);
+        return;
+      }
+      showToast(text, tone);
+    },
+    [platformActions, showToast],
+  );
   const [code, setCode] = useState<string>(() => normalizeInputCode(initialCode));
   const [busy, setBusy] = useState<boolean>(false);
   const submitBusyRef = useRef<boolean>(false);
@@ -299,6 +338,9 @@ export function CouponRedeemBox({
           <p className="m-0 text-xs leading-relaxed text-[var(--pl-text)]">{message}</p>
         </div>
       ) : null}
+      {!platformActions ? (
+        <StandaloneToastViewport toast={toast} onDismiss={dismissToast} />
+      ) : null}
     </form>
   );
 }
@@ -307,6 +349,9 @@ export interface CanjearCouponViewProps {
   mode: "public" | "club";
   initialCode?: string;
   initialPreview?: CouponPreviewState | null;
+  accountsEnabled?: boolean;
+  hasAccountSession?: boolean;
+  hasSession?: boolean;
   storyOverride?: {
     accountsEnabled?: boolean;
     hasAccountSession?: boolean;
@@ -321,16 +366,37 @@ export function CanjearCouponView({
   mode,
   initialCode = "",
   initialPreview = null,
+  accountsEnabled: accountsEnabledProp,
+  hasAccountSession: hasAccountSessionProp,
+  hasSession = false,
   storyOverride,
 }: CanjearCouponViewProps): React.JSX.Element {
-  const {
-    accountsEnabled: ctxAccountsEnabled,
-    hasAccountSessionAuth: ctxHasAccountSessionAuth,
-  } = usePlatformCore();
-  const { navigateTo } = usePlatformActions();
+  const platformCore = useOptionalPlatformCore();
+  const platformActions = useOptionalPlatformActions();
+  const authRuntime = useAuthSurfaceRuntime(
+    storyOverride?.accountsEnabled ?? accountsEnabledProp ?? platformCore?.accountsEnabled,
+  );
 
-  const accountsEnabled = storyOverride?.accountsEnabled ?? ctxAccountsEnabled;
-  const hasAccountSession = storyOverride?.hasAccountSession ?? ctxHasAccountSessionAuth;
+  const accountsEnabled =
+    storyOverride?.accountsEnabled ??
+    accountsEnabledProp ??
+    platformCore?.accountsEnabled ??
+    authRuntime.accountsEnabled;
+  const hasAccountSession =
+    storyOverride?.hasAccountSession ??
+    hasAccountSessionProp ??
+    platformCore?.hasAccountSessionAuth ??
+    false;
+  const navigateTo = useCallback(
+    (href: string) => {
+      if (platformActions) {
+        platformActions.navigateTo(href);
+        return;
+      }
+      authRuntime.navigateTo(href);
+    },
+    [authRuntime, platformActions],
+  );
   const normalizedInitial = normalizeInputCode(initialCode);
 
   const [lookupCode, setLookupCode] = useState<string>(normalizedInitial);
@@ -612,7 +678,8 @@ export function CanjearCouponView({
               <>
                 <CouponRedeemBox
                   initialCode={activeCode}
-                  hasAccountSessionOverride={storyOverride?.hasAccountSession}
+                  accountsEnabledOverride={accountsEnabled}
+                  hasAccountSessionOverride={storyOverride?.hasAccountSession ?? hasAccountSessionProp}
                   onRedeemed={() => setRedeemSuccess(true)}
                   storyResultOverride={
                     storyOverride?.redeemStatus
@@ -670,19 +737,21 @@ export function CanjearCouponView({
 
   if (mode === "club") {
     return (
-      <AtmosphereStage>
-        <ClubWorkspaceShell activePath="/app/account">{content}</ClubWorkspaceShell>
-      </AtmosphereStage>
+      <Suspense
+        fallback={
+          <div className="pl-stage">
+            <div className="pl-page-enter px-4 sm:px-6 pt-8 sm:pt-12 pb-16">{content}</div>
+          </div>
+        }
+      >
+        <LazyClubCanjearShell>{content}</LazyClubCanjearShell>
+      </Suspense>
     );
   }
 
   return (
-    <AtmosphereStage activePath="/precio">
-      <PublicHeaderV4 activePath="/precio" />
-      <main id="main" tabIndex={-1} className="pl-page-enter px-4 sm:px-6 pt-8 sm:pt-12 pb-16">
-        {content}
-      </main>
-      <PublicFooterV4 />
-    </AtmosphereStage>
+    <PublicSiteShell activePath="/precio" hasSession={hasSession || hasAccountSession}>
+      <div className="pl-page-enter px-4 sm:px-6 pt-8 sm:pt-12 pb-16">{content}</div>
+    </PublicSiteShell>
   );
 }

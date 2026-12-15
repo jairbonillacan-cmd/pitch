@@ -140,7 +140,7 @@ test.describe("Beta 1.0 · SPEI + cupón de 1 uso, páginas legales México y Ax
     // /app/canjear?codigo=BETA2026 dentro del Club (oscuro + claro + Axe AA)
     await page.goto("/app/canjear?codigo=BETA2026");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Canjea un cupón");
-    await expect(page.locator('input[name="codigo"]')).toHaveValue("BETA2026");
+    await expect(page.locator('#main input[name="codigo"]:visible')).toHaveValue("BETA2026");
     await assertNoHorizontalOverflow(page, "/app/canjear (oscuro)");
     await assertNoForbiddenCopy(page, "/app/canjear (oscuro)");
 

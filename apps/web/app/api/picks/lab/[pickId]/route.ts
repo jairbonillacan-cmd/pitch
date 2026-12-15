@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  validateSafeId,
   withSessionRead,
   type SessionReadContext,
 } from "../../../../../src/server/api-guards";
@@ -8,23 +9,7 @@ import { loadPickEvidenceLabData } from "../../../../../src/server/platform-data
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SAFE_ID_RE = /^[A-Za-z0-9._:+-]+$/;
-
 type PickLabParams = { pickId: string };
-
-function validateSafeId(raw: string | undefined, maxLen: number): string | null {
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  if (
-    trimmed.length === 0 ||
-    trimmed.length > maxLen ||
-    trimmed.includes("..") ||
-    !SAFE_ID_RE.test(trimmed)
-  ) {
-    return null;
-  }
-  return trimmed;
-}
 
 export const GET = withSessionRead(
   {

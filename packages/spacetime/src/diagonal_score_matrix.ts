@@ -1,16 +1,3 @@
-/**
- * PitchLab Diagonal-Inflated Bivariate Score Matrix (`v4.0` · `EXP_V43`) —
- * Solver ortogonal de 4 parámetros `(muHome, muAway, rhoLow, diagWeight)` con marginales
- * Binomial Negativa (`rDisp`) y cero frontera de cono físico.
- *
- * Propiedades exactas garantizadas en el 100% del símplex:
- *  1. `|P_M(Home) - pHome| < 1e-14`, `|P_M(Draw) - pDraw| < 1e-15`, `|P_M(Away) - pAway| < 1e-14`.
- *  2. `|E_M[H + A] - totalGoalsTarget| < 1e-12` para todo `totalGoalsTarget` alcanzable en `0..maxGoals`.
- *  3. Cero derivadas numéricas por diferencias finitas -> paridad IEEE-754 `< 1e-13` Python <-> TypeScript.
- *  4. Deriva coherentemente `1X2`, `Double Chance`, `DNB`, `Totals 1.5/2.5/3.5`, `BTTS`,
- *     `Asian Handicap` (incluyendo cuartos `.25`/`.75`) y `topScorelines[3]`.
- */
-
 import { clamp, sigmoid } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
 
@@ -28,7 +15,7 @@ export interface DiagonalScoreSolverInput {
   readonly rhoPrior?: number;
   readonly dispersionR?: number;
   readonly maxGoals?: number;
-  /** Peso del blend `w * rhoReq + (1 - w) * rhoPrior` (default `0.7` retrocompatible v4.0; `0.0` elimina doble inflación `(0-0, 1-1)` en v5.1). */
+
   readonly rhoDrawBlendWeight?: number;
 }
 
@@ -171,7 +158,6 @@ function solveShareAndDiagAtScale(
   let uLo = -8.0;
   let uHi = 8.0;
 
-  // 1. Bisección monótona 1D en 52 pasos sobre `u` con `rho = 0` para clavar `P(H>A) / (P(H>A)+P(H<A))`
   for (let it = 0; it < 52; it += 1) {
     const uMid = 0.5 * (uLo + uHi);
     const sh = sigmoid(uMid);
@@ -188,7 +174,6 @@ function solveShareAndDiagAtScale(
   const mh0 = clamp(tauScale * shStar, 0.002, 11.5);
   const ma0 = clamp(tauScale * (1.0 - shStar), 0.002, 11.5);
 
-  // 2. Determinar `rhoEff` seguro dentro del cono suave `tau >= 0.28`
   const [, cd0] = buildBaseNbDcGrid(mh0, ma0, 0.0, dispersionR, maxGoals, buf);
   const p00 = buf[0]!;
   const p11 = buf[size + 1]!;
@@ -205,7 +190,6 @@ function solveShareAndDiagAtScale(
   );
   const rhoEff = rLo <= rHi ? clamp(rhoBlend, rLo, rHi) : 0.0;
 
-  // Refinar `u` en 44 pasos con `rhoEff` fijo
   let u2Lo = Math.max(-8.5, uStar - 1.5);
   let u2Hi = Math.min(8.5, uStar + 1.5);
   for (let it = 0; it < 44; it += 1) {
@@ -224,7 +208,6 @@ function solveShareAndDiagAtScale(
   const maF = clamp(tauScale * (1.0 - shF), 0.002, 11.5);
   const [chBase, cdBase, caBase] = buildBaseNbDcGrid(mhF, maF, rhoEff, dispersionR, maxGoals, buf);
 
-  // 3. Proyección exacta sobre el 3-símplex (diagonal + triángulos): preserva 1X2 a `< 1e-15` universalmente
   const wUpper = pHomeTarget / Math.max(chBase, 1e-15);
   const wDiag = pDrawTarget / Math.max(cdBase, 1e-15);
   const wLower = pAwayTarget / Math.max(caBase, 1e-15);
@@ -251,10 +234,6 @@ function solveShareAndDiagAtScale(
   };
 }
 
-/**
- * Resuelve la matriz bivariada de 4 parámetros reproduciendo simultáneamente `(pHome, pDraw, pAway)`
- * y `totalGoalsTarget` con paridad IEEE-754 `< 1e-13` frente a `diagonal_score_solver.py`.
- */
 export function solveDiagonalInflatedScoreMatrix4Param(
   input: DiagonalScoreSolverInput,
 ): DiagonalScoreMatrixResult {
@@ -275,7 +254,6 @@ export function solveDiagonalInflatedScoreMatrix4Param(
   const size = maxGoals + 1;
   const buf = new Float64Array(size * size);
 
-  // Bisección monótona exterior en 28 pasos sobre `tauScale` para clavar `E_M[H + A] == totTarget`
   let tauLo = Math.max(0.2, 0.55 * totTarget);
   let tauHi = Math.min(10.5, 1.55 * totTarget + 0.6);
 

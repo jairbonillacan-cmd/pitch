@@ -1,11 +1,3 @@
-/**
- * A28 (Ola 1 · Agente A1) — Contrato canónico de `odds_snapshots`, validación de calidad,
- * detección de huecos `> 60 min` y resolución estricta de cuota de cierre sin margen.
- *
- * Paridad exacta (`|Δ| < 1e-12`) con `services/ingest/odds_snapshots.py` y consumo en
- * solo lectura de `src/domain/prediction/devig.ts`.
- */
-
 import {
   devig,
   devig2Way,
@@ -18,7 +10,6 @@ import {
   type DevigMethod,
 } from "./devig";
 
-/** Las 11 columnas requeridas del contrato `odds_snapshots`. */
 export const REQUIRED_ODDS_SNAPSHOT_COLUMNS = [
   "event_id",
   "sport",
@@ -33,7 +24,6 @@ export const REQUIRED_ODDS_SNAPSHOT_COLUMNS = [
   "source",
 ] as const;
 
-/** Clave natural exacta de deduplicación. */
 export const DEDUP_NATURAL_KEY_COLUMNS = [
   "event_id",
   "market",
@@ -44,20 +34,15 @@ export const DEDUP_NATURAL_KEY_COLUMNS = [
   "source",
 ] as const;
 
-/** Columnas de agrupación para detección de huecos temporales entre capturas consecutivas. */
 export const GAP_GROUP_COLUMNS = ["event_id", "market", "line", "book"] as const;
 
-/** Rango cerrado aceptado para cuotas decimales `[1.01, 1000.0]`. */
 export const MIN_PRICE_DECIMAL = 1.01;
 export const MAX_PRICE_DECIMAL = 1000.0;
 
-/** Umbral máximo en minutos antes de reportar hueco entre snapshots consecutivos (`> 60 min`). */
 export const MAX_GAP_MINUTES = 60.0;
 
-/** Orden estricto de resolución de cierre sharp en `scraped_ws` (jamás casas recreativas). */
 export const SHARP_SCRAPED_FALLBACK_ORDER = ["pinnacle", "smarkets"] as const;
 
-/** Ventana máxima (ms) para inferir `close` en `historical_fd` cuando `snapshot_stage` no viene informado. */
 const HISTORICAL_CLOSE_MAX_DELTA_MS = 3_600_000;
 
 export type OddsSource = "scraped_ws" | "historical_fd";
@@ -65,7 +50,6 @@ export type SnapshotStage = "open" | "intraday" | "close";
 
 export type OddsLineMovement = "shortening" | "drifting" | "stable";
 
-/** Esquema exacto de una fila en `odds_snapshots.parquet` (+ auxiliares opcionales de apertura/movimiento). */
 export interface OddsSnapshotRow {
   readonly event_id: string;
   readonly sport: string;
@@ -164,7 +148,6 @@ const MARKET_REQUIRED_SELECTIONS: Readonly<Record<string, readonly string[]>> = 
 const VALID_SOURCES = new Set<string>(["scraped_ws", "historical_fd"]);
 const VALID_STAGES = new Set<string>(["open", "intraday", "close"]);
 
-/** Valida que una cuota decimal sea finita y esté en `[1.01, 1000.0]`. */
 export function isValidPriceDecimal(price: unknown): price is number {
   return (
     typeof price === "number" &&
@@ -174,7 +157,6 @@ export function isValidPriceDecimal(price: unknown): price is number {
   );
 }
 
-/** Normaliza `line` colapsando `undefined`/`NaN`/`±Infinity` a `null` y `-0` a `0`. */
 export function normalizeLine(line: number | null | undefined): number | null {
   if (line === null || line === undefined || typeof line !== "number" || !Number.isFinite(line)) {
     return null;
@@ -186,7 +168,6 @@ function serializeLineKey(line: number | null): string {
   return line === null ? "__NULL__" : String(line);
 }
 
-/** Convierte un timestamp ISO-8601 a epoch ms UTC, o `null` si es inválido. */
 export function parseUtcEpochMs(isoTimestamp: unknown): number | null {
   if (typeof isoTimestamp !== "string" || isoTimestamp.trim() === "") {
     return null;
@@ -199,10 +180,6 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-/**
- * Calcula las probabilidades y cuotas decimales justas (`1 / p_novig`) sin margen para un mercado,
- * delegando toda la matemática de desvigorización en `src/domain/prediction/devig.ts`.
- */
 export function devigClosingMarket(
   selectionPrices: Readonly<Record<string, number>>,
   market: string,
@@ -262,11 +239,6 @@ export function devigClosingMarket(
   };
 }
 
-/**
- * Valida las 11 columnas requeridas, descarta fuera de rango `[1.01, 1000.0]`,
- * descarta capturas post-kickoff (`ts_captured > ts_event_start`) y deduplica exactamente por:
- * `(event_id, market, line, selection, book, ts_captured, source)`.
- */
 export function validateAndDeduplicateSnapshots(rows: readonly OddsSnapshotRow[]): ValidationResult {
   const nRaw = rows.length;
   let nMissingRequired = 0;
@@ -301,7 +273,7 @@ export function validateAndDeduplicateSnapshots(rows: readonly OddsSnapshotRow[]
     }
 
     if (r.line !== null && r.line !== undefined && (typeof r.line !== "number" || Number.isNaN(r.line) || !Number.isFinite(r.line))) {
-      // Igual que en Python (`pd.to_numeric(..., errors="coerce")`), `NaN`/`Infinity` en `line` se normaliza a `null`
+
     }
 
     if (!isValidPriceDecimal(r.price_decimal)) {
@@ -391,10 +363,6 @@ export function validateAndDeduplicateSnapshots(rows: readonly OddsSnapshotRow[]
   };
 }
 
-/**
- * Detecta huecos estrictamente mayores a `maxGapMinutes` (`> 60 min`) entre snapshots consecutivos
- * de una misma `(event_id, market, line, book)` cuando existen `>= 2` capturas distintas.
- */
 export function detectSnapshotGaps(
   rows: readonly OddsSnapshotRow[],
   maxGapMinutes = MAX_GAP_MINUTES,
@@ -510,7 +478,7 @@ function resolveSingleMarketGroup(
       if (tsCapMs > tsStartMs) continue;
 
       if (source === "historical_fd") {
-        // Regla humana estricta: en `historical_fd`, ÚNICAMENTE el snapshot `close` de Pinnacle.
+
         if (r.snapshot_stage !== undefined && VALID_STAGES.has(r.snapshot_stage)) {
           if (r.snapshot_stage !== "close") continue;
         } else if (tsStartMs - tsCapMs > HISTORICAL_CLOSE_MAX_DELTA_MS) {
@@ -592,9 +560,6 @@ function resolveSingleMarketGroup(
   };
 }
 
-/**
- * Resuelve la cuota de cierre sharp y las probabilidades/cuotas sin margen para un único mercado.
- */
 export function resolveClosingMarket(
   rows: readonly OddsSnapshotRow[],
   options?: ResolveClosingOptions,
@@ -619,10 +584,6 @@ export function resolveClosingMarket(
   return resolveSingleMarketGroup(rows, options);
 }
 
-/**
- * Resuelve la cuota de cierre sharp para todos los mercados `(event_id, source, market, line)`
- * presentes en `rows`, preservando orden determinista.
- */
 export function resolveClosingSnapshots(
   rows: readonly OddsSnapshotRow[],
   options?: ResolveClosingOptions,

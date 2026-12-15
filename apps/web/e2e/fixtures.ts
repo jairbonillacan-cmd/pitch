@@ -15,7 +15,7 @@ export const test = base.extend({
       // Solo el Club (`/app…`) monta el PlatformProvider; las páginas públicas no llevan la
       // marca y no deben esperar (antes cada navegación pública perdía 30 s).
       const path = new URL(page.url()).pathname;
-      if (path === "/app" || path.startsWith("/app/")) {
+      if ((path === "/app" || path.startsWith("/app/")) && (!res || res.status() < 400)) {
         await page
           .waitForFunction(() => document.documentElement.dataset.plHydrated === "1", null, { timeout: 30_000 })
           .catch(() => undefined);

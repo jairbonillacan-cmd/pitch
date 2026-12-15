@@ -1,11 +1,4 @@
 @layer components {
-/*
-  Movimiento de /login (LoginSurfaceV4 + LoginPreviewPanel).
-  Todo va acotado a .pl-auth--login: /signup comparte las clases .pl-auth-* y no cambia.
-  Tiempos de docs/design/INTERACTION_PATTERNS.md §1: entrada 640 ms escalonada, barras 700 ms,
-  conteo 650 ms, botón 120 ms. La coreografía de entrada solo corre mientras existe .pl-auth--intro
-  (la quita el componente a los 1.6 s), así los cambios de paso siguen siendo rápidos.
-*/
 
 @keyframes pl-login-intro-rise {
   from {
@@ -38,28 +31,6 @@
   from {
     opacity: 0;
     transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes pl-login-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes pl-login-sheet {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -145,7 +116,6 @@
 
 .pl-auth--login {
   --pl-login-ease: var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
-  --pl-login-enter: 640ms;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -223,8 +193,6 @@
   }
 }
 
-/* ---------- Botones: hover, presión y onda del clic ---------- */
-
 .pl-auth--login .pl-auth-btn {
   position: relative;
   overflow: hidden;
@@ -244,8 +212,6 @@
   transform: translateY(0) scale(0.97);
   transition-duration: 80ms;
 }
-
-/* Brillo que cruza el botón primario una vez al pasar el cursor */
 .pl-auth--login .pl-auth-btn-primary::before {
   content: "";
   position: absolute;
@@ -273,8 +239,6 @@
 .pl-auth--login .pl-auth-btn-social:hover:not(:disabled) svg {
   transform: scale(1.1) rotate(-6deg);
 }
-
-/* Onda que nace en el punto del clic (la crea LoginSurfaceV4 con Web Animations) */
 .pl-auth-ripple {
   position: absolute;
   z-index: -1;
@@ -293,8 +257,6 @@
 .pl-auth--login .pl-auth-quiet:active:not(:disabled) {
   transform: scale(0.96);
 }
-
-/* Spinner del envío */
 .pl-auth-spinner {
   width: 16px;
   height: 16px;
@@ -304,8 +266,6 @@
   border-top-color: currentColor;
   animation: pl-login-spin 700ms linear infinite;
 }
-
-/* ---------- Campos ---------- */
 
 .pl-auth--login .pl-auth-label {
   transition: color 180ms ease;
@@ -327,8 +287,6 @@
   animation: pl-login-msg 220ms var(--pl-login-ease) both;
 }
 
-/* ---------- Enlaces y detalles ---------- */
-
 .pl-auth--login .pl-auth-back-link svg {
   transition: transform 200ms var(--pl-login-ease);
 }
@@ -344,8 +302,6 @@
 .pl-auth--login .pl-auth-promo-dot {
   animation: pl-login-pulse 2.4s ease-in-out infinite;
 }
-
-/* ---------- «Revisa tu correo» ---------- */
 
 .pl-auth--login .pl-auth-sent-icon {
   animation: pl-login-pop 480ms var(--pl-login-ease) both;
@@ -372,8 +328,6 @@
 .pl-auth--login .pl-auth-sent .pl-auth-title--sent { animation-delay: 120ms; }
 .pl-auth--login .pl-auth-sent .pl-auth-sent-copy { animation-delay: 180ms; }
 .pl-auth--login .pl-auth-sent .pl-auth-sent-actions { animation-delay: 260ms; }
-
-/* ---------- Movimiento reducido: solo fundidos y color ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .pl-auth--intro .pl-auth-header,
@@ -429,8 +383,6 @@
   .pl-auth--login .pl-auth-back-link:hover svg {
     transform: none;
   }
-
-  /* El spinner deja de girar; el texto «Enviando…» sigue informando el estado. */
   .pl-auth-spinner {
     animation: pl-login-fade 900ms ease-in-out infinite alternate;
   }

@@ -5,7 +5,7 @@ import {
   canonicalGameHref,
   formatOddsCaptureEs,
   type LeagueId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -19,9 +19,9 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { TeamBadge, parseUserOdds } from "../../sports";
+import { TeamBadge, parseUserOdds } from "../../sports-badges";
 import { decimalToAmericanInt, formatOddsValue, isPickUnlocked } from "../access-guard";
-import { AtomicOddsChip, type OddsMovementDirection } from "../atomic";
+import { AtomicOddsChip, type OddsMovementDirection } from "../atomic/AtomicOddsChip";
 import {
   BOOKMAKER_OPTIONS,
   computeDeVigProbs,

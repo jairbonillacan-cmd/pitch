@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
-import { createDb, normalizeCouponCode, validateCouponPreview, type Db } from "@pitchlab/db";
+import { normalizeCouponCode, validateCouponPreview } from "@pitchlab/db";
 import { CanjearCouponView, type CouponPreviewState } from "@pitchlab/ui/canjear";
+import { serverDb } from "../../../src/server/session-user";
 import { COUPON_ERROR_COPY } from "../../../src/server/transfer-helpers";
 import { getViewerAccountUserId } from "../../../src/server/viewer-access";
 
@@ -11,8 +12,6 @@ export const metadata: Metadata = {
   title: "Canjear cupón · PitchLab",
   description: "Activa tu suscripción o suma días de Pase PitchLab Ultra con tu código de cupón.",
 };
-
-let cachedDb: Db | null = null;
 
 export default async function ClubCanjearPage({
   searchParams,
@@ -28,9 +27,10 @@ export default async function ClubCanjearPage({
   let initialPreview: CouponPreviewState | null = null;
   if (cleanCode && process.env.DATABASE_URL) {
     try {
-      cachedDb ??= createDb(process.env.DATABASE_URL);
-      const accountUserId = await getViewerAccountUserId();
-      const res = await validateCouponPreview(cachedDb, {
+      const db = serverDb(process.env.DATABASE_URL);
+      if (db) {
+        const accountUserId = await getViewerAccountUserId();
+        const res = await validateCouponPreview(db, {
         code: cleanCode,
         userId: accountUserId,
       });
@@ -62,6 +62,7 @@ export default async function ClubCanjearPage({
                     isPersonal: res.coupon.isPersonal,
                   },
           };
+      }
     } catch (err) {
       void err;
     }

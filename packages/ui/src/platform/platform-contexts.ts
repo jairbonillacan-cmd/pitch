@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
-import type { LeagueId } from "@pitchlab/contracts";
+import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import type { LeagueId } from "@pitchlab/contracts/client";
 import type { DaySelection, LeagueFilter, SportFilter } from "./club/home/home-model";
 import type { ServerProfileSummary } from "./club/account/account-helpers";
 import type { SavedScreenerView } from "./screener-views";
@@ -172,6 +172,7 @@ export interface PlatformContextValue {
     pendingFriends: number;
   }) | null;
   memberReferralsLoaded: boolean;
+  loadMemberReferrals: () => Promise<void>;
   simulateFriendFirstPayment: () => void;
   month1NoCardMode: boolean;
   setMonth1NoCardMode: (v: boolean) => void;
@@ -207,7 +208,45 @@ export interface PlatformContextValue {
   requestFullShell: () => void;
 }
 
-export const PlatformContext = createContext<PlatformContextValue | null>(null);
+export interface PlatformDatasetValue {
+  rawDataset: PlatformDataset;
+  dataset: PlatformDataset;
+}
+
+export interface PlatformDisplayPrefsValue {
+  oddsFormat: OddsFormat;
+  favoriteLeagues: LeagueId[];
+  riskPreference: RiskBand;
+  userTimezone: string;
+  showMxnBalance: boolean;
+  unitMxn: number;
+  preferredBooks: string[];
+  savedScreenerViews: SavedScreenerView[];
+  serverPreferences: ServerAccountPreferencesSnapshot | null;
+  serverPreferencesLoaded: boolean;
+}
+
+export interface PlatformAccountMetaValue {
+  viewerRole: ViewerRole;
+  allowRoleSimulation: boolean;
+  accountsEnabled: boolean;
+  viewerVia: ViewerVia;
+  paymentMode: PaymentMode;
+  viewerIdentity: ViewerIdentity | null;
+  hasAccountSession: boolean;
+  hasAccountSessionAuth: boolean;
+  upgradeHref: string;
+  month1NoCardMode: boolean;
+  referralPaidFriends: number;
+  memberReferralsSnapshot: (ServerProfileSummary & {
+    referralCode: string | null;
+    paidFriends: number;
+    pendingFriends: number;
+  }) | null;
+  memberReferralsLoaded: boolean;
+  tipsterWeeklyPickOrigin: "spacetime" | "bitacora";
+  selectedTipsterPickId: string;
+}
 
 export interface PlatformCoreValue {
   rawDataset: PlatformDataset;
@@ -273,6 +312,9 @@ export type AuraStore = ReturnType<typeof createAuraStore>;
 const defaultAuraStore = createAuraStore();
 
 export const PlatformCoreContext = createContext<PlatformCoreValue | null>(null);
+export const PlatformDatasetContext = createContext<PlatformDatasetValue | null>(null);
+export const PlatformDisplayPrefsContext = createContext<PlatformDisplayPrefsValue | null>(null);
+export const PlatformAccountMetaContext = createContext<PlatformAccountMetaValue | null>(null);
 export const PlatformActionsContext = createContext<PlatformActions | null>(null);
 export const AuraStoreContext = createContext<AuraStore>(defaultAuraStore);
 export const JournalContext = createContext<JournalEntry[]>([]);
@@ -299,9 +341,13 @@ export interface OverlayStateValue {
   toasts: ToastMessage[];
 }
 
+export type ModalOverlayStateValue = Omit<OverlayStateValue, "toasts">;
+
+export const EMPTY_TOASTS: ToastMessage[] = [];
 export const ParlayStateContext = createContext<ParlayStateValue | null>(null);
 export const SocialStateContext = createContext<SocialStateValue | null>(null);
 export const OverlayStateContext = createContext<OverlayStateValue | null>(null);
+export const ToastContext = createContext<ToastMessage[] | null>(null);
 export const FollowAlertsContext = createContext<Record<string, FollowAlerts>>({});
 
 export interface HomeNavFilterValue {
@@ -470,6 +516,24 @@ export function usePlatformCore(): PlatformCoreValue {
 export function useOptionalPlatformCore(): PlatformCoreValue | null {
   return useContext(PlatformCoreContext);
 }
+export function usePlatformDataset(): PlatformDatasetValue {
+  return required(useContext(PlatformDatasetContext), "usePlatformDataset");
+}
+export function useOptionalPlatformDataset(): PlatformDatasetValue | null {
+  return useContext(PlatformDatasetContext);
+}
+export function usePlatformDisplayPrefs(): PlatformDisplayPrefsValue {
+  return required(useContext(PlatformDisplayPrefsContext), "usePlatformDisplayPrefs");
+}
+export function useOptionalPlatformDisplayPrefs(): PlatformDisplayPrefsValue | null {
+  return useContext(PlatformDisplayPrefsContext);
+}
+export function usePlatformAccountMeta(): PlatformAccountMetaValue {
+  return required(useContext(PlatformAccountMetaContext), "usePlatformAccountMeta");
+}
+export function useOptionalPlatformAccountMeta(): PlatformAccountMetaValue | null {
+  return useContext(PlatformAccountMetaContext);
+}
 export function usePlatformActions(): PlatformActions {
   return required(useContext(PlatformActionsContext), "usePlatformActions");
 }
@@ -495,8 +559,19 @@ export function useParlayState(): ParlayStateValue {
 export function useSocialState(): SocialStateValue {
   return required(useContext(SocialStateContext), "useSocialState");
 }
+export function useModalOverlayState(): ModalOverlayStateValue {
+  return required(useContext(OverlayStateContext), "useModalOverlayState");
+}
+export function useToasts(): ToastMessage[] {
+  return useContext(ToastContext) ?? EMPTY_TOASTS;
+}
 export function useOverlayState(): OverlayStateValue {
-  return required(useContext(OverlayStateContext), "useOverlayState");
+  const modal = required(useContext(OverlayStateContext), "useOverlayState");
+  const toastCtx = useContext(ToastContext);
+  return useMemo(
+    () => (toastCtx === null ? modal : { ...modal, toasts: toastCtx }),
+    [modal, toastCtx],
+  );
 }
 export function useHomeNavFilter(): HomeNavFilterValue {
   return required(useContext(HomeNavFilterContext), "useHomeNavFilter");

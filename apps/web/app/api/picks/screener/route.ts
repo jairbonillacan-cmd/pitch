@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { withSessionRead } from "../../../../src/server/api-guards";
+import { validateSafeId, withSessionRead } from "../../../../src/server/api-guards";
 import { buildServerTimingHeader, nowPerfMs } from "../../../../src/server/perf-cache";
 import {
   loadScreenerApiSerializedBuffer,
@@ -16,7 +16,6 @@ export const dynamic = "force-dynamic";
 
 const MAX_PAGE_SIZE = 40;
 const DEFAULT_PAGE_SIZE = 16;
-const SAFE_ID_RE = /^[A-Za-z0-9._:+-]+$/;
 const ALLOWED_TABS: ReadonlySet<string> = new Set(["upcoming", "live", "settled", "all"]);
 const ALLOWED_SORTS: ReadonlySet<string> = new Set([
   "recomendados",
@@ -29,20 +28,6 @@ const ALLOWED_SORTS: ReadonlySet<string> = new Set([
 ]);
 const ALLOWED_BANDS: ReadonlySet<string> = new Set(["all", "alta", "media", "baja"]);
 const ALLOWED_PICK_TYPES: ReadonlySet<string> = new Set(["all", "player", "team_match"]);
-
-function validateSafeId(raw: string | null, maxLen: number): string | null {
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  if (
-    trimmed.length === 0 ||
-    trimmed.length > maxLen ||
-    trimmed.includes("..") ||
-    !SAFE_ID_RE.test(trimmed)
-  ) {
-    return null;
-  }
-  return trimmed;
-}
 
 function parseBoundedInt(
   raw: string | null,

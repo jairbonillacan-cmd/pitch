@@ -1,6 +1,7 @@
-import { canonicalGameHref, sportHasDraw } from "@pitchlab/contracts";
+import { canonicalGameHref, sportHasDraw } from "@pitchlab/contracts/client";
 import { formatOddsValue } from "../access-guard";
 import type { OddsFormat, PlatformGame } from "../types";
+import { roundedRectPath } from "./canvas-utils";
 export interface MatchStoryShareInput {
   game: PlatformGame;
   oddsFormat: OddsFormat;
@@ -49,22 +50,6 @@ function readStoryPalette(): StoryPalette {
     secondary: pick("--pl-text-secondary", "--text-secondary"),
     muted: pick("--pl-text-muted", "--text-muted"),
   };
-}
-function roundedRectPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-): void {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 function createStoryCanvas(): {
   canvas: HTMLCanvasElement;

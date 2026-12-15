@@ -1,8 +1,8 @@
-import type { MatchOutlook } from "@pitchlab/spacetime";
+import type { MatchOutlook } from "@pitchlab/spacetime/outlook";
 import {
   deriveFootballExtraMarkets,
   deriveNflExtraMarkets,
-} from "@pitchlab/spacetime";
+} from "@pitchlab/spacetime/outlook-derived";
 import type {
   MarketCardCategory,
   MatchOutlookSummary,

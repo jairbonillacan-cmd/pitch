@@ -39,12 +39,14 @@ function formatMxnAmountLabel(centavos: number): string {
   return `$${pesos.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN`;
 }
 
+const MONTH_YEAR_MX_FMT = new Intl.DateTimeFormat("es-MX", {
+  month: "long",
+  year: "numeric",
+  timeZone: "America/Mexico_City",
+});
+
 function formatMonthYear(date: Date): string {
-  return new Intl.DateTimeFormat("es-MX", {
-    month: "long",
-    year: "numeric",
-    timeZone: "America/Mexico_City",
-  }).format(date);
+  return MONTH_YEAR_MX_FMT.format(date);
 }
 
 function formatPeriodRange(start: Date, end: Date): string {

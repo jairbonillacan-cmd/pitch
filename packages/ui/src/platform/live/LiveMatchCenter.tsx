@@ -11,7 +11,7 @@ import {
   type LiveScoreboard,
   type LiveScoreboardEntry,
 } from "@pitchlab/contracts";
-import { LeagueBadge, TeamBadge } from "../../sports";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import {
   AtomicAveragePositionsPitch,
   type AtomicAveragePositionPlayer,

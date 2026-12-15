@@ -1,11 +1,11 @@
 import { playerExistsInSnapshots } from "./team-profile";
+import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   COMPETITION_BY_ID,
   LeagueSnapshotSchema,
-  LeagueSquadsFileSchema,
-  SquadPlayerEntrySchema,
   asLeagueId,
   canonicalPlayerHref,
   cleanTeamRouteSlug,
@@ -24,7 +24,7 @@ import {
   isHardBlockedAvailabilityV6,
   type UsPropsSportV6,
 } from "@pitchlab/spacetime/v6";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
+import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets/client";
 import type {
   NbaPropStatCode,
   PropsLabPlayerPropItem,
@@ -43,6 +43,15 @@ import {
   type NbaGuardedPlayerProp,
   type NbaRealInjuryBridgeItem,
 } from "./player-live-stats";
+import { registerPropsExplorerCacheClearer } from "./runtime-flags";
+import {
+  clearSnapshotSidecarsCachesForTests,
+  isValidSquadPlayerEntry,
+  loadCachedLeagueInjuriesRaw,
+  loadCachedLeagueSquads,
+  parseAndCacheLeagueSquadsFromText,
+  peekCachedLeagueSquads,
+} from "./snapshot-sidecars";
 import {
   PRODUCT_LEAGUES,
   getCachedFileMtimeMs,
@@ -50,7 +59,7 @@ import {
   resolveSnapshotsRoot,
   type ProductLeague,
 } from "./snapshots";
-import { buildLeagueAttackDefenseTable } from "./standings-brackets";
+import { buildLeagueDefenseSummary } from "./standings-brackets";
 
 export {
   checkStrictPlayerMinutesAndAvailabilityGuardV6,
@@ -221,10 +230,6 @@ interface StreakCandidateTeamParsed {
   readonly players: readonly ParsedSquadPlayer[];
 }
 
-const squadsFileCache = new Map<
-  string,
-  { readonly mtimeMs: number; readonly data: LeagueSquadsFile | null }
->();
 const squadsRecentLogMetaCache = new Map<
   string,
   {
@@ -237,6 +242,85 @@ const snapshotFileCache = new Map<
   string,
   { readonly mtimeMs: number; readonly data: LeagueSnapshot | null }
 >();
+
+interface SquadsHasLogsDiskEntry {
+  readonly mtimeMs: number;
+  readonly hasLogs: boolean;
+}
+
+interface SquadsHasLogsDiskFile {
+  readonly schemaVersion: 1;
+  readonly root: string;
+  readonly leagues: Record<string, SquadsHasLogsDiskEntry>;
+}
+
+let squadsHasLogsDiskCache: {
+  readonly root: string;
+  readonly leagues: Record<string, SquadsHasLogsDiskEntry>;
+} | null = null;
+let squadsHasLogsDiskDirty = false;
+
+function squadsHasLogsDiskPath(root: string): string {
+  const hash = crypto.createHash("sha256").update(root).digest("hex").slice(0, 16);
+  return path.join(os.tmpdir(), `pitchlab-squads-has-logs-v1-${hash}.json`);
+}
+
+function getSquadsHasLogsDiskMap(root: string): Record<string, SquadsHasLogsDiskEntry> | null {
+  if (process.env.VITEST === "true") return null;
+  if (squadsHasLogsDiskCache && squadsHasLogsDiskCache.root === root) {
+    return squadsHasLogsDiskCache.leagues;
+  }
+  const leagues: Record<string, SquadsHasLogsDiskEntry> = {};
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(squadsHasLogsDiskPath(root), "utf8"));
+    if (isRecordObject(raw) && raw.schemaVersion === 1 && raw.root === root && isRecordObject(raw.leagues)) {
+      for (const [lg, entry] of Object.entries(raw.leagues)) {
+        if (
+          isRecordObject(entry) &&
+          typeof entry.mtimeMs === "number" &&
+          Number.isFinite(entry.mtimeMs) &&
+          typeof entry.hasLogs === "boolean"
+        ) {
+          leagues[lg] = { mtimeMs: entry.mtimeMs, hasLogs: entry.hasLogs };
+        }
+      }
+    }
+  } catch (err) {
+    void err;
+  }
+  squadsHasLogsDiskCache = { root, leagues };
+  return leagues;
+}
+
+function flushSquadsHasLogsDiskMap(root: string): void {
+  if (
+    !squadsHasLogsDiskDirty ||
+    process.env.VITEST === "true" ||
+    !squadsHasLogsDiskCache ||
+    squadsHasLogsDiskCache.root !== root
+  ) {
+    return;
+  }
+  squadsHasLogsDiskDirty = false;
+  const target = squadsHasLogsDiskPath(root);
+  const tmpPath = `${target}.${process.pid}.tmp`;
+  const payload: SquadsHasLogsDiskFile = {
+    schemaVersion: 1,
+    root,
+    leagues: squadsHasLogsDiskCache.leagues,
+  };
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(payload), "utf8");
+    fs.renameSync(tmpPath, target);
+  } catch (err) {
+    void err;
+    try {
+      fs.unlinkSync(tmpPath);
+    } catch {
+      void 0;
+    }
+  }
+}
 
 function safeStatMtime(filePath: string): number {
   return getCachedFileMtimeMs(filePath);
@@ -269,6 +353,27 @@ function isRecordObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function extractStreakTeamsFromSquads(
+  squads: LeagueSquadsFile,
+): StreakCandidateTeamParsed[] {
+  const out: StreakCandidateTeamParsed[] = [];
+  for (const team of squads.teams) {
+    if (!isSafePublicLabel(team.teamName)) continue;
+    const withLogs = team.players.filter(
+      (p) => Array.isArray(p.recentGames) && p.recentGames.length >= 3,
+    );
+    if (withLogs.length > 0) {
+      out.push({
+        teamId: team.teamId,
+        teamSlug: team.teamSlug,
+        teamName: team.teamName,
+        players: withLogs,
+      });
+    }
+  }
+  return out;
+}
+
 function readStreakCandidateTeams(
   root: string,
   league: string,
@@ -281,39 +386,67 @@ function readStreakCandidateTeams(
     squadsRecentLogMetaCache.delete(squadsPath);
     return [];
   }
-  const fullCached = squadsFileCache.get(squadsPath);
-  if (fullCached && fullCached.mtimeMs === mtimeMs) {
-    if (!fullCached.data) return [];
-    const out: StreakCandidateTeamParsed[] = [];
-    for (const team of fullCached.data.teams) {
-      if (!isSafePublicLabel(team.teamName)) continue;
-      const withLogs = team.players.filter(
-        (p) => Array.isArray(p.recentGames) && p.recentGames.length >= 3,
-      );
-      if (withLogs.length > 0) {
-        out.push({
-          teamId: team.teamId,
-          teamSlug: team.teamSlug,
-          teamName: team.teamName,
-          players: withLogs,
-        });
-      }
+  const fullCached = peekCachedLeagueSquads(league, root, mtimeMs);
+  const diskMap = getSquadsHasLogsDiskMap(root);
+  const recordDiskHasLogs = (hasLogs: boolean): void => {
+    if (!diskMap) return;
+    const prev = diskMap[league];
+    if (!prev || prev.mtimeMs !== mtimeMs || prev.hasLogs !== hasLogs) {
+      diskMap[league] = { mtimeMs, hasLogs };
+      squadsHasLogsDiskDirty = true;
     }
+  };
+  if (fullCached && fullCached.mtimeMs === mtimeMs) {
+    if (!fullCached.data) {
+      recordDiskHasLogs(false);
+      return [];
+    }
+    const out = extractStreakTeamsFromSquads(fullCached.data);
+    recordDiskHasLogs(out.length > 0);
     return out;
   }
   const cachedMeta = squadsRecentLogMetaCache.get(squadsPath);
   if (cachedMeta && cachedMeta.mtimeMs === mtimeMs) {
     return cachedMeta.hasLogs ? cachedMeta.teams : [];
   }
+  const diskEntry = diskMap?.[league];
+  if (diskEntry && diskEntry.mtimeMs === mtimeMs && !diskEntry.hasLogs) {
+    squadsRecentLogMetaCache.set(squadsPath, { mtimeMs, hasLogs: false, teams: [] });
+    return [];
+  }
   try {
+    if (diskEntry && diskEntry.mtimeMs === mtimeMs && diskEntry.hasLogs) {
+      const loaded = loadCachedLeagueSquads(league, root);
+      if (loaded) {
+        const candidateTeams = extractStreakTeamsFromSquads(loaded);
+        const hasLogs = candidateTeams.length > 0;
+        squadsRecentLogMetaCache.set(squadsPath, { mtimeMs, hasLogs, teams: candidateTeams });
+        recordDiskHasLogs(hasLogs);
+        return candidateTeams;
+      }
+    }
     const rawText = fs.readFileSync(squadsPath, "utf8");
     if (!rawText.includes('"dateIso"')) {
       squadsRecentLogMetaCache.set(squadsPath, { mtimeMs, hasLogs: false, teams: [] });
+      recordDiskHasLogs(false);
       return [];
     }
-    const rawJson: unknown = JSON.parse(rawText);
+    const { data: parsedSquads, raw: rawJson } = parseAndCacheLeagueSquadsFromText(
+      league,
+      root,
+      mtimeMs,
+      rawText,
+    );
+    if (parsedSquads) {
+      const candidateTeams = extractStreakTeamsFromSquads(parsedSquads);
+      const hasLogs = candidateTeams.length > 0;
+      squadsRecentLogMetaCache.set(squadsPath, { mtimeMs, hasLogs, teams: candidateTeams });
+      recordDiskHasLogs(hasLogs);
+      return candidateTeams;
+    }
     if (!isRecordObject(rawJson) || !Array.isArray(rawJson.teams)) {
       squadsRecentLogMetaCache.set(squadsPath, { mtimeMs, hasLogs: false, teams: [] });
+      recordDiskHasLogs(false);
       return [];
     }
     const candidateTeams: StreakCandidateTeamParsed[] = [];
@@ -328,11 +461,8 @@ function readStreakCandidateTeams(
       const parsedPlayersWithLogs: ParsedSquadPlayer[] = [];
       for (const rp of players) {
         if (!isRecordObject(rp)) continue;
-        if (Array.isArray(rp.recentGames) && rp.recentGames.length >= 3) {
-          const parsedPlayer = SquadPlayerEntrySchema.safeParse(rp);
-          if (parsedPlayer.success) {
-            parsedPlayersWithLogs.push(parsedPlayer.data);
-          }
+        if (Array.isArray(rp.recentGames) && rp.recentGames.length >= 3 && isValidSquadPlayerEntry(rp)) {
+          parsedPlayersWithLogs.push(rp);
         }
       }
       if (parsedPlayersWithLogs.length > 0) {
@@ -344,11 +474,13 @@ function readStreakCandidateTeams(
         });
       }
     }
+    const hasLogs = candidateTeams.length > 0;
     squadsRecentLogMetaCache.set(squadsPath, {
       mtimeMs,
-      hasLogs: candidateTeams.length > 0,
+      hasLogs,
       teams: candidateTeams,
     });
+    recordDiskHasLogs(hasLogs);
     return candidateTeams;
   } catch (err) {
     void err;
@@ -358,28 +490,7 @@ function readStreakCandidateTeams(
 }
 
 export function readSquadsFile(root: string, league: string): LeagueSquadsFile | null {
-  const squadsPath = path.join(root, league, "squads.json");
-  const mtimeMs = safeStatMtime(squadsPath);
-  if (mtimeMs === 0) {
-    squadsFileCache.delete(squadsPath);
-    return null;
-  }
-  const cached = squadsFileCache.get(squadsPath);
-  if (cached && cached.mtimeMs === mtimeMs) {
-    return cached.data;
-  }
-  try {
-    const parsed = LeagueSquadsFileSchema.safeParse(
-      JSON.parse(fs.readFileSync(squadsPath, "utf8")),
-    );
-    const data = parsed.success ? parsed.data : null;
-    squadsFileCache.set(squadsPath, { mtimeMs, data });
-    return data;
-  } catch (err) {
-    void err;
-    squadsFileCache.set(squadsPath, { mtimeMs, data: null });
-    return null;
-  }
+  return loadCachedLeagueSquads(league, root);
 }
 
 export interface LeagueInjuryLookupEntry {
@@ -414,16 +525,9 @@ export function readLeagueInjuriesMap(
     if (cached && cached.mtimeMs === mtimeMs) {
       return cached.map;
     }
-    const raw = JSON.parse(fs.readFileSync(injPath, "utf8")) as {
-      entries?: Array<{
-        teamId?: string;
-        player?: string;
-        status?: string;
-        detail?: string;
-      }>;
-    };
+    const raw = loadCachedLeagueInjuriesRaw(league, root);
     const map = new Map<string, LeagueInjuryLookupEntry>();
-    for (const entry of raw.entries ?? []) {
+    for (const entry of raw?.entries ?? []) {
       const playerName = entry?.player?.trim();
       const teamId = entry?.teamId?.trim();
       const status = entry?.status?.trim();
@@ -664,7 +768,7 @@ export interface RivalDefenseContextEntry {
 const rivalDefenseLeagueCache = new Map<
   string,
   {
-    readonly tableRef: ReturnType<typeof buildLeagueAttackDefenseTable>;
+    readonly tableRef: ReturnType<typeof buildLeagueDefenseSummary>;
     readonly entries: ReadonlyArray<readonly [string, RivalDefenseContextEntry]>;
   }
 >();
@@ -678,7 +782,7 @@ export function buildRivalDefenseIndexCached(
   for (const league of leagues) {
     if (seen.has(league)) continue;
     seen.add(league);
-    const table = buildLeagueAttackDefenseTable(league);
+    const table = buildLeagueDefenseSummary(league);
     if (!table || table.teams.length === 0) continue;
 
     const cached = rivalDefenseLeagueCache.get(league);
@@ -691,7 +795,7 @@ export function buildRivalDefenseIndexCached(
 
     const entries: Array<readonly [string, RivalDefenseContextEntry]> = [];
     for (const row of table.teams) {
-      const conceded = row.goalsAgainstPerGame.value;
+      const conceded = row.goalsAgainstPerGame;
       const ebLabel =
         table.sport === "basketball"
           ? conceded !== null
@@ -728,14 +832,30 @@ interface ExplorerStreakCacheEntry {
 let cachedExplorer: ExplorerStreakCacheEntry | null = null;
 const EXPLORER_TTL_MS = 10 * 60_000;
 
+export function hasWarmPlayerPropStreakCache(
+  maxCards = 36,
+  nowMs: number = Date.now(),
+): boolean {
+  const targetPoolCap = Math.max(48, maxCards);
+  return Boolean(
+    cachedExplorer &&
+      cachedExplorer.cappedAt >= targetPoolCap &&
+      nowMs - cachedExplorer.at < EXPLORER_TTL_MS,
+  );
+}
+
 export function clearPropsExplorerCachesForTests(): void {
   cachedExplorer = null;
-  squadsFileCache.clear();
   squadsRecentLogMetaCache.clear();
   snapshotFileCache.clear();
   leagueInjuriesCache.clear();
   rivalDefenseLeagueCache.clear();
+  squadsHasLogsDiskCache = null;
+  squadsHasLogsDiskDirty = false;
+  clearSnapshotSidecarsCachesForTests();
 }
+
+registerPropsExplorerCacheClearer(clearPropsExplorerCachesForTests);
 
 export function loadPlayerPropStreakCards(maxCards = 36): ExplorerStreakCard[] {
   const now = Date.now();
@@ -1044,6 +1164,7 @@ export function loadPlayerPropStreakCards(maxCards = 36): ExplorerStreakCard[] {
     if (cards.length >= targetPoolCap) break;
   }
 
+  flushSquadsHasLogsDiskMap(root);
   cachedExplorer = {
     at: now,
     root,

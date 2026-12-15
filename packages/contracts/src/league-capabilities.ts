@@ -1,5 +1,5 @@
 import type { DataHealthCellStatus } from "./data-health.js";
-import { asLeagueId, VALID_LEAGUES, type Brand } from "./ids.js";
+import { asLeagueId, VALID_LEAGUES, type Brand } from "./ids-pure.js";
 import type { PlatformSport } from "./view-models.js";
 
 export const FOOTBALL_MARKET_FAMILY_IDS = [

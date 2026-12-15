@@ -357,6 +357,13 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
 
   const publicRoot = path.join(rootDir, "apps/web/public");
   const packSportPath = path.join(rootDir, "packages/ui/src/platform/components/PackSportIcons.tsx");
+  const marketCategoryIconPath = path.join(
+    rootDir,
+    "packages/ui/src/platform/components/MarketCategoryIcon.tsx",
+  );
+  const marketCategorySourcePath = existsSync(marketCategoryIconPath)
+    ? marketCategoryIconPath
+    : packSportPath;
   const sportEventPath = path.join(rootDir, "packages/ui/src/platform/components/SportEventIcons.tsx");
   const maestroIconPath = path.join(rootDir, "packages/ui/src/platform/components/MaestroIcon.tsx");
   const maestroPath = path.join(rootDir, "packages/ui/src/platform/components/MaestroPrimitives.tsx");
@@ -365,6 +372,10 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
   const packRelAssets = [];
   if (existsSync(packSportPath) && existsSync(sportEventPath) && existsSync(maestroSourcePath)) {
     const packText = readFileSync(packSportPath, "utf8");
+    const marketCategoryText =
+      marketCategorySourcePath === packSportPath
+        ? packText
+        : readFileSync(marketCategorySourcePath, "utf8");
     const eventText = readFileSync(sportEventPath, "utf8");
     const maestroText = readFileSync(maestroSourcePath, "utf8");
 
@@ -380,7 +391,7 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
     for (const slug of extractFrozenStringArray(packText, "PLAYER_META_ICON_NAMES")) {
       packRelAssets.push(`jugador/${slug}.webp`);
     }
-    for (const slug of extractFrozenStringArray(packText, "MARKET_CATEGORY_ICON_NAMES")) {
+    for (const slug of extractFrozenStringArray(marketCategoryText, "MARKET_CATEGORY_ICON_NAMES")) {
       packRelAssets.push(`mercados/${slug}.webp`);
     }
   } else {
@@ -406,6 +417,10 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
   const registryPath = path.join(rootDir, "packages/sports-assets/src/registry.generated.ts");
   const brandPath = path.join(rootDir, "packages/sports-assets/src/brand.ts");
   const nationalPath = path.join(rootDir, "packages/sports-assets/src/national-assets.generated.ts");
+  const nationalCompetitionsPath = path.join(
+    rootDir,
+    "packages/sports-assets/src/national-competitions.generated.ts",
+  );
 
   if (existsSync(registryPath)) {
     const regText = readFileSync(registryPath, "utf8");
@@ -428,6 +443,12 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
       brandRelAssets.add(`brand/official/countries/${slug}.png`);
     }
     for (const slug of extractSetStrings(natText, "NATIONAL_COMPETITION_ASSETS")) {
+      brandRelAssets.add(`brand/official/competitions/${slug}.png`);
+    }
+  }
+  if (existsSync(nationalCompetitionsPath)) {
+    const compText = readFileSync(nationalCompetitionsPath, "utf8");
+    for (const slug of extractSetStrings(compText, "NATIONAL_COMPETITION_ASSETS")) {
       brandRelAssets.add(`brand/official/competitions/${slug}.png`);
     }
   }

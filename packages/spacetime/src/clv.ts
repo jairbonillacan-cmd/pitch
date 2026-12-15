@@ -1,18 +1,3 @@
-/**
- * A28 (Ola 1 · Agente A2) — Tracker de Closing Line Value (CLV), liquidación exacta de PnL
- * (incluyendo push/void y medias líneas asiáticas) y reporte agregado con Bootstrap determinista.
- *
- * Fórmulas contractuales exactas (paridad `|Δ| < 1e-12` con `services/models/clv_report.py`):
- *   - `clv_pct  = (price_tomado / price_cierre_sin_margen) - 1`
- *   - `clv_prob = p_cierre_sin_margen - (1 / price_tomado)`, donde `p_cierre_sin_margen = 1 / price_cierre_sin_margen`
- *   - Si `closing_missing === true` o la fuente de cierre no es sharp válida (`pinnacle` / `smarkets`,
- *     y exclusivamente `pinnacle` en `historical_fd`), `clv_pct = null` y `clv_prob = null`
- *     (jamás se rellena con casas recreativas; se contabiliza en `n_closing_missing`).
- *   - `roi_pct = sum(pnl_u) / sum(stake_u)` sobre picks liquidados.
- *   - Bootstrap no paramétrico (`>= 1000` remuestreos por defecto) con PRNG determinista `mulberry32`
- *     y cuantiles lineales Type-7 idénticos entre TypeScript y Python.
- */
-
 import {
   LedgerValidationError,
   PickLedger,
@@ -29,19 +14,16 @@ import { clamp, createMulberry32 } from "./math";
 
 export { createMulberry32, settlePickPnl };
 
-/** Número mínimo y por defecto de remuestreos bootstrap exigido por contrato A2 (`>= 1000`). */
 export const MIN_BOOTSTRAP_RESAMPLES = 1000;
 export const DEFAULT_BOOTSTRAP_RESAMPLES = 1000;
 export const DEFAULT_BOOTSTRAP_SEED = 42;
 export const DEFAULT_BOOTSTRAP_CI_LEVEL = 0.95;
 
-/** Etiqueta explícita de significancia estadística cuando el IC 95% excluye o cruza 0. */
 export type SignificanceLabel =
   | "significativa_positiva"
   | "significativa_negativa"
   | "no significativa";
 
-/** Entrada mínima para evaluar el CLV individual de una apuesta. */
 export interface SinglePickClvInput {
   readonly price_tomado: number;
   readonly price_cierre_sin_margen?: number | null;
@@ -51,7 +33,6 @@ export interface SinglePickClvInput {
   readonly closing_source?: string | null;
 }
 
-/** Resultado del cálculo exacto de CLV para un pick individual. */
 export interface SinglePickClvResult {
   readonly clv_pct: number | null;
   readonly clv_prob: number | null;
@@ -61,7 +42,6 @@ export interface SinglePickClvResult {
   readonly closing_missing: boolean;
 }
 
-/** Entrada flexible de pick para evaluación masiva o reporte bootstrap. */
 export interface EvaluablePickInput {
   readonly pick_id: string;
   readonly ts_emitido: string;
@@ -90,7 +70,6 @@ export interface EvaluablePickInput {
   readonly pnl_u?: number | null;
 }
 
-/** Registro enriquecido de pick con métricas CLV y PnL resueltas. */
 export interface EvaluatedPickMetrics {
   readonly pick_id: string;
   readonly ts_emitido: string;
@@ -115,7 +94,6 @@ export interface EvaluatedPickMetrics {
   readonly pnl_u: number | null;
 }
 
-/** Resumen de intervalo de confianza bootstrap para una métrica agregada. */
 export interface BootstrapIntervalSummary {
   readonly mean: number | null;
   readonly ci95_low: number | null;
@@ -126,7 +104,6 @@ export interface BootstrapIntervalSummary {
   readonly prob_gt_zero: number | null;
 }
 
-/** Resumen agregado de conteos, CLV, ROI y drawdown para el global o un segmento. */
 export interface PickGroupSummary {
   readonly n_picks: number;
   readonly n_with_closing: number;
@@ -158,17 +135,15 @@ export interface PickGroupSummary {
   readonly roi_bootstrap: BootstrapIntervalSummary;
 }
 
-/** Opciones de configuración para el reporte bootstrap de CLV y ROI. */
 export interface BootstrapReportOptions {
-  /** Número de remuestreos bootstrap (`>= 1000`, por defecto `1000`). */
+
   readonly nResamples?: number;
-  /** Semilla entera determinista para `mulberry32` (por defecto `42`). */
+
   readonly seed?: number;
-  /** Nivel de confianza en `(0, 1)` (por defecto `0.95`). */
+
   readonly ciLevel?: number;
 }
 
-/** Reporte completo desglosado globalmente y por `league`, `market`, `tier`, `book` y `league_market`. */
 export interface ClvBootstrapReport {
   readonly meta: {
     readonly n_resamples: number;
@@ -184,14 +159,6 @@ export interface ClvBootstrapReport {
   readonly by_league_market: Readonly<Record<string, PickGroupSummary>>;
 }
 
-// ---------------------------------------------------------------------------
-// Cuantiles lineales Type-7 (`createMulberry32` centralizado en `./math.js`)
-// ---------------------------------------------------------------------------
-
-/**
- * Cuantil lineal Type-7 sobre arreglo ordenado ascendentemente (`q ∈ [0, 1]`).
- * Idéntico a `numpy.quantile(arr, q, method="linear")`.
- */
 export function quantileLinearSorted(sorted: Float64Array | readonly number[], q: number): number {
   const n = sorted.length;
   if (n === 0) {
@@ -208,15 +175,6 @@ export function quantileLinearSorted(sorted: Float64Array | readonly number[], q
   return vLo + frac * (vHi - vLo);
 }
 
-// ---------------------------------------------------------------------------
-// Cálculo individual de CLV y calificación de mercados asiáticos / 2-vías
-// ---------------------------------------------------------------------------
-
-/**
- * Calcula `clv_pct` y `clv_prob` exactos para una apuesta individual.
- * Si `closing_missing === true`, o `closing_book` pertenece a una casa recreativa,
- * o no existe cuota sharp sin margen `> 1.0`, devuelve `clv_pct = null` y `clv_prob = null`.
- */
 export function computePickClv(input: SinglePickClvInput): SinglePickClvResult {
   if (
     typeof input.price_tomado !== "number" ||
@@ -309,11 +267,6 @@ function gradeAsianDiff(diff: number): SettlementOutcome {
   return "loss";
 }
 
-/**
- * Califica el resultado exacto (`win`, `loss`, `void`, `half_win`, `half_loss`) de un mercado
- * deportivo (`1x2`, `moneyline`/`2way`, `dnb`, `ah`/`spread` con cuartos de línea, `ou`/`totals`
- * con cuartos de línea, `btts`) a partir del marcador final `(homeScore, awayScore)`.
- */
 export function gradeMarketOutcome(
   market: string,
   selection: string,
@@ -392,10 +345,6 @@ export function gradeMarketOutcome(
   throw new LedgerValidationError(`mercado deportivo no soportado en gradeMarketOutcome: "${market}"`);
 }
 
-/**
- * Calcula el drawdown máximo en unidades (`max_drawdown_u >= 0`) sobre una serie ordenada de `pnl_u`,
- * anclando el pico inicial en `0.0` unidades.
- */
 export function computeMaxDrawdownU(pnlSequence: readonly number[]): number {
   let cumulative = 0;
   let peak = 0;
@@ -416,10 +365,6 @@ export function computeMaxDrawdownU(pnlSequence: readonly number[]): number {
   }
   return maxDd;
 }
-
-// ---------------------------------------------------------------------------
-// Evaluación unificada de picks y agregación Bootstrap
-// ---------------------------------------------------------------------------
 
 function normalizeToEvaluatedMetrics(
   source: PickLedger | readonly ResolvedPickRecord[] | readonly EvaluablePickInput[],
@@ -527,9 +472,6 @@ function normalizeToEvaluatedMetrics(
   return out;
 }
 
-/**
- * Evalúa métricas individuales de CLV y PnL sobre un `PickLedger`, vistas resueltas o lista de picks.
- */
 export function computeClvMetrics(
   source: PickLedger | readonly ResolvedPickRecord[] | readonly EvaluablePickInput[],
   closingsByPickId?: Readonly<Record<string, Partial<PickClosingRecord>>>,
@@ -617,7 +559,6 @@ function summarizeSingleGroup(
     else if (p.outcome === "half_loss") n_half_losses += 1;
   }
 
-  // 1. Bootstrap pareado de `clv_pct` y `clv_prob`
   let clv_pct_bootstrap = emptyBootstrapSummary();
   let clv_prob_bootstrap = emptyBootstrapSummary();
   let pct_picks_clv_positive: number | null = null;
@@ -697,7 +638,6 @@ function summarizeSingleGroup(
     };
   }
 
-  // 2. Bootstrap exacto de razón `roi_pct = sum(pnl_u) / sum(stake_u)`
   let roi_bootstrap = emptyBootstrapSummary();
   if (n_settled > 0 && settled_stake_u > 0) {
     const pnlArr = new Float64Array(n_settled);
@@ -741,7 +681,6 @@ function summarizeSingleGroup(
     };
   }
 
-  // 3. Drawdown máximo cronológico en unidades
   const chronologicalSettled = [...settled].sort((a, b) => {
     const ta = Date.parse(a.ts_emitido);
     const tb = Date.parse(b.ts_emitido);
@@ -814,10 +753,6 @@ function groupByDimension(
   return result;
 }
 
-/**
- * Genera el reporte agregado con Bootstrap (`>= 1000` remuestreos por defecto) globalmente
- * y desglosado por `league`, `market`, `tier`, `book` y `league::market`.
- */
 export function summarizePicksBootstrap(
   source: PickLedger | readonly ResolvedPickRecord[] | readonly EvaluablePickInput[],
   options?: BootstrapReportOptions,

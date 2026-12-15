@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
   isSafePublicLabel,
@@ -14,7 +14,7 @@ import {
   type NbaPlayerPropSeed,
   type NormalizedNbaPregame,
 } from "@pitchlab/ingest/providers/bzzoiro-nba-rich";
-import propsV6ArtifactJson from "@pitchlab/spacetime/data/model_props_v6_0_candidate.json";
+import type { default as PropsV6ArtifactJson } from "@pitchlab/spacetime/data/model_props_v6_0_candidate.json";
 import {
   checkPlayerMinutesAndAvailabilityGuardV6,
   evaluateUsPlayerProfilePropsV6,
@@ -35,6 +35,8 @@ import type {
   TeamSquadPlayerRecentGame,
   TeamSquadPlayerSeasonMetric,
 } from "@pitchlab/ui/team-profile";
+import { getCachedFileMtimeMs } from "./snapshots";
+import { readSpacetimeDataJson, resolveSnapshotsRoot } from "./snapshots-config";
 
 interface RawUsMetricSpecJson {
   readonly family: string;
@@ -80,26 +82,32 @@ function narrowUsSportConfig(raw: {
   };
 }
 
-const PROPS_V6_MODEL_ARTIFACT: PropsV6ModelArtifact = {
-  schema_version: propsV6ArtifactJson.schema_version,
-  codename: propsV6ArtifactJson.codename,
-  version: propsV6ArtifactJson.version,
-  status: propsV6ArtifactJson.status === "production" ? "production" : "candidate",
-  production_activated: propsV6ArtifactJson.production_activated,
-  holdout_cut_utc: propsV6ArtifactJson.holdout_cut_utc,
-  holdout_sealed_untouched: propsV6ArtifactJson.holdout_sealed_untouched,
-  coupled_shots_v6: propsV6ArtifactJson.coupled_shots_v6,
-  goalkeeper_saves_v6: propsV6ArtifactJson.goalkeeper_saves_v6,
-  us_props_v6: {
-    nba: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.nba),
-    mlb: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.mlb),
-    nhl: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.nhl),
-    nfl: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.nfl),
-  },
-};
+let propsV6ModelArtifactMemo: PropsV6ModelArtifact | null = null;
 
 export function getPropsV6ModelArtifact(): PropsV6ModelArtifact {
-  return PROPS_V6_MODEL_ARTIFACT;
+  if (!propsV6ModelArtifactMemo) {
+    const propsV6ArtifactJson = readSpacetimeDataJson<typeof PropsV6ArtifactJson>(
+      "model_props_v6_0_candidate.json",
+    );
+    propsV6ModelArtifactMemo = {
+      schema_version: propsV6ArtifactJson.schema_version,
+      codename: propsV6ArtifactJson.codename,
+      version: propsV6ArtifactJson.version,
+      status: propsV6ArtifactJson.status === "production" ? "production" : "candidate",
+      production_activated: propsV6ArtifactJson.production_activated,
+      holdout_cut_utc: propsV6ArtifactJson.holdout_cut_utc,
+      holdout_sealed_untouched: propsV6ArtifactJson.holdout_sealed_untouched,
+      coupled_shots_v6: propsV6ArtifactJson.coupled_shots_v6,
+      goalkeeper_saves_v6: propsV6ArtifactJson.goalkeeper_saves_v6,
+      us_props_v6: {
+        nba: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.nba),
+        mlb: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.mlb),
+        nhl: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.nhl),
+        nfl: narrowUsSportConfig(propsV6ArtifactJson.us_props_v6.nfl),
+      },
+    };
+  }
+  return propsV6ModelArtifactMemo;
 }
 
 function canonicalGuardSport(rawSport: string): string {
@@ -862,7 +870,7 @@ export function evaluateGuardedUsPlayerPropsV6(
     seasonMetrics: adjustedSeasonMetrics,
     recentGames: input.recentGames,
     oppFactor: input.oppFactor,
-    artifact: PROPS_V6_MODEL_ARTIFACT,
+    artifact: getPropsV6ModelArtifact(),
   });
 
   if (outlooks.length === 0) {
@@ -984,14 +992,7 @@ function toFairDecimal(p: number): number {
 }
 
 function resolveSnapshotsRootDir(): string | null {
-  const candidates = [
-    path.resolve(process.cwd(), "data", "snapshots"),
-    path.resolve(process.cwd(), "..", "..", "data", "snapshots"),
-  ];
-  for (const dir of candidates) {
-    if (existsSync(dir)) return dir;
-  }
-  return null;
+  return resolveSnapshotsRoot();
 }
 
 function normalizeTeamSlug(rawTeamIdOrSlug: string): string {
@@ -1229,9 +1230,9 @@ export function loadNbaInjuriesBridge(options?: {
   const root = resolveSnapshotsRootDir();
   if (root) {
     const file = path.join(root, "nba", "injuries.json");
-    if (existsSync(file)) {
+    const mtimeMs = getCachedFileMtimeMs(file);
+    if (mtimeMs > 0) {
       try {
-        const mtimeMs = statSync(file).mtimeMs;
         if (nbaInjuriesCache && nbaInjuriesCache.mtimeMs === mtimeMs) {
           fromDisk.push(...nbaInjuriesCache.entries);
         } else {
@@ -1308,9 +1309,9 @@ export function loadNbaGuardedPropsBridge(options: {
     const root = resolveSnapshotsRootDir();
     if (root) {
       const file = path.join(root, "nba", "player-props.json");
-      if (existsSync(file)) {
+      const mtimeMs = getCachedFileMtimeMs(file);
+      if (mtimeMs > 0) {
         try {
-          const mtimeMs = statSync(file).mtimeMs;
           if (nbaSeedsCache && nbaSeedsCache.mtimeMs === mtimeMs) {
             seeds = Date.now() < nbaSeedsCache.expiresAt ? nbaSeedsCache.seeds : [];
           } else {

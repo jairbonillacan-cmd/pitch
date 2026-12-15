@@ -32,20 +32,6 @@ export interface QuotesTimeseriesLedger {
   readonly ticks: readonly OddsSnapshotRow[];
 }
 
-export const APP_LEAGUE_TO_V3: Readonly<Record<string, string>> = {
-  nfl: "nfl",
-  "premier-league": "epl",
-  laliga: "laliga",
-  bundesliga: "bundesliga",
-  "serie-a": "serie-a",
-  "ligue-1": "ligue-1",
-  "liga-mx": "liga-mx",
-  "champions-league": "champions",
-  mls: "mls",
-  segunda: "segunda",
-  championship: "championship",
-};
-
 const V3_LEAGUE_TO_APP: Readonly<Record<string, CanonicalLeague>> = {
   nfl: "nfl",
   epl: "premier-league",

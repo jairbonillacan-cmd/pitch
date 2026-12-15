@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { createDb, sql, users, type Db } from "@pitchlab/db";
+import { sql, users, type Db } from "@pitchlab/db";
 import { normalizeReferralCode } from "@pitchlab/ui/account-helpers";
 import { MEMBERSHIP_SPEC } from "@pitchlab/ui/spacetime-catalog";
-
-let cachedDb: Db | null = null;
+import { serverDb } from "./session-user";
 
 function getReadOnlyDb(): Db | null {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  cachedDb ??= createDb(url);
-  return cachedDb;
+  return serverDb(url);
 }
 
 function sanitizeCleanHandle(raw: string | null | undefined): string | null {

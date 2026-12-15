@@ -65,7 +65,7 @@ export function sendConsentGatedFunnelStage(
         sourcePath,
       }),
     }).catch(() => undefined);
-  } catch {
-    // Graceful no-op when storage is blocked.
+  } catch (err) {
+    void err;
   }
 }

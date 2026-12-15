@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { getAvatarPreset, LEAGUE_CATALOG, parseAvatarPresetRef, type LeagueId } from "@pitchlab/contracts/client";
+import { LEAGUE_CATALOG, type LeagueId } from "@pitchlab/contracts/client";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import {
   exampleLeaderboardRows,
@@ -11,14 +11,15 @@ import {
 } from "../community-examples";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
-import { ProgressiveImage } from "../components/ProgressiveImage";
+import { Avatar } from "../components/UserAvatar";
+import { scrollNearestIntoView as scrollUnderlineTabIntoView } from "../components/scroll-helpers";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import {
-  type ViewerIdentity,
   useJournalEntries,
   usePlatformActions,
   usePlatformCore,
-} from "../platform-provider";
+} from "../platform-contexts";
+import type { ViewerIdentity } from "../platform-storage";
 import type { LeaderboardAnalyst } from "../profile-stats";
 import type { PublicRecordPayload } from "../record-stats";
 import {
@@ -34,7 +35,7 @@ import type {
   ViewerRole,
 } from "../types";
 
-export { teamTopicKey, useFollowedTopics, type FollowedTopics };
+export { Avatar, teamTopicKey, useFollowedTopics, type FollowedTopics };
 
 export interface OwnIdentity {
   handle: string;
@@ -229,57 +230,6 @@ export function shortDate(iso?: string, timeZone?: string): string {
     return SHORT_DATE.format(d).replace(/\./g, "");
   }
 }
-export function Avatar({
-  initials,
-  gradVar,
-  avatarUrl,
-  size = 40,
-  loading,
-  fetchPriority,
-  className,
-}: {
-  initials: string;
-  gradVar: string;
-  avatarUrl?: string | null;
-  size?: number;
-  loading?: "lazy" | "eager";
-  fetchPriority?: "high" | "low" | "auto";
-  className?: string;
-}): React.JSX.Element {
-  const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
-  const preset = parseAvatarPresetRef(avatarUrl);
-  const showImage = Boolean(avatarUrl && !preset && brokenUrl !== avatarUrl);
-  return (
-    <span
-      className={["pl-avatar", className].filter(Boolean).join(" ")}
-      data-avatar-preset={preset ?? undefined}
-      style={{
-        width: size,
-        height: size,
-        background: preset ? getAvatarPreset(preset).background : gradVar,
-        fontSize: Math.round(size * 0.34),
-      }}
-      aria-hidden="true"
-    >
-      {showImage ? (
-        <ProgressiveImage
-          src={avatarUrl!}
-          alt=""
-          width={size}
-          height={size}
-          loading={loading}
-          fetchPriority={fetchPriority}
-          decoding="async"
-          className="pl-avatar-img"
-          onError={() => setBrokenUrl(avatarUrl ?? null)}
-        />
-      ) : (
-        initials
-      )}
-    </span>
-  );
-}
-
 export type PickOutcome = "open" | "won" | "lost" | "void";
 
 export function outcomeOf(status: JournalEntry["status"] | PickOutcome): PickOutcome {
@@ -807,25 +757,6 @@ export function useUrlTab<K extends string>(
     [fallback],
   );
   return [tab, setTab];
-}
-
-type NearestScrollOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-function scrollUnderlineTabIntoView(element: HTMLButtonElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
 }
 
 export function UnderlineTabs<K extends string>({

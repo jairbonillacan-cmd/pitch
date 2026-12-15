@@ -1,5 +1,5 @@
 import React, { useId } from "react";
-import { ProbSplit } from "../../../../sports";
+import { ProbSplit } from "../../../../sports-badges";
 import { formatOddsValue } from "../../../access-guard";
 import type { OddsFormat } from "../../../types";
 import { MaestroIcon, type MaestroIconName } from "../../../components/MaestroPrimitives";

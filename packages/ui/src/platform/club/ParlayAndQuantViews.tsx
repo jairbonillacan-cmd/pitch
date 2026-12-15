@@ -7,7 +7,7 @@ import {
   sportScoringUnit,
   type LeagueId,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { Switch } from "../../components/ui/switch";
 import {
   Button,
@@ -23,7 +23,7 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge, TeamBadge, parseUserOdds } from "../../sports";
+import { LeagueBadge, TeamBadge, parseUserOdds } from "../../sports-badges";
 import {
   formatOddsValue,
   isPickUnlocked,
@@ -40,7 +40,6 @@ import {
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import { MobileParlaySheet } from "../components/MobileParlaySheet";
 import { MarketCategoryIcon } from "../components/PackSportIcons";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
 import { SgpCopulaAuditCard } from "../components/SgpCopulaAuditCard";
 import {
   AtmosphereStage,
@@ -90,8 +89,18 @@ const loadParlayBetBuilderDrawer = () =>
   }));
 const LazyBetBuilderDrawer = lazy(loadParlayBetBuilderDrawer);
 
+const loadConfirmActionDialog = () =>
+  import("../components/CoreOverlays").then((mod) => ({
+    default: mod.ConfirmActionDialog,
+  }));
+const LazyConfirmActionDialog = lazy(loadConfirmActionDialog);
+
 function prefetchParlayBetBuilderDrawer(): void {
   void loadParlayBetBuilderDrawer();
+}
+
+function prefetchConfirmActionDialog(): void {
+  void loadConfirmActionDialog().catch(() => undefined);
 }
 
 const ParlayBetBuilderButton = memo(function ParlayBetBuilderButton({
@@ -1855,6 +1864,12 @@ export function ParlayBuilderClubView(): React.JSX.Element {
                       <Button
                         variant="ghost"
                         size="sm"
+                        onPointerEnter={
+                          parlaySummary.legs.length >= 2 ? prefetchConfirmActionDialog : undefined
+                        }
+                        onFocus={
+                          parlaySummary.legs.length >= 2 ? prefetchConfirmActionDialog : undefined
+                        }
                         onClick={() => {
                           if (parlaySummary.legs.length >= 2) {
                             setConfirmClearOpen(true);
@@ -2117,14 +2132,18 @@ export function ParlayBuilderClubView(): React.JSX.Element {
           </Suspense>
         ) : null}
 
-        <ConfirmActionDialog
-          open={confirmClearOpen}
-          title={`¿Vaciar parlay de ${parlaySummary.legs.length} selecciones?`}
-          description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
-          confirmLabel="Vaciar boleto"
-          onConfirm={clearParlay}
-          onCancel={() => setConfirmClearOpen(false)}
-        />
+        {confirmClearOpen ? (
+          <Suspense fallback={null}>
+            <LazyConfirmActionDialog
+              open={confirmClearOpen}
+              title={`¿Vaciar parlay de ${parlaySummary.legs.length} selecciones?`}
+              description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
+              confirmLabel="Vaciar boleto"
+              onConfirm={clearParlay}
+              onCancel={() => setConfirmClearOpen(false)}
+            />
+          </Suspense>
+        ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>
   );

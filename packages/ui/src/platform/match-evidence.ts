@@ -1,5 +1,6 @@
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import { publicEngineLabel } from "./engine-label";
+import { parseFormLetters } from "./picks-catalog/form-letters";
 import type {
   MatchIntelligenceV5View,
   MatchPick,
@@ -50,16 +51,6 @@ function toneForRate(pct: number): EvidenceTone {
   if (pct >= 70) return "high";
   if (pct >= 45) return "mid";
   return "low";
-}
-function parseFormLetters(raw: string | undefined): Array<"G" | "E" | "P"> {
-  if (!raw) return [];
-  const head = raw.split("·")[0] ?? raw;
-  return head
-    .toUpperCase()
-    .replace(/[^GEPWLD]/g, "")
-    .split("")
-    .slice(0, 5)
-    .map((ch) => (ch === "W" || ch === "G" ? "G" : ch === "D" || ch === "E" ? "E" : "P"));
 }
 function norm(value: string): string {
   return value

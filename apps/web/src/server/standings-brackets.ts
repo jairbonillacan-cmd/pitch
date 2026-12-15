@@ -1,6 +1,4 @@
-import fs from "node:fs";
 import path from "node:path";
-import { z } from "zod";
 import {
   canonicalGameHref,
   canonicalGameSlug,
@@ -22,6 +20,7 @@ import {
   loadLeagueRefereeRanking,
   type LeagueRefereeRankingResponse,
 } from "./referees";
+import { loadCachedSeasonResults } from "./snapshot-sidecars";
 import {
   getCachedFileMtimeMs,
   LEAGUE_LABELS,
@@ -138,24 +137,20 @@ export interface TeamAttackDefenseBlock {
   readonly metrics: readonly TeamAttackDefenseMetricRow[];
 }
 
-const RawSeasonResultRowSchema = z.object({
-  id: z.string().optional(),
-  date: z.string().min(8),
-  startTime: z.string().optional(),
-  round: z.string().nullable().optional(),
-  homeTeam: z.string().min(1),
-  awayTeam: z.string().min(1),
-  homeScore: z.number().int().nonnegative(),
-  awayScore: z.number().int().nonnegative(),
-  neutralSite: z.boolean().optional(),
-  overtime: z.boolean().optional(),
-  shootout: z.boolean().optional(),
-  extraTime: z.boolean().optional(),
-});
+export interface LeagueDefenseSummaryTeamRow {
+  readonly teamSlug: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly defenseRank: number;
+  readonly goalsAgainstPerGame: number | null;
+}
 
-const RawSeasonResultsSchema = z.object({
-  matches: z.array(RawSeasonResultRowSchema),
-});
+export interface LeagueDefenseSummaryPayload {
+  readonly league: ProductLeague;
+  readonly sport: PlatformSport;
+  readonly leagueSize: number;
+  readonly teams: readonly LeagueDefenseSummaryTeamRow[];
+}
 
 interface SplitAccumulator {
   played: number;
@@ -182,6 +177,7 @@ interface SharedLeagueMatchesContext {
 const unifiedMatchesCache = new Map<string, SharedLeagueMatchesContext>();
 const splitsCache = new Map<string, { key: string; payload: LeagueStandingsSplitsPayload | null }>();
 const attackDefenseCache = new Map<string, { key: string; payload: LeagueAttackDefensePayload | null }>();
+const defenseSummaryCache = new Map<string, { key: string; payload: LeagueDefenseSummaryPayload | null }>();
 const bracketCache = new Map<string, { key: string; payload: LeagueKnockoutBracketPayload | null }>();
 const enrichmentCache = new Map<string, { key: string; payload: LeagueHubEnrichmentPayload }>();
 
@@ -189,6 +185,7 @@ export function resetStandingsBracketsCacheForTests(): void {
   unifiedMatchesCache.clear();
   splitsCache.clear();
   attackDefenseCache.clear();
+  defenseSummaryCache.clear();
   bracketCache.clear();
   enrichmentCache.clear();
 }
@@ -222,6 +219,13 @@ function round3(value: number): number {
 
 function safeFileMtime(filePath: string): number {
   return getCachedFileMtimeMs(filePath);
+}
+
+function leagueDefenseCacheKey(league: ProductLeague): string {
+  const root = resolveSnapshotsRoot();
+  const latestM = safeFileMtime(path.join(root, league, "latest.json"));
+  const srM = safeFileMtime(path.join(root, league, "season-results.json"));
+  return `${root}|${league}|${latestM}|${srM}`;
 }
 
 function leagueFilesCacheKey(league: ProductLeague): string {
@@ -343,53 +347,40 @@ function loadUnifiedMatches(
   registry: Map<string, TeamMetaRecord>,
 ): UnifiedMatchRecord[] {
   const byKey = new Map<string, UnifiedMatchRecord>();
-  const srPath = path.join(resolveSnapshotsRoot(), league, "season-results.json");
-
-  if (fs.existsSync(srPath)) {
-    try {
-      const parsed = RawSeasonResultsSchema.safeParse(
-        JSON.parse(fs.readFileSync(srPath, "utf8")),
-      );
-      if (parsed.success) {
-        for (const row of parsed.data.matches) {
-          const homeMeta = resolveOrCreateTeamMeta(league, registry, row.homeTeam);
-          const awayMeta = resolveOrCreateTeamMeta(league, registry, row.awayTeam);
-          if (homeMeta.teamId === awayMeta.teamId) continue;
-          const dateIso = normalizeIsoUtc(row.startTime ?? `${row.date.slice(0, 10)}T12:00:00.000Z`);
-          const dayKey = row.date.slice(0, 10);
-          const dedupeKey = `${league === "mlb" ? dayKey + (/-g\d+$/i.exec(row.id ?? "")?.[0] ?? "-g1") : dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
-          const rawId = row.id ?? `${league}-${dedupeKey}`;
-          const urlGame = {
-            id: rawId,
-            league,
-            home: { slug: homeMeta.teamSlug, shortName: homeMeta.shortName, name: homeMeta.name },
-            away: { slug: awayMeta.teamSlug, shortName: awayMeta.shortName, name: awayMeta.name },
-          };
-          const cleanRound = row.round ? sanitizeLabel(row.round, "") || null : null;
-          byKey.set(dedupeKey, {
-            dedupeKey,
-            matchSlug: canonicalGameSlug(urlGame),
-            href: canonicalGameHref(league, urlGame),
-            dateIso,
-            dayKey,
-            round: cleanRound,
-            stageName: null,
-            status: "FT",
-            homeTeamId: homeMeta.teamId,
-            awayTeamId: awayMeta.teamId,
-            homeSlug: homeMeta.teamSlug,
-            awaySlug: awayMeta.teamSlug,
-            homeScore: row.homeScore,
-            awayScore: row.awayScore,
-            extraTimeScore: null,
-            penaltyShootout: null,
-            overtime: Boolean(row.overtime || row.shootout || row.extraTime),
-          });
-        }
-      }
-    } catch (err) {
-      void err;
-    }
+  for (const row of loadCachedSeasonResults(league)) {
+    const homeMeta = resolveOrCreateTeamMeta(league, registry, row.homeTeam);
+    const awayMeta = resolveOrCreateTeamMeta(league, registry, row.awayTeam);
+    if (homeMeta.teamId === awayMeta.teamId) continue;
+    const dateIso = normalizeIsoUtc(row.startTime ?? `${row.date.slice(0, 10)}T12:00:00.000Z`);
+    const dayKey = row.date.slice(0, 10);
+    const dedupeKey = `${league === "mlb" ? dayKey + (/-g\d+$/i.exec(row.id ?? "")?.[0] ?? "-g1") : dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
+    const rawId = row.id ?? `${league}-${dedupeKey}`;
+    const urlGame = {
+      id: rawId,
+      league,
+      home: { slug: homeMeta.teamSlug, shortName: homeMeta.shortName, name: homeMeta.name },
+      away: { slug: awayMeta.teamSlug, shortName: awayMeta.shortName, name: awayMeta.name },
+    };
+    const cleanRound = row.round ? sanitizeLabel(row.round, "") || null : null;
+    byKey.set(dedupeKey, {
+      dedupeKey,
+      matchSlug: canonicalGameSlug(urlGame),
+      href: canonicalGameHref(league, urlGame),
+      dateIso,
+      dayKey,
+      round: cleanRound,
+      stageName: null,
+      status: "FT",
+      homeTeamId: homeMeta.teamId,
+      awayTeamId: awayMeta.teamId,
+      homeSlug: homeMeta.teamSlug,
+      awaySlug: awayMeta.teamSlug,
+      homeScore: row.homeScore,
+      awayScore: row.awayScore,
+      extraTimeScore: null,
+      penaltyShootout: null,
+      overtime: Boolean(row.overtime || row.shootout || row.extraTime),
+    });
   }
 
   if (snapshot) {
@@ -472,11 +463,77 @@ function isRegularSeasonRound(round: string | null): boolean {
   );
 }
 
-function filterMatchesForStandings(
+interface LightweightDefenseMatch {
+  readonly round: string | null;
+  readonly stageName: string | null;
+  readonly status: "NS" | "LIVE" | "FT";
+  readonly homeTeamId: string;
+  readonly awayTeamId: string;
+  readonly homeScore: number | null;
+  readonly awayScore: number | null;
+}
+
+function loadLightweightDefenseMatches(
+  league: ProductLeague,
+  snapshot: LeagueSnapshot | null,
+  registry: Map<string, TeamMetaRecord>,
+): LightweightDefenseMatch[] {
+  const byKey = new Map<string, LightweightDefenseMatch>();
+  for (const row of loadCachedSeasonResults(league)) {
+    const homeMeta = resolveOrCreateTeamMeta(league, registry, row.homeTeam);
+    const awayMeta = resolveOrCreateTeamMeta(league, registry, row.awayTeam);
+    if (homeMeta.teamId === awayMeta.teamId) continue;
+    const dayKey = row.date.slice(0, 10);
+    const dedupeKey = `${league === "mlb" ? dayKey + (/-g\d+$/i.exec(row.id ?? "")?.[0] ?? "-g1") : dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
+    const cleanRound = row.round ? sanitizeLabel(row.round, "") || null : null;
+    byKey.set(dedupeKey, {
+      round: cleanRound,
+      stageName: null,
+      status: "FT",
+      homeTeamId: homeMeta.teamId,
+      awayTeamId: awayMeta.teamId,
+      homeScore: row.homeScore,
+      awayScore: row.awayScore,
+    });
+  }
+  if (snapshot) {
+    for (const game of snapshot.games) {
+      if (game.status === "canceled" || game.status === "postponed") continue;
+      const homeMeta = resolveOrCreateTeamMeta(league, registry, game.home.id);
+      const awayMeta = resolveOrCreateTeamMeta(league, registry, game.away.id);
+      const dayKey = normalizeIsoUtc(game.startTime).slice(0, 10);
+      const dedupeKey = `${league === "mlb" ? dayKey + (/-g\d+$/i.exec(game.id ?? "")?.[0] ?? "-g1") : dayKey}|${canonicalSlug(homeMeta.teamSlug)}|${canonicalSlug(awayMeta.teamSlug)}`;
+      const mc = snapshot.analyses[game.id]?.matchContext;
+      const status: "NS" | "LIVE" | "FT" =
+        game.status === "final" || game.result !== undefined
+          ? "FT"
+          : game.status === "in_progress"
+            ? "LIVE"
+            : "NS";
+      const existing = byKey.get(dedupeKey);
+      const cleanRound = game.round ? sanitizeLabel(game.round, "") || null : null;
+      const cleanStage = mc?.stageName ? sanitizeLabel(mc.stageName, "") || null : null;
+      byKey.set(dedupeKey, {
+        round: cleanRound ?? existing?.round ?? null,
+        stageName: cleanStage ?? existing?.stageName ?? null,
+        status: existing?.status === "FT" ? "FT" : status,
+        homeTeamId: homeMeta.teamId,
+        awayTeamId: awayMeta.teamId,
+        homeScore: game.result?.home ?? existing?.homeScore ?? null,
+        awayScore: game.result?.away ?? existing?.awayScore ?? null,
+      });
+    }
+  }
+  return Array.from(byKey.values());
+}
+
+function filterMatchesForStandings<
+  T extends { readonly round: string | null; readonly stageName: string | null },
+>(
   league: ProductLeague,
   sport: PlatformSport,
-  finishedMatches: readonly UnifiedMatchRecord[],
-): readonly UnifiedMatchRecord[] {
+  finishedMatches: readonly T[],
+): readonly T[] {
   if (UEFA_LEAGUE_PHASE_COMPETITIONS.has(league)) {
     const leaguePhaseOnly = finishedMatches.filter((m) =>
       `${m.round ?? ""} ${m.stageName ?? ""}`.toLowerCase().includes("league phase"),
@@ -877,6 +934,189 @@ function meanOfValues(values: ReadonlyArray<number | null>): number | null {
   return count > 0 ? round2(sum / count) : null;
 }
 
+function resolveMasterDefenseMetric(
+  sport: PlatformSport,
+  master: ReturnType<typeof findSpacetimeTeamRecord>,
+): number | null {
+  if (sport === "football" || sport === "ice-hockey") {
+    return typeof master?.xg_against === "number" && Number.isFinite(master.xg_against)
+      ? round2(master.xg_against)
+      : null;
+  }
+  if (sport === "basketball") {
+    return typeof master?.nba_drtg === "number" && Number.isFinite(master.nba_drtg)
+      ? round1(master.nba_drtg)
+      : null;
+  }
+  if (sport === "american-football") {
+    return typeof master?.nfl_def_epa_per_play === "number" &&
+      Number.isFinite(master.nfl_def_epa_per_play)
+      ? round3(master.nfl_def_epa_per_play)
+      : null;
+  }
+  if (sport === "baseball") {
+    return typeof master?.mlb_era === "number" && Number.isFinite(master.mlb_era)
+      ? round2(master.mlb_era)
+      : null;
+  }
+  return null;
+}
+
+export function buildLeagueDefenseSummary(
+  league: string,
+): LeagueDefenseSummaryPayload | null {
+  const normalized = league.trim().toLowerCase();
+  if (!isProductLeagueKey(normalized)) return null;
+
+  const cacheKey = leagueDefenseCacheKey(normalized);
+  const cached = defenseSummaryCache.get(normalized);
+  if (cached && cached.key === cacheKey) {
+    return cached.payload;
+  }
+
+  const warmAttackDefense = attackDefenseCache.get(normalized);
+  if (warmAttackDefense && warmAttackDefense.key.startsWith(`${cacheKey}|`)) {
+    const payload = warmAttackDefense.payload
+      ? {
+          league: normalized,
+          sport: warmAttackDefense.payload.sport,
+          leagueSize: warmAttackDefense.payload.leagueSize,
+          teams: warmAttackDefense.payload.teams.map((t) => ({
+            teamSlug: t.teamSlug,
+            name: t.name,
+            shortName: t.shortName,
+            defenseRank: t.defenseRank,
+            goalsAgainstPerGame: t.goalsAgainstPerGame.value,
+          })),
+        }
+      : null;
+    defenseSummaryCache.set(normalized, { key: cacheKey, payload });
+    return payload;
+  }
+
+  const warmShared = unifiedMatchesCache.get(normalized);
+  let snapshot: LeagueSnapshot | null;
+  let registry: Map<string, TeamMetaRecord>;
+  let allMatches: readonly LightweightDefenseMatch[];
+  if (warmShared && warmShared.key.startsWith(`${cacheKey}|`)) {
+    snapshot = warmShared.snapshot;
+    registry = warmShared.registry;
+    allMatches = warmShared.allMatches;
+  } else {
+    snapshot = loadRawLeagueSnapshot(normalized);
+    registry = buildTeamMetaRegistry(normalized, snapshot);
+    allMatches = loadLightweightDefenseMatches(normalized, snapshot, registry);
+  }
+
+  const finished = allMatches.filter(
+    (m) => m.status === "FT" && m.homeScore !== null && m.awayScore !== null,
+  );
+  const sport = sportForLeague(normalized);
+  const activeMatches = filterMatchesForStandings(normalized, sport, finished);
+  const accByCanon = new Map<string, SplitAccumulator>();
+  for (const match of activeMatches) {
+    const hs = match.homeScore;
+    const as = match.awayScore;
+    if (hs === null || as === null) continue;
+    const homeMeta = resolveOrCreateTeamMeta(normalized, registry, match.homeTeamId);
+    const awayMeta = resolveOrCreateTeamMeta(normalized, registry, match.awayTeamId);
+    const homeCanon = canonicalSlug(homeMeta.teamSlug);
+    const awayCanon = canonicalSlug(awayMeta.teamSlug);
+    if (!accByCanon.has(homeCanon)) accByCanon.set(homeCanon, emptyAccumulator());
+    if (!accByCanon.has(awayCanon)) accByCanon.set(awayCanon, emptyAccumulator());
+    recordMatchIntoSplit(accByCanon.get(homeCanon)!, hs, as, sport);
+    recordMatchIntoSplit(accByCanon.get(awayCanon)!, as, hs, sport);
+  }
+  if (accByCanon.size === 0 && snapshot) {
+    for (const rate of Object.values(snapshot.teamRates)) {
+      const meta = resolveOrCreateTeamMeta(normalized, registry, rate.teamId);
+      const canon = canonicalSlug(meta.teamSlug);
+      if (!accByCanon.has(canon)) {
+        const acc = emptyAccumulator();
+        acc.played = rate.gamesPlayed;
+        acc.goalsFor = Math.round(rate.forPerGame * rate.gamesPlayed);
+        acc.goalsAgainst = Math.round(rate.againstPerGame * rate.gamesPlayed);
+        accByCanon.set(canon, acc);
+      }
+    }
+  }
+  const canons = Array.from(accByCanon.keys());
+  if (canons.length === 0) {
+    defenseSummaryCache.set(normalized, { key: cacheKey, payload: null });
+    return null;
+  }
+  const rateAgainstByCanon = new Map<string, number>();
+  if (snapshot) {
+    for (const rate of Object.values(snapshot.teamRates)) {
+      rateAgainstByCanon.set(canonicalSlug(rate.teamId), rate.adjustedAgainst);
+    }
+  }
+  const supportsCleanSheets = sport === "football" || sport === "ice-hockey";
+  const rawRows = canons.map((canon) => {
+    const meta = registry.get(canon)!;
+    const acc = accByCanon.get(canon)!;
+    const played = acc.played;
+    const rateAgainst = rateAgainstByCanon.get(canon);
+    const rateDef = rateAgainst !== undefined ? round2(rateAgainst) : null;
+    const goalsAgainstPg = played > 0 ? round2(acc.goalsAgainst / played) : rateDef;
+    const master = findSpacetimeTeamRecord(normalized, meta.name, meta.teamSlug);
+    const masterDef = resolveMasterDefenseMetric(sport, master);
+    const cleanSheetPct =
+      supportsCleanSheets && played > 0 ? Math.round((acc.cleanSheets / played) * 100) : null;
+    return { canon, meta, goalsAgainstPg, masterDef, rateDef, cleanSheetPct };
+  });
+  const leagueSize = rawRows.length;
+  const masterDefCoverage = rawRows.filter((r) => r.masterDef !== null).length / leagueSize;
+  const useMasterDef = masterDefCoverage >= 0.75;
+  const gaRanks = rankNumericSeries(
+    rawRows.map((r) => ({ key: r.canon, value: r.goalsAgainstPg })),
+    true,
+  );
+  const expAgainstRanks = rankNumericSeries(
+    rawRows.map((r) => ({ key: r.canon, value: useMasterDef ? r.masterDef : r.rateDef })),
+    true,
+  );
+  const csPctRanks = rankNumericSeries(
+    rawRows.map((r) => ({ key: r.canon, value: r.cleanSheetPct })),
+    false,
+  );
+  const compositeDefenseScores = rawRows.map((r) => {
+    let sum = 0;
+    let count = 0;
+    const r1 = gaRanks.get(r.canon);
+    const r2 = expAgainstRanks.get(r.canon);
+    const r3 = csPctRanks.get(r.canon);
+    if (r1 !== undefined) {
+      sum += r1;
+      count += 1;
+    }
+    if (r2 !== undefined) {
+      sum += r2;
+      count += 1;
+    }
+    if (r3 !== undefined) {
+      sum += r3;
+      count += 1;
+    }
+    return { key: r.canon, value: count > 0 ? sum / count : leagueSize };
+  });
+  const defenseCompositeRanks = rankNumericSeries(compositeDefenseScores, true);
+  const payload: LeagueDefenseSummaryPayload = {
+    league: normalized,
+    sport,
+    leagueSize,
+    teams: rawRows.map((r) => ({
+      teamSlug: r.meta.teamSlug,
+      name: r.meta.name,
+      shortName: r.meta.shortName,
+      defenseRank: defenseCompositeRanks.get(r.canon) ?? leagueSize,
+      goalsAgainstPerGame: r.goalsAgainstPg,
+    })),
+  };
+  defenseSummaryCache.set(normalized, { key: cacheKey, payload });
+  return payload;
+}
+
 export function buildLeagueAttackDefenseTable(
   league: string,
   knownCacheKey?: string,
@@ -960,24 +1200,16 @@ export function buildLeagueAttackDefenseTable(
       played > 0 ? round2(acc.goalsAgainst / played) : rate ? round2(rate.adjustedAgainst) : null;
 
     let masterOff: number | null = null;
-    let masterDef: number | null = null;
+    const masterDef = resolveMasterDefenseMetric(sport, master);
     if (sport === "football") {
       masterOff =
         typeof master?.xg_for === "number" && Number.isFinite(master.xg_for)
           ? round2(master.xg_for)
           : null;
-      masterDef =
-        typeof master?.xg_against === "number" && Number.isFinite(master.xg_against)
-          ? round2(master.xg_against)
-          : null;
     } else if (sport === "basketball") {
       masterOff =
         typeof master?.nba_ortg === "number" && Number.isFinite(master.nba_ortg)
           ? round1(master.nba_ortg)
-          : null;
-      masterDef =
-        typeof master?.nba_drtg === "number" && Number.isFinite(master.nba_drtg)
-          ? round1(master.nba_drtg)
           : null;
     } else if (sport === "american-football") {
       masterOff =
@@ -985,28 +1217,15 @@ export function buildLeagueAttackDefenseTable(
         Number.isFinite(master.nfl_off_epa_per_play)
           ? round3(master.nfl_off_epa_per_play)
           : null;
-      masterDef =
-        typeof master?.nfl_def_epa_per_play === "number" &&
-        Number.isFinite(master.nfl_def_epa_per_play)
-          ? round3(master.nfl_def_epa_per_play)
-          : null;
     } else if (sport === "ice-hockey") {
       masterOff =
         typeof master?.xg_for === "number" && Number.isFinite(master.xg_for)
           ? round2(master.xg_for)
           : null;
-      masterDef =
-        typeof master?.xg_against === "number" && Number.isFinite(master.xg_against)
-          ? round2(master.xg_against)
-          : null;
     } else if (sport === "baseball") {
       masterOff =
         typeof master?.mlb_ops_plus === "number" && Number.isFinite(master.mlb_ops_plus)
           ? Math.round(master.mlb_ops_plus)
-          : null;
-      masterDef =
-        typeof master?.mlb_era === "number" && Number.isFinite(master.mlb_era)
-          ? round2(master.mlb_era)
           : null;
     }
 

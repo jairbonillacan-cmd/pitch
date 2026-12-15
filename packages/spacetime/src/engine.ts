@@ -1,15 +1,3 @@
-/**
- * Motor A / Motor B / Motor C (Híbrido) — inferencia determinista del artefacto `model_motor_a.json`.
- *
- * Pipeline exacto que reproduce Python (sklearn):
- *   1. vector de diseño = [79 features base, 23 dummies de división]
- *   2. imputer: `null`/`NaN` -> mediana de entrenamiento (`imputer.statistics[i]`)
- *   3. scaler: `(x - mean[i]) / scale[i]`, con `scale[i] === 0 -> 1`
- *   4. logits[k] = coef[k] · x + intercept[k]
- *   5. softmax estable: `exp(l[k] - max(l)) / sum(exp(...))`
- *
- * Sin dependencias externas, sin I/O y sin mutar entradas: todo son funciones puras.
- */
 import type {
   BaseRates,
   LineupAvailabilityDeltaResult,
@@ -24,48 +12,39 @@ import type {
   TeamAvailabilityContext,
 } from "./types";
 
-/** Identificador fijo del motor deportivo puro (PitchLab Tachyon). */
 export const MOTOR_A_MODEL_ID = "motor_a_logistic_v1";
 export const TACHYON_MODEL_NAME = "PitchLab Tachyon v3.0";
-/** Identificador del camino geodésico de mercado (Motor B / de-vig). */
+
 export const MARKET_MODEL_ID = "market_devig";
 export const MARKET_MODEL_VERSION = "market_devig_v2";
 export const GEODESIC_MODEL_NAME = "PitchLab Geodesic v2.0";
-/** Identificador del motor híbrido log-lineal (PitchLab Singularity = Mercado + Tachyon). */
+
 export const HYBRID_MODEL_ID = "pitchlab_singularity_v3";
 export const SINGULARITY_MODEL_NAME = "PitchLab Singularity v3.0";
-/** Identificador del prior global usado cuando las features son irrecuperables (PitchLab Horizon). */
+
 export const BASE_RATES_MODEL_ID = "base_rates_v1";
 export const HORIZON_MODEL_NAME = "PitchLab Horizon v1.0";
 
-/** Peso por defecto del mercado en el pool log-lineal híbrido. */
 export const DEFAULT_HYBRID_ALPHA = 0.85;
-/** Umbral máximo de discrepancia |pModel - pMarket| para el filtro anti-Winner's Curse. */
+
 export const MAX_MODEL_MARKET_DISAGREEMENT = 0.12;
-/** Edge máximo plausible antes de sospechar información asimétrica no capturada. */
+
 export const MAX_PLAUSIBLE_EDGE = 0.12;
-/** Edge mínimo requerido para activar una apuesta de valor. */
+
 export const DEFAULT_MIN_EDGE = 0.02;
-/** Escala de Kelly fraccional por defecto (Quarter-Kelly). */
+
 export const DEFAULT_KELLY_SCALE = 0.25;
 
-/** Tolerancia contractual del simplex (suma de probabilidades). */
 export const PROBABILITY_SUM_TOLERANCE = 1e-9;
-/** Tolerancia para aceptar un vector de cuotas de mercado como suma ≈ 1. */
+
 export const MARKET_SUM_TOLERANCE = 1e-6;
 
-/**
- * Frecuencias globales H/D/A del fútbol (prior de respaldo). No se usan para
- * predecir partidos normales: solo cuando el vector de features es irrecuperable.
- * Se normalizan al usarse, de modo que la salida siempre suma 1.
- */
 export const GLOBAL_HDA_RATES: BaseRates = Object.freeze({
   pHome: 0.44,
   pDraw: 0.26,
   pAway: 0.3,
 });
 
-/** Error controlado para filas con features ausentes, corruptas o no finitas. */
 export class InvalidFeaturesError extends Error {
   readonly code = "invalid_features" as const;
 
@@ -88,11 +67,6 @@ function assertFiniteArray(values: readonly number[], label: string): void {
   }
 }
 
-/**
- * Valida las invariantes dimensionales del artefacto. Se ejecuta en cada llamada
- * pública (coste O(102)) para que un JSON corrupto falle con un mensaje claro y no
- * con `undefined` propagándose por el cálculo.
- */
 export function assertValidModel(model: ModelArtifact): void {
   if (model === null || typeof model !== "object") {
     invalidModel("el artefacto no es un objeto");
@@ -146,7 +120,7 @@ export function assertValidModel(model: ModelArtifact): void {
   if (model.scaler.mean.length !== n || model.scaler.scale.length !== n) {
     invalidModel(`scaler.mean/scale deben tener ${n} valores`);
   }
-  // La media debe ser finita; la escala puede ser 0 (se sustituye por 1).
+
   assertFiniteArray(model.scaler.mean, "scaler.mean");
   assertFiniteArray(model.scaler.scale, "scaler.scale");
 
@@ -187,10 +161,6 @@ function resolveDummy(raw: number | null | undefined, index: number): number {
   return raw;
 }
 
-/**
- * Reconstruye el vector de diseño en el orden exacto del artefacto
- * (`features` + `div_onehot`), imputa y estandariza.
- */
 function buildStandardizedDesign(row: SnapshotRow, model: ModelArtifact): number[] {
   if (row === null || typeof row !== "object") {
     throw new InvalidFeaturesError("la fila no es un objeto");
@@ -266,7 +236,6 @@ function assertSimplex(probs: readonly number[], label: string): void {
   }
 }
 
-/** Softmax numéricamente estable para 3 clases (resta el máximo). */
 export function softmax3(logits: readonly number[]): readonly [number, number, number] {
   if (logits.length !== 3) {
     throw new Error(`softmax3 espera 3 logits; recibió ${logits.length}`);
@@ -297,10 +266,6 @@ export function softmax3(logits: readonly number[]): readonly [number, number, n
   return probs;
 }
 
-/**
- * Pool log-lineal entre probabilidades de mercado y del modelo deportivo (Motor C):
- *   log p_i ∝ alpha * log(pMarket_i) + (1 - alpha) * log(pModel_i)
- */
 export function blendLogLinear3(
   pMarket: readonly [number, number, number],
   pModel: readonly [number, number, number],
@@ -331,13 +296,6 @@ export interface ValueExecutionMetrics {
   uncertaintyGatePassed: boolean;
 }
 
-/**
- * Calcula métricas de ejecución de apuestas de valor con filtro anti-Winner's Curse:
- *   - `modelMarketDivergence`: pModel - pMarket
- *   - `expectedEdge`: pEval * odds - 1
- *   - `uncertaintyGatePassed`: max(|pModel - pMarket|) <= maxDisagreement && max(expectedEdge) <= maxEdge
- *   - `kellyFraction`: Quarter-Kelly capado si pasa el gate y supera `minEdge`
- */
 export function evaluateValueExecution(
   probsEval: readonly [number, number, number],
   pMarket: readonly [number, number, number],
@@ -475,11 +433,6 @@ function teamSquadValueRatio(ctx: TeamAvailabilityContext | null | undefined): n
   return 1.0;
 }
 
-/**
- * Espejo 1:1 de `fixture_features.py::compute_lineup_availability_delta` (paridad IEEE-754 `< 1e-12`).
- * Prior bayesiano prospectivo en log-odds para inferencia live (`[-0.35, +0.35]`),
- * jamás inyectado en el entrenamiento histórico `2000–2025`.
- */
 export function computeLineupAvailabilityDelta(
   homeTeamCtx?: TeamAvailabilityContext | null,
   awayTeamCtx?: TeamAvailabilityContext | null,
@@ -542,7 +495,6 @@ export function computeLineupAvailabilityDelta(
   };
 }
 
-/** Aplica `lineupAvailabilityDelta` en espacio logit sobre un vector 1X2 válido. */
 export function applyAvailabilityDeltaToProbs(
   probs: readonly [number, number, number],
   availabilityDelta: number,
@@ -574,7 +526,6 @@ function computeMotorALogitsUnchecked(row: SnapshotRow, model: ModelArtifact): [
   return [logits[0]!, logits[1]!, logits[2]!];
 }
 
-/** Predicción Motor A sin validar el modelo (uso interno, modelo ya validado). */
 function predictMotorAUnchecked(
   row: SnapshotRow,
   model: ModelArtifact,
@@ -600,26 +551,18 @@ function predictMotorAUnchecked(
     modelId: MOTOR_A_MODEL_ID,
     modelName: model.codename ?? TACHYON_MODEL_NAME,
     modelVersion: model.version,
-    // Determinista: la marca temporal es la del artefacto, no el reloj del proceso.
+
     generatedAt: model.created_at,
     dataQualityFlag: "ok",
     sport: "football",
   };
 }
 
-/**
- * Predice con Motor A (`PitchLab Tachyon v3.0`). Lanza `InvalidFeaturesError` si la fila es irrecuperable
- * (longitud incorrecta, `Infinity`, o `null` sin mediana finita).
- */
 export function predictMotorA(row: SnapshotRow, model: ModelArtifact): Prediction {
   assertValidModel(model);
   return predictMotorAUnchecked(row, model, 0);
 }
 
-/**
- * Predice con Motor A (`PitchLab Tachyon v3.0`) aplicando el prior bayesiano prospectivo
- * `lineupAvailabilityDelta` directamente sobre los logits pre-softmax (`|Δ| < 1e-12` vs Python).
- */
 export function predictMotorAWithAvailability(
   row: SnapshotRow,
   model: ModelArtifact,
@@ -643,7 +586,6 @@ export function predictMotorAWithAvailability(
   return { ...base, lineupAvailabilityDelta: delta };
 }
 
-/** `true` si el vector es de longitud 3, finito, en [0,1] y suma 1 ± 1e-6. */
 export function isValidMarketProbs(
   value: readonly number[] | null | undefined,
 ): value is readonly [number, number, number] {
@@ -733,7 +675,6 @@ function hybridPredictionUnchecked(
   };
 }
 
-/** Normaliza H/D/A; si el prior es inválido usa `GLOBAL_HDA_RATES`. */
 export function normalizeBaseRates(rates: BaseRates): BaseRates {
   if (rates === null || typeof rates !== "object") {
     return { ...GLOBAL_HDA_RATES };
@@ -761,19 +702,6 @@ export interface FallbackOptions {
   hybridAlpha?: number;
 }
 
-/**
- * Orquestador de inferencia:
- *   1. Si `marketProbs` es válido (y `mode !== "motor_a_only"`):
- *      - `mode === "hybrid"` -> Motor C (`motor_c_hybrid_v2`, pool log-lineal de mercado + Motor A).
- *      - por defecto (`"market_only"`) -> Motor B (`market_devig`, flag `ok`).
- *   2. Si no, Motor A. Si el mercado se pasó pero fue rechazado, flag
- *      `fallback_motor_a`; si no se pasó, Motor A es el camino primario (`ok`).
- *   3. Si las features son irrecuperables -> prior H/D/A normalizado y flag
- *      `invalid_features` (nunca lanza por datos de entrada).
- *
- * `baseRates` permite inyectar el prior global real del entrenamiento; por defecto
- * se usa 0.44/0.26/0.30.
- */
 export function predictWithFallback(
   row: SnapshotRow,
   model: ModelArtifact,
@@ -822,19 +750,9 @@ export function predictWithFallback(
   }
 }
 
-
-// ---------------------------------------------------------------------------
-// NFL (ciclo 3, A14)
-// ---------------------------------------------------------------------------
-
-/** Identificador del motor NFL exportado por `pipeline/export_model_nfl.py` (PitchLab Minkowski). */
 export const NFL_MODEL_ID = "nfl_logistic_v1";
 export const MINKOWSKI_MODEL_NAME = "PitchLab Minkowski v3.0";
 
-/**
- * Valida el artefacto NFL. A diferencia del de fútbol no hay dummies de división:
- * el número de features es exactamente `n_features`.
- */
 export function assertValidNFLModel(model: NFLModelArtifact): void {
   if (model === null || typeof model !== "object") {
     invalidModel("el artefacto NFL no es un objeto");
@@ -888,11 +806,6 @@ export function assertValidNFLModel(model: NFLModelArtifact): void {
   }
 }
 
-/**
- * Diseño NFL estandarizado. `null` se imputa con la media de entrenamiento
- * (equivalente a 0 tras estandarizar), que es el mismo criterio que usaría
- * scikit-learn si se imputara con `SimpleImputer(strategy="mean")`.
- */
 function buildNFLStandardizedDesign(row: NFLSnapshotRow, model: NFLModelArtifact): number[] {
   if (row === null || typeof row !== "object") {
     throw new InvalidFeaturesError("la fila NFL no es un objeto");
@@ -930,10 +843,6 @@ function buildNFLStandardizedDesign(row: NFLSnapshotRow, model: NFLModelArtifact
   return design;
 }
 
-/**
- * Predicción NFL. `classes` se mapea 0=H (local), 1=T (empate), 2=A (visitante);
- * se reordena si el artefacto serializó otro orden.
- */
 export function predictNFL(row: NFLSnapshotRow, model: NFLModelArtifact): Prediction {
   assertValidNFLModel(model);
   const design = buildNFLStandardizedDesign(row, model);
@@ -966,7 +875,6 @@ export function predictNFL(row: NFLSnapshotRow, model: NFLModelArtifact): Predic
   };
 }
 
-/** Despacha la petición al motor del deporte correspondiente. */
 export function predictForSport(request: PredictionRequest): Prediction {
   if (request.sport === "nfl") {
     return predictNFL(request.row, request.model);

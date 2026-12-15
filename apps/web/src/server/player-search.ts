@@ -1,13 +1,16 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   canonicalPlayerHref,
   canonicalTeamHref,
   isNationalCompetition,
-  LeagueSquadsFileSchema,
 } from "@pitchlab/contracts";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
+import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets/client";
+import { loadCachedLeagueSquads } from "./snapshot-sidecars";
 import {
+  getCachedFileMtimeMs,
   LEAGUE_LABELS,
   PRODUCT_LEAGUES,
   resolveSnapshotsRoot,
@@ -34,14 +37,16 @@ export interface PlayerSearchItem {
   searchName: string;
 }
 
+const ASCII_ONLY_RE = /^[\x00-\x7f]*$/;
+const COMBINING_MARKS_RE = /[\u0300-\u036f]/g;
+const NON_ALNUM_SPACE_RE = /[^a-z0-9\s]+/g;
+const MULTI_SPACE_RE = /\s+/g;
+
 function normSearch(raw: string): string {
-  return raw
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const folded = ASCII_ONLY_RE.test(raw)
+    ? raw.toLowerCase()
+    : raw.normalize("NFD").replace(COMBINING_MARKS_RE, "").toLowerCase();
+  return folded.replace(NON_ALNUM_SPACE_RE, " ").replace(MULTI_SPACE_RE, " ").trim();
 }
 
 export interface TeamSearchItem {
@@ -56,79 +61,276 @@ export interface TeamSearchItem {
   searchHaystack: string;
 }
 
-let cachedIndex: { builtAtMs: number; items: PlayerSearchItem[]; teams: TeamSearchItem[] } | null = null;
-const INDEX_TTL_MS = 5 * 60 * 1000;
+interface SearchNgramIndex {
+  readonly bigrams: Map<string, number[]>;
+  readonly trigrams: Map<string, number[]>;
+}
+
+interface CachedSearchIndexes {
+  readonly root: string;
+  readonly stamp: string;
+  readonly items: PlayerSearchItem[];
+  readonly teams: TeamSearchItem[];
+  readonly playerNgrams: SearchNgramIndex;
+  readonly teamNgrams: SearchNgramIndex;
+  readonly playersByLeague: Map<string, number[]>;
+  readonly playersByLeagueTeam: Map<string, number[]>;
+}
+
+let cachedIndex: CachedSearchIndexes | null = null;
 const byName = new Intl.Collator("es-MX");
 
-function getSearchIndexes(): { items: PlayerSearchItem[]; teams: TeamSearchItem[] } {
-  const now = Date.now();
-  if (cachedIndex && now - cachedIndex.builtAtMs < INDEX_TTL_MS) {
+function addNgramsForHaystack(
+  haystack: string,
+  idx: number,
+  bigrams: Map<string, number[]>,
+  trigrams: Map<string, number[]>,
+): void {
+  const seenBi = new Set<string>();
+  const seenTri = new Set<string>();
+  const words = haystack.split(" ");
+  for (const word of words) {
+    const len = word.length;
+    if (len < 2) continue;
+    for (let i = 0; i <= len - 2; i += 1) {
+      const bi = word.slice(i, i + 2);
+      if (!seenBi.has(bi)) {
+        seenBi.add(bi);
+        let list = bigrams.get(bi);
+        if (!list) {
+          list = [];
+          bigrams.set(bi, list);
+        }
+        list.push(idx);
+      }
+    }
+    for (let i = 0; i <= len - 3; i += 1) {
+      const tri = word.slice(i, i + 3);
+      if (!seenTri.has(tri)) {
+        seenTri.add(tri);
+        let list = trigrams.get(tri);
+        if (!list) {
+          list = [];
+          trigrams.set(tri, list);
+        }
+        list.push(idx);
+      }
+    }
+  }
+}
+
+function buildSearchNgramIndex<T extends { readonly searchHaystack: string }>(
+  entries: readonly T[],
+): SearchNgramIndex {
+  const bigrams = new Map<string, number[]>();
+  const trigrams = new Map<string, number[]>();
+  for (let i = 0; i < entries.length; i += 1) {
+    addNgramsForHaystack(entries[i]!.searchHaystack, i, bigrams, trigrams);
+  }
+  return { bigrams, trigrams };
+}
+
+function buildCachedSearchIndexes(
+  root: string,
+  stamp: string,
+  items: PlayerSearchItem[],
+  teams: TeamSearchItem[],
+): CachedSearchIndexes {
+  const playersByLeague = new Map<string, number[]>();
+  const playersByLeagueTeam = new Map<string, number[]>();
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i]!;
+    let lgList = playersByLeague.get(item.league);
+    if (!lgList) {
+      lgList = [];
+      playersByLeague.set(item.league, lgList);
+    }
+    lgList.push(i);
+    const ltKey = `${item.league}|${item.teamSlug}`;
+    let ltList = playersByLeagueTeam.get(ltKey);
+    if (!ltList) {
+      ltList = [];
+      playersByLeagueTeam.set(ltKey, ltList);
+    }
+    ltList.push(i);
+  }
+  return {
+    root,
+    stamp,
+    items,
+    teams,
+    playerNgrams: buildSearchNgramIndex(items),
+    teamNgrams: buildSearchNgramIndex(teams),
+    playersByLeague,
+    playersByLeagueTeam,
+  };
+}
+
+function computeSquadsStamp(root: string): string {
+  const parts: string[] = [];
+  for (const league of PRODUCT_LEAGUES) {
+    const mtimeMs = getCachedFileMtimeMs(path.join(root, league, "squads.json"));
+    if (mtimeMs > 0) {
+      parts.push(`${league}:${mtimeMs}`);
+    }
+  }
+  return parts.join("|");
+}
+
+function searchIndexDiskPath(root: string): string {
+  const hash = crypto.createHash("sha256").update(root).digest("hex").slice(0, 16);
+  return path.join(os.tmpdir(), `pitchlab-player-search-index-v1-${hash}.json`);
+}
+
+function readSearchIndexDisk(
+  root: string,
+  stamp: string,
+): { readonly items: PlayerSearchItem[]; readonly teams: TeamSearchItem[] } | null {
+  if (process.env.VITEST === "true") return null;
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(searchIndexDiskPath(root), "utf8"));
+    if (
+      typeof raw !== "object" ||
+      raw === null ||
+      Array.isArray(raw) ||
+      (raw as { schemaVersion?: unknown }).schemaVersion !== 1 ||
+      (raw as { root?: unknown }).root !== root ||
+      (raw as { stamp?: unknown }).stamp !== stamp ||
+      !Array.isArray((raw as { items?: unknown }).items) ||
+      !Array.isArray((raw as { teams?: unknown }).teams)
+    ) {
+      return null;
+    }
+    return {
+      items: (raw as { items: PlayerSearchItem[] }).items,
+      teams: (raw as { teams: TeamSearchItem[] }).teams,
+    };
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+function writeSearchIndexDisk(
+  root: string,
+  stamp: string,
+  items: PlayerSearchItem[],
+  teams: TeamSearchItem[],
+): void {
+  if (process.env.VITEST === "true") return;
+  const target = searchIndexDiskPath(root);
+  const tmpPath = `${target}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(
+      tmpPath,
+      JSON.stringify({ schemaVersion: 1, root, stamp, items, teams }),
+      "utf8",
+    );
+    fs.renameSync(tmpPath, target);
+  } catch (err) {
+    void err;
+    try {
+      fs.unlinkSync(tmpPath);
+    } catch {
+      void 0;
+    }
+  }
+}
+
+function selectSmallestCandidateList(
+  ngrams: SearchNgramIndex,
+  tokens: readonly string[],
+  initialList: readonly number[] | null = null,
+): readonly number[] | null {
+  let best = initialList;
+  for (const tok of tokens) {
+    if (tok.length >= 3) {
+      for (let i = 0; i <= tok.length - 3; i += 1) {
+        const list = ngrams.trigrams.get(tok.slice(i, i + 3));
+        if (!list || list.length === 0) return [];
+        if (best === null || list.length < best.length) {
+          best = list;
+        }
+      }
+    } else if (tok.length === 2) {
+      const list = ngrams.bigrams.get(tok);
+      if (!list || list.length === 0) return [];
+      if (best === null || list.length < best.length) {
+        best = list;
+      }
+    }
+  }
+  return best;
+}
+
+function getSearchIndexes(): CachedSearchIndexes {
+  const root = resolveSnapshotsRoot();
+  const stamp = computeSquadsStamp(root);
+  if (cachedIndex && cachedIndex.root === root && cachedIndex.stamp === stamp) {
     return cachedIndex;
   }
 
-  const root = resolveSnapshotsRoot();
+  const fromDisk = readSearchIndexDisk(root, stamp);
+  if (fromDisk) {
+    cachedIndex = buildCachedSearchIndexes(root, stamp, fromDisk.items, fromDisk.teams);
+    return cachedIndex;
+  }
+
   const items: PlayerSearchItem[] = [];
   const teams: TeamSearchItem[] = [];
 
   for (const league of PRODUCT_LEAGUES) {
-    const filePath = path.join(root, league, "squads.json");
-    if (!fs.existsSync(filePath)) continue;
-    try {
-      const parsed = LeagueSquadsFileSchema.safeParse(
-        JSON.parse(fs.readFileSync(filePath, "utf8")),
-      );
-      if (!parsed.success) continue;
-      const leagueLabel = LEAGUE_LABELS[league] ?? league;
-      const isNat = isNationalCompetition(league);
+    const squads = loadCachedLeagueSquads(league, root);
+    if (!squads) continue;
+    const leagueLabel = LEAGUE_LABELS[league] ?? league;
+    const isNat = isNationalCompetition(league);
 
-      for (const team of parsed.data.teams) {
-        const teamSearchName = normSearch(team.teamName);
-        teams.push({
-          id: `${league}:${team.teamSlug}`,
-          slug: team.teamSlug,
-          name: team.teamName,
+    for (const team of squads.teams) {
+      const teamSearchName = normSearch(team.teamName);
+      teams.push({
+        id: `${league}:${team.teamSlug}`,
+        slug: team.teamSlug,
+        name: team.teamName,
+        league,
+        leagueLabel,
+        href: canonicalTeamHref(league, team.teamSlug),
+        isNational: isNat,
+        searchName: teamSearchName,
+        searchHaystack: normSearch(`${team.teamName} ${team.teamSlug} ${leagueLabel}`),
+      });
+      for (const p of team.players) {
+        const searchName = normSearch(`${p.name} ${p.shortName}`);
+        const searchHaystack = normSearch(
+          `${p.name} ${p.shortName} ${team.teamName} ${p.positionLabel} ${leagueLabel}`,
+        );
+        items.push({
+          id: `${league}:${team.teamSlug}:${p.slug}`,
+          slug: p.slug,
+          name: p.name,
+          shortName: p.shortName,
+          jersey: p.jersey,
+          positionGroup: p.positionGroup,
+          positionLabel: p.positionLabel,
+          teamSlug: team.teamSlug,
+          teamName: team.teamName,
           league,
           leagueLabel,
-          href: canonicalTeamHref(league, team.teamSlug),
+          photoKey: p.photoKey && resolvePersonPhotoUrl(p.photoKey) ? p.photoKey : null,
+          fallbackPhotoKey:
+            p.fallbackPhotoKey && resolvePersonPhotoUrl(p.fallbackPhotoKey)
+              ? p.fallbackPhotoKey
+              : null,
+          href: canonicalPlayerHref(league, team.teamSlug, p.slug),
           isNational: isNat,
-          searchName: teamSearchName,
-          searchHaystack: normSearch(`${team.teamName} ${team.teamSlug} ${leagueLabel}`),
+          searchHaystack,
+          searchName,
         });
-        for (const p of team.players) {
-          const searchName = normSearch(`${p.name} ${p.shortName}`);
-          const searchHaystack = normSearch(
-            `${p.name} ${p.shortName} ${team.teamName} ${p.positionLabel} ${leagueLabel}`,
-          );
-          items.push({
-            id: `${league}:${team.teamSlug}:${p.slug}`,
-            slug: p.slug,
-            name: p.name,
-            shortName: p.shortName,
-            jersey: p.jersey,
-            positionGroup: p.positionGroup,
-            positionLabel: p.positionLabel,
-            teamSlug: team.teamSlug,
-            teamName: team.teamName,
-            league,
-            leagueLabel,
-            photoKey: p.photoKey && resolvePersonPhotoUrl(p.photoKey) ? p.photoKey : null,
-            fallbackPhotoKey:
-              p.fallbackPhotoKey && resolvePersonPhotoUrl(p.fallbackPhotoKey)
-                ? p.fallbackPhotoKey
-                : null,
-            href: canonicalPlayerHref(league, team.teamSlug, p.slug),
-            isNational: isNat,
-            searchHaystack,
-            searchName,
-          });
-        }
       }
-    } catch (err) {
-      void err;
     }
   }
 
-  cachedIndex = { builtAtMs: now, items, teams };
+  writeSearchIndexDisk(root, stamp, items, teams);
+  cachedIndex = buildCachedSearchIndexes(root, stamp, items, teams);
   return cachedIndex;
 }
 
@@ -150,8 +352,12 @@ export function searchTeamsDirectory(rawQuery: string, requestedLimit = 8): Team
   if (nq.length < 2) return [];
   const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(24, Math.ceil(requestedLimit))) : 8;
   const tokens = nq.split(" ").filter(Boolean);
+  const indexes = getSearchIndexes();
+  const candidates = selectSmallestCandidateList(indexes.teamNgrams, tokens);
   const ranked: Array<{ score: number; item: TeamSearchItem }> = [];
-  for (const item of getSearchIndexes().teams) {
+  const total = candidates ? candidates.length : indexes.teams.length;
+  for (let i = 0; i < total; i += 1) {
+    const item = candidates ? indexes.teams[candidates[i]!]! : indexes.teams[i]!;
     if (!tokens.every((tok) => item.searchHaystack.includes(tok))) continue;
     let score = 10;
     if (item.searchName === nq) score += 100;
@@ -209,10 +415,19 @@ export function searchPlayersDirectory(
   if (!nq && !leagueFilter && !teamFilter) return [];
 
   const tokens = nq ? nq.split(" ").filter(Boolean) : [];
-  const index = getPlayerSearchIndex();
+  const indexes = getSearchIndexes();
+  let scopedCandidates: readonly number[] | null = null;
+  if (leagueFilter && teamFilter) {
+    scopedCandidates = indexes.playersByLeagueTeam.get(`${leagueFilter}|${teamFilter}`) ?? [];
+  } else if (leagueFilter) {
+    scopedCandidates = indexes.playersByLeague.get(leagueFilter) ?? [];
+  }
+  const candidates = selectSmallestCandidateList(indexes.playerNgrams, tokens, scopedCandidates);
   const ranked: Array<{ score: number; key: string; item: PlayerSearchItem }> = [];
+  const total = candidates ? candidates.length : indexes.items.length;
 
-  for (const item of index) {
+  for (let i = 0; i < total; i += 1) {
+    const item = candidates ? indexes.items[candidates[i]!]! : indexes.items[i]!;
     if (leagueFilter && item.league !== leagueFilter) continue;
     if (teamFilter && item.teamSlug !== teamFilter) continue;
 

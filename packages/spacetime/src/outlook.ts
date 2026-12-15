@@ -1,21 +1,3 @@
-/**
- * B1 (`b1-outlook`) — Motor de salida pública "lo más probable + cuota justa" (`MatchOutlook`, `v3.2`).
- *
- * Invariantes rectoras (`CONTRACT_OUTLOOK.md` y `MASTER.md` §0):
- *  1. Cero campos de apuesta o dimensionamiento (`stake`, `kelly`, `kellyFraction`, `expectedEdge`,
- *     `edge`, `ev`, `value`, `tier`, `"pick seguro"`).
- *  2. Cero cuotas inventadas: sin cuota real causal y fresca (`ts_captured <= ts_decision`,
- *     pre-kickoff y edad `<= max_sharp_age_minutes`), el bloque `market` queda en `null`.
- *  3. Cuota justa (`fairOdds`) idéntica a `packages/contracts/src/view-models.ts:100-105` (`1 / p`
- *     con clamp `[0.01, 0.99]` y redondeo a 2 decimales), preservando `p` en doble precisión.
- *  4. Única implementación de Dixon-Coles en fútbol vía `buildDixonColesScoreMatrix` y
- *     `deriveAll2WayMarkets` (`src/domain/prediction/markets_2way.ts`), derivando desde una sola
- *     matriz `1x2`, `double_chance`, `totals_1_5`, `totals_2_5`, `totals_3_5`, `btts`, `dnb`,
- *     `ah_-1_0`, `ah_-0_5`, `ah_0_5`, `ah_1_0` y los 3 marcadores exactos más probables.
- *  5. Suma de probabilidades en mercados de partición y condicionales sin push: `|Σ p - 1| < 1e-12`
- *     (`double_chance` solapado documentado con `isOverlappingMarket: true` y `expectedProbabilitySum: 2`).
- */
-
 import defaultBlendWeightsJson from "../data/blend_weights_v3_1.json";
 import defaultMarkets2WayConfigJson from "../data/markets_2way_config.json";
 import defaultOutlookCalibrationJson from "../data/outlook_calibration_v3_2.json";
@@ -71,17 +53,13 @@ import type {
 export const OUTLOOK_SCHEMA_VERSION = "match_outlook_v3.2.0" as const;
 export const OUTLOOK_CALIBRATION_SCHEMA_VERSION = "outlook_calibration_v3.2.0" as const;
 
-/** Ventana máxima por defecto (en minutos) para aceptar una cuota real como fresca. */
 export const DEFAULT_MAX_SHARP_AGE_MINUTES = 180.0;
 
-/** Umbral mínimo de cobertura de features base antes de marcar `"low_coverage"` (`< 50%`). */
 export const LOW_COVERAGE_THRESHOLD = 0.5;
 
-/** Desviaciones típicas estructurales de margen y total en NFL (`normalCdf`). */
 export const DEFAULT_NFL_SIGMA_MARGIN = 13.5;
 export const DEFAULT_NFL_SIGMA_TOTAL = 10.5;
 
-/** Prior global NFL de respaldo cuando faltan features válidas del modelo. */
 export const GLOBAL_NFL_BASE_RATES = Object.freeze({
   pHome: 0.55,
   pDraw: 0.0,
@@ -334,11 +312,6 @@ export class OutlookValidationError extends Error {
   }
 }
 
-/**
- * Artefacto de calibración de respaldo seguro (`CONTRACT_OUTLOOK.md` §3) para ejecución
- * determinista cuando un segmento no figura en `outlook_calibration_v3_2.json` o durante
- * pruebas aisladas sin artefacto inyectado.
- */
 export const FALLBACK_OUTLOOK_CALIBRATION_ARTIFACT: OutlookCalibrationArtifact = Object.freeze({
   schema_version: OUTLOOK_CALIBRATION_SCHEMA_VERSION,
   eval_split: "walk_forward_dev",
@@ -406,10 +379,6 @@ const LOADED_OUTLOOK_CALIBRATION_ARTIFACT: OutlookCalibrationArtifact =
 let registeredDefaultCalibrationArtifact: OutlookCalibrationArtifact =
   LOADED_OUTLOOK_CALIBRATION_ARTIFACT;
 
-/**
- * Devuelve el artefacto de calibración por defecto activo (`outlook_calibration_v3_2.json`
- * cuando está disponible o `FALLBACK_OUTLOOK_CALIBRATION_ARTIFACT`).
- */
 export function getDefaultOutlookCalibrationArtifact(): OutlookCalibrationArtifact {
   return registeredDefaultCalibrationArtifact;
 }
@@ -505,10 +474,6 @@ const FOOTBALL_LEAGUE_ALIASES: Readonly<Record<string, string>> = Object.freeze(
   mls: "USA",
 });
 
-/**
- * Convierte probabilidad `p` en cuota justa decimal y americana con el mismo clamp `[0.01, 0.99]`
- * y redondeo de `packages/contracts/src/view-models.ts:100-105` y `packages/contracts/src/odds.ts:47-55`.
- */
 export function probabilityToFairOdds(p: number): FairOdds {
   if (typeof p !== "number" || !Number.isFinite(p)) {
     throw new OutlookValidationError(
@@ -524,7 +489,6 @@ export function probabilityToFairOdds(p: number): FairOdds {
   return Object.freeze({ decimal, american });
 }
 
-/** Normaliza alias de liga (`"liga-mx"`, `"liga_mx"`, `"MEX"`, `"epl"`, `"nfl"`, etc.) al código canónico. */
 export function canonicalizeOutlookLeague(sport: OutlookSport, league: string): string {
   if (typeof league !== "string" || league.trim().length === 0) {
     throw new OutlookValidationError(`league debe ser un string no vacío; recibido ${String(league)}`);
@@ -583,11 +547,6 @@ function resolveCalibrationSegmentEntry(
   return null;
 }
 
-/**
- * Resuelve el bin de calibración empírica de una probabilidad `p` desde `outlook_calibration_v3_2.json`,
- * cayendo de forma determinista a `"GLOBAL::<sport>::<market>"` o a un bin teórico de 10 deciles
- * con `n: 0, empiricalFreq: null` cuando el segmento no existe (`CONTRACT_OUTLOOK.md` §3).
- */
 export function resolveCalibrationBucket(
   p: number,
   sport: OutlookSport,
@@ -647,10 +606,6 @@ export function resolveCalibrationBucket(
     benchmarkNote: null,
   });
 }
-
-// ---------------------------------------------------------------------------
-// Normalización y resolución causal de cuotas reales (cero precios inventados)
-// ---------------------------------------------------------------------------
 
 type CanonicalQuoteMarket =
   | "1x2"
@@ -774,8 +729,6 @@ function convertSnapshotsToQuoteInputs(
   );
   if (filtered.length === 0) return [];
 
-  // Agrupamos primero por `(market, book, ts_captured)` para emparejar líneas tanto en
-  // convención `home_canonical` (`home` y `away` con la misma `line`) como `selection` (`away` con `-line`).
   interface BucketItem {
     readonly line: number | null;
     readonly selection: string;
@@ -908,7 +861,6 @@ function validateCausalFreshQuotes(
     const tsCapMs = parseUtcEpochMs(q.tsCaptured);
     if (tsCapMs === null) continue;
 
-    // Causalidad estricta: nunca se aceptan capturas futuras respecto a `tsDecision` ni post-kickoff.
     if (tsCapMs > tsDecisionMs) continue;
     if (kickoffMs !== null && tsCapMs > kickoffMs) continue;
     if (q.tsEventStart !== undefined && q.tsEventStart !== null && q.tsEventStart.trim().length > 0) {
@@ -916,7 +868,6 @@ function validateCausalFreshQuotes(
       if (qStartMs !== null && tsCapMs > qStartMs) continue;
     }
 
-    // Ventana de frescura estricta (`<= max_sharp_age_minutes`).
     if (tsDecisionMs - tsCapMs > maxAgeMs + 1e-6) continue;
 
     const rawLine = inferLineFromMarketAlias(q.market, normalizeLine(q.line));
@@ -1033,10 +984,6 @@ function resolveAvailableMarketLine(
   const normExplicit = normalizeLine(explicitLine);
   return normExplicit;
 }
-
-// ---------------------------------------------------------------------------
-// Selección de `pSource` (jerarquía `market_sharp_novig` | `blend_v3_1` | `model` | `base_rate`)
-// ---------------------------------------------------------------------------
 
 function resolveBlendMarketKeyForOutlook(marketKey: OutlookMarketKey): string {
   if (marketKey === "1x2") return "1x2";
@@ -1157,10 +1104,6 @@ function computePublishedSimplexProbs(params: {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Construcción de `MarketOutlook` con ranking determinista y `headline`
-// ---------------------------------------------------------------------------
-
 interface SelectionSeed {
   readonly selection: OutlookSelectionKey;
   readonly label: string;
@@ -1275,10 +1218,6 @@ function buildMarketOutlookBlock(params: {
   return Object.freeze(baseObj);
 }
 
-// ---------------------------------------------------------------------------
-// Fútbol: resolución de `(lamHome, lamAway, rho)` y única matriz Dixon-Coles
-// ---------------------------------------------------------------------------
-
 function evalMatrix1X2FromLambdas(
   lamHome: number,
   lamAway: number,
@@ -1302,10 +1241,6 @@ function evalMatrix1X2FromLambdas(
   return { pHome: pH / s, pDraw: pD / s, pAway: pA / s };
 }
 
-/**
- * Ajusta `(lamHome, lamAway)` de forma determinista para reproducir un vector `(pHome, pDraw, pAway)`
- * sobre la matriz Dixon-Coles cuando el llamador solo provee probabilidades 1X2 o el prior `base_rate`.
- */
 function fitDixonColesLambdasFrom1X2(
   target: { readonly pHome: number; readonly pDraw: number; readonly pAway: number },
   rho: number,
@@ -1410,7 +1345,6 @@ function resolveFootballLambdasAndQuality(
     markets2WayConfig.dixon_coles_defaults?.default_max_goals ??
     DEFAULT_MAX_GOALS;
 
-  // 1. Tasas directas `(lamHome, lamAway)` provistas explícitamente
   if (
     fb !== undefined &&
     fb !== null &&
@@ -1438,7 +1372,6 @@ function resolveFootballLambdasAndQuality(
     };
   }
 
-  // 2. Inferencia desde `footballRow` + `footballModel` (`model_motor_a.json`)
   if (
     fb !== undefined &&
     fb !== null &&
@@ -1515,7 +1448,6 @@ function resolveFootballLambdasAndQuality(
     }
   }
 
-  // 3. Probabilidades 1X2 directas del modelo sin tasas explícitas
   if (
     fb !== undefined &&
     fb !== null &&
@@ -1546,7 +1478,6 @@ function resolveFootballLambdasAndQuality(
     };
   }
 
-  // 4. Fallback `base_rate` explícito cuando faltan features del modelo
   const baseFitted = fitDixonColesLambdasFrom1X2(GLOBAL_HDA_RATES, rho, maxGoals);
   return {
     lamHome: baseFitted.lamHome,
@@ -1625,22 +1556,18 @@ function buildFootballMatchOutlook(params: {
   const { lamHome, lamAway, rho, maxGoals, modelBaseSource, coverageRatio, qualityFlag } =
     dcResolved;
 
-  // ÚNICA matriz Dixon-Coles para todos los mercados y marcadores exactos del partido.
   const scoreMatrix = buildDixonColesScoreMatrix(lamHome, lamAway, rho, maxGoals);
   const derived2Way = deriveAll2WayMarkets(lamHome, lamAway, rho, maxGoals, {
     ahLines: [-1.0, -0.5, 0.5, 1.0],
     totalsLines: [1.5, 2.5, 3.5],
   });
 
-  // `derived2Way.dnb` contiene exactamente `(pH, pD, pA)` normalizados sobre la misma matriz DC:
-  // `home.p_full_win = pH`, `p_push = pD`, `away.p_full_win = pA`, y `home.p_effective_win = pH / (pH + pA)`.
   const pH_dc = derived2Way.dnb.home.p_full_win;
   const pD_dc = derived2Way.dnb.p_push;
   const pA_dc = derived2Way.dnb.away.p_full_win;
 
   const markets: MarketOutlook[] = [];
 
-  // 1. 1X2
   const quotes1x2 = selectBestQuotesForMarket(validQuotes, "1x2", null);
   const pub1x2 = computePublishedSimplexProbs({
     sport: "football",
@@ -1674,8 +1601,6 @@ function buildFootballMatchOutlook(params: {
     }),
   );
 
-  // 2. Doble oportunidad (`1X`, `12`, `X2`): aditividad exacta de Kolmogorov sobre el simplex `1x2` publicado
-  // (idéntico a la matriz DC cuando no hay cuota sharp en `1x2`, y coherente con `1x2` cuando sí la hay).
   const quotesDc = selectBestQuotesForMarket(validQuotes, "double_chance", null);
   const p1X = pub1x2.probs[0]! + pub1x2.probs[1]!;
   const p12 = pub1x2.probs[0]! + pub1x2.probs[2]!;
@@ -1717,7 +1642,6 @@ function buildFootballMatchOutlook(params: {
     }),
   );
 
-  // 3–5. Totales `1.5`, `2.5`, `3.5`
   const totalsDefs: ReadonlyArray<{
     readonly key: FootballOutlookMarketKey;
     readonly line: number;
@@ -1773,7 +1697,6 @@ function buildFootballMatchOutlook(params: {
     );
   }
 
-  // 6. BTTS (`Ambos anotan`)
   const bttsYesDc = derived2Way.btts.yes.p_effective_win;
   const bttsNoDc = derived2Way.btts.no.p_effective_win;
   const quotesBtts = selectBestQuotesForMarket(validQuotes, "btts", null);
@@ -1808,7 +1731,6 @@ function buildFootballMatchOutlook(params: {
     }),
   );
 
-  // 7. Draw No Bet (`dnb`): probabilidad condicional sin empate (`pH / (pH + pA)`), exponiendo `pPush = pD`.
   const dnbHomeDc = derived2Way.dnb.home.p_effective_win;
   const dnbAwayDc = derived2Way.dnb.away.p_effective_win;
   const quotesDnb = selectBestQuotesForMarket(validQuotes, "dnb", null);
@@ -1854,7 +1776,6 @@ function buildFootballMatchOutlook(params: {
     }),
   );
 
-  // 8–11. Asian Handicap (`-1.0`, `-0.5`, `+0.5`, `+1.0`)
   const ahDefs: ReadonlyArray<{
     readonly key: FootballOutlookMarketKey;
     readonly homeLine: number;
@@ -1952,10 +1873,6 @@ function buildFootballMatchOutlook(params: {
   });
 }
 
-// ---------------------------------------------------------------------------
-// NFL: `moneyline` + `spread` y `totals` con línea de mercado cuando exista
-// ---------------------------------------------------------------------------
-
 function inverseNormalCdf(targetP: number): number {
   const p = clamp(targetP, 1e-6, 1.0 - 1e-6);
   let lo = -6.0;
@@ -2031,7 +1948,6 @@ function resolveNFLModelProjections(nfl: NFLOutlookModelInput | null | undefined
       ? nfl.sigmaTotal
       : DEFAULT_NFL_SIGMA_TOTAL;
 
-  // 1. Inferencia desde `nflRow` + `nflModel` (+ `applyMinkowskiV3LiveContext` opcional)
   if (
     nfl !== undefined &&
     nfl !== null &&
@@ -2102,7 +2018,6 @@ function resolveNFLModelProjections(nfl: NFLOutlookModelInput | null | undefined
     }
   }
 
-  // 2. Probabilidades o proyecciones directas del modelo NFL
   if (
     nfl !== undefined &&
     nfl !== null &&
@@ -2164,7 +2079,6 @@ function resolveNFLModelProjections(nfl: NFLOutlookModelInput | null | undefined
     };
   }
 
-  // 3. Fallback `base_rate` explícito NFL
   const pHomeBase = GLOBAL_NFL_BASE_RATES.pHome;
   const pAwayBase = GLOBAL_NFL_BASE_RATES.pAway;
   return {
@@ -2192,7 +2106,6 @@ function buildNFLMatchOutlook(params: {
   const proj = resolveNFLModelProjections(input.nfl);
   const markets: MarketOutlook[] = [];
 
-  // 1. Moneyline NFL (2 vías condicional sin empate; `pPush` expuesto cuando `pTie > 0`)
   const quotesMl = selectBestQuotesForMarket(validQuotes, "moneyline", null);
   const pubMl = computePublishedSimplexProbs({
     sport: "nfl",
@@ -2236,7 +2149,6 @@ function buildNFLMatchOutlook(params: {
     }),
   );
 
-  // 2. Spread NFL (solo cuando exista línea de mercado en cuotas o `spreadLine` explícita)
   const spreadLine = resolveAvailableMarketLine(validQuotes, "spread", input.nfl?.spreadLine);
   if (spreadLine !== null) {
     const spreadModel = computeNormalSpreadProbs(
@@ -2289,7 +2201,6 @@ function buildNFLMatchOutlook(params: {
     );
   }
 
-  // 3. Totals NFL (solo cuando exista línea de mercado en cuotas o `totalLine` explícita)
   const totalLine = resolveAvailableMarketLine(validQuotes, "totals", input.nfl?.totalLine);
   if (totalLine !== null && totalLine > 0) {
     const totalsModel = computeNormalTotalsProbs(
@@ -2372,14 +2283,6 @@ function buildNFLMatchOutlook(params: {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Punto de entrada público `buildMatchOutlook(input) -> MatchOutlook`
-// ---------------------------------------------------------------------------
-
-/**
- * Construye la salida pública `MatchOutlook` ("lo más probable + cuota justa") para un partido
- * de fútbol o NFL sin incluir jamás `stake`, `kelly`, `ev` ni precios sintéticos.
- */
 export function buildMatchOutlook(input: BuildMatchOutlookInput): MatchOutlook {
   if (input === null || typeof input !== "object") {
     throw new OutlookValidationError("buildMatchOutlook requiere un objeto de entrada válido");
@@ -2469,10 +2372,6 @@ export function buildMatchOutlook(input: BuildMatchOutlookInput): MatchOutlook {
   });
 }
 
-/**
- * Permite registrar en memoria el artefacto `outlook_calibration_v3_2.json` generado por `B4`
- * (además de la importación estática cuando el archivo está presente en `src/data/prediction/`).
- */
 export function registerDefaultOutlookCalibrationArtifact(
   artifact: OutlookCalibrationArtifact,
 ): void {

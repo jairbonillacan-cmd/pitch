@@ -1,23 +1,20 @@
-import "../../atomic-kit.css";
+import "../../atomic-core.css";
 import "../../momios-compare.css";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { asLeagueId } from "@pitchlab/contracts";
-import {
-  CompareHubView,
-  type CompareAttackDefensePayload,
-  type CompareMode,
-  type TeamComparisonPayload,
-} from "@pitchlab/ui/compare";
+import { CompareHubView, type CompareMode } from "@pitchlab/ui/compare";
+import { CompareHubSkeleton } from "@pitchlab/ui/route-skeletons";
+import { yieldForStreamFlush } from "../../../src/server/club-shell-viewer";
 import {
   buildCompareLeagueCatalog,
+  enrichTeamComparisonRanks,
   listComparePlayersForLeague,
   loadPlayerComparison,
   loadTeamComparison,
+  toCompareAttackDefensePayload,
 } from "../../../src/server/compare";
-import {
-  getTeamAttackDefenseComparison,
-  type TeamAttackDefenseBlock,
-} from "../../../src/server/standings-brackets";
+import { getTeamAttackDefenseComparison } from "../../../src/server/standings-brackets";
 import { getViewerAccess } from "../../../src/server/viewer-access";
 
 export const dynamic = "force-dynamic";
@@ -28,91 +25,13 @@ export const metadata: Metadata = {
     "Compara equipos cara a cara con rangos de ataque y defensa, historial directo real o estadísticas de jugadores por temporada.",
 };
 
-function toCompareAttackDefensePayload(
-  block: TeamAttackDefenseBlock | null,
-  canonicalSlugA?: string,
-  canonicalSlugB?: string,
-): CompareAttackDefensePayload | null {
-  if (!block || !block.teamB) return null;
-  return {
-    league: asLeagueId(block.league),
-    leagueLabel: block.leagueLabel,
-    leagueSize: block.leagueSize,
-    teamASlug: canonicalSlugA || block.teamA.teamSlug,
-    teamBSlug: canonicalSlugB || block.teamB.teamSlug,
-    teamAAttackRank: block.teamA.attackRank,
-    teamADefenseRank: block.teamA.defenseRank,
-    teamAOverallRank: block.teamA.overallRank,
-    teamBAttackRank: block.teamB.attackRank,
-    teamBDefenseRank: block.teamB.defenseRank,
-    teamBOverallRank: block.teamB.overallRank,
-    attackMetrics: block.attackMetrics.map((m) => ({
-      key: m.key,
-      category: m.category,
-      label: m.label,
-      valueA: m.valueA,
-      valueB: m.valueB,
-      leagueAverage: m.leagueAverage,
-      rankA: m.rankA,
-      rankB: m.rankB,
-      leagueSize: m.leagueSize,
-      lowerIsBetter: m.lowerIsBetter,
-      digits: m.digits,
-      pct: m.pct,
-    })),
-    defenseMetrics: block.defenseMetrics.map((m) => ({
-      key: m.key,
-      category: m.category,
-      label: m.label,
-      valueA: m.valueA,
-      valueB: m.valueB,
-      leagueAverage: m.leagueAverage,
-      rankA: m.rankA,
-      rankB: m.rankB,
-      leagueSize: m.leagueSize,
-      lowerIsBetter: m.lowerIsBetter,
-      digits: m.digits,
-      pct: m.pct,
-    })),
-  };
-}
-
-function enrichTeamComparisonRanks(
-  comparison: TeamComparisonPayload | null,
-  attackDefense: CompareAttackDefensePayload | null,
-): TeamComparisonPayload | null {
-  if (!comparison || !attackDefense) return comparison;
-  const byKey = new Map(
-    [...attackDefense.attackMetrics, ...attackDefense.defenseMetrics].map((m) => [m.key, m]),
-  );
-  return {
-    ...comparison,
-    metrics: comparison.metrics.map((row) => {
-      const lookupKey =
-        row.id === "for-avg"
-          ? "goals_for_pg"
-          : row.id === "against-avg"
-            ? "goals_against_pg"
-            : row.id === "clean-sheets"
-              ? "clean_sheets"
-              : null;
-      const matched = lookupKey ? byKey.get(lookupKey) : undefined;
-      if (!matched) return row;
-      return {
-        ...row,
-        rankA: row.rankA ?? matched.rankA,
-        rankB: row.rankB ?? matched.rankB,
-      };
-    }),
-  };
-}
-
-export default async function ComparePage({
+async function CompareStreamContent({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
+}): Promise<React.JSX.Element> {
+  await yieldForStreamFlush();
+  const [sp, access] = await Promise.all([searchParams, getViewerAccess()]);
   const pickParam = (k: string): string => {
     const v = sp[k];
     return typeof v === "string" ? v.trim() : Array.isArray(v) ? (v[0] ?? "").trim() : "";
@@ -127,7 +46,6 @@ export default async function ComparePage({
     catalog[0];
 
   const activeLeague = activeEntry?.league ?? asLeagueId("liga-mx");
-  const access = await getViewerAccess();
   const opts = { fullAccess: access.fullAccess };
 
   const reqA = pickParam("a");
@@ -185,5 +103,17 @@ export default async function ComparePage({
       initialPlayerComparison={initialPlayerComparison}
       initialAttackDefense={initialAttackDefense}
     />
+  );
+}
+
+export default function ComparePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): React.JSX.Element {
+  return (
+    <Suspense fallback={<CompareHubSkeleton />}>
+      <CompareStreamContent searchParams={searchParams} />
+    </Suspense>
   );
 }

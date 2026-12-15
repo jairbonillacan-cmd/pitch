@@ -1,28 +1,16 @@
+import { isBetaPinEnabled, isForbiddenProdCookieSecret } from "./beta-pin-flag";
 import {
   checkEndpointRateLimit,
   resetRateLimitsForTests,
   type RateLimitCheckResult,
 } from "./request-security";
 
+export { isBetaPinEnabled };
+
 const COOKIE_NAME = "pl_beta";
 const COOKIE_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_ATTEMPTS = 5;
-
-const FORBIDDEN_PROD_COOKIE_SECRETS: ReadonlySet<string> = new Set([
-  "reemplazar-con-secreto-aleatorio-de-32-caracteres-minimo",
-  "reemplaza-con-32-caracteres-aleatorios-minimo",
-  "dev-only-pitchlab-beta-cookie-secret-32chars",
-  "local-9990-pitchlab-beta-cookie-secret-32chars!",
-  "changeme-changeme-changeme-changeme-32",
-]);
-
-function isForbiddenProdCookieSecret(secret: string): boolean {
-  return (
-    FORBIDDEN_PROD_COOKIE_SECRETS.has(secret) ||
-    /^(reemplaz|replace[-_]|changeme|example[-_]|dev-only-|local-9990-|e2e-test-)/i.test(secret)
-  );
-}
 
 export function getBetaCookieName(): string {
   return COOKIE_NAME;
@@ -30,29 +18,6 @@ export function getBetaCookieName(): string {
 
 export function getBetaCookieMaxAge(): number {
   return COOKIE_MAX_AGE_SECONDS;
-}
-
-export function isBetaPinEnabled(): boolean {
-  const accountsOn = Boolean(process.env.DATABASE_URL && process.env.BETTER_AUTH_SECRET);
-  if (
-    process.env.NODE_ENV === "production" &&
-    accountsOn &&
-    process.env.PITCHLAB_ALLOW_BETA_PIN_IN_PROD !== "1"
-  ) {
-    return false;
-  }
-  if (process.env.NODE_ENV === "production") {
-    const code = (process.env.PITCHLAB_BETA_CODE ?? process.env.PREVIEW_ACCESS_CODE ?? "").trim();
-    const secret = (
-      process.env.PITCHLAB_COOKIE_SECRET ??
-      process.env.BETA_COOKIE_SECRET ??
-      ""
-    ).trim();
-    if (!code || secret.length < 32 || isForbiddenProdCookieSecret(secret)) {
-      return false;
-    }
-  }
-  return true;
 }
 
 function getPreviewAccessCode(): string {

@@ -1,16 +1,3 @@
-/**
- * Adaptador de Fútbol (Premier League y Liga MX) para el pre-MVP (PREMVP-01 §H).
- *
- * Conecta las tasas canónicas de la temporada en curso con `FootballEngine` (`../domain/aztecavet/football.ts`)
- * sin alterar su matemática.
- *
- * Supuestos documentados:
- * 1. Se usa exclusivamente la temporada en curso (`gf`, `ga`, `gp` acumulados antes de la jornada actual)
- *    con `cur = 0` y el freno bayesiano del motor `K = 6` hacia la media por liga (`FB.LG0.PL = 1.45`,
- *    `FB.LG0.MX = 1.51`).
- * 2. Lesiones vacías (`injuries: []`) y sin cuotas de casas (`odds: {}`).
- * 3. Los textos de `steps` y `factors` cumplen FD-16 (sin nombres de proveedores ni de algoritmos).
- */
 import {
   LEAGUE_CATALOG,
   asMarketKey,
@@ -134,10 +121,8 @@ export function analyzeFootballGame(input: FootballAdapterInput): GameAnalysis {
   const { league, leagueName, game, teams, inputsAsOf, publishedAt, source } = input;
   const { engine, rates, compCode } = computeFootballTeamRates(league, teams);
 
-  // Ejecuta el motor exacto de fútbol (model0) sobre los dos equipos
   const m = engine.model0(game.home.id, game.away.id, compCode, false);
 
-  // Calcula el marcador más probable usando la misma rejilla y ajuste del motor
   const NG = FB.NG;
   const P = pois(m.lh, NG);
   const Q = pois(m.la, NG);

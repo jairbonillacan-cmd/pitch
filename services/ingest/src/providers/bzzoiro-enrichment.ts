@@ -5,7 +5,6 @@ import {
   asTeamId,
   parseStrictFiniteNumber,
   type GameId,
-  type LeagueId,
   type LeagueSnapshot,
   type MatchLineupPlayer,
   type MatchLineupsProjection,
@@ -1063,18 +1062,4 @@ export function tryResolveTeamId(league: TeamLeague, teamNameRaw: string): strin
     void err;
     return null;
   }
-}
-export function normalizeLeagueFromKey(league: LeagueId): TeamLeague | null {
-  const s = String(league);
-  if (
-    s === "liga-mx" ||
-    s === "premier-league" ||
-    s === "laliga" ||
-    s === "bundesliga" ||
-    s === "serie-a" ||
-    s === "ligue-1"
-  ) {
-    return s;
-  }
-  return null;
 }

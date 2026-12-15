@@ -1,10 +1,6 @@
 @import "./public-mobile-nav.css";
 
 @layer components {
-/* ==========================================================================
-   LANDING PÚBLICA Y 6 PÁGINAS DE MENÚ (.pl-stage.pl-lp)
-   Paridad 1:1 con design/canvas/landing/Main.dc.html (1440px) y Mobile.dc.html
-   ========================================================================== */
 
 .pl-stage.pl-lp {
   min-height: 100vh;
@@ -43,8 +39,6 @@
   align-items: center;
   text-decoration: none;
 }
-
-/* Contenedores y utilidades de posición */
 .pl-lp-wrap {
   width: 100%;
   max-width: 1200px;
@@ -67,8 +61,6 @@
     padding: 0 16px;
   }
 }
-
-/* Barra pública: píldora fija (sticky) en escritorio (>= 900px), barra limpia en móvil (< 900px) */
 .pl-lp-header {
   position: sticky;
   top: 0;
@@ -308,51 +300,6 @@
     color: var(--pl-text);
   }
 }
-
-/* Atmósfera estática del Hero y Motores (cero animaciones decorativas) */
-.pl-lp-atmo {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pl-lp-orb {
-  position: absolute;
-  border-radius: 999px;
-  pointer-events: none;
-  background: radial-gradient(
-    closest-side,
-    var(--pl-lp-orb-color, var(--pl-orb-violet)) 0%,
-    color-mix(in srgb, var(--pl-lp-orb-color, var(--pl-orb-violet)) 44%, transparent) 48%,
-    transparent 100%
-  );
-  opacity: var(--pl-orb-opacity, 0.28);
-}
-
-.pl-lp-fieldgrid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--pl-text) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--pl-text) 6%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, rgb(0, 0, 0) 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, rgb(0, 0, 0) 30%, transparent 75%);
-}
-
-@media (max-width: 720px) {
-
-  .pl-lp-fieldgrid {
-    -webkit-mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, rgb(0, 0, 0) 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, rgb(0, 0, 0) 20%, transparent 75%);
-  }
-}
-
-/* Tipografía y jerarquía */
 .pl-lp-eyebrow {
   margin: 0;
   font-size: 12px;
@@ -452,8 +399,6 @@
   }
 
 }
-
-/* Botones, enlaces con flecha y conmutadores */
 .pl-lp-btn {
   display: inline-flex;
   align-items: center;
@@ -589,7 +534,6 @@
     gap: 6px;
     padding-bottom: 4px;
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
   .pl-lp-league-tabs::-webkit-scrollbar {
@@ -607,8 +551,6 @@
     padding: 0 12px;
   }
 }
-
-/* Hero, cabeceras de subpágina y tarjeta interactiva de partido */
 
 .pl-lp-hero-grid {
   position: relative;
@@ -765,8 +707,6 @@
   letter-spacing: -0.03em;
   color: var(--pl-success);
 }
-
-/* Ajuste de ProbSplit dentro de la landing para igualar Main.dc.html / Mobile.dc.html */
 .pl-stage.pl-lp .psplit {
   height: 14px;
   gap: 3px;
@@ -1033,8 +973,6 @@
     font-size: 13px;
   }
 }
-
-/* Secciones bajo el pliegue y rejillas de dos columnas */
 .pl-lp-section {
   position: relative;
   padding: 96px 0;
@@ -1122,8 +1060,6 @@
     flex: none;
   }
 }
-
-/* «Cómo se lee»: 3 columnas en escritorio, filas 96px + 1fr en móvil */
 .pl-lp-steps {
   list-style: none;
   margin: 0;
@@ -1256,8 +1192,6 @@
     font-size: 13px;
   }
 }
-
-/* «Motores» y tabla comparativa */
 
 .pl-lp-engine-titles {
   min-width: 0;
@@ -1406,8 +1340,6 @@
   }
 }
 
-/* «Historial íntegro» y calibración */
-
 .pl-lp-results-card {
   flex: 1 1 520px;
   min-width: 0;
@@ -1461,8 +1393,6 @@
   }
 
 }
-
-/* «Parlays y Comunidad» */
 .pl-lp-panels {
   display: flex;
   flex-wrap: wrap;
@@ -1839,8 +1769,6 @@
   }
 }
 
-/* «Precio» y facturación CFDI */
-
 .pl-lp-pricing-card {
   flex: 1 1 460px;
   min-width: 0;
@@ -1963,8 +1891,6 @@
   }
 
 }
-
-/* «Preguntas frecuentes» */
 details.pl-lp-faq {
   border-bottom: 1px solid var(--pl-border);
 }
@@ -2008,20 +1934,6 @@ details.pl-lp-faq > p {
   }
 }
 
-/* «Cierre con Radar» y pie legal */
-
-@keyframes pl-lp-radar-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-/* Rejillas adaptables para ligas y tipsters en las 6 páginas del menú */
-
 .pl-lp-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2041,8 +1953,6 @@ details.pl-lp-faq > p {
     gap: 16px;
   }
 }
-
-/* Cero animaciones decorativas en móvil y con movimiento reducido */
 @media (max-width: 767px) {
   .pl-stage.pl-lp .psplit > span {
     animation: none !important;
@@ -2068,8 +1978,6 @@ details.pl-lp-faq > p {
 .pl-lp-parlay-leg--blocked p:first-child {
   color: var(--pl-text-muted);
 }
-
-/* ---------- Rediseño editorial de portada (sobre tokens PitchLab) ---------- */
 
 .pl-lp-live-dot {
   width: 8px;
@@ -2207,8 +2115,6 @@ details.pl-lp-faq > p {
   color: var(--pl-pill-brand-fg);
   border-color: var(--pl-pill-brand-border);
 }
-
-/* Sección 5: Comparativa de 2 planes lado a lado */
 .pl-lp-pricing-compare-wrap {
   display: flex;
   flex-direction: column;
@@ -2263,8 +2169,6 @@ details.pl-lp-faq > p {
     order: -1;
   }
 }
-
-/* Sección 6: FAQ de tarjetas */
 .pl-lp-faq-list {
   display: flex;
   flex-direction: column;
@@ -2294,9 +2198,6 @@ details.pl-lp-faq--card[open] .pl-lp-faq-body {
     padding: 0 16px;
   }
 }
-
-
-/* Portada principal. Los componentes públicos compartidos conservan su tema. */
 html:has(.pl-stage.pl-lp.pl-lp--clean) {
   scroll-padding-top: 88px;
 }
@@ -2305,7 +2206,6 @@ html:has(.pl-stage.pl-lp.pl-lp--clean) {
   --pl-clean-canvas: var(--pl-stage-bg);
   --pl-clean-surface: var(--pl-surface);
   --pl-clean-raised: var(--pl-surface-elevated);
-  --pl-clean-stage: var(--pl-stage-subtle);
   --pl-clean-edge: var(--pl-border);
   --pl-clean-shadow: none;
   --pl-clean-banner: var(--pl-brand);
@@ -2328,7 +2228,6 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
   --pl-clean-canvas: var(--background-primary);
   --pl-clean-surface: var(--surface-default);
   --pl-clean-raised: var(--surface-hover);
-  --pl-clean-stage: var(--surface-hover);
   --pl-clean-edge: var(--border-default);
   --pl-clean-shadow: 0 22px 58px rgb(34 26 80 / 0.09);
   --pl-clean-banner: var(--brand-primary);
@@ -2679,8 +2578,6 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
     transition: none;
   }
 }
-
-/* Movimiento de la portada. La versión estática también funciona sin timeline. */
 @media (prefers-reduced-motion: no-preference) {
   .pl-lp--clean {
     --pl-landing-ease: cubic-bezier(0.22, 1, 0.36, 1);

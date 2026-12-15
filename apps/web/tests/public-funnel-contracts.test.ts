@@ -88,7 +88,7 @@ describe("Contratos del embudo público, ISR y FD-16", () => {
     expect(blogSurfaces).toContain('href="tel:8009112000" className="inline-flex min-h-11');
 
     const authOnboarding = readFileSync(
-      join(REPO_ROOT, "packages/ui/src/platform/public/AuthAndOnboardingSurfaces.tsx"),
+      join(REPO_ROOT, "packages/ui/src/platform/public/PublicSharedPickSurface.tsx"),
       "utf8",
     );
     expect(authOnboarding).toContain("inline-flex min-h-11 sm:min-h-0 items-center");

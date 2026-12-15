@@ -1,42 +1,20 @@
-/**
- * A28 (Ola 1 · Agente A2) — Ledger inmutable (append-only) de picks emitidos, cierres sharp y liquidaciones.
- *
- * Garantías estructurales (auditables por Red Team):
- *   1. Inmutabilidad real en memoria y en serialización JSONL: solo existen operaciones `append*`
- *      (`appendPick`, `appendClosing`, `appendSettlement`). No existen métodos de mutación, borrado
- *      ni sobrescritura; cada registro devuelto o almacenado se congela con `Object.freeze`.
- *   2. Cadena criptográfica SHA-256 determinista (`prev_hash -> entry_hash`) desde `GENESIS_HASH`
- *      usando codificación canónica IEEE-754 big-endian de 64 bits para flotantes, garantizando
- *      paridad bit a bit exacta con `services/models/clv_report.py` sin depender de `@types/node`.
- *   3. Separación estricta de eventos: la emisión original (`PickLedgerEntry`) jamás se muta al
- *      registrar la cuota de cierre (`PickClosingRecord`) ni al liquidar el resultado (`PickSettlementRecord`).
- *   4. Validación estricta de rangos finitos (`price_tomado >= 1.01`, `0 < p_modelo, p_mercado, p_final < 1`,
- *      `stake_u > 0`, `ev` finito), unicidad de `pick_id` y prohibición de cierres de casas recreativas.
- */
-
-/** Hash génesis de 64 ceros hexadecimales para el primer eslabón de la cadena SHA-256. */
 export const GENESIS_HASH = "0000000000000000000000000000000000000000000000000000000000000000";
 
-/** Niveles activos de clasificación de pick permitidos al crear nuevos registros en v3.2. */
 export const VALID_PICK_TIERS = ["solido", "valor"] as const;
 export type PickTier = (typeof VALID_PICK_TIERS)[number];
 
-/** Niveles heredados aceptados exclusivamente al deserializar registros históricos (`fromJsonl`). */
 export const LEGACY_PICK_TIERS = ["baseline_v3_0", "especulativo"] as const;
 export type LegacyPickTier = (typeof LEGACY_PICK_TIERS)[number];
 
-/** Unión completa de niveles válidos en lectura histórica de cadenas JSONL existentes. */
 export const HISTORICAL_PICK_TIERS = [
   ...VALID_PICK_TIERS,
   ...LEGACY_PICK_TIERS,
 ] as const;
 export type HistoricalPickTier = (typeof HISTORICAL_PICK_TIERS)[number];
 
-/** Casas sharp permitidas para fijar cuota de cierre válida (jamás casas recreativas ni Betfair Exchange en histórico). */
 export const ALLOWED_SHARP_CLOSING_BOOKS = ["pinnacle", "smarkets"] as const;
 export type SharpClosingBook = (typeof ALLOWED_SHARP_CLOSING_BOOKS)[number];
 
-/** Resultados posibles de liquidación de una apuesta (incluyendo medias líneas asiáticas). */
 export const SETTLEMENT_OUTCOMES = [
   "win",
   "loss",
@@ -52,7 +30,6 @@ const HISTORICAL_TIER_SET: ReadonlySet<string> = new Set(HISTORICAL_PICK_TIERS);
 const SHARP_BOOK_SET: ReadonlySet<string> = new Set(ALLOWED_SHARP_CLOSING_BOOKS);
 const SETTLEMENT_OUTCOME_SET: ReadonlySet<string> = new Set(SETTLEMENT_OUTCOMES);
 
-/** Error de validación de esquema, rangos finitos o reglas de negocio del ledger. */
 export class LedgerValidationError extends Error {
   readonly code: string;
 
@@ -63,7 +40,6 @@ export class LedgerValidationError extends Error {
   }
 }
 
-/** Error lanzado al intentar insertar un `pick_id` ya existente en el ledger append-only. */
 export class DuplicatePickError extends LedgerValidationError {
   constructor(pickId: string) {
     super(`pick_id duplicado rechazado por el ledger inmutable: "${pickId}"`, "duplicate_pick_id");
@@ -71,7 +47,6 @@ export class DuplicatePickError extends LedgerValidationError {
   }
 }
 
-/** Error lanzado cuando la cadena SHA-256 (`prev_hash -> entry_hash`) presenta alteración retroactiva. */
 export class LedgerIntegrityError extends Error {
   readonly code = "ledger_integrity_error" as const;
 
@@ -81,7 +56,6 @@ export class LedgerIntegrityError extends Error {
   }
 }
 
-/** Campos de entrada requeridos para registrar la emisión de un pick en `appendPick`. */
 export interface PickLedgerInput {
   readonly pick_id: string;
   readonly ts_emitido: string;
@@ -103,18 +77,15 @@ export interface PickLedgerInput {
   readonly features_hash: string;
 }
 
-/** Opciones internas de lectura histórica al reconstruir un ledger desde JSONL. */
 export interface AppendPickOptions {
-  /** Solo para deserialización de registros históricos (`fromJsonl`). Prohibido al emitir picks nuevos. */
+
   readonly allowLegacyTiers?: boolean;
 }
 
-/** Entrada histórica aceptada únicamente cuando `allowLegacyTiers === true`. */
 export interface HistoricalPickLedgerInput extends Omit<PickLedgerInput, "tier"> {
   readonly tier: HistoricalPickTier;
 }
 
-/** Registro inmutable de emisión de pick almacenado en el ledger. */
 export interface PickLedgerEntry {
   readonly record_type: "pick";
   readonly pick_id: string;
@@ -139,7 +110,6 @@ export interface PickLedgerEntry {
   readonly entry_hash: string;
 }
 
-/** Entrada para adjuntar un registro inmutable de cierre sharp vinculado por `pick_id`. */
 export interface PickClosingInput {
   readonly pick_id: string;
   readonly ts_recorded: string;
@@ -152,7 +122,6 @@ export interface PickClosingInput {
   readonly p_cierre_sin_margen?: number | null;
 }
 
-/** Registro inmutable de cierre vinculado a un `pick_id` sin mutar `PickLedgerEntry`. */
 export interface PickClosingRecord {
   readonly record_type: "closing";
   readonly pick_id: string;
@@ -168,14 +137,12 @@ export interface PickClosingRecord {
   readonly entry_hash: string;
 }
 
-/** Entrada para adjuntar la liquidación oficial de un pick vinculado por `pick_id`. */
 export interface PickSettlementInput {
   readonly pick_id: string;
   readonly ts_liquidado: string;
   readonly outcome: SettlementOutcome;
 }
 
-/** Registro inmutable de liquidación vinculado a un `pick_id` sin mutar `PickLedgerEntry`. */
 export interface PickSettlementRecord {
   readonly record_type: "settlement";
   readonly pick_id: string;
@@ -186,19 +153,13 @@ export interface PickSettlementRecord {
   readonly entry_hash: string;
 }
 
-/** Unión discriminada de eslabones válidos en la cadena JSONL del ledger. */
 export type LedgerRecord = PickLedgerEntry | PickClosingRecord | PickSettlementRecord;
 
-/** Vista proyectada de solo lectura que combina emisión + cierre opcional + liquidación opcional. */
 export interface ResolvedPickRecord {
   readonly pick: PickLedgerEntry;
   readonly closing: PickClosingRecord | null;
   readonly settlement: PickSettlementRecord | null;
 }
-
-// ---------------------------------------------------------------------------
-// SHA-256 puro (FIPS 180-4) sin dependencias externas ni `@types/node`
-// ---------------------------------------------------------------------------
 
 const SHA256_H0 = new Uint32Array([
   0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
@@ -220,10 +181,6 @@ function rotr32(x: number, n: number): number {
   return (x >>> n) | (x << (32 - n));
 }
 
-/**
- * Calcula el digest SHA-256 hexadecimal en minúsculas (64 caracteres) sobre los bytes UTF-8 de `input`.
- * Paridad exacta con `hashlib.sha256(input.encode("utf-8")).hexdigest()` en Python.
- */
 export function sha256Hex(input: string): string {
   const bytes = new TextEncoder().encode(input);
   const len = bytes.length;
@@ -311,10 +268,6 @@ export function sha256Hex(input: string): string {
   );
 }
 
-/**
- * Codifica cualquier flotante IEEE-754 finito como 16 dígitos hexadecimales big-endian
- * (normalizando `-0` a `+0`). Idéntico a `struct.pack(">d", 0.0 if x == 0 else float(x)).hex()` en Python.
- */
 export function float64ToCanonicalHex(value: number): string {
   if (!Number.isFinite(value)) {
     throw new LedgerValidationError(`se esperaba un número finito para hash canónico; recibido ${String(value)}`);
@@ -352,24 +305,11 @@ function canonicalizeForFeaturesHash(value: unknown): unknown {
   return String(value);
 }
 
-/**
- * Calcula un `features_hash` SHA-256 determinista sobre un vector o mapa de features,
- * con paridad exacta entre TypeScript y Python (`compute_features_hash`).
- */
 export function computeFeaturesHash(features: unknown): string {
   const canonical = JSON.stringify(canonicalizeForFeaturesHash(features));
   return sha256Hex(canonical);
 }
 
-// ---------------------------------------------------------------------------
-// Validación de casas sharp y liquidación exacta de PnL
-// ---------------------------------------------------------------------------
-
-/**
- * Verifica si una casa de apuestas es elegible como referencia sharp de cierre:
- *   - En `historical_fd`: ÚNICAMENTE `"pinnacle"` (nunca `open`, nunca `bfe`, nunca recreativas).
- *   - En `scraped_ws` o general: `"pinnacle"` o `"smarkets"` (jamás recreativas como `caliente`, `codere`, `b365`).
- */
 export function isValidSharpClosingBook(
   book: string | null | undefined,
   source?: string | null,
@@ -384,10 +324,6 @@ export function isValidSharpClosingBook(
   return true;
 }
 
-/**
- * Liquidación exacta de PnL en unidades (`pnl_u`) para victorias completas, derrotas,
- * push (`push` / `void`) y medias líneas asiáticas (`half_win`, `half_loss`).
- */
 export function settlePickPnl(
   stakeU: number,
   priceTomado: number,
@@ -418,19 +354,11 @@ export function settlePickPnl(
   }
 }
 
-// ---------------------------------------------------------------------------
-// Hash canónico encadenado de registros del ledger
-// ---------------------------------------------------------------------------
-
 type HashableLedgerRecord =
   | Omit<PickLedgerEntry, "entry_hash">
   | Omit<PickClosingRecord, "entry_hash">
   | Omit<PickSettlementRecord, "entry_hash">;
 
-/**
- * Calcula `entry_hash` SHA-256 determinista sobre la tupla canónica ordenada del registro
- * incluyendo `prev_hash`. Idéntico bit a bit a `compute_entry_hash` en Python.
- */
 export function computeLedgerEntryHash(record: HashableLedgerRecord): string {
   let canonicalTuple: ReadonlyArray<string | boolean | null>;
 
@@ -534,12 +462,6 @@ function normalizeOptionalString(value: string | null | undefined): string | nul
   return trimmed.length > 0 ? trimmed : null;
 }
 
-/**
- * Verifica la integridad criptográfica y secuencial completa de una lista de registros del ledger:
- *   1. `records[0].prev_hash === GENESIS_HASH` y `records[i].prev_hash === records[i - 1].entry_hash`.
- *   2. `computeLedgerEntryHash(records[i]) === records[i].entry_hash` para cada eslabón.
- *   3. Sin `pick_id` duplicados ni cierres/liquidaciones huérfanas o repetidas.
- */
 export function verifyLedgerIntegrity(records: readonly LedgerRecord[]): boolean {
   let expectedPrevHash = GENESIS_HASH;
   const seenPicks = new Map<string, PickLedgerEntry>();
@@ -616,15 +538,6 @@ export function verifyLedgerIntegrity(records: readonly LedgerRecord[]): boolean
   return true;
 }
 
-// ---------------------------------------------------------------------------
-// Clase principal Append-Only `PickLedger`
-// ---------------------------------------------------------------------------
-
-/**
- * Ledger estrictamente append-only de emisiones de picks, cierres sharp y liquidaciones.
- * Los campos privados `#records`, `#picksById`, `#closingsById` y `#settlementsById` impiden
- * cualquier mutación externa directa, y cada registro retornado está congelado (`Object.freeze`).
- */
 export class PickLedger {
   readonly #records: LedgerRecord[] = [];
   readonly #picks: PickLedgerEntry[] = [];
@@ -633,27 +546,18 @@ export class PickLedger {
   readonly #settlementsById = new Map<string, PickSettlementRecord>();
   #headHash: string = GENESIS_HASH;
 
-  /** Hash SHA-256 del último registro del ledger (`GENESIS_HASH` si está vacío). */
   get headHash(): string {
     return this.#headHash;
   }
 
-  /** Número de picks únicos emitidos en el ledger. */
   get size(): number {
     return this.#picks.length;
   }
 
-  /** Número total de registros encadenados (`pick` + `closing` + `settlement`). */
   get recordCount(): number {
     return this.#records.length;
   }
 
-  /**
-   * Añade un nuevo `PickLedgerEntry` inmutable al final del ledger.
-   * Por defecto en v3.2 acepta ÚNICAMENTE `tier` `"solido"` o `"valor"`; los niveles heredados
-   * (`"baseline_v3_0"`, `"especulativo"`) solo se permiten en deserialización histórica (`fromJsonl`
-   * o `{ allowLegacyTiers: true }`).
-   */
   appendPick(input: PickLedgerInput): PickLedgerEntry;
   appendPick(input: HistoricalPickLedgerInput, options: AppendPickOptions): PickLedgerEntry;
   appendPick(
@@ -762,12 +666,6 @@ export class PickLedger {
     return entry;
   }
 
-  /**
-   * Registra la información de cierre sharp de un pick ya emitido en un eslabón separado,
-   * sin mutar el `PickLedgerEntry` original.
-   * Si `closing_missing === false`, exige casa sharp válida (`pinnacle` o `smarkets`, y solo
-   * `pinnacle` en `historical_fd`) y `price_cierre_sin_margen > 1.0`.
-   */
   appendClosing(input: PickClosingInput): PickClosingRecord {
     if (!input || typeof input !== "object") {
       throw new LedgerValidationError("entrada de cierre inválida");
@@ -896,10 +794,6 @@ export class PickLedger {
     return closingRecord;
   }
 
-  /**
-   * Registra la liquidación oficial (`outcome` y `pnl_u` exacto) de un pick ya emitido
-   * en un eslabón separado, sin mutar el `PickLedgerEntry` original.
-   */
   appendSettlement(input: PickSettlementInput): PickSettlementRecord {
     if (!input || typeof input !== "object") {
       throw new LedgerValidationError("entrada de liquidación inválida");
@@ -958,27 +852,22 @@ export class PickLedger {
     return this.#settlementsById.get(pickId);
   }
 
-  /** Devuelve una copia superficial congelada de todos los picks emitidos en orden de inserción. */
   getPicks(): readonly PickLedgerEntry[] {
     return Object.freeze([...this.#picks]);
   }
 
-  /** Devuelve una copia superficial congelada de todos los registros de cierre. */
   getClosings(): readonly PickClosingRecord[] {
     return Object.freeze(Array.from(this.#closingsById.values()));
   }
 
-  /** Devuelve una copia superficial congelada de todos los registros de liquidación. */
   getSettlements(): readonly PickSettlementRecord[] {
     return Object.freeze(Array.from(this.#settlementsById.values()));
   }
 
-  /** Devuelve una copia superficial congelada de la cadena completa de registros. */
   getRecords(): readonly LedgerRecord[] {
     return Object.freeze([...this.#records]);
   }
 
-  /** Devuelve vistas proyectadas congeladas `(pick, closing, settlement)` sin mutar registros base. */
   getResolvedPicks(): readonly ResolvedPickRecord[] {
     const resolved = this.#picks.map((pick) =>
       Object.freeze({
@@ -990,22 +879,15 @@ export class PickLedger {
     return Object.freeze(resolved);
   }
 
-  /** Verifica la integridad criptográfica SHA-256 de toda la cadena en memoria. */
   verifyIntegrity(): boolean {
     return verifyLedgerIntegrity(this.#records);
   }
 
-  /** Serializa la cadena completa a JSON Lines (`.jsonl`), 1 eslabón por línea. */
   toJsonl(): string {
     if (this.#records.length === 0) return "";
     return this.#records.map((r) => JSON.stringify(r)).join("\n") + "\n";
   }
 
-  /**
-   * Reconstruye y verifica criptográficamente un `PickLedger` desde contenido JSONL.
-   * Lanza `LedgerValidationError` o `LedgerIntegrityError` ante cualquier corrupción,
-   * reordenamiento, borrado de línea o alteración retroactiva de campos.
-   */
   static fromJsonl(jsonl: string): PickLedger {
     const ledger = new PickLedger();
     const lines = jsonl.split(/\r?\n/);

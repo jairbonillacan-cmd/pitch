@@ -216,7 +216,7 @@ export function decodeForensicTag(text: string): string | null {
   for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
   return new TextDecoder().decode(bytes);
 }
-export { containsExternalLink, isDisposableEmailDomain, normalizeTrialEmail } from "@pitchlab/contracts";
+export { containsExternalLink, isDisposableEmailDomain, normalizeTrialEmail } from "@pitchlab/contracts/client";
 
 export function formatOddsValue(
   decimalOdds: number,

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { Suspense, lazy, useId, useMemo, useRef, useState } from "react";
-import { isLiveCapableLeague, type LiveMatchDetail } from "@pitchlab/contracts";
-import { PBar, TeamBadge } from "../../../sports";
+import { isLiveCapableLeague, type LiveMatchDetail } from "@pitchlab/contracts/client";
+import { PBar, TeamBadge } from "../../../sports-badges";
 import {
   formatOddsValue,
   isPickUnlocked,

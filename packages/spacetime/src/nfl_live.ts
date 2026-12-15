@@ -1,16 +1,3 @@
-/**
- * Capa prospectiva Bayesiana en vivo de `PitchLab Minkowski v3.0` (NFL).
- *
- * Espejo determinista 1:1 de `research/prediction-lab/models/nfl/live_context.py`
- * con paridad numérica exacta (`|Δ| < 1e-12`) y cero dependencias externas.
- *
- * Integra:
- *  1. SumerSports EPA/play & Success % (diferencial ofensivo/defensivo neto con encogimiento Bayesiano).
- *  2. Ourlads Depth Charts + NFL Official Injuries (`homeQbInjured`/`awayQbInjured`, `Out/IR`, `Questionable`).
- *  3. NFLPenalties tendencias arbitrales (disciplina por equipo x rigor `flags/game` y `home_penalty_bias` de cuadrilla).
- *  4. Open-Meteo clima horario/7d + física de los 32 estadios (viento `>= 15 mph`, lluvia/nieve exterior y altitud `>= 1500 m`).
- */
-
 import { clamp, sigmoid } from "./math";
 
 export const MINKOWSKI_V3_MODEL_ID = "pitchlab-minkowski-v3.0" as const;
@@ -115,7 +102,6 @@ export interface NFLLiveContextInput {
   sampleGames?: number;
   sample_games?: number;
 
-  // SumerSports EPA/play & Success %
   homeOffEpaPerPlay?: number | null;
   homeDefEpaPerPlay?: number | null;
   awayOffEpaPerPlay?: number | null;
@@ -137,7 +123,6 @@ export interface NFLLiveContextInput {
   away_def_success_pct?: number | null;
   net_success_pct_diff?: number | null;
 
-  // Ourlads + Official Injuries
   homeQbInjured?: number | null;
   awayQbInjured?: number | null;
   homeInjuriesOutIr?: number | null;
@@ -151,7 +136,6 @@ export interface NFLLiveContextInput {
   home_injuries_questionable?: number | null;
   away_injuries_questionable?: number | null;
 
-  // NFLPenalties referee & team discipline
   refereeCrew?: string | null;
   crewFlagsPerGame?: number | null;
   crewHomePenaltyBias?: number | null;
@@ -163,7 +147,6 @@ export interface NFLLiveContextInput {
   home_penalties_per_game?: number | null;
   away_penalties_per_game?: number | null;
 
-  // Open-Meteo & Stadium Physics
   isDome?: boolean | number | null;
   roofType?: string | null;
   roofOpen?: boolean | null;
@@ -326,7 +309,6 @@ export function computeNflLiveContextDelta(
       0.0,
     ) ?? 0.0;
 
-  // 1. Open-Meteo & Física de Estadio
   const excessWind = isDome ? 0.0 : clamp(windMph - p.wind_threshold_mph, 0.0, 30.0);
   const excessPrecip = isDome ? 0.0 : clamp(precipMm - p.precip_threshold_mm, 0.0, 25.0);
 
@@ -369,7 +351,6 @@ export function computeNflLiveContextDelta(
 
   const weatherTotalDelta = clamp(windTotalDelta + precipTotalDelta + altitudeTotalDelta, -9.5, 1.5);
 
-  // 2. SumerSports EPA/play & Success %
   const hOffEpa = num(pick(ctx.home_off_epa_per_play, ctx.homeOffEpaPerPlay));
   const hDefEpa = num(pick(ctx.home_def_epa_per_play, ctx.homeDefEpaPerPlay));
   const aOffEpa = num(pick(ctx.away_off_epa_per_play, ctx.awayOffEpaPerPlay));
@@ -415,7 +396,6 @@ export function computeNflLiveContextDelta(
   );
   const epaTotalDelta = clamp(epaShrink * p.epa_total_pts_scale * offEpaSum, -6.5, 6.5);
 
-  // 3. Ourlads + Official Injuries
   const hQbInj = clamp(num(pick(ctx.home_qb_injured, ctx.homeQbInjured), 0.0) ?? 0.0, 0.0, 1.0);
   const aQbInj = clamp(num(pick(ctx.away_qb_injured, ctx.awayQbInjured), 0.0) ?? 0.0, 0.0, 1.0);
   const hOutIr = num(pick(ctx.home_injuries_out_ir, ctx.homeInjuriesOutIr), 0.0) ?? 0.0;
@@ -438,7 +418,6 @@ export function computeNflLiveContextDelta(
     0.0,
   );
 
-  // 4. NFLPenalties Referee & Team Discipline
   const crewNameRaw = pick(ctx.referee_crew, ctx.refereeCrew);
   const crewName = crewNameRaw ? String(crewNameRaw).trim() : "";
   const crewInfo = crewName && refereeCrews ? refereeCrews[crewName] : undefined;

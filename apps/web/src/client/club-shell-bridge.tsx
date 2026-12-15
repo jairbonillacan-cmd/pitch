@@ -45,6 +45,18 @@ export function ClubShellBridge({
   const router = useRouter();
   const prevPathnameRef = useRef<string>(pathname);
   const isBackNavigationRef = useRef<boolean>(false);
+  const recoveryRefreshRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (expiredPassGate && isAllowedRecoveryPath(pathname) && children === null) {
+      if (recoveryRefreshRef.current !== pathname) {
+        recoveryRefreshRef.current = pathname;
+        router.refresh();
+      }
+      return;
+    }
+    recoveryRefreshRef.current = null;
+  }, [children, expiredPassGate, pathname, router]);
 
   useEffect(() => {
     const onPopState = () => {

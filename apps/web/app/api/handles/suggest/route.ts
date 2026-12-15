@@ -3,6 +3,7 @@ import { suggestHandles } from "@pitchlab/db";
 import { withPublicRead } from "../../../../src/server/api-guards";
 import { sanitizeQueryText } from "../../../../src/server/query-params";
 import { getAuth } from "../../../../src/server/auth";
+import { hasBetterAuthSessionHint } from "../../../../src/server/beta-pin-flag";
 import { profileIdForAuthUser } from "../../../../src/server/member-data";
 import {
   checkEndpointRateLimit,
@@ -26,7 +27,7 @@ export const GET = withPublicRead(
       return NextResponse.json({ error: "Cuentas no configuradas" }, { status: 503 });
     }
 
-    const auth = getAuth();
+    const auth = hasBetterAuthSessionHint(request.headers) ? getAuth() : null;
     const session = auth
       ? await auth.api.getSession({ headers: request.headers }).catch(() => null)
       : null;

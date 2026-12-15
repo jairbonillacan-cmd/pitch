@@ -2,12 +2,6 @@
 
 import { useCallback, useEffect, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
 import { containsExternalLink, journalRecord } from "./access-guard";
-import { reparentDeletedComment } from "./club/comment-tree";
-import { normalizePickLabelWithUnit } from "./club/record/record-audit-helpers";
-import { invalidateClientJsonCache } from "./hooks/useClientJsonCache";
-import { triggerHaptic } from "./navigation-helpers";
-import { refreshInboxServerRows } from "./notification-inbox-store";
-import { notifyPlanUpdatedIfExpired } from "./platform-contexts";
 import {
   formatClvBadge,
   ownHandleFor,
@@ -18,21 +12,6 @@ import {
   type ToastOptions,
   type ViewerIdentity,
 } from "./platform-storage";
-import {
-  buildSocialFeedQueryParams,
-  getJson,
-  postJson,
-  sealOnServer,
-} from "./platform-sync-client";
-import { requestBlockSocialUser } from "./social-blocks-client";
-import {
-  fromServerComment,
-  fromServerPost,
-  isPendingPost,
-  mergeSocialPosts,
-  type ServerSocialComment,
-  type ServerSocialPost,
-} from "./social-sync";
 import type {
   JournalEntry,
   MatchPick,
@@ -42,12 +21,32 @@ import type {
   ViewerRole,
 } from "./types";
 
-function isSocialFeedRoutePath(pathname: string): boolean {
+type SocialActionsModule = typeof import("./platform-social-actions");
+
+let socialActionsPromise: Promise<SocialActionsModule> | null = null;
+
+function loadSocialActions(): Promise<SocialActionsModule> {
+  if (!socialActionsPromise) {
+    socialActionsPromise = import("./platform-social-actions").catch((err) => {
+      socialActionsPromise = null;
+      throw err;
+    });
+  }
+  return socialActionsPromise;
+}
+
+function isPendingPost(post: SocialPost): boolean {
+  return post.id.startsWith("tmp-");
+}
+
+export function isSocialFeedRoutePath(pathname: string): boolean {
+  const cleanPath = (pathname.split(/[?#]/, 1)[0] ?? "").replace(/\/+$/, "") || "/";
   return (
-    pathname === "/app/social" ||
-    pathname.startsWith("/app/social/") ||
-    pathname.startsWith("/app/u/") ||
-    pathname.startsWith("/app/partido/")
+    cleanPath === "/app/social" ||
+    cleanPath.startsWith("/app/social/") ||
+    cleanPath.startsWith("/app/u/") ||
+    cleanPath.startsWith("/app/partido/") ||
+    /^\/app\/[^/]+\/g\/[^/]+$/.test(cleanPath)
   );
 }
 
@@ -74,6 +73,7 @@ export interface UsePlatformSocialParams {
     Map<string, { helpfulByMe: boolean; helpfulCount: number }>
   >;
   readonly pushToast: (text: string, tone?: ToastMessage["tone"], options?: ToastOptions) => void;
+  readonly onSocialRequested?: () => void;
 }
 
 export function usePlatformSocial(params: UsePlatformSocialParams) {
@@ -98,6 +98,7 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
     helpfulQueueRef,
     helpfulSnapshotRef,
     pushToast,
+    onSocialRequested,
   } = params;
 
   const publishSocialPost = useCallback(
@@ -110,6 +111,7 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       body: string;
       pick?: { matchPick: MatchPick; units: number; userDecimal: number; sealedEntryId?: string };
     }): { ok: boolean; error?: string } => {
+      onSocialRequested?.();
       if (viewerRole === "visitor") {
         return {
           ok: false,
@@ -142,13 +144,16 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       }
       const resolvedGameId = payload.pick?.matchPick.gameId ?? payload.gameId;
       const existingSealed = payload.pick
-        ? journal.find(
-            (j) =>
-              (payload.pick?.sealedEntryId ? j.id === payload.pick.sealedEntryId : j.pickId === payload.pick?.matchPick.id),
+        ? journal.find((j) =>
+            payload.pick?.sealedEntryId
+              ? j.id === payload.pick.sealedEntryId
+              : j.pickId === payload.pick?.matchPick.id,
           )
         : undefined;
-      const existingUuid = existingSealed && /^[0-9a-f-]{36}$/i.test(existingSealed.id) ? existingSealed.id : undefined;
+      const existingUuid =
+        existingSealed && /^[0-9a-f-]{36}$/i.test(existingSealed.id) ? existingSealed.id : undefined;
 
+      const record = viewerRole === "tipster" ? null : journalRecord(journal);
       const newPost: SocialPost = {
         id: `sp-${Date.now()}`,
         authorHandle: myHandle,
@@ -160,12 +165,8 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
           viewerRole === "tipster" ? "Tipster Oficial" : "Socio Pase PitchLab Ultra",
         avatarGradVar:
           viewerRole === "tipster" ? "var(--avatar-grad-1)" : "var(--avatar-grad-4)",
-        verifiedRecord:
-          viewerRole === "tipster" ? "+18.4u · 142 picks" : journalRecord(journal).label,
-        clvBadge:
-          viewerRole === "tipster"
-            ? "Ventaja +4.2 %"
-            : formatClvBadge(journalRecord(journal).avgClvPct),
+        verifiedRecord: record ? record.label : "+18.4u · 142 picks",
+        clvBadge: record ? formatClvBadge(record.avgClvPct) : "Ventaja +4.2 %",
         isExample: viewerRole === "tipster",
         leagueLabel: payload.leagueLabel,
         gameId: resolvedGameId,
@@ -208,20 +209,13 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
         const pFair = 1 / Math.max(1.04, mp.fairDecimal);
         const pUser = 1 / Math.max(1.04, payload.pick.userDecimal);
         const clvPct = Math.round((pFair - pUser) * 1000) / 10;
-        const linkedSocialGame = rawDataset.games.find((g) => g.id === mp.gameId);
-        const normalizedSocialPickLabel = normalizePickLabelWithUnit({
-          pickLabel: mp.label,
-          market: mp.market,
-          leagueLabel: mp.leagueLabel,
-          sport: linkedSocialGame?.sport ?? null,
-        });
         sealedEntryToSync = {
           id: `j-${Date.now()}`,
           pickId: mp.id,
           gameId: mp.gameId,
           leagueLabel: mp.leagueLabel,
           matchLabel: mp.matchLabel,
-          pickLabel: normalizedSocialPickLabel,
+          pickLabel: mp.label,
           origin: payload.originType === "Spacetime Suite" ? "Spacetime Suite" : "Propio",
           units: Math.max(0.25, Math.min(5, payload.pick.units)),
           userDecimal: payload.pick.userDecimal,
@@ -232,69 +226,77 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
           sealedAt: "Sellado ahora",
           sealedAtIso: new Date().toISOString(),
         };
-        setJournal((prev) => [sealedEntryToSync!, ...prev]);
+        const createdEntry = sealedEntryToSync;
+        setJournal((prev) => [createdEntry, ...prev]);
         setComposerPick(null);
       }
 
       if (socialOnServer && !newPost.isExample) {
         const tempId = `tmp-${Date.now()}`;
         setSocialPosts((prev) => [{ ...newPost, id: tempId, isMine: true }, ...prev]);
-        void (async () => {
-          let resolvedSealedId = payload.pick?.sealedEntryId ?? existingUuid;
-          if (!resolvedSealedId && sealedEntryToSync && hasAccountSessionAuth && sealedEntryToSync.status === "pending") {
-            const sealRes = await sealOnServer(sealedEntryToSync);
-            if (sealRes.ok && sealRes.id) {
-              resolvedSealedId = sealRes.id;
-              setJournal((prev) =>
-                prev.map((j) => (j.id === sealedEntryToSync!.id ? { ...j, id: sealRes.id! } : j)),
-              );
-            } else {
-              setJournal((prev) => prev.filter((j) => j.id !== sealedEntryToSync!.id));
-              setSocialPosts((prev) => prev.filter((p) => p.id !== tempId));
-              pushToast("No se publicó el pick. Revisa el registro en Mi récord antes de volver a intentarlo.", "warning");
-              return;
-            }
-          }
-          const res = await postJson("/api/social/posts", {
-            body: trimmed,
-            leagueLabel: payload.leagueLabel,
-            gameId: resolvedGameId,
-            matchLabel: payload.matchLabel,
-            pickBadge: payload.pickBadge,
-            originType: payload.originType,
-            sealedJournalEntryId: resolvedSealedId,
-            pick: newPost.pick
-              ? {
-                  pickId: newPost.pick.pickId,
-                  gameId: newPost.pick.gameId,
-                  label: newPost.pick.label,
-                  units: newPost.pick.units,
-                  userDecimal: newPost.pick.userDecimal,
-                  fairDecimal: newPost.pick.fairDecimal,
-                  modelProbability: newPost.pick.modelProbability,
-                }
-              : undefined,
-          });
-          const data = res
-            ? ((await res.json().catch(() => null)) as { post?: ServerSocialPost; error?: string } | null)
-            : null;
-          if (res?.ok && data?.post?.authorHandle) {
-            const saved = fromServerPost(data.post, rawDataset.games, new Date());
-            setSocialPosts((prev) => prev.map((p) => (p.id === tempId ? saved : p)));
-            pushToast("Publicado en Comunidad.", "success");
-          } else {
+        void loadSocialActions()
+          .then((mod) =>
+            mod.syncPublishedSocialPost({
+              tempId,
+              trimmed,
+              leagueLabel: payload.leagueLabel,
+              resolvedGameId,
+              matchLabel: payload.matchLabel,
+              pickBadge: payload.pickBadge,
+              originType: payload.originType,
+              newPost,
+              sealedEntryId: payload.pick?.sealedEntryId,
+              existingUuid,
+              sealedEntryToSync,
+              matchPick: payload.pick?.matchPick,
+              hasAccountSessionAuth,
+              games: rawDataset.games,
+              setJournal,
+              setSocialPosts,
+              pushToast,
+            }),
+          )
+          .catch(() => {
             setSocialPosts((prev) => prev.filter((p) => p.id !== tempId));
-            pushToast(data?.error ?? "No pudimos publicar. Revisa tu conexión.", "danger");
-          }
-        })();
+            pushToast("No pudimos publicar. Revisa tu conexión.", "danger");
+          });
         return { ok: true };
+      }
+
+      if (sealedEntryToSync && payload.pick) {
+        const createdEntry = sealedEntryToSync;
+        const matchPick = payload.pick.matchPick;
+        void loadSocialActions()
+          .then((mod) => {
+            mod.normalizeSealedSocialJournalEntry({
+              entry: createdEntry,
+              matchPick,
+              games: rawDataset.games,
+              setJournal,
+            });
+          })
+          .catch(() => undefined);
       }
 
       setSocialPosts((prev) => [newPost, ...prev]);
       pushToast("Publicado en Comunidad.", "success");
       return { ok: true };
     },
-    [viewerRole, viewerIdentity, pushToast, journal, socialPosts, socialOnServer, hasAccountSessionAuth, rawDataset.games],
+    [
+      onSocialRequested,
+      viewerRole,
+      viewerIdentity,
+      pushToast,
+      journal,
+      socialPosts,
+      socialOnServer,
+      hasAccountSessionAuth,
+      rawDataset.games,
+      setBlockedSpamAttempts,
+      setComposerPick,
+      setJournal,
+      setSocialPosts,
+    ],
   );
 
   const addSocialComment = useCallback(
@@ -322,8 +324,11 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       if (target && isPendingPost(target)) {
         return { ok: false, error: "Espera a que termine de publicarse." };
       }
-      const cleanParentArg = typeof parentCommentId === "string" && parentCommentId.trim() ? parentCommentId.trim() : null;
-      const clickedParent = cleanParentArg ? target?.comments.find((c) => c.id === cleanParentArg) : undefined;
+      const cleanParentArg =
+        typeof parentCommentId === "string" && parentCommentId.trim() ? parentCommentId.trim() : null;
+      const clickedParent = cleanParentArg
+        ? target?.comments.find((c) => c.id === cleanParentArg)
+        : undefined;
       if (clickedParent?.pending) {
         return { ok: false, error: "Espera a que se guarde ese comentario antes de responderle." };
       }
@@ -368,23 +373,18 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       );
 
       if (needsServerSync) {
-        void (async () => {
-          const res = await postJson(`/api/social/posts/${postId}/comments`, {
-            body: trimmed,
-            ...(resolvedParentId ? { parentCommentId: resolvedParentId } : {}),
-          });
-          const data = res
-            ? ((await res.json().catch(() => null)) as { comment?: ServerSocialComment; error?: string } | null)
-            : null;
-          if (res?.ok && data?.comment) {
-            const saved = fromServerComment(data.comment, new Date());
-            setSocialPosts((prev) =>
-              prev.map((p) =>
-                p.id === postId ? { ...p, comments: p.comments.map((c) => (c.id === tempId ? saved : c)) } : p,
-              ),
-            );
-            pushToast("Respuesta agregada al hilo.", "success");
-          } else {
+        void loadSocialActions()
+          .then((mod) =>
+            mod.syncAddedSocialComment({
+              postId,
+              tempId,
+              trimmed,
+              resolvedParentId,
+              setSocialPosts,
+              pushToast,
+            }),
+          )
+          .catch(() => {
             setSocialPosts((prev) =>
               prev.map((p) =>
                 p.id === postId
@@ -396,16 +396,24 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
                   : p,
               ),
             );
-            pushToast(data?.error ?? "No pudimos guardar tu comentario.", "danger");
-          }
-        })();
+            pushToast("No pudimos guardar tu comentario.", "danger");
+          });
         return { ok: true, pending: true };
       }
 
       pushToast("Respuesta agregada al hilo.", "success");
       return { ok: true };
     },
-    [viewerRole, viewerIdentity, pushToast, journal, socialPosts, socialOnServer],
+    [
+      viewerRole,
+      viewerIdentity,
+      pushToast,
+      journal,
+      socialPosts,
+      socialOnServer,
+      setBlockedSpamAttempts,
+      setSocialPosts,
+    ],
   );
 
   const deleteSocialComment = useCallback(
@@ -416,42 +424,25 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
 
       const snapshotComments = targetPost.comments;
       const snapshotCount = targetPost.commentsCount ?? targetPost.comments.length;
+      const shouldSyncServer = Boolean(socialOnServer && targetComment.fromServer);
 
-      setSocialPosts((prev) =>
-        prev.map((p) =>
-          p.id === postId
-            ? {
-                ...p,
-                commentsCount: Math.max(0, (p.commentsCount ?? p.comments.length) - 1),
-                comments: reparentDeletedComment(p.comments, commentId),
-              }
-            : p,
-        ),
-      );
-
-      if (!socialOnServer || !targetComment.fromServer) {
-        pushToast("Comentario borrado.", "default");
-        return;
-      }
-
-      void (async () => {
-        try {
-          const res = await fetch(`/api/social/posts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(commentId)}`, {
-            method: "DELETE",
-            credentials: "same-origin",
-          });
-          if (!res.ok) throw new Error(String(res.status));
-          pushToast("Comentario borrado.", "default");
-        } catch (err) {
-          void err;
-          setSocialPosts((prev) =>
-            prev.map((p) => (p.id === postId ? { ...p, comments: snapshotComments, commentsCount: snapshotCount } : p)),
-          );
+      void loadSocialActions()
+        .then((mod) =>
+          mod.execDeleteSocialComment({
+            postId,
+            commentId,
+            snapshotComments,
+            snapshotCount,
+            shouldSyncServer,
+            setSocialPosts,
+            pushToast,
+          }),
+        )
+        .catch(() => {
           pushToast("No pudimos borrar tu comentario.", "danger");
-        }
-      })();
+        });
     },
-    [socialPosts, socialOnServer, pushToast],
+    [socialPosts, socialOnServer, pushToast, setSocialPosts],
   );
 
   const toggleSocialCommentHelpful = useCallback(
@@ -491,93 +482,29 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       if (!socialOnServer || !targetComment.fromServer) return;
       const prevTask = helpfulQueueRef.current.get(queueKey) ?? Promise.resolve();
       const nextTask = prevTask.then(async () => {
-        try {
-          const res = await fetch(
-            `/api/social/posts/${encodeURIComponent(postId)}/comments/${encodeURIComponent(commentId)}/like`,
-            {
-              method: "PUT",
-              credentials: "same-origin",
-              headers: { "content-type": "application/json" },
-              body: JSON.stringify({ helpful: nextHelpful }),
-            },
-          );
-          const data = (await res.json().catch(() => null)) as {
-            helpfulCount?: number;
-            helpfulByMe?: boolean;
-            error?: string;
-          } | null;
-          if (!res.ok || typeof data?.helpfulCount !== "number") {
-            notifyPlanUpdatedIfExpired(res.status, data?.error);
-            throw new Error(String(res.status));
-          }
-          const resolvedHelpful = Boolean(data.helpfulByMe);
-          const latestSnapshot = helpfulSnapshotRef.current.get(queueKey);
-          if (!latestSnapshot || latestSnapshot.helpfulByMe === nextHelpful) {
-            helpfulSnapshotRef.current.set(queueKey, {
-              helpfulByMe: resolvedHelpful,
-              helpfulCount: data.helpfulCount,
-            });
-            setSocialPosts((prev) =>
-              prev.map((p) =>
-                p.id === postId
-                  ? {
-                      ...p,
-                      comments: p.comments.map((c) =>
-                        c.id === commentId
-                          ? { ...c, helpfulCount: data.helpfulCount, helpfulByMe: resolvedHelpful }
-                          : c,
-                      ),
-                    }
-                  : p,
-              ),
-            );
-          }
-        } catch (err) {
-          void err;
-          const latestSnapshot = helpfulSnapshotRef.current.get(queueKey);
-          if (!latestSnapshot || latestSnapshot.helpfulByMe === nextHelpful) {
-            helpfulSnapshotRef.current.set(queueKey, currentSnapshot);
-            setSocialPosts((prev) =>
-              prev.map((p) =>
-                p.id === postId
-                  ? {
-                      ...p,
-                      comments: p.comments.map((c) =>
-                        c.id === commentId
-                          ? {
-                              ...c,
-                              helpfulCount: currentSnapshot.helpfulCount,
-                              helpfulByMe: currentSnapshot.helpfulByMe,
-                            }
-                          : c,
-                      ),
-                    }
-                  : p,
-              ),
-            );
-          }
-        }
+        const mod = await loadSocialActions();
+        await mod.syncSocialCommentHelpful({
+          postId,
+          commentId,
+          queueKey,
+          nextHelpful,
+          currentSnapshot,
+          helpfulSnapshotRef,
+          setSocialPosts,
+        });
       });
       helpfulQueueRef.current.set(queueKey, nextTask.catch(() => {}));
     },
-    [viewerRole, socialOnServer],
+    [viewerRole, socialOnServer, socialPostsRef, helpfulSnapshotRef, helpfulQueueRef, setSocialPosts],
   );
 
   const loadAllPostComments = useCallback(
     async (postId: string): Promise<void> => {
       if (!hasAccountSessionAuth || !postId) return;
-      const data = await getJson<{ comments?: ServerSocialComment[]; commentsCount?: number }>(
-        `/api/social/posts/${encodeURIComponent(postId)}/comments?limit=200`,
-      );
-      if (!data?.comments) return;
-      const now = new Date();
-      const mapped = data.comments.map((c) => fromServerComment(c, now));
-      const total = typeof data.commentsCount === "number" ? Math.max(data.commentsCount, mapped.length) : mapped.length;
-      setSocialPosts((prev) =>
-        prev.map((p) => (p.id === postId ? { ...p, comments: mapped, commentsCount: total } : p)),
-      );
+      const mod = await loadSocialActions();
+      await mod.fetchAllPostComments(postId, setSocialPosts);
     },
-    [hasAccountSessionAuth],
+    [hasAccountSessionAuth, setSocialPosts],
   );
 
   const recordSocialPostCopy = useCallback(
@@ -588,19 +515,11 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
         prev.map((p) => (p.id === postId ? { ...p, copiesCount: (p.copiesCount ?? 0) + 1 } : p)),
       );
       if (!socialOnServer || !target.fromServer) return;
-      void (async () => {
-        const res = await postJson(`/api/social/posts/${encodeURIComponent(postId)}/copy`, {});
-        const data = res
-          ? ((await res.json().catch(() => null)) as { copiesCount?: number } | null)
-          : null;
-        if (res?.ok && typeof data?.copiesCount === "number") {
-          setSocialPosts((prev) =>
-            prev.map((p) => (p.id === postId ? { ...p, copiesCount: data.copiesCount } : p)),
-          );
-        }
-      })();
+      void loadSocialActions()
+        .then((mod) => mod.syncSocialPostCopy(postId, setSocialPosts))
+        .catch(() => undefined);
     },
-    [socialPosts, socialOnServer],
+    [socialPosts, socialOnServer, setSocialPosts],
   );
 
   const toggleSocialLike = useCallback(
@@ -614,51 +533,27 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       const liked = !currentSnapshot.likedByMe;
       const nextLikes = liked ? currentSnapshot.likes + 1 : Math.max(0, currentSnapshot.likes - 1);
       likeSnapshotRef.current.set(postId, { likedByMe: liked, likes: nextLikes });
-      triggerHaptic(6);
       setSocialPosts((prev) =>
         prev.map((p) => (p.id === postId ? { ...p, likedByMe: liked, likes: nextLikes } : p)),
       );
+      void loadSocialActions()
+        .then((mod) => mod.triggerHaptic(6))
+        .catch(() => undefined);
       if (!socialOnServer || !target.fromServer) return;
       const prevTask = likeQueueRef.current.get(postId) ?? Promise.resolve();
       const nextTask = prevTask.then(async () => {
-        try {
-          const res = await fetch(`/api/social/posts/${encodeURIComponent(postId)}/like`, {
-            method: "PUT",
-            credentials: "same-origin",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ liked }),
-          });
-          const data = (await res.json().catch(() => null)) as { likes?: number; error?: string } | null;
-          const likes = data?.likes;
-          if (!res.ok || typeof likes !== "number") {
-            notifyPlanUpdatedIfExpired(res.status, data?.error);
-            throw new Error(String(res.status));
-          }
-          const latestSnapshot = likeSnapshotRef.current.get(postId);
-          if (!latestSnapshot || latestSnapshot.likedByMe === liked) {
-            likeSnapshotRef.current.set(postId, { likedByMe: liked, likes });
-            setSocialPosts((prev) =>
-              prev.map((p) => (p.id === postId ? { ...p, likes, likedByMe: liked } : p)),
-            );
-          }
-        } catch (err) {
-          void err;
-          const latestSnapshot = likeSnapshotRef.current.get(postId);
-          if (!latestSnapshot || latestSnapshot.likedByMe === liked) {
-            likeSnapshotRef.current.set(postId, currentSnapshot);
-            setSocialPosts((prev) =>
-              prev.map((p) =>
-                p.id === postId
-                  ? { ...p, likedByMe: currentSnapshot.likedByMe, likes: currentSnapshot.likes }
-                  : p,
-              ),
-            );
-          }
-        }
+        const mod = await loadSocialActions();
+        await mod.syncSocialPostLike({
+          postId,
+          liked,
+          currentSnapshot,
+          likeSnapshotRef,
+          setSocialPosts,
+        });
       });
       likeQueueRef.current.set(postId, nextTask.catch(() => {}));
     },
-    [socialOnServer],
+    [socialOnServer, socialPostsRef, likeSnapshotRef, likeQueueRef, setSocialPosts],
   );
 
   const deleteSocialPost = useCallback(
@@ -666,153 +561,130 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
       const target = socialPosts.find((p) => p.id === postId);
       if (!target?.fromServer || !target.isMine) return;
       setSocialPosts((prev) => prev.filter((p) => p.id !== postId));
-      void (async () => {
-        try {
-          const res = await fetch(`/api/social/posts/${postId}`, { method: "DELETE", credentials: "same-origin" });
-          if (!res.ok) throw new Error(String(res.status));
-          pushToast("Publicación borrada.", "default");
-        } catch (err) {
-          void err;
-          setSocialPosts((prev) => mergeSocialPosts(prev, [target], "extra"));
+      void loadSocialActions()
+        .then((mod) => mod.syncDeleteSocialPost({ postId, target, setSocialPosts, pushToast }))
+        .catch(() => {
           pushToast("No pudimos borrarla. Inténtalo de nuevo.", "danger");
-        }
-      })();
+        });
     },
-    [socialPosts, pushToast],
+    [socialPosts, pushToast, setSocialPosts],
   );
 
   const blockSocialAuthor = useCallback(
     async (handle: string): Promise<boolean> => {
       const clean = handle.replace(/^@/, "").trim().toLowerCase();
       if (!clean) return false;
-      const result = await requestBlockSocialUser(clean);
-      if (!result.ok) {
-        pushToast(result.error, "warning");
-        return false;
-      }
-      setSocialPosts((prev) =>
-        prev
-          .filter((p) => p.authorHandle.toLowerCase() !== clean)
-          .map((p) =>
-            p.comments.some((c) => c.authorHandle.toLowerCase() === clean)
-              ? { ...p, comments: p.comments.filter((c) => c.authorHandle.toLowerCase() !== clean) }
-              : p,
-          ),
-      );
-      invalidateClientJsonCache("/api/social/blocks");
-      void refreshInboxServerRows();
-      pushToast(`Bloqueaste a @${clean}. Ya no verás su actividad.`, "default");
-      return true;
+      const mod = await loadSocialActions();
+      return mod.execBlockSocialAuthor({ clean, setSocialPosts, pushToast });
     },
-    [pushToast],
-  );
-
-  const buildFeedParams = useCallback(
-    (limit: number, scope?: SocialFeedScope, before?: string | null) =>
-      buildSocialFeedQueryParams(limit, scope, before),
-    [],
+    [pushToast, setSocialPosts],
   );
 
   const refreshSocialFeed = useCallback(
     (scope?: SocialFeedScope) => {
+      onSocialRequested?.();
       if (!hasAccountSessionAuth) return;
-      void (async () => {
-        const params = buildFeedParams(50, scope);
-        const data = await getJson<{ posts?: ServerSocialPost[] }>(`/api/social/posts?${params.toString()}`);
-        if (!data?.posts) return;
-        const now = new Date();
-        const incoming = data.posts.map((p) => fromServerPost(p, rawDataset.games, now));
-        const incomingOldest = data.posts.at(-1)?.createdAt ?? null;
-        const key = socialScopeKey(scope);
-        const prevPage = socialFeedPagesRef.current[key];
-        const keepOlderCursor = Boolean(prevPage?.cursor && incomingOldest && prevPage.cursor < incomingOldest);
-        updateFeedPage(
-          key,
-          keepOlderCursor
-            ? { cursor: prevPage!.cursor, hasMore: prevPage!.hasMore, loading: false }
-            : { cursor: incomingOldest, hasMore: data.posts.length >= 50, loading: false },
-        );
-        setSocialOnServer(true);
-        const mergeMode = key === "feed" ? "feed" : "extra";
-        setSocialPosts((prev) => mergeSocialPosts(prev, incoming, mergeMode));
-      })();
+      void loadSocialActions()
+        .then((mod) =>
+          mod.fetchSocialFeed({
+            scope,
+            games: rawDataset.games,
+            socialFeedPagesRef,
+            updateFeedPage,
+            setSocialOnServer,
+            setSocialPosts,
+          }),
+        )
+        .catch(() => undefined);
     },
-    [buildFeedParams, hasAccountSessionAuth, rawDataset.games, updateFeedPage],
+    [
+      onSocialRequested,
+      hasAccountSessionAuth,
+      rawDataset.games,
+      socialFeedPagesRef,
+      updateFeedPage,
+      setSocialOnServer,
+      setSocialPosts,
+    ],
   );
 
   const loadFollowingSocialPosts = useCallback(() => {
+    onSocialRequested?.();
     if (!hasAccountSessionAuth) return;
-    void (async () => {
-      const data = await getJson<{ posts?: ServerSocialPost[] }>("/api/social/posts?following=1&limit=50");
-      if (!data?.posts) return;
-      const now = new Date();
-      const incoming = data.posts.map((p) => fromServerPost(p, rawDataset.games, now));
-      const incomingOldest = data.posts.at(-1)?.createdAt ?? null;
-      const prevPage = socialFeedPagesRef.current.following;
-      const keepOlderCursor = Boolean(prevPage?.cursor && incomingOldest && prevPage.cursor < incomingOldest);
-      updateFeedPage(
-        "following",
-        keepOlderCursor
-          ? { cursor: prevPage!.cursor, hasMore: prevPage!.hasMore, loading: false }
-          : { cursor: incomingOldest, hasMore: data.posts.length >= 50, loading: false },
-      );
-      setSocialOnServer(true);
-      setSocialPosts((prev) => mergeSocialPosts(prev, incoming, "extra"));
-    })();
-  }, [hasAccountSessionAuth, rawDataset.games, updateFeedPage]);
+    void loadSocialActions()
+      .then((mod) =>
+        mod.fetchFollowingSocialPosts({
+          games: rawDataset.games,
+          socialFeedPagesRef,
+          updateFeedPage,
+          setSocialOnServer,
+          setSocialPosts,
+        }),
+      )
+      .catch(() => undefined);
+  }, [
+    onSocialRequested,
+    hasAccountSessionAuth,
+    rawDataset.games,
+    socialFeedPagesRef,
+    updateFeedPage,
+    setSocialOnServer,
+    setSocialPosts,
+  ]);
 
   const loadSocialPostsByAuthor = useCallback(
     (handle: string) => {
+      onSocialRequested?.();
       const clean = handle.trim().toLowerCase();
       if (!hasAccountSessionAuth || !clean) return;
-      void (async () => {
-        const data = await getJson<{ posts?: ServerSocialPost[] }>(
-          `/api/social/posts?limit=50&author=${encodeURIComponent(clean)}`,
-        );
-        if (!data?.posts) return;
-        const now = new Date();
-        const incoming = data.posts.map((p) => fromServerPost(p, rawDataset.games, now));
-        const incomingOldest = data.posts.at(-1)?.createdAt ?? null;
-        const key = `author:${clean}`;
-        const prevPage = socialFeedPagesRef.current[key];
-        const keepOlderCursor = Boolean(prevPage?.cursor && incomingOldest && prevPage.cursor < incomingOldest);
-        updateFeedPage(
-          key,
-          keepOlderCursor
-            ? { cursor: prevPage!.cursor, hasMore: prevPage!.hasMore, loading: false }
-            : { cursor: incomingOldest, hasMore: data.posts.length >= 50, loading: false },
-        );
-        setSocialOnServer(true);
-        setSocialPosts((prev) => mergeSocialPosts(prev, incoming, "extra"));
-      })();
+      void loadSocialActions()
+        .then((mod) =>
+          mod.fetchSocialPostsByAuthor({
+            clean,
+            games: rawDataset.games,
+            socialFeedPagesRef,
+            updateFeedPage,
+            setSocialOnServer,
+            setSocialPosts,
+          }),
+        )
+        .catch(() => undefined);
     },
-    [hasAccountSessionAuth, rawDataset.games, updateFeedPage],
+    [
+      onSocialRequested,
+      hasAccountSessionAuth,
+      rawDataset.games,
+      socialFeedPagesRef,
+      updateFeedPage,
+      setSocialOnServer,
+      setSocialPosts,
+    ],
   );
 
   const loadMatchSocialPosts = useCallback(
     async (gameId: string): Promise<void> => {
+      onSocialRequested?.();
       const clean = gameId.trim();
       if (!hasAccountSessionAuth || !clean) return;
-      const data = await getJson<{ posts?: ServerSocialPost[] }>(
-        `/api/social/posts?limit=30&gameId=${encodeURIComponent(clean)}`,
-      );
-      if (!data?.posts) return;
-      const now = new Date();
-      const incoming = data.posts.map((p) => fromServerPost(p, rawDataset.games, now));
-      const incomingOldest = data.posts.at(-1)?.createdAt ?? null;
-      const key = `game:${clean}`;
-      const prevPage = socialFeedPagesRef.current[key];
-      const keepOlderCursor = Boolean(prevPage?.cursor && incomingOldest && prevPage.cursor < incomingOldest);
-      updateFeedPage(
-        key,
-        keepOlderCursor
-          ? { cursor: prevPage!.cursor, hasMore: prevPage!.hasMore, loading: false }
-          : { cursor: incomingOldest, hasMore: data.posts.length >= 30, loading: false },
-      );
-      setSocialOnServer(true);
-      setSocialPosts((prev) => mergeSocialPosts(prev, incoming, "extra"));
+      const mod = await loadSocialActions();
+      await mod.fetchMatchSocialPosts({
+        clean,
+        games: rawDataset.games,
+        socialFeedPagesRef,
+        updateFeedPage,
+        setSocialOnServer,
+        setSocialPosts,
+      });
     },
-    [hasAccountSessionAuth, rawDataset.games, updateFeedPage],
+    [
+      onSocialRequested,
+      hasAccountSessionAuth,
+      rawDataset.games,
+      socialFeedPagesRef,
+      updateFeedPage,
+      setSocialOnServer,
+      setSocialPosts,
+    ],
   );
 
   const loadOlderSocialPosts = useCallback(
@@ -830,7 +702,9 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
           if (!p.fromServer || p.isExample || !p.createdAtIso) return oldest;
           if (cleanAuthor && p.authorHandle.toLowerCase() !== cleanAuthor) return oldest;
           if (cleanGame && (p.pick?.gameId ?? p.gameId) !== cleanGame) return oldest;
-          if (scope?.leagueLabel && scope.leagueLabel !== "all" && p.leagueLabel !== scope.leagueLabel) return oldest;
+          if (scope?.leagueLabel && scope.leagueLabel !== "all" && p.leagueLabel !== scope.leagueLabel) {
+            return oldest;
+          }
           return !oldest || p.createdAtIso < oldest ? p.createdAtIso : oldest;
         }, null);
       }
@@ -839,43 +713,48 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
         return false;
       }
 
-      updateFeedPage(key, { cursor, hasMore: current?.hasMore ?? true, loading: true });
-      const params = buildFeedParams(30, scope, cursor);
-
-      const data = await getJson<{ posts?: ServerSocialPost[] }>(`/api/social/posts?${params.toString()}`);
-      if (!data?.posts) {
-        updateFeedPage(key, { cursor, hasMore: current?.hasMore ?? true, loading: false });
-        return false;
-      }
-
-      const incoming = data.posts.map((p) => fromServerPost(p, rawDataset.games, new Date()));
-      const nextCursor = data.posts.at(-1)?.createdAt ?? cursor;
-      const nextHasMore = data.posts.length >= 30;
-      setSocialOnServer(true);
-      if (incoming.length > 0) {
-        setSocialPosts((prev) => mergeSocialPosts(prev, incoming, "extra"));
-      }
-      updateFeedPage(key, { cursor: nextCursor, hasMore: nextHasMore, loading: false });
-      return incoming.length > 0;
+      const hasMore = current?.hasMore ?? true;
+      updateFeedPage(key, { cursor, hasMore, loading: true });
+      const mod = await loadSocialActions();
+      return mod.fetchOlderSocialPosts({
+        scope,
+        key,
+        cursor,
+        hasMore,
+        games: rawDataset.games,
+        updateFeedPage,
+        setSocialOnServer,
+        setSocialPosts,
+      });
     },
-    [buildFeedParams, hasAccountSessionAuth, rawDataset.games, socialPosts, updateFeedPage],
+    [
+      hasAccountSessionAuth,
+      rawDataset.games,
+      socialFeedPagesRef,
+      socialPosts,
+      updateFeedPage,
+      setSocialOnServer,
+      setSocialPosts,
+    ],
   );
 
   const ensureSocialPostLoaded = useCallback(
     (postId: string) => {
+      onSocialRequested?.();
       if (!hasAccountSessionAuth || !postId) return;
       if (socialPosts.some((p) => p.id === postId)) return;
-      void (async () => {
-        const data = await getJson<{ post?: ServerSocialPost }>(
-          `/api/social/posts/${encodeURIComponent(postId)}`,
-        );
-        if (!data?.post) return;
-        const saved = fromServerPost(data.post, rawDataset.games, new Date());
-        setSocialOnServer(true);
-        setSocialPosts((prev) => mergeSocialPosts(prev, [saved], "extra"));
-      })();
+      void loadSocialActions()
+        .then((mod) =>
+          mod.fetchSingleSocialPost({
+            postId,
+            games: rawDataset.games,
+            setSocialOnServer,
+            setSocialPosts,
+          }),
+        )
+        .catch(() => undefined);
     },
-    [hasAccountSessionAuth, rawDataset.games, socialPosts],
+    [onSocialRequested, hasAccountSessionAuth, rawDataset.games, socialPosts, setSocialOnServer, setSocialPosts],
   );
 
   const reportSocialContent = useCallback(
@@ -891,41 +770,19 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
         pushToast("Reporte enviado al equipo de moderación.", "success");
         return { ok: true, autoHidden: false };
       }
-      const res = await postJson("/api/social/reports", input);
-      const data = res
-        ? ((await res.json().catch(() => null)) as { ok?: boolean; autoHidden?: boolean; error?: string } | null)
-        : null;
-      if (!res?.ok || !data?.ok) {
-        return { ok: false, error: data?.error ?? "No se pudo enviar el reporte." };
-      }
-      if (data.autoHidden) {
-        if (input.postId) {
-          setSocialPosts((prev) => prev.filter((p) => p.id !== input.postId));
-        } else if (input.commentId) {
-          setSocialPosts((prev) =>
-            prev.map((p) => ({
-              ...p,
-              comments: p.comments.filter((c) => c.id !== input.commentId),
-            })),
-          );
-        }
-      }
-      pushToast(
-        data.autoHidden
-          ? "Reporte recibido. El contenido se ocultó mientras se revisa."
-          : "Reporte enviado al equipo de moderación.",
-        "success",
-      );
-      return { ok: true, autoHidden: Boolean(data.autoHidden) };
+      const mod = await loadSocialActions();
+      return mod.execReportSocialContent({ payload: input, setSocialPosts, pushToast });
     },
-    [viewerRole, socialOnServer, pushToast],
+    [viewerRole, socialOnServer, pushToast, setSocialPosts],
   );
 
   useEffect(() => {
-    if (!hasAccountSessionAuth || typeof window === "undefined") return;
+    if (typeof window === "undefined") return;
     if (isSocialFeedRoutePath(window.location.pathname)) {
-      refreshSocialFeed();
+      onSocialRequested?.();
+      if (hasAccountSessionAuth) refreshSocialFeed();
     }
+    if (!hasAccountSessionAuth) return;
     const onVisible = (): void => {
       if (document.visibilityState === "visible" && isSocialFeedRoutePath(window.location.pathname)) {
         refreshSocialFeed();
@@ -933,7 +790,7 @@ export function usePlatformSocial(params: UsePlatformSocialParams) {
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [hasAccountSessionAuth, refreshSocialFeed]);
+  }, [hasAccountSessionAuth, onSocialRequested, refreshSocialFeed]);
 
   return {
     publishSocialPost,

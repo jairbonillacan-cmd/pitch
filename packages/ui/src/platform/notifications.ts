@@ -1,6 +1,6 @@
 import { formatOddsValue } from "./access-guard";
-import { canonicalGameHref, type LeagueId, type LiveScoreboardEntry } from "@pitchlab/contracts";
-import { isCredibleClvPct, isParlayClvEntry } from "./record-stats";
+import { canonicalGameHref, type LeagueId, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
+import { isCredibleClvPct, isParlayClvEntry } from "./clv-bounds";
 import type { JournalEntry, OddsFormat, PlatformGame } from "./types";
 
 export type NotificationKind = "partidos" | "cuotas" | "picks" | "comunidad" | "resumen";

@@ -607,7 +607,6 @@ function runFootballLeague(
         const blendBest =
           blend[0] >= blend[1] && blend[0] >= blend[2] ? 0 : blend[1] >= blend[2] ? 1 : 2;
         if (blendBest === observed) blendHits++;
-        const xgMatch = xgById.get(game.id);
         const xgEloPrediction = eloXg.predict(game.homeTeam, game.awayTeam);
         const xgEloProbabilities: [number, number, number] = [
           xgEloPrediction.home,

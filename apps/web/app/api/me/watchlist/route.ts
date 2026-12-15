@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSanitizedErrorPayload, parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { createSanitizedErrorPayload } from "@pitchlab/contracts";
 import { listFollowedGames, setFollowedGame } from "@pitchlab/db";
 import {
   ApiGuardHttpError,
+  parseBoundedLimit,
   readBoundedJson,
   withActivePaseMutation,
   withSessionRead,
@@ -31,13 +32,6 @@ const WatchlistMutationSchema = z
   })
   .strict();
 
-function parseBoundedLimit(raw: string | null): number {
-  if (raw === null) return MAX_WATCHLIST_LIMIT;
-  const parsed = parseStrictFiniteNumber(raw);
-  if (parsed === null) return MAX_WATCHLIST_LIMIT;
-  return Math.max(1, Math.min(MAX_WATCHLIST_LIMIT, Math.trunc(parsed)));
-}
-
 export const GET = withSessionRead(
   {
     bucket: "me-watchlist-read",
@@ -45,7 +39,11 @@ export const GET = withSessionRead(
     cacheControl: "private, no-store",
   },
   async ({ request, user }) => {
-    const limit = parseBoundedLimit(new URL(request.url).searchParams.get("limit"));
+    const limit = parseBoundedLimit(
+      new URL(request.url).searchParams.get("limit"),
+      MAX_WATCHLIST_LIMIT,
+      MAX_WATCHLIST_LIMIT,
+    );
     const follows = (await listFollowedGames(user.db, user.userId)).slice(0, limit);
     return NextResponse.json({ gameIds: follows.map((f) => f.gameId), follows });
   },

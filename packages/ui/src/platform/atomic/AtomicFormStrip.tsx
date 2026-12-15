@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import type { PlatformSport } from "@pitchlab/contracts";
+import type { PlatformSport } from "@pitchlab/contracts/client";
 
 export type AtomicFormOutcome = "win" | "draw" | "loss";
 export type AtomicFormNotation = "auto" | "es" | "us";

@@ -5,10 +5,13 @@ import {
   canonicalGameHref,
   formatOddsCaptureEs,
   type LeagueId,
-} from "@pitchlab/contracts";
-import { LeagueBadge, PBar, TeamBadge } from "../../../sports";
+} from "@pitchlab/contracts/client";
+import { LeagueBadge } from "../../../league-badge";
+import { PBar } from "../../../public-badges";
+import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { prefetchClientJson } from "../../hooks/useClientJsonCache";
 import { setActiveSharedTransition } from "../../navigation-helpers";
 import {
   useIsPickInParlay,
@@ -22,6 +25,29 @@ import { dayNumber, shortDateLabel, shortWeekday } from "./home-model";
 import { formatGameKickoffTime } from "./home-view-helpers";
 import { HomeParlayHubCard } from "./HomeParlayHubCard";
 
+function prefetchRailGame(
+  gameId: string,
+  href: string,
+  viewerRole: string,
+  hasAccountSession: boolean,
+  onSelectGame: ((game: PlatformGame) => void) | undefined,
+  prefetchRoute: (href: string) => void,
+): void {
+  const isDesktopViewport =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(min-width: 1024px)").matches;
+  if (isDesktopViewport && onSelectGame) {
+    void prefetchClientJson(`/api/games/${encodeURIComponent(gameId)}/preview`, {
+      cacheKey: `preview:${viewerRole}:${hasAccountSession ? "1" : "0"}:${gameId}`,
+      staleTimeMs: 30_000,
+      ttlMs: 180_000,
+    });
+    return;
+  }
+  prefetchRoute(href);
+}
+
 const TopPickRailItem = React.memo(function TopPickRailItem({
   rank,
   game,
@@ -33,7 +59,7 @@ const TopPickRailItem = React.memo(function TopPickRailItem({
   readonly pick: MatchPick;
   readonly onSelectGame?: (game: PlatformGame) => void;
 }): React.JSX.Element {
-  const { oddsFormat, userTimezone } = usePlatformCore();
+  const { oddsFormat, userTimezone, viewerRole, hasAccountSession } = usePlatformCore();
   const { addPickToParlay, removePickFromParlay, navigateTo, prefetchRoute } = usePlatformActions();
   const inParlay = useIsPickInParlay(pick.id);
   const time = formatGameKickoffTime(game, userTimezone);
@@ -44,8 +70,12 @@ const TopPickRailItem = React.memo(function TopPickRailItem({
       <div className="flex items-center justify-between gap-2 text-xs min-w-0">
         <a
           href={studioHref}
-          onPointerEnter={() => prefetchRoute(studioHref)}
-          onTouchStart={() => prefetchRoute(studioHref)}
+          onPointerEnter={() =>
+            prefetchRailGame(game.id, studioHref, viewerRole, hasAccountSession, onSelectGame, prefetchRoute)
+          }
+          onTouchStart={() =>
+            prefetchRailGame(game.id, studioHref, viewerRole, hasAccountSession, onSelectGame, prefetchRoute)
+          }
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();
@@ -167,7 +197,7 @@ function ValueRail({
   readonly items: ReadonlyArray<{ game: PlatformGame; pick: MatchPick }>;
   readonly onSelectGame?: (game: PlatformGame) => void;
 }): React.JSX.Element | null {
-  const { oddsFormat } = usePlatformCore();
+  const { oddsFormat, viewerRole, hasAccountSession } = usePlatformCore();
   const { navigateTo, prefetchRoute } = usePlatformActions();
   if (items.length === 0) return null;
   return (
@@ -186,8 +216,12 @@ function ValueRail({
           <a
             key={pick.id}
             href={href}
-            onPointerEnter={() => prefetchRoute(href)}
-            onTouchStart={() => prefetchRoute(href)}
+            onPointerEnter={() =>
+              prefetchRailGame(game.id, href, viewerRole, hasAccountSession, onSelectGame, prefetchRoute)
+            }
+            onTouchStart={() =>
+              prefetchRailGame(game.id, href, viewerRole, hasAccountSession, onSelectGame, prefetchRoute)
+            }
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
               e.preventDefault();

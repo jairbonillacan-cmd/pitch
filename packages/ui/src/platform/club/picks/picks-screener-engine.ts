@@ -1,18 +1,18 @@
 import { isLivePhaseActive, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
-import type { SofascoreKpiItem } from "../../../components/ui/primitives";
 import { isPickUnlocked } from "../../access-guard";
 import { resolvePreferredBookQuote, normalizeBookKey } from "../../bookmakers";
-import { computeLivePickProgress, type LivePickProgressItem } from "../../live/live-pick-progress";
+import type { computeLivePickProgress, LivePickProgressItem } from "../../live/live-pick-progress";
 import { liveMatchStore } from "../../live/live-store";
 import {
   catalogCategoryToLegacyFilter,
   catalogEvidenceToWindowItems,
   catalogPickItemToMatchPick,
+} from "../../picks-catalog/catalog-adapters";
+import type { CatalogPickItem, MatchPicksCatalog } from "../../picks-catalog/catalog-types";
+import {
   scoreRecommendedCatalogPick,
   selectPicksOfTheDay,
-  type CatalogPickItem,
-  type MatchPicksCatalog,
-} from "../../picks-catalog";
+} from "../../picks-catalog/evidence-engine";
 import { smoothOddsWeight, type ScreenerSportFilter } from "../../screener-views";
 import type { JournalEntry, MatchPick, PlatformGame, PlatformMarketRow, ViewerRole } from "../../types";
 import { matchesSportFilter } from "../home/home-model";
@@ -64,10 +64,18 @@ export interface BuildAllScreenerItemsParams {
   readonly mergedCatalogs: Readonly<Record<string, MatchPicksCatalog>>;
   readonly preferredBooks: readonly string[];
   readonly viewerRole: ViewerRole;
+  readonly computeLiveProgress?: typeof computeLivePickProgress | null;
 }
 
 export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): ScreenerItem[] {
-  const { screenerGames, liveBoardEntries, mergedCatalogs, preferredBooks, viewerRole } = params;
+  const {
+    screenerGames,
+    liveBoardEntries,
+    mergedCatalogs,
+    preferredBooks,
+    viewerRole,
+    computeLiveProgress = null,
+  } = params;
     const boardEntries = liveBoardEntries ?? [];
     const liveByGameId = new Map<string, LiveScoreboardEntry>(
       boardEntries.map((e) => [e.gameId, e]),
@@ -285,7 +293,7 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
                   : 0;
 
           let liveProgress: LivePickProgressItem | null = null;
-          if (isLiveGame) {
+          if (isLiveGame && computeLiveProgress) {
             const synthEntry: JournalEntry = {
               id: pick.id,
               pickId: pick.id,
@@ -301,7 +309,7 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
               status: "pending",
               sealedAt: "",
             };
-            liveProgress = computeLivePickProgress({
+            liveProgress = computeLiveProgress({
               entry: synthEntry,
               game,
               scoreboardEntry: liveEntry,
@@ -479,7 +487,7 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
                 : 0;
 
         let liveProgress: LivePickProgressItem | null = null;
-        if (isLiveGame) {
+        if (isLiveGame && computeLiveProgress) {
           const synthEntry: JournalEntry = {
             id: pick.id,
             pickId: pick.id,
@@ -495,7 +503,7 @@ export function buildAllScreenerItems(params: BuildAllScreenerItemsParams): Scre
             status: "pending",
             sealedAt: "",
           };
-          liveProgress = computeLivePickProgress({
+          liveProgress = computeLiveProgress({
             entry: synthEntry,
             game,
             scoreboardEntry: liveEntry,
@@ -948,47 +956,4 @@ export function evaluateScreenerSinglePass(
       localLeagues: Array.from(localLeagueSeen.entries()),
       teams: Array.from(localTeamSeen.entries()).sort((a, b) => a[1].localeCompare(b[1], "es")),
     };
-}
-
-export function computeSettledScreenerKpis(
-  rows: readonly ScreenerItem[],
-  timing: TimingMode,
-): readonly SofascoreKpiItem[] {
-    if (timing !== "settled") return [];
-    let hits = 0;
-    let misses = 0;
-    let pushes = 0;
-    for (const item of rows) {
-      if (item.settlement === "hit") hits += 1;
-      else if (item.settlement === "miss") misses += 1;
-      else if (item.settlement === "push") pushes += 1;
-    }
-    const decided = hits + misses;
-    const hitRateLabel = decided > 0 ? `${((hits / decided) * 100).toFixed(1)} %` : "—";
-    return [
-      {
-        id: "settled-total",
-        label: "Picks terminados",
-        value: String(rows.length),
-        delta: pushes > 0 ? `${pushes} push` : null,
-      },
-      {
-        id: "settled-hits",
-        label: "Ganados",
-        value: String(hits),
-        tone: "positive",
-      },
-      {
-        id: "settled-misses",
-        label: "Perdidos",
-        value: String(misses),
-        tone: misses > 0 ? "negative" : "default",
-      },
-      {
-        id: "settled-rate",
-        label: "Tasa real",
-        value: hitRateLabel,
-        tone: decided > 0 && hits / decided >= 0.55 ? "positive" : "brand",
-      },
-    ];
 }

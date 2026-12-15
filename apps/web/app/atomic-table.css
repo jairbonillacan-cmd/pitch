@@ -1,0 +1,112 @@
+@layer components {
+
+.pl-atom-table-wrap {
+  container-type: inline-size;
+  margin-block-start: 8px;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(360px, 60vh);
+  border-radius: 10px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface);
+}
+
+.pl-atom-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.75rem;
+}
+
+.pl-atom-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--pl-table-head-bg, var(--pl-surface-elevated));
+}
+
+.pl-atom-table th,
+.pl-atom-table td {
+  padding: 7px 10px;
+  border-block-end: 1px solid var(--pl-border);
+  text-align: start;
+  white-space: nowrap;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-table thead th {
+  font-size: 0.6875rem;
+  font-weight: 750;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--pl-surface);
+  font-weight: 750;
+  color: var(--pl-text);
+}
+
+.pl-atom-table-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--pl-border-strong);
+  text-underline-offset: 2px;
+}
+
+.pl-atom-table-link:hover {
+  color: var(--pl-brand);
+  text-decoration-color: var(--pl-brand);
+}
+
+.pl-atom-table :is(th, td).num {
+  text-align: end;
+}
+
+.pl-atom-table tbody tr:last-child :is(th, td) {
+  border-block-end: 0;
+}
+
+@container (width < 460px) {
+  .pl-atom-table thead {
+    display: none;
+  }
+  .pl-atom-table tbody {
+    display: grid;
+  }
+  .pl-atom-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    padding: 8px 10px;
+    border-block-end: 1px solid var(--pl-border);
+  }
+  .pl-atom-table tr:last-child {
+    border-block-end: 0;
+  }
+  .pl-atom-table tbody th {
+    position: static;
+    grid-column: 1 / -1;
+    padding: 0 0 2px;
+    border: 0;
+    background: transparent;
+    text-align: start;
+  }
+  .pl-atom-table td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+    border: 0;
+    text-align: end;
+  }
+  .pl-atom-table td::before {
+    content: attr(data-label);
+    color: var(--pl-text-muted);
+    font-weight: 650;
+    text-align: start;
+  }
+}
+}

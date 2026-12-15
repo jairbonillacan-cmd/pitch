@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { createSanitizedErrorPayload, parseStrictFiniteNumber } from "@pitchlab/contracts";
 import {
   and,
   eq,
@@ -11,9 +11,11 @@ import {
   signupCompleted,
   sql,
   type Db,
+  type ViewerAccessSnapshot,
 } from "@pitchlab/db";
 import { getAuth } from "./auth";
 import { getBetaCookieName, isBetaPinEnabled, verifyBetaCookieToken } from "./beta-auth";
+import { hasBetterAuthSessionHint } from "./beta-pin-flag";
 import { requireCronAuth } from "./cron-auth";
 import {
   checkEndpointRateLimit,
@@ -195,6 +197,8 @@ const VELOCITY_REVOKE_TTL_MS = 15 * 60_000;
 const PRIVATE_NO_STORE = "private, no-store";
 const NO_STORE = "no-store";
 const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+const SAFE_ID_RE = /^[A-Za-z0-9._:+-]+$/;
+const DEFAULT_MAX_LIST_LIMIT = 40;
 
 const velocityStore = new Map<string, VelocityWindowEntry>();
 
@@ -205,8 +209,29 @@ function isQueryableDb(candidate: unknown): candidate is Db {
       "insert" in candidate &&
       typeof (candidate as { insert?: unknown }).insert === "function" &&
       "select" in candidate &&
-      typeof (candidate as { select?: unknown }).select === "function",
+      typeof (candidate as { select?: unknown }).select === "function" &&
+      "execute" in candidate &&
+      typeof (candidate as { execute?: unknown }).execute === "function",
   );
+}
+
+function extractExecuteRows(result: unknown): readonly Record<string, unknown>[] {
+  if (Array.isArray(result)) {
+    return result.filter(
+      (item): item is Record<string, unknown> => Boolean(item && typeof item === "object"),
+    );
+  }
+  if (
+    result &&
+    typeof result === "object" &&
+    "rows" in result &&
+    Array.isArray((result as { rows?: unknown }).rows)
+  ) {
+    return (result as { rows: unknown[] }).rows.filter(
+      (item): item is Record<string, unknown> => Boolean(item && typeof item === "object"),
+    );
+  }
+  return [];
 }
 
 function resolveVelocityDb(user: AuthenticatedMember | null): Db | null {
@@ -309,6 +334,71 @@ export async function readBoundedJson(
     throw new SyntaxError("EMPTY_JSON_BODY");
   }
   return JSON.parse(text) as unknown;
+}
+
+export async function readJsonBody(
+  request: Request,
+  maxBytes = DEFAULT_MAX_JSON_BODY_BYTES,
+): Promise<unknown> {
+  try {
+    return await readBoundedJson(request, maxBytes);
+  } catch (err) {
+    if (err instanceof ApiGuardHttpError) throw err;
+    return null;
+  }
+}
+
+export function invalidInputResponse(
+  code: string,
+  message: string,
+  status = 400,
+): NextResponse {
+  const payload = createSanitizedErrorPayload(code, message);
+  return NextResponse.json(
+    { ok: false, error: payload.message, code: payload.code, message: payload.message },
+    { status },
+  );
+}
+
+export interface ParseBoundedLimitOptions {
+  readonly requireInteger?: boolean;
+  readonly rounding?: "trunc" | "round";
+  readonly paramName?: string;
+}
+
+export function parseBoundedLimit(
+  source: Request | string | null | undefined,
+  defaultLimit: number,
+  maxLimit = DEFAULT_MAX_LIST_LIMIT,
+  options: ParseBoundedLimitOptions = {},
+): number {
+  const raw =
+    source instanceof Request
+      ? new URL(source.url).searchParams.get(options.paramName ?? "limit")
+      : (source ?? null);
+  if (raw === null || raw.trim() === "") return defaultLimit;
+  const parsed = parseStrictFiniteNumber(raw);
+  if (parsed === null) return defaultLimit;
+  if (options.requireInteger && !Number.isInteger(parsed)) return defaultLimit;
+  const normalized = options.rounding === "round" ? Math.round(parsed) : Math.trunc(parsed);
+  return Math.max(1, Math.min(maxLimit, normalized));
+}
+
+export function validateSafeId(
+  raw: string | null | undefined,
+  maxLen: number,
+): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (
+    trimmed.length === 0 ||
+    trimmed.length > maxLen ||
+    trimmed.includes("..") ||
+    !SAFE_ID_RE.test(trimmed)
+  ) {
+    return null;
+  }
+  return trimmed;
 }
 
 export function resetScrapingVelocityForTests(): void {
@@ -628,6 +718,134 @@ async function isBetaSessionRevoked(subjectKey: string, nowMs: number): Promise<
   }
 }
 
+function initialsFromDisplayName(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const first = parts[0]?.[0] ?? "";
+  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : (parts[0]?.[1] ?? "");
+  return (first + last).toUpperCase() || "PL";
+}
+
+function buildViewerAccessFromSnapshot(
+  member: AuthenticatedMember,
+  snap: ViewerAccessSnapshot,
+): ViewerAccess {
+  const verifiedAdmin = Boolean(member.emailVerified) && isAdminEmail(member.email);
+  const displayName =
+    snap.profile.displayName?.trim() || member.email.split("@")[0] || "Socio";
+  return {
+    via: "account",
+    signupComplete: snap.signupComplete,
+    fullAccess: snap.signupComplete && (snap.hasActivePass || verifiedAdmin),
+    isAdmin: snap.signupComplete && verifiedAdmin,
+    isTipster: snap.signupComplete && snap.isTipster,
+    profile: {
+      handle: snap.profile.handle ?? null,
+      displayName,
+      initials: initialsFromDisplayName(displayName),
+      avatarUrl: snap.profile.avatarUrl ?? null,
+      referralCode: snap.profile.referralCode ?? null,
+      suggestedHandle: null,
+    },
+  };
+}
+
+async function resolveAccessForMember(
+  member: AuthenticatedMember,
+  knownSignupComplete?: boolean,
+  knownFullAccess?: boolean,
+): Promise<ViewerAccess> {
+  if (member.viewerSnapshot) {
+    return buildViewerAccessFromSnapshot(member, member.viewerSnapshot);
+  }
+  const viewer = await safeGetViewerAccess();
+  if (viewer && viewer.via === "account") {
+    return viewer;
+  }
+  return synthesizeAccessFromMember(member, knownSignupComplete, knownFullAccess);
+}
+
+async function resolveSessionOrBetaAuth(
+  req: Request,
+  options: {
+    readonly requireSocialHandle: boolean;
+    readonly allowBeta: boolean;
+    readonly allowStep1: boolean;
+    readonly allowBetaHeaderFallback: boolean;
+    readonly includeOkFalseOn401: boolean;
+  },
+): Promise<{ user: AuthenticatedMember | null; access: ViewerAccess } | { error: Response }> {
+  const privateHeaders = {
+    "Cache-Control": PRIVATE_NO_STORE,
+    "X-Content-Type-Options": "nosniff",
+  };
+
+  if (options.requireSocialHandle) {
+    const socialMemberRes = await requireSocialMember(req);
+    if ("error" in socialMemberRes) {
+      return { error: applyGuardHeaders(socialMemberRes.error, privateHeaders) };
+    }
+    const access = await resolveAccessForMember(socialMemberRes, true, true);
+    return { user: socialMemberRes, access };
+  }
+
+  if (!options.allowBeta) {
+    const memberRes = options.allowStep1
+      ? await requireStep1Member(req)
+      : await requireMember(req);
+    if ("error" in memberRes) {
+      return { error: applyGuardHeaders(memberRes.error, privateHeaders) };
+    }
+    const access = await resolveAccessForMember(memberRes, options.allowStep1 ? undefined : true);
+    return { user: memberRes, access };
+  }
+
+  let user: AuthenticatedMember | null = null;
+  let step1ErrorResponse: NextResponse | null = null;
+  if (hasBetterAuthSessionHint(req.headers)) {
+    try {
+      if (getAuth()) {
+        const memberRes = options.allowStep1
+          ? await requireStep1Member(req)
+          : await requireMember(req);
+        if ("error" in memberRes) {
+          if (memberRes.error.status === 403) {
+            step1ErrorResponse = memberRes.error;
+          }
+        } else {
+          user = memberRes;
+        }
+      }
+    } catch (err) {
+      void err;
+    }
+  }
+
+  if (user) {
+    const access = await resolveAccessForMember(user, options.allowStep1 ? undefined : true);
+    return { user, access };
+  }
+
+  const viewer = await safeGetViewerAccess();
+  if (step1ErrorResponse) {
+    return { error: applyGuardHeaders(step1ErrorResponse, privateHeaders) };
+  }
+  if (viewer && viewer.via !== "none") {
+    return { user: null, access: viewer };
+  }
+  if (options.allowBetaHeaderFallback) {
+    const betaAccess = await synthesizeAccessFromBetaRequestHeader(req);
+    if (betaAccess) {
+      return { user: null, access: betaAccess };
+    }
+  }
+  return {
+    error: NextResponse.json(
+      options.includeOkFalseOn401 ? { ok: false, error: "unauthorized" } : { error: "unauthorized" },
+      { status: 401, headers: privateHeaders },
+    ),
+  };
+}
+
 async function evaluateScrapingVelocityInPg(params: {
   db: Db;
   subjectKey: string;
@@ -639,43 +857,56 @@ async function evaluateScrapingVelocityInPg(params: {
   nowMs: number;
 }): Promise<Response | null> {
   const { db, nowMs } = params;
-  if (await isSubjectRevokedInPg(db, params.subjectKey, nowMs)) {
-    return revokedSessionResponse(!params.user);
-  }
-
   const windowStart = Math.floor(nowMs / VELOCITY_WINDOW_MS) * VELOCITY_WINDOW_MS;
   const resetAtMs = windowStart + VELOCITY_WINDOW_MS;
   const expiresAt = new Date(resetAtMs);
+  const nowIso = new Date(nowMs).toISOString();
+  const expiresIso = expiresAt.toISOString();
   const resHash = createHash("sha256")
     .update(params.resource.slice(0, 160))
     .digest("hex")
     .slice(0, 24);
   const resBucket = `vel:res:${params.bucket}`;
   const resSubject = `${params.subjectKey}|${resHash}`;
+  const prefixStart = `${params.subjectKey}|`;
+  const prefixEnd = `${params.subjectKey}}`;
 
-  await db
-    .insert(securityRateBuckets)
-    .values({
-      bucket: resBucket,
-      subjectKey: resSubject,
-      windowStart,
-      hits: 1,
-      expiresAt,
-    })
-    .onConflictDoNothing();
-
-  const countRows = await db
-    .select({ cnt: sql<number>`count(*)` })
-    .from(securityRateBuckets)
-    .where(
-      and(
-        eq(securityRateBuckets.bucket, resBucket),
-        eq(securityRateBuckets.windowStart, windowStart),
-        sql`split_part(${securityRateBuckets.subjectKey}, '|', 1) = ${params.subjectKey}`,
-        sql`${securityRateBuckets.expiresAt} > ${new Date(nowMs)}`,
-      ),
-    );
-  const distinctCount = parseStrictFiniteNumber(countRows[0]?.cnt) ?? 1;
+  const cteResult = await db.execute(sql`
+    WITH rev AS (
+      SELECT 1
+      FROM ${securityRateBuckets}
+      WHERE ${securityRateBuckets.bucket} = ${VELOCITY_REVOKED_BUCKET}
+        AND ${securityRateBuckets.subjectKey} = ${params.subjectKey}
+        AND ${securityRateBuckets.expiresAt} > ${nowIso}::timestamptz
+      LIMIT 1
+    ),
+    ins AS (
+      INSERT INTO ${securityRateBuckets} (bucket, subject_key, window_start, hits, expires_at)
+      SELECT ${resBucket}::text, ${resSubject}::text, ${windowStart}::bigint, 1, ${expiresIso}::timestamptz
+      WHERE NOT EXISTS (SELECT 1 FROM rev)
+      ON CONFLICT (bucket, subject_key, window_start) DO NOTHING
+      RETURNING 1
+    )
+    SELECT
+      EXISTS (SELECT 1 FROM rev) AS revoked,
+      CASE
+        WHEN EXISTS (SELECT 1 FROM rev) THEN 0
+        ELSE (
+          SELECT count(*)::int
+          FROM ${securityRateBuckets}
+          WHERE ${securityRateBuckets.bucket} = ${resBucket}
+            AND ${securityRateBuckets.windowStart} = ${windowStart}
+            AND ${securityRateBuckets.subjectKey} COLLATE "C" >= ${prefixStart}::text COLLATE "C"
+            AND ${securityRateBuckets.subjectKey} COLLATE "C" < ${prefixEnd}::text COLLATE "C"
+            AND ${securityRateBuckets.expiresAt} > ${nowIso}::timestamptz
+        ) + (SELECT count(*)::int FROM ins)
+      END AS cnt
+  `);
+  const row = extractExecuteRows(cteResult)[0];
+  if (row?.revoked === true || row?.revoked === "t") {
+    return revokedSessionResponse(!params.user);
+  }
+  const distinctCount = parseStrictFiniteNumber(row?.cnt) ?? 1;
 
   if (distinctCount >= VELOCITY_REVOKE_THRESHOLD) {
     const existingRevoked = await db
@@ -1111,94 +1342,17 @@ export function withSessionRead<TParams extends RouteParams = Record<string, nev
     const ipHash = hashIpForAudit(ip);
     const route = routePathForAudit(req, config.bucket);
 
-    let user: AuthenticatedMember | null = null;
-    let access: ViewerAccess | null = null;
-
-    if (requireSocialHandle) {
-      const socialMemberRes = await requireSocialMember(req);
-      if ("error" in socialMemberRes) {
-        return applyGuardHeaders(socialMemberRes.error, {
-          "Cache-Control": PRIVATE_NO_STORE,
-          "X-Content-Type-Options": "nosniff",
-        });
-      }
-      user = socialMemberRes;
-      const viewer = await safeGetViewerAccess();
-      access =
-        viewer && viewer.via === "account"
-          ? viewer
-          : await synthesizeAccessFromMember(socialMemberRes, true, true);
-    } else if (!allowBeta) {
-      const memberRes = allowStep1
-        ? await requireStep1Member(req)
-        : await requireMember(req);
-      if ("error" in memberRes) {
-        return applyGuardHeaders(memberRes.error, {
-          "Cache-Control": PRIVATE_NO_STORE,
-          "X-Content-Type-Options": "nosniff",
-        });
-      }
-      user = memberRes;
-      const viewer = await safeGetViewerAccess();
-      access =
-        viewer && viewer.via === "account"
-          ? viewer
-          : await synthesizeAccessFromMember(memberRes, allowStep1 ? undefined : true);
-    } else {
-      let step1ErrorResponse: NextResponse | null = null;
-      if (req.headers.get("cookie")) {
-        try {
-          if (getAuth()) {
-            const memberRes = allowStep1
-              ? await requireStep1Member(req)
-              : await requireMember(req);
-            if ("error" in memberRes) {
-              if (memberRes.error.status === 403) {
-                step1ErrorResponse = memberRes.error;
-              }
-            } else {
-              user = memberRes;
-            }
-          }
-        } catch (err) {
-          void err;
-        }
-      }
-
-      const viewer = await safeGetViewerAccess();
-      if (user) {
-        access =
-          viewer && viewer.via === "account"
-            ? viewer
-            : await synthesizeAccessFromMember(user, allowStep1 ? undefined : true);
-      } else if (step1ErrorResponse) {
-        return applyGuardHeaders(step1ErrorResponse, {
-          "Cache-Control": PRIVATE_NO_STORE,
-          "X-Content-Type-Options": "nosniff",
-        });
-      } else if (viewer && viewer.via !== "none") {
-        access = viewer;
-      } else {
-        const betaAccess =
-          !viewer || viewer.via === "none"
-            ? await synthesizeAccessFromBetaRequestHeader(req)
-            : null;
-        if (betaAccess) {
-          access = betaAccess;
-        } else {
-          return NextResponse.json(
-            { error: "unauthorized" },
-            {
-              status: 401,
-              headers: {
-                "Cache-Control": PRIVATE_NO_STORE,
-                "X-Content-Type-Options": "nosniff",
-              },
-            },
-          );
-        }
-      }
+    const authResult = await resolveSessionOrBetaAuth(req, {
+      requireSocialHandle,
+      allowBeta,
+      allowStep1,
+      allowBetaHeaderFallback: true,
+      includeOkFalseOn401: false,
+    });
+    if ("error" in authResult) {
+      return authResult.error;
     }
+    const { user, access } = authResult;
 
     if (config.requireFullAccess === true && !access.fullAccess) {
       return NextResponse.json(
@@ -1214,70 +1368,85 @@ export function withSessionRead<TParams extends RouteParams = Record<string, nev
     }
 
     const subjectKey = user ? `u:${user.userId}` : `b:${ipHash}`;
-    if (!user && access.via === "beta" && (await isBetaSessionRevoked(subjectKey, Date.now()))) {
+    const isBeta = !user && access.via === "beta";
+    if (isBeta && hasInMemoryRevokedBeta(subjectKey, Date.now())) {
       return revokedSessionResponse(true);
-    }
-    const [subjectRl, ipRl] = await Promise.all([
-      checkEndpointRateLimit({
-        bucket: config.bucket,
-        key: subjectKey,
-        limit,
-        windowMs,
-        failClosed,
-        db: user?.db,
-      }),
-      checkEndpointRateLimit({
-        bucket: `${config.bucket}:ip`,
-        key: ip,
-        limit: ipLimit,
-        windowMs,
-        failClosed,
-        db: user?.db,
-      }),
-    ]);
-
-    if (subjectRl.storeUnavailable || ipRl.storeUnavailable) {
-      return serviceUnavailableRateLimitResponse(
-        Math.max(subjectRl.retryAfterSeconds, ipRl.retryAfterSeconds),
-      );
-    }
-
-    if (!subjectRl.allowed || !ipRl.allowed) {
-      const retryAfterSeconds = Math.max(subjectRl.retryAfterSeconds, ipRl.retryAfterSeconds);
-      logSecurityEvent("warn", "rate_limit_exceeded", {
-        bucket: config.bucket,
-        route,
-        userId: user?.userId ?? null,
-        ipHash,
-      });
-      await safeRecordAbuse(user?.db ?? null, {
-        userId: user?.userId ?? null,
-        ipHash,
-        route,
-        kind: "rate_limit",
-        severity: "low",
-        details: { bucket: config.bucket },
-      });
-      return rateLimitResponse(retryAfterSeconds);
     }
 
     try {
       const params = await resolveParams(ctx);
-      if (config.resourceKey) {
-        const resource = config.resourceKey({ request: req, params })?.trim();
-        if (resource) {
-          const velocityBlocked = await evaluateScrapingVelocity({
-            subjectKey,
-            bucket: config.bucket,
-            resource,
-            route,
-            ipHash,
-            user,
-          });
-          if (velocityBlocked) {
-            return velocityBlocked;
-          }
-        }
+      const resource = config.resourceKey
+        ? (config.resourceKey({ request: req, params })?.trim() || null)
+        : null;
+      const checkBetaRevokedSeparately =
+        isBeta && !resource && resolveVelocityDb(null) !== null;
+
+      const [subjectRl, ipRl, velocityBlocked, betaRevoked] = await Promise.all([
+        checkEndpointRateLimit({
+          bucket: config.bucket,
+          key: subjectKey,
+          limit,
+          windowMs,
+          failClosed,
+          db: user?.db,
+        }),
+        checkEndpointRateLimit({
+          bucket: `${config.bucket}:ip`,
+          key: ip,
+          limit: ipLimit,
+          windowMs,
+          failClosed,
+          db: user?.db,
+        }),
+        resource
+          ? evaluateScrapingVelocity({
+              subjectKey,
+              bucket: config.bucket,
+              resource,
+              route,
+              ipHash,
+              user,
+            })
+          : Promise.resolve(null),
+        checkBetaRevokedSeparately
+          ? isBetaSessionRevoked(subjectKey, Date.now())
+          : Promise.resolve(false),
+      ]);
+
+      if (betaRevoked) {
+        return revokedSessionResponse(true);
+      }
+      if (velocityBlocked && velocityBlocked.status === 403) {
+        return velocityBlocked;
+      }
+
+      if (subjectRl.storeUnavailable || ipRl.storeUnavailable) {
+        return serviceUnavailableRateLimitResponse(
+          Math.max(subjectRl.retryAfterSeconds, ipRl.retryAfterSeconds),
+        );
+      }
+
+      if (!subjectRl.allowed || !ipRl.allowed) {
+        const retryAfterSeconds = Math.max(subjectRl.retryAfterSeconds, ipRl.retryAfterSeconds);
+        logSecurityEvent("warn", "rate_limit_exceeded", {
+          bucket: config.bucket,
+          route,
+          userId: user?.userId ?? null,
+          ipHash,
+        });
+        await safeRecordAbuse(user?.db ?? null, {
+          userId: user?.userId ?? null,
+          ipHash,
+          route,
+          kind: "rate_limit",
+          severity: "low",
+          details: { bucket: config.bucket },
+        });
+        return rateLimitResponse(retryAfterSeconds);
+      }
+
+      if (velocityBlocked) {
+        return velocityBlocked;
       }
 
       const rawResponse = await (
@@ -1471,82 +1640,17 @@ export function withActivePaseMutation<TParams extends RouteParams = Record<stri
       });
     }
 
-    let user: AuthenticatedMember | null = null;
-    let access: ViewerAccess | null = null;
-
-    if (requireSocialHandle) {
-      const socialMemberRes = await requireSocialMember(req);
-      if ("error" in socialMemberRes) {
-        return applyGuardHeaders(socialMemberRes.error, {
-          "Cache-Control": PRIVATE_NO_STORE,
-          "X-Content-Type-Options": "nosniff",
-        });
-      }
-      user = socialMemberRes;
-      const viewer = await safeGetViewerAccess();
-      access =
-        viewer && viewer.via === "account"
-          ? viewer
-          : await synthesizeAccessFromMember(socialMemberRes, true, true);
-    } else if (!allowBeta) {
-      const memberRes = await requireMember(req);
-      if ("error" in memberRes) {
-        return applyGuardHeaders(memberRes.error, {
-          "Cache-Control": PRIVATE_NO_STORE,
-          "X-Content-Type-Options": "nosniff",
-        });
-      }
-      user = memberRes;
-      const viewer = await safeGetViewerAccess();
-      access =
-        viewer && viewer.via === "account"
-          ? viewer
-          : await synthesizeAccessFromMember(memberRes, true);
-    } else {
-      let step1ErrorResponse: NextResponse | null = null;
-      if (req.headers.get("cookie")) {
-        try {
-          if (getAuth()) {
-            const memberRes = await requireMember(req);
-            if ("error" in memberRes) {
-              if (memberRes.error.status === 403) {
-                step1ErrorResponse = memberRes.error;
-              }
-            } else {
-              user = memberRes;
-            }
-          }
-        } catch (err) {
-          void err;
-        }
-      }
-
-      const viewer = await safeGetViewerAccess();
-      if (user) {
-        access =
-          viewer && viewer.via === "account"
-            ? viewer
-            : await synthesizeAccessFromMember(user, true);
-      } else if (step1ErrorResponse) {
-        return applyGuardHeaders(step1ErrorResponse, {
-          "Cache-Control": PRIVATE_NO_STORE,
-          "X-Content-Type-Options": "nosniff",
-        });
-      } else if (viewer && viewer.via !== "none") {
-        access = viewer;
-      } else {
-        return NextResponse.json(
-          { ok: false, error: "unauthorized" },
-          {
-            status: 401,
-            headers: {
-              "Cache-Control": PRIVATE_NO_STORE,
-              "X-Content-Type-Options": "nosniff",
-            },
-          },
-        );
-      }
+    const authResult = await resolveSessionOrBetaAuth(req, {
+      requireSocialHandle,
+      allowBeta,
+      allowStep1: false,
+      allowBetaHeaderFallback: false,
+      includeOkFalseOn401: true,
+    });
+    if ("error" in authResult) {
+      return authResult.error;
     }
+    const { user, access } = authResult;
 
     if (!access.fullAccess) {
       return NextResponse.json(
@@ -1562,17 +1666,26 @@ export function withActivePaseMutation<TParams extends RouteParams = Record<stri
     }
 
     const rateSubject = user ? user.userId : `b:${ipHash}`;
-    if (!user && access.via === "beta" && (await isBetaSessionRevoked(rateSubject, Date.now()))) {
+    const isBeta = !user && access.via === "beta";
+    if (isBeta && hasInMemoryRevokedBeta(rateSubject, Date.now())) {
       return revokedSessionResponse(true);
     }
-    const rl = await checkEndpointRateLimit({
-      bucket: config.bucket,
-      key: rateSubject,
-      limit,
-      windowMs,
-      failClosed,
-      db: user?.db,
-    });
+    const [rl, betaRevoked] = await Promise.all([
+      checkEndpointRateLimit({
+        bucket: config.bucket,
+        key: rateSubject,
+        limit,
+        windowMs,
+        failClosed,
+        db: user?.db,
+      }),
+      isBeta && resolveVelocityDb(null) !== null
+        ? isBetaSessionRevoked(rateSubject, Date.now())
+        : Promise.resolve(false),
+    ]);
+    if (betaRevoked) {
+      return revokedSessionResponse(true);
+    }
     if (rl.storeUnavailable) {
       return serviceUnavailableRateLimitResponse(rl.retryAfterSeconds);
     }

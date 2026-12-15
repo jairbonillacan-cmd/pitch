@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 import { sportScoringUnit, type CountProjection } from "@pitchlab/contracts";
-import { TeamBadge } from "../../../sports";
+import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import { AtomicStatComparisonBar } from "../../atomic/AtomicStatComparisonBar";
 import { EarlyPayoutStrip } from "../../components/EarlyPayoutStrip";

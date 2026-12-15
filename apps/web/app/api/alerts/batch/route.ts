@@ -12,9 +12,11 @@ import {
   MAX_TOTAL_MARKET_ALERTS_PER_USER,
   type MarketAlertBatchItemResult,
   type MarketAlertBatchOperation,
-  type MarketAlertRow,
-  type MarketAlertTrigger,
 } from "@pitchlab/db/market-alerts";
+import {
+  isValidMergedLeagueMarketPair,
+  serializeAlert,
+} from "../../../../src/server/alert-helpers";
 import { withActivePaseMutation } from "../../../../src/server/api-guards";
 import {
   AlertChannelSchema,
@@ -93,30 +95,6 @@ function errorJson(code: string, message: string, status: number): NextResponse 
   );
 }
 
-function serializeAlert(row: MarketAlertRow) {
-  return {
-    id: row.id,
-    name: row.name,
-    trigger: row.trigger,
-    league: row.league,
-    marketFamily: row.marketFamily,
-    selection: row.selection,
-    thresholdEvPct: row.thresholdEvPct,
-    minDecimal: row.minDecimal,
-    maxDecimal: row.maxDecimal,
-    direction: row.direction,
-    bookmaker: row.bookmaker,
-    cooldownMinutes: row.cooldownMinutes,
-    channel: row.channel,
-    active: row.active,
-    lastFiredAtIso: row.lastFiredAt ? row.lastFiredAt.toISOString() : null,
-    lastFiredHash: row.lastFiredHash,
-    firedCount: row.firedCount,
-    createdAtIso: row.createdAt.toISOString(),
-    updatedAtIso: row.updatedAt.toISOString(),
-  };
-}
-
 function serializeBatchItem(item: MarketAlertBatchItemResult) {
   if (item.op === "delete") {
     return { op: item.op, deletedId: item.deletedId };
@@ -152,17 +130,6 @@ function validateOperationSemantics(op: MarketAlertBatchOperation): string | nul
     }
   }
   return null;
-}
-
-function isValidMergedLeagueMarketPair(merged: {
-  readonly trigger: MarketAlertTrigger;
-  readonly league: string | null;
-  readonly marketFamily: string | null;
-}): boolean {
-  if (!merged.league || !merged.marketFamily) return true;
-  const cap = getLeagueCapability(merged.league);
-  if (!cap) return false;
-  return cap.supportedMarketFamilies.some((fam) => fam === merged.marketFamily);
 }
 
 export const POST = withActivePaseMutation(

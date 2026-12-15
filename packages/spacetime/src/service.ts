@@ -1,22 +1,3 @@
-/**
- * A17 / A26 / v3.2 (B2 `b2-gate`) — Servicio unificado de predicción con compuerta de producción
- * y honestidad estricta de mercado (`PitchLab Spacetime Suite v3.2`).
- *
- * Garantías estructurales v3.2:
- *   1. Carga `production_segments_v3_1.json` (congelado) y `blend_weights_v3_1.json`: con cualquier
- *      segmento apagado (`production_enabled: false`), jamás emite `expectedEdge`, `kellyFraction`
- *      ni `geodesicV2` con stake/EV activo, etiquetando `valueStatus: "disabled_segment"`.
- *   2. Cero cuotas sintéticas: sin cuota decimal real válida acompañada de origen (`book`) y
- *      timestamp ISO de captura (`ts_captured` / `tsCaptured`), jamás reconstruye precios decimales
- *      y marca `market: null` y `valueStatus: "no_market"`.
- *   3. Ancla de Smarkets corregida: cuando solo existe probabilidad de intercambio Smarkets, el
- *      vector `marketProbs` se ancla realmente en Smarkets y nunca recicla `sportsProbs` como mercado.
- *   4. Única implementación de Dixon-Coles delegando en `buildDixonColesScoreMatrix` (`markets_2way.ts`)
- *      y primitivas numéricas compartidas desde `math.ts`.
- *   5. Medición explícita de imputación (`featureCoverage: { present, total, ratio }`) con
- *      `dataQualityFlag: "low_coverage"` cuando `ratio < 0.50`.
- *   6. Constantes y heurísticas externalizadas a `src/data/prediction/service_constants_v3_2.json`.
- */
 import blendWeightsV31Json from "../data/blend_weights_v3_1.json";
 import productionSegmentsV31Json from "../data/production_segments_v3_1.json";
 import serviceConstantsV32Json from "../data/service_constants_v3_2.json";
@@ -100,10 +81,6 @@ import type {
   TeamAvailabilityContext,
   ValueStatus,
 } from "./types";
-
-// ===========================================================================
-// 0. Artefactos congelados v3.1 y constantes versionadas v3.2
-// ===========================================================================
 
 export interface ProductionSegmentGateEntry {
   readonly league: string;
@@ -282,11 +259,6 @@ function canonicalizeGateLeagueCode(leagueOrDiv: string): string {
   return raw.toUpperCase();
 }
 
-/**
- * Resuelve el estado de la compuerta de producción (`production_segments_v3_1.json`)
- * y de mezcla/de-vig (`blend_weights_v3_1.json`) para un par `league × market`.
- * Cualquier segmento ausente o con `production_enabled !== true` queda estrictamente apagado.
- */
 export function resolveProductionSegmentGate(
   leagueOrDiv: string,
   market: string,
@@ -319,13 +291,6 @@ export function resolveProductionSegmentGate(
   };
 }
 
-/**
- * Valida que una cuota de mercado sea real, fresca y auditable:
- *   1. Vector de cuotas decimales finito `> 1.0` de aridad exacta (`2` o `3`) con overround plausible.
- *   2. Origen real identificable (`book` explícito o casa real en `marketSources`).
- *   3. Timestamp ISO-8601 válido de captura (`tsCaptured`).
- * Si falta cualquiera de los tres requisitos, devuelve `null` (prohibido fabricar cuotas sintéticas).
- */
 export function validateRealMarketQuote(params: {
   readonly odds?: readonly number[] | null;
   readonly expectedArity: 2 | 3;
@@ -386,9 +351,6 @@ export function validateRealMarketQuote(params: {
   });
 }
 
-/**
- * Calcula la cobertura de features reales no imputadas (`present / total`) sobre un vector de entrada.
- */
 export function computeFeatureCoverage(
   features: readonly (number | null | undefined)[],
   expectedTotal?: number,
@@ -426,10 +388,6 @@ function resolveCoverageQualityFlag(
   return "ok";
 }
 
-/**
- * Evalúa el peso de arrastre público recreativo `[0, 1]` de clubes populares de Liga MX
- * leyendo el catálogo externalizado en `service_constants_v3_2.json`.
- */
 export function getPopularLigaMxClubWeight(
   teamName: string | null | undefined,
   constants: ServiceConstantsArtifact = SERVICE_CONSTANTS_V3_2,
@@ -457,10 +415,6 @@ export function getPopularLigaMxClubWeight(
   return 0;
 }
 
-/**
- * Deriva probabilidades 1X2 (`[pHome, pDraw, pAway]`) desde la única implementación
- * canónica de matriz de marcadores Dixon-Coles (`markets_2way.ts::buildDixonColesScoreMatrix`).
- */
 export function deriveDixonColes1X2Probs(
   lamHome: number,
   lamAway: number,
@@ -523,32 +477,28 @@ function buildSmarkets3WayAnchorProbs(
   return [e0, 0.5 * remExch, 0.5 * remExch];
 }
 
-// ===========================================================================
-// 1. Peticiones individuales (`predictMatch` / `predictMatchBatch`)
-// ===========================================================================
-
 export interface FootballMatchRequest {
   sport: "football";
   row: SnapshotRow;
   model: ModelArtifact;
-  /** Cuotas decimales 1X2 de referencia. Si faltan o son inválidas, se usa Motor A. */
+
   odds?: readonly number[] | null;
-  /** Mejores cuotas disponibles (Line Shopping, ej. [MaxH, MaxD, MaxA]) para ejecución de valor. */
+
   bestOdds?: readonly number[] | null;
-  /** Casa de origen de `odds` / `bestOdds` (obligatoria junto con `tsCaptured` para emitir valor en v3.2). */
+
   oddsBook?: string | null;
-  /** Timestamp ISO-8601 de captura de la cuota real (obligatorio para emitir valor en v3.2). */
+
   tsCaptured?: string | null;
-  /** Método de de-vig; por defecto `power` (acepta también `"adaptive"` en v3.0). */
+
   oddsMethod?: DevigMethod;
-  /** Modo de inferencia: `market_only` (por defecto), `hybrid` (Motor C) o `motor_a_only`. */
+
   mode?: PredictionMode;
-  /** Peso del mercado en modo `hybrid` (por defecto 0.85). */
+
   hybridAlpha?: number;
-  /** Opciones para el cálculo de edge, filtro de incertidumbre y Kelly fraccional. */
+
   valueOptions?: ValueExecutionOptions;
   baseRates?: BaseRates;
-  /** Prior prospectivo de disponibilidad (`Transfermarkt` + `RotoWire`) para inferencia en vivo v3.0. */
+
   availabilityContext?:
     | number
     | {
@@ -556,13 +506,13 @@ export interface FootballMatchRequest {
         awayTeamCtx?: TeamAvailabilityContext | null;
       }
     | null;
-  /** Parámetros opcionales de corrección de sesgo recreativo MX (`Caliente.mx` / Liga MX). */
+
   ligaMxDebias?: LigaMxDebiasParams | null;
-  /** Señales institucionales opcionales (`Smarkets` + `Action Network` Sharp/RLM) para `Singularity v3.0`. */
+
   singularitySharpInput?: Omit<SingularityTilt3WayInput, "modelProbs" | "marketProbs"> | null;
-  /** Evaluación opcional del Gate Anti-RLM `PitchLab Geodesic v2.0`. */
+
   geodesicV2Options?: Partial<Omit<GeodesicV2GateInput, "probs" | "odds" | "marketProbs">> | null;
-  /** Sobrescritura opcional de artefactos de compuerta para tests unitarios. */
+
   productionSegments?: ProductionSegmentsArtifact | null;
   blendWeights?: BlendWeightsArtifact | null;
 }
@@ -571,7 +521,7 @@ export interface NFLMatchRequest {
   sport: "nfl";
   row: NFLSnapshotRow;
   model: NFLModelArtifact & NFLLiveArtifactConfig;
-  /** Contexto prospectivo opcional `Minkowski v3.0` (EPA SumerSports, lesiones QB/Ourlads, árbitros, clima). */
+
   liveContext?: NFLLiveContextInput | null;
   odds?: readonly number[] | null;
   oddsBook?: string | null;
@@ -661,10 +611,6 @@ function computeMultiSportFeatureCoverage(
   });
 }
 
-/**
- * Predice un partido en cualquiera de los 6 deportes (`football`, `nfl`, `nhl`, `mlb`, `nba`, `ncaaf`)
- * aplicando la compuerta de segmentos `v3.1` y la política de honestidad de mercado `v3.2`.
- */
 export function predictMatch(request: MatchPredictionRequest): Prediction & {
   lineupAvailabilityDelta?: number;
   expectedTotalPoints?: number;
@@ -962,8 +908,6 @@ export function predictMatch(request: MatchPredictionRequest): Prediction & {
         pMod[2] - pMkt[2],
       ];
 
-      // Reglas Rectoras #3, #4 y #5: solo se emiten expectedEdge, kellyFraction y geodesicV2
-      // cuando existe cuota real con origen + tsCaptured Y el segmento tiene production_enabled: true.
       if (valueStatus !== "active") {
         return {
           ...finalPred,
@@ -1053,14 +997,9 @@ export function predictMatch(request: MatchPredictionRequest): Prediction & {
   }
 }
 
-/** Predice un lote. Determinista y sin estado compartido. */
 export function predictMatchBatch(requests: readonly MatchPredictionRequest[]): Prediction[] {
   return requests.map((request) => predictMatch(request));
 }
-
-// ===========================================================================
-// 2. Puente `< 1 ms` sobre Feature Store v2.0 (`242` Matchups / `11` Ligas)
-// ===========================================================================
 
 export interface TeamMasterFeatureRecord {
   team_id: string;
@@ -1223,7 +1162,7 @@ export interface LiveMatchupPrediction {
   effectiveMarketAlpha: number | null;
   geodesicV2: GeodesicV2GateResult | null;
   drivers: readonly LiveKeyDriver[];
-  /** Campos aditivos v3.2: cobertura de imputación, compuerta de segmento y honestidad de cuota. */
+
   dataQualityFlag: DataQualityFlag;
   featureCoverage: FeatureCoverage;
   valueStatus: ValueStatus;
@@ -1333,12 +1272,6 @@ function lookupTeamMaster(
   return index.byLeagueSlug.get(`${lg}::${s}`) ?? index.bySportSlug.get(`${sp}::${s}`) ?? null;
 }
 
-/**
- * Construye determinísticamente una fila `SnapshotRow` (`113` base + `23` divisiones) para
- * `PitchLab Tachyon v3.0` directamente desde `team_master_features.json` + `live_matchups_edge_matrix.json`,
- * delegando Dixon-Coles en `markets_2way.ts::buildDixonColesScoreMatrix` y leyendo constantes desde
- * `service_constants_v3_2.json`.
- */
 export function synthesizeFootballSnapshotRowFromMaster(
   div: string,
   homeMaster: TeamMasterFeatureRecord | null,
@@ -1509,10 +1442,6 @@ export function synthesizeFootballSnapshotRowFromMaster(
   };
 }
 
-/**
- * Construye determinísticamente la fila base `NFLSnapshotRow` (`29` features) + `NFLLiveContextInput`
- * para `PitchLab Minkowski v3.0` sin doble conteo de EPA.
- */
 export function synthesizeNflSnapshotRowFromMaster(
   homeAbbr: string,
   awayAbbr: string,
@@ -1674,10 +1603,6 @@ function resolveRlmSideFromMatchup(
   return "none";
 }
 
-/**
- * Inferencia unificada `< 1 ms` de un enfrentamiento de `live_matchups_edge_matrix.json`
- * respetando la compuerta de segmentos `production_segments_v3_1.json` y prohibiendo cuotas sintéticas.
- */
 export function predictLiveMatchup(
   matchup: LiveMatchupEdgeRecord,
   teamIndex: TeamMasterIndex,
@@ -1705,9 +1630,6 @@ export function predictLiveMatchup(
       ? String(matchup.market_sources[0])
       : "");
 
-  // -------------------------------------------------------------------------
-  // Caso 1: Fútbol / Soccer (3-way: Liga MX + Top-5 Europa)
-  // -------------------------------------------------------------------------
   if (sportRaw === "soccer" || sportRaw === "football_soccer" || league in SOCCER_LEAGUE_TO_DIV) {
     const div = SOCCER_LEAGUE_TO_DIV[league] ?? "E0";
     const gate = resolveProductionSegmentGate(
@@ -1983,9 +1905,6 @@ export function predictLiveMatchup(
     };
   }
 
-  // -------------------------------------------------------------------------
-  // Caso 2: NFL (`PitchLab Minkowski v3.0` + 2-way Market Pool)
-  // -------------------------------------------------------------------------
   if (league === "nfl") {
     const gate = resolveProductionSegmentGate(
       "NFL",
@@ -2161,9 +2080,6 @@ export function predictLiveMatchup(
     };
   }
 
-  // -------------------------------------------------------------------------
-  // Caso 3: Multi-Deporte (`NHL`, `MLB`, `NBA`, `NCAAF`)
-  // -------------------------------------------------------------------------
   const msSport: MultiSportLeague =
     league === "nhl" || league === "mlb" || league === "nba" || league === "ncaaf"
       ? league
@@ -2367,10 +2283,6 @@ export function predictLiveMatchup(
   };
 }
 
-/**
- * Ejecuta inferencia en tiempo real sobre toda la matriz `live_matchups_edge_matrix.json`
- * (`242` enfrentamientos en `11` ligas) en `< 1 ms` promedio por enfrentamiento, cero I/O.
- */
 export function predictLiveEdgeMatrix(
   edgeMatrix:
     | readonly LiveMatchupEdgeRecord[]
@@ -2413,7 +2325,6 @@ export function predictLiveEdgeMatrix(
   };
 }
 
-/** Identificadores y nombres en clave de motores exportados (reexportados por comodidad del servicio). */
 export {
   GEODESIC_MODEL_NAME,
   HORIZON_MODEL_NAME,

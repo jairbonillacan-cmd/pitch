@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { withSessionRead } from "../../../../src/server/api-guards";
+import { parseBoundedLimit, withSessionRead } from "../../../../src/server/api-guards";
 import { searchTeamsDirectory } from "../../../../src/server/player-search";
 import { sanitizeQueryText } from "../../../../src/server/query-params";
 
@@ -9,13 +8,6 @@ export const dynamic = "force-dynamic";
 
 const DEFAULT_LIMIT = 8;
 const MAX_LIMIT = 24;
-
-function parseBoundedLimit(raw: string | null): number {
-  if (!raw) return DEFAULT_LIMIT;
-  const parsed = parseStrictFiniteNumber(raw);
-  if (parsed === null) return DEFAULT_LIMIT;
-  return Math.max(1, Math.min(MAX_LIMIT, Math.round(parsed)));
-}
 
 export const GET = withSessionRead(
   {
@@ -29,7 +21,9 @@ export const GET = withSessionRead(
   ({ request }) => {
     const url = new URL(request.url);
     const q = sanitizeQueryText(url.searchParams.get("q"), 80);
-    const limit = parseBoundedLimit(url.searchParams.get("limit"));
+    const limit = parseBoundedLimit(url.searchParams.get("limit"), DEFAULT_LIMIT, MAX_LIMIT, {
+      rounding: "round",
+    });
     if (q.length < 2) {
       return NextResponse.json({ items: [] });
     }

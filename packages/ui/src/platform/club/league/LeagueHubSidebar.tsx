@@ -13,7 +13,7 @@ import {
   SofascoreTabs,
   type SofascoreTabItem,
 } from "../../../components/ui/primitives";
-import { TeamBadge } from "../../../sports";
+import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked, isPreGameIntelUnlocked } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import type { OddsFormat, PlatformGame, PlatformLeagueSummary, ViewerRole } from "../../types";

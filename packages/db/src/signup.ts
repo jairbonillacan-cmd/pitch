@@ -2,21 +2,9 @@ import { createHash } from "node:crypto";
 import { and, countDistinct, eq, gte, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { grantDays, type Db } from "./billing";
 import { withDbTransaction } from "./client";
+import { parseStrictDbNumber } from "./number-utils";
 import { entitlementGrants, referralGrants, subscriptions, tipsterAttributions, tipsterProfiles, trialFingerprints, users } from "./schema";
 import { ensureUserSpeiReference } from "./transfers";
-const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
-function parseStrictDbNumber(raw: unknown): number | null {
-  if (typeof raw === "number") {
-    return Number.isFinite(raw) ? (raw === 0 ? 0 : raw) : null;
-  }
-  if (typeof raw === "string") {
-    const trimmed = raw.trim();
-    if (!STRICT_CANONICAL_NUMBER_RE.test(trimmed)) return null;
-    const parsed = Number.parseFloat(trimmed);
-    return Number.isFinite(parsed) ? (parsed === 0 ? 0 : parsed) : null;
-  }
-  return null;
-}
 export const TRIAL_M1_DAYS = 7;
 export const MIN_SIGNUP_AGE = 18;
 export const SIGNUP_CONSENT_VERSION = "2026-11-11";

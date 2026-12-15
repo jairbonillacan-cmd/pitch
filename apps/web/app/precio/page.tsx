@@ -15,7 +15,7 @@ import {
   MEMBERSHIP_SPEC,
   PrecioPageSurface,
   type PrecioTransferContext,
-} from "@pitchlab/ui/public-sections";
+} from "@pitchlab/ui/public-precio";
 import { LANDING_FAQS } from "@pitchlab/ui/spacetime-catalog";
 import { getTransferBankConfig, paymentMode } from "../../src/server/billing/payment-mode";
 import { buildPricingPageJsonLd, JsonLd } from "../../src/server/json-ld";

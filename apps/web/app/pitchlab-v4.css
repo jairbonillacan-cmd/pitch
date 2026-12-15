@@ -1,9 +1,3 @@
-/* ==========================================================================
-   PitchLab v4 · Liquid Glass Design System (shows.link + Spacetime Suite v3.0)
-   Cero literales hexadecimales fuera de @pitchlab/tokens.
-   Soporte dual Dark (obsidian) y Light (alabaster) con contraste WCAG 2.1 AA/AAA.
-   ========================================================================== */
-
 .pl-stage {
   --background-primary: var(--pl-stage-bg);
   --background-secondary: var(--pl-stage-subtle);
@@ -43,7 +37,6 @@
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
-  /* Espacio para la barra inferior móvil; en escritorio no hace falta. */
   padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 1024px) {
@@ -62,8 +55,6 @@ html[data-theme-switching="true"] *::before,
 html[data-theme-switching="true"] *::after {
   transition: none !important;
 }
-
-/* Neutralizar colisión de .block, .league-tab y .day-chip de @layer legacy dentro de .pl-stage y diálogos */
 :is(.pl-stage, dialog.pl-native-dialog, .share-ticket-card) .block {
   padding: 0;
 }
@@ -112,14 +103,10 @@ html[data-theme-switching="true"] *::after {
 .num {
   font-variant-numeric: tabular-nums lining-nums;
 }
-
-/* ---------- Atmósfera y orbes desactivados en modo sólido ---------- */
 .pl-atmo,
 .pl-lens-orbs {
   display: none;
 }
-
-/* ---------- Bordes limpios de 1 px (.glass-ring) ---------- */
 .glass-ring {
   position: relative;
   border: 1px solid var(--pl-card-border);
@@ -129,15 +116,8 @@ html[data-theme-switching="true"] *::after {
   border-width: 1.25px;
   border-color: color-mix(in oklab, var(--pl-brand) 42%, var(--pl-card-border));
 }
-
-/* ---------- Superficies 100 % sólidas por capas ----------
-   Escenario (--pl-stage-bg: #111114) → tarjetas y cromo (--pl-surface: #000000)
-   → controles y sub-bloques internos (--pl-surface-elevated: #14141A). */
 :root {
   --pl-fake-sheen: transparent;
-  --pl-fake-inner: none;
-  --pl-fake-shadow-lens: var(--pl-lens-shadow);
-  --pl-fake-shadow-card: var(--pl-card-shadow);
   --pl-form-win-bg: color-mix(in oklab, var(--pl-orb-emerald) 72%, var(--pl-surface));
   --pl-form-draw-bg: var(--pl-border-strong);
   --pl-form-loss-bg: color-mix(in oklab, var(--pl-google-red) 84%, var(--pl-surface));
@@ -214,11 +194,6 @@ html[data-theme="light"] .glass-nav-surface {
   width: 100%;
   border-top: 1px dashed var(--pl-perf-rule);
 }
-
-
-
-
-/* ---------- Superficie sólida compartida ---------- */
 :is(.pl-btn-glass, .btn-glass) {
   background: var(--pl-surface-elevated);
 }
@@ -238,16 +213,12 @@ dialog.pl-native-dialog .glass-lens {
   background: var(--pl-glass-modal);
   border-color: var(--pl-border-strong);
 }
-
-/* ---------- Candado Cero-Fuga y Marca de Agua por sesión ---------- */
 .locked-redact {
   filter: blur(6px);
   opacity: 0.72;
   user-select: none;
   pointer-events: none;
 }
-
-/* ---------- Controles y Micro-Primitivas shows.link ---------- */
 .crest-pedestal {
   position: relative;
   display: inline-grid;
@@ -290,13 +261,11 @@ dialog.pl-native-dialog .glass-lens {
   z-index: 1;
 }
 
-
 .avatar-ring {
   box-shadow: 0 0 0 2px var(--pl-avatar-ring);
 }
 
-.pl-btn-primary,
-.btn-primary {
+.pl-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -317,23 +286,18 @@ dialog.pl-native-dialog .glass-lens {
     opacity var(--time-fast) ease,
     transform 100ms ease;
 }
-.pl-btn-primary:hover,
-.btn-primary:hover {
+.pl-btn-primary:hover {
   background: var(--pl-btn-primary-hover);
 }
-.pl-btn-primary:active,
-.btn-primary:active {
+.pl-btn-primary:active {
   transform: scale(0.98);
 }
-.pl-btn-primary:disabled,
-.btn-primary:disabled {
+.pl-btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-
-.pl-btn-glass,
-.btn-glass {
+.pl-btn-glass {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -357,20 +321,16 @@ dialog.pl-native-dialog .glass-lens {
 .btn-glass:not(.glass-ring) {
   box-shadow: inset 0 0 0 1px var(--pl-border);
 }
-.pl-btn-glass.glass-ring,
-.btn-glass.glass-ring {
+.pl-btn-glass.glass-ring {
   border: 1px solid var(--pl-border);
 }
-.pl-btn-glass:hover,
-.btn-glass:hover {
+.pl-btn-glass:hover {
   background: var(--pl-surface-hover);
 }
-.pl-btn-glass:active,
-.btn-glass:active {
+.pl-btn-glass:active {
   transform: scale(0.985);
 }
-.pl-btn-glass:disabled,
-.btn-glass:disabled {
+.pl-btn-glass:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -427,9 +387,6 @@ dialog.pl-native-dialog .glass-lens {
   background: var(--pl-surface-active);
   color: var(--pl-text);
 }
-
-/* ---------- Barras de Probabilidad dentro de .pl-stage ---------- */
-/* Barras de probabilidad planas editoriales con tokens PitchLab (ADR-054). */
 .pl-stage .psplit {
   display: flex;
   gap: 3px;
@@ -598,8 +555,6 @@ dialog.pl-native-dialog .glass-lens {
 .share-ticket-card strong {
   color: inherit;
 }
-
-/* Native Top-Layer Modal & Drawer (<dialog> + showModal() + scroll containment) */
 dialog.pl-native-dialog {
   border: 0;
   padding: 0;
@@ -632,9 +587,6 @@ dialog.pl-native-dialog[open] {
 dialog.pl-native-dialog .glass-lens {
   background: var(--pl-glass-modal);
 }
-
-
-/* Etiquetas semánticas planas editoriales (sin píldoras slop) */
 .pl-pill {
   display: inline-flex;
   align-items: center;
@@ -678,8 +630,6 @@ dialog.pl-native-dialog .glass-lens {
     transition: none !important;
   }
 }
-
-/* ---------- Insignias: Ultra, verificado y tipster ---------- */
 @property --pl-ultra-angle {
   syntax: "<angle>";
   inherits: false;
@@ -713,7 +663,6 @@ dialog.pl-native-dialog .glass-lens {
   white-space: nowrap;
   isolation: isolate;
 }
-/* Halo corto y barato (antes era una capa desenfocada). */
 .pl-ultra-tag {
   box-shadow: 0 0 8px -3px oklch(0.66 0.23 300);
 }
@@ -723,7 +672,6 @@ dialog.pl-native-dialog .glass-lens {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Arcoíris continuo y lento: Ultra se reconoce de un vistazo; más rápido al pasar el cursor. */
   .pl-ultra-tag {
     animation: pl-ultra-spin 6s linear infinite;
   }
@@ -755,17 +703,12 @@ dialog.pl-native-dialog .glass-lens {
 html[data-theme="light"] .pl-tipster-badge {
   color: oklch(0.5 0.12 70);
 }
-
-/* Bloque legado .pl-feed-* / .pl-profile-cover / .pl-gift-card retirado por ADR-051 */
-
-/* ---------- Barra: campana y chip de perfil (geometría cuadrada coherente con buscador y chips) ---------- */
 .pl-maestro-icon,
 .pl-pack-icon {
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }
-
 
 :is(
   [data-hierarchy="primary"],
@@ -817,7 +760,6 @@ html[data-theme="light"] .share-ticket-card :is(
   }
 }
 
-
 @keyframes pl-auth-fade-in {
   from {
     opacity: 0;
@@ -838,8 +780,6 @@ html[data-theme="light"] .share-ticket-card :is(
     animation: none;
   }
 }
-
-/* ---------- Animación de entrada y salida en Toasts (ToastViewport) ---------- */
 .pl-toast-item {
   pointer-events: auto;
   background: var(--pl-glass-pill);
@@ -881,7 +821,6 @@ html[data-theme="light"] .share-ticket-card :is(
   }
 }
 
-
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -891,13 +830,6 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
-
-/* ==========================================================================
-   Responsive Multi-Device, Mobile Native App Feel & Rendering Performance
-   (100 % tokens --pl-*, cero hex, cero backdrop-filter: blur)
-   ========================================================================== */
-
-/* 1) Barra superior de transición entre rutas (feedback inmediato tipo app) */
 .pl-route-progress {
   position: fixed;
   inset-block-start: env(safe-area-inset-top, 0px);
@@ -937,8 +869,6 @@ dialog::backdrop {
     opacity: 0.75;
   }
 }
-
-/* 2) Toasts con safe-area en móvil (sin invadir notch ni dock) */
 .pl-toast-viewport {
   position: fixed;
   top: calc(64px + env(safe-area-inset-top, 0px));
@@ -1032,16 +962,10 @@ dialog::backdrop {
   }
 }
 
-/* ==========================================================================
-   ADR-053 · Sensación 100 % App Nativa: Skeletons, ← Atrás, Swipe, Anti-Zoom,
-   View Transitions progresivas, Dynamic Island standalone y banners de red/SW
-   ========================================================================== */
-
 html,
 body {
   overscroll-behavior-x: none;
 }
-
 
 .pl-native-dialog {
   overscroll-behavior-y: contain;
@@ -1076,16 +1000,6 @@ body {
 .pl-skel-card {
   background: var(--pl-surface);
   border: 1px solid var(--pl-card-border);
-}
-
-@keyframes pl-skel-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.88;
-  }
 }
 
 @keyframes pl-skel-shimmer {
@@ -1232,12 +1146,6 @@ body {
     animation: none !important;
   }
 }
-
-/* ==========================================================================
-   ADR-054 · Pulido Nativo iOS/Android + Acabado Plano Editorial (PitchLab)
-   ========================================================================== */
-
-/* Iconos deportivos vectoriales planos (contraste >= 3:1, no se encogen ni atrapan clics) */
 .pl-sport-evt-ico {
   display: inline-block;
   flex: none;
@@ -1291,8 +1199,6 @@ body {
     corner-shape: squircle;
   }
 }
-
-/* Regla 7 (8/10): Acción «Deshacer» táctil >= 44px dentro de toasts */
 .pl-toast-action-btn {
   display: inline-flex;
   align-items: center;
@@ -1323,4 +1229,3 @@ body {
     min-width: 44px;
   }
 }
-

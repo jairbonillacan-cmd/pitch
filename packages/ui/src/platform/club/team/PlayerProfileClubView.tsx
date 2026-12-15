@@ -14,7 +14,7 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../../sports";
+import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import {
   resolveThemedPackSrcSet,
   resolveThemedPackUrl,

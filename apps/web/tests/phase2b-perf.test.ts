@@ -175,12 +175,7 @@ describe("Fase 2B · Performance web/móvil, contratos C1/C3/C4, lazy views, dra
     expect(src).not.toContain("useEffect");
   });
 
-  it("DashboardEntry, CommandPaletteModal, OddsCompareView, ParlayAndQuantViews, HomeClubView, HomeMatchDetailPanel y PicksFinderView cumplen optimizaciones 2B", () => {
-    const dashboardSrc = readText(path.join(WEB_ROOT, "src/client/dashboard-entry.tsx"));
-    expect(dashboardSrc).not.toContain("ENTRY_REVEAL_MS");
-    expect(dashboardSrc).not.toContain("680");
-    expect(dashboardSrc).not.toContain("inert={visible}");
-
+  it("CommandPaletteModal, OddsCompareView, ParlayAndQuantViews, HomeClubView, HomeMatchDetailPanel y PicksFinderView cumplen optimizaciones 2B", () => {
     const cmdkSrc = readText(path.join(UI_ROOT, "components/CommandPaletteModal.tsx"));
     expect(cmdkSrc).toContain("CommandPaletteModalBody");
     expect(cmdkSrc).toContain("indexedGames");

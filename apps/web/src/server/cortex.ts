@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import {
-  createDb,
   FLAG_AI_ENABLED,
   getBoolFlag,
   getCachedCortexSummary,
@@ -10,6 +9,7 @@ import {
 import type { PlatformGame } from "@pitchlab/ui/types";
 import { checkEndpointRateLimit } from "./request-security";
 import { logSecurityEvent } from "./safe-logger";
+import { serverDb } from "./session-user";
 import { auditCortexNarrativeV5 } from "./spacetime-v5";
 
 export { deterministicVerifiedSummaryV5 } from "./spacetime-v5";
@@ -103,21 +103,18 @@ const SYSTEM_PROMPT = [
 ].join(" ");
 
 const cache = new Map<string, string | null>();
-let aiFlagDb: Db | null = null;
 let aiFlagMemo: { value: boolean; at: number } | null = null;
 
 export function resetCortexCacheForTests(): void {
   cache.clear();
   aiFlagMemo = null;
-  aiFlagDb = null;
 }
 
 function resolveCortexDb(dbOverride?: Db): Db | null {
   if (dbOverride) return dbOverride;
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  aiFlagDb ??= createDb(url);
-  return aiFlagDb;
+  return serverDb(url);
 }
 
 async function isAiRuntimeEnabled(dbOverride?: Db): Promise<boolean> {

@@ -1,8 +1,4 @@
 @layer components {
-/* ==========================================================================
-   «Panorama por deporte» (NHL, MLB, NBA, NCAAF) · SportOutlookCard
-   Solo tokens · sin hex · sin backdrop-filter · container queries
-   ========================================================================== */
 
 .pl-sport-outlook {
   container-type: inline-size;
@@ -62,8 +58,6 @@
   line-height: 1.5;
   color: var(--pl-text-secondary);
 }
-
-/* --- Bloques principales: ganador y marcador --------------------------- */
 
 .pl-so-grid {
   display: grid;
@@ -187,8 +181,6 @@
   padding-block-end: 2px;
 }
 
-/* --- Líneas ------------------------------------------------------------- */
-
 .pl-so-lines {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -279,8 +271,6 @@
   background: var(--pl-brand);
 }
 
-/* --- Confirmaciones ----------------------------------------------------- */
-
 .pl-so-checks {
   margin: 0;
   padding: 0;
@@ -345,8 +335,6 @@
   font-weight: 650;
   color: var(--pl-text);
 }
-
-/* --- Factores ----------------------------------------------------------- */
 
 .pl-so-bottom-grid,
 .pl-so-bottom-single {

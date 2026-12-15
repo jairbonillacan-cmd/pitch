@@ -1,19 +1,7 @@
 import { and, asc, desc, eq, gte, inArray, isNotNull, lt, lte } from "drizzle-orm";
 import type { Db } from "./billing";
+import { parseStrictDbNumber } from "./number-utils";
 import { scheduledEmails, sealedPicks, userPreferences, users, watchlist } from "./schema";
-const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
-function parseStrictDbNumber(raw: unknown): number | null {
-  if (typeof raw === "number") {
-    return Number.isFinite(raw) ? (raw === 0 ? 0 : raw) : null;
-  }
-  if (typeof raw === "string") {
-    const trimmed = raw.trim();
-    if (!STRICT_CANONICAL_NUMBER_RE.test(trimmed)) return null;
-    const parsed = Number.parseFloat(trimmed);
-    return Number.isFinite(parsed) ? (parsed === 0 ? 0 : parsed) : null;
-  }
-  return null;
-}
 export type ScheduledEmailKind =
   | "welcome"
   | "trial_ending"

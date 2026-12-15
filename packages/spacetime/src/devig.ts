@@ -1,21 +1,5 @@
-/**
- * A17 / A26 — Eliminación del margen (de-vig) adaptativa, corrección de sesgo recreativo MX,
- * tilt institucional de Sharp Money (`PitchLab Singularity v3.0`) y Gate Anti-RLM (`PitchLab Geodesic v2.0`).
- *
- * Métodos implementados con paridad numérica exacta (`|Δ| < 1e-12`) respecto al laboratorio Python
- * (`models/b/market_microstructure_v3.py` y `features/build_market_features.py`):
- *   - proporcional: p_i = q_i / Σq, con q_i = 1/o_i
- *   - power:        p_i = q_i^α, α resuelto para Σp = 1
- *   - Shin (1993):  p_i = (sqrt(z² + 4(1−z)q_i²/Q) − z) / (2(1−z)), z resuelto para Σp = 1
- *   - adaptive:     mezcla suave Hermite C¹ entre Power y Shin gobernada por el overround r = Σ(1/o_i) − 1
- *                   (régimen sharp Pinnacle ~3.22% -> régimen recreativo Caliente.mx ~6.62%+)
- *
- * Todas las funciones son puras, deterministas y no dependen de terceros.
- */
-
 import { clamp } from "./math";
 
-/** Error de cuotas inválidas o implausibles. */
 export class InvalidOddsError extends Error {
   readonly code = "invalid_odds" as const;
 
@@ -25,11 +9,9 @@ export class InvalidOddsError extends Error {
   }
 }
 
-/** Rango de overround aceptado (regla de plausibilidad del snapshot A13). */
 export const MIN_OVERROUND = 0.9;
 export const MAX_OVERROUND = 1.2;
 
-/** Anclas empíricas de microestructura calibradas sobre `market_microstructure.json` (22,412 registros). */
 export const SHARP_OVERROUND_ANCHOR = 0.0322;
 export const RECREATIONAL_OVERROUND_ANCHOR = 0.0662;
 export const EXTREME_SOFT_OVERROUND_ANCHOR = 0.118;
@@ -37,7 +19,6 @@ export const MIN_ADAPTIVE_SHIN_WEIGHT = 0.12;
 export const RECREATIONAL_SHIN_WEIGHT = 0.85;
 export const MAX_ADAPTIVE_SHIN_WEIGHT = 0.96;
 
-/** Parámetros estructurales de `Singularity v3.0` y `Geodesic v2.0`. */
 export const LIGAMX_RECREATIONAL_OVERROUND_THRESHOLD = 0.05;
 export const BASE_MX_LOGIT_SHADE = 0.095;
 export const DEFAULT_SINGULARITY_ALPHA_SHARP = 0.85;
@@ -53,20 +34,17 @@ export const GEODESIC_DEFAULT_MAX_STAKE = 0.1;
 export const GEODESIC_ADVERSE_SHARP_VETO_PCT = -12.0;
 export const GEODESIC_CONFIRM_SHARP_PCT = 10.0;
 
-/** Representación en objeto de cuotas decimales 1X2. */
 export interface DecimalOdds1X2Object {
   readonly oddsHome: number;
   readonly oddsDraw: number;
   readonly oddsAway: number;
 }
 
-/** Cuotas decimales 1X2 aceptadas como tupla/array `[H, D, A]` u objeto `{ oddsHome, oddsDraw, oddsAway }`. */
 export type DecimalOdds1X2 =
   | readonly [number, number, number]
   | readonly number[]
   | DecimalOdds1X2Object;
 
-/** Probabilidades implícitas 1X2 sobre el simplex (`pHome + pDraw + pAway = 1`). */
 export interface ImpliedProbs1X2 {
   pHome: number;
   pDraw: number;
@@ -75,7 +53,6 @@ export interface ImpliedProbs1X2 {
   wShin?: number;
 }
 
-/** Salida enriquecida del de-vig adaptativo 1X2. */
 export interface AdaptiveImpliedProbs1X2 extends ImpliedProbs1X2 {
   pHome: number;
   pDraw: number;
@@ -84,14 +61,12 @@ export interface AdaptiveImpliedProbs1X2 extends ImpliedProbs1X2 {
   wShin: number;
 }
 
-/** Probabilidades implícitas 2-way (`NFL`, `NHL`, `MLB`, `NBA`, `NCAAF`). */
 export interface ImpliedProbs2Way {
   pHome: number;
   pAway: number;
   overround: number;
 }
 
-/** Opciones de calibración del de-vig adaptativo Power/Shin. */
 export interface AdaptiveDevigOptions {
   sharpOverround?: number;
   recreationalOverround?: number;
@@ -119,7 +94,7 @@ function validateOdds(odds: readonly number[]): void {
       throw new InvalidOddsError(`cuota inválida en el índice ${i}: ${String(o)}`);
     }
   }
-  // `overround()` devuelve el margen (Σq − 1); la regla de plausibilidad es sobre Σq.
+
   const sumImplied = overround(odds) + 1;
   if (sumImplied < MIN_OVERROUND || sumImplied > MAX_OVERROUND) {
     throw new InvalidOddsError(
@@ -204,7 +179,6 @@ function solveShinCore(odds: readonly number[], tolerance = 1e-12): number[] {
   return p.map((v) => v / sum);
 }
 
-/** Σ(1/o_i) − 1. */
 export function overround(odds: readonly number[]): number {
   let sum = 0;
   for (let i = 0; i < odds.length; i += 1) {
@@ -217,7 +191,6 @@ export function overround(odds: readonly number[]): number {
   return sum - 1;
 }
 
-/** Probabilidades brutas normalizadas (sin eliminar el margen). */
 export function impliedProbabilities(odds: readonly number[]): number[] {
   validateOdds(odds);
   const q = odds.map((o) => 1 / o);
@@ -225,35 +198,20 @@ export function impliedProbabilities(odds: readonly number[]): number[] {
   return q.map((v) => v / sum);
 }
 
-/** De-vig proporcional (normalización simple). */
 export function devigProportional(odds: readonly number[]): number[] {
   return impliedProbabilities(odds);
 }
 
-/**
- * De-vig power: resuelve α con bisección monótona en [1e-6, 5].
- * `Σ q_i^α` es decreciente en α, así que la bisección converge siempre.
- */
 export function devigPower(odds: readonly number[], tolerance = 1e-12): number[] {
   validateOdds(odds);
   return solvePowerCore(odds, tolerance);
 }
 
-/**
- * De-vig Shin (1993). z se busca en [0, 0.5] por bisección; si no converge,
- * lanza `InvalidOddsError` (no devuelve probabilidades inventadas).
- */
 export function devigShin(odds: readonly number[], tolerance = 1e-12): number[] {
   validateOdds(odds);
   return solveShinCore(odds, tolerance);
 }
 
-/**
- * Calcula el peso dinámico `w_shin ∈ [0, 1]` gobernado por el overround `r`:
- *   - `r <= 0.0322` (régimen institucional Pinnacle/Smarkets): `w_shin = 0.12` (domina Power).
- *   - `0.0322 < r < 0.0662`: interpolación Hermite suave hasta `w_shin = 0.85` (mínimo global RMSE vs Pinnacle).
- *   - `r >= 0.0662` (régimen recreativo Caliente.mx / Soft Books): escala suavemente de `0.85` a `0.96`.
- */
 export function computeAdaptiveShinWeight(
   overroundValue: number,
   options?: AdaptiveDevigOptions,
@@ -278,9 +236,6 @@ export function computeAdaptiveShinWeight(
   return wRec + (wMax - wRec) * sExt;
 }
 
-/**
- * De-vig adaptativo 1X2: combina dinámicamente `devigPower` y `devigShin` según el overround medido.
- */
 export function devigAdaptive1X2(
   odds: DecimalOdds1X2,
   options?: AdaptiveDevigOptions,
@@ -306,7 +261,6 @@ export function devigAdaptive1X2(
   };
 }
 
-/** Aplica el método 1X2 pedido (por defecto power). */
 export function devig(odds: readonly number[], method: DevigMethod = "power"): number[] {
   if (method === "proportional") return devigProportional(odds);
   if (method === "power") return devigPower(odds);
@@ -318,10 +272,6 @@ export function devig(odds: readonly number[], method: DevigMethod = "power"): n
   throw new InvalidOddsError(`método de de-vig desconocido: ${String(method)}`);
 }
 
-/**
- * Desvigorización 2-way (`proportional`, `power`, `shin`, `adaptive`) para deportes sin empate
- * de mercado primario (`NFL`, `NHL`, `MLB`, `NBA`, `NCAAF`).
- */
 export function devig2Way(
   oddsHome: number,
   oddsAway: number,
@@ -357,10 +307,6 @@ export function devig2Way(
   }
   throw new InvalidOddsError(`método de de-vig 2-way desconocido: ${String(method)}`);
 }
-
-// ---------------------------------------------------------------------------
-// Sesgo Recreativo Local MX (`Caliente.mx` / Soft Books en Liga MX)
-// ---------------------------------------------------------------------------
 
 export interface LigaMxDebiasParams {
   homeTeam: string;
@@ -409,12 +355,6 @@ const NON_POPULAR_MX_EXCLUSIONS = [
   " atlante ",
 ];
 
-/**
- * Devuelve el peso determinista de arrastre recreativo nacional `[0, 1]` para los 6 clubes
- * de mayor volumen público en México (`CF América`, `CD Guadalajara` / `Chivas`, `CD Cruz Azul`,
- * `Pumas UNAM`, `Tigres UANL`, `CF Monterrey`), evitando falsos positivos como `Atlas Guadalajara`
- * o `Tijuana Xolos de Caliente`.
- */
 export function detectPopularLigaMxWeight(teamName: string): number {
   if (!teamName || typeof teamName !== "string") return 0;
   const tok = normalizeTeamToken(teamName);
@@ -544,11 +484,6 @@ function softmaxStable2(z0: number, z1: number): readonly [number, number] {
   return [e0 / sum, e1 / sum];
 }
 
-/**
- * Detector y corrector determinista de sesgo público recreativo en clubes populares de Liga MX
- * cuando el mercado proviene de libro recreativo (`overround >= 0.050` o `bookmaker === "caliente_mx"`),
- * renormalizando estrictamente al simplex (`pHome + pDraw + pAway = 1`).
- */
 export function debiaseRecreationalLigaMx(
   probs: ImpliedProbs1X2 | readonly [number, number, number],
   params: LigaMxDebiasParams,
@@ -615,10 +550,6 @@ export function debiaseRecreationalLigaMx(
     logitAdjustment,
   };
 }
-
-// ---------------------------------------------------------------------------
-// Canal de Dinero Profesional: `PitchLab Singularity v3.0` (Sharp Tilt & Exchange Anchor)
-// ---------------------------------------------------------------------------
 
 export type RlmSignalSide = "home" | "away" | "none" | null;
 
@@ -719,11 +650,6 @@ function resolveSharpLogitTilt(
   return clamp(raw, -MAX_ABS_SHARP_LOGIT_TILT, MAX_ABS_SHARP_LOGIT_TILT);
 }
 
-/**
- * Pool log-lineal prospectivo `PitchLab Singularity v3.0` (mercados 3-way: Fútbol / Liga MX / Europa).
- * Combina probabilidades deportivas (`Tachyon v3.0`), mercado de-vigado adaptativo, ancla exchange
- * (`Smarkets` mid-prob) y tilt acotado de dinero profesional (`sharp_money_divergence` + `RLM`).
- */
 export function applySingularitySharpTilt3Way(
   input: SingularityTilt3WayInput,
 ): SingularityTilt3WayResult {
@@ -773,9 +699,6 @@ export function applySingularitySharpTilt3Way(
   };
 }
 
-/**
- * Pool log-lineal prospectivo `PitchLab Singularity v3.0` (mercados 2-way: `NFL`, `NHL`, `MLB`, `NBA`, `NCAAF`).
- */
 export function applySingularitySharpTilt2Way(
   input: SingularityTilt2WayInput,
 ): SingularityTilt2WayResult {
@@ -813,10 +736,6 @@ export function applySingularitySharpTilt2Way(
   };
 }
 
-// ---------------------------------------------------------------------------
-// Ejecución de Valor & Gate Anti-RLM Institucional (`PitchLab Geodesic v2.0`)
-// ---------------------------------------------------------------------------
-
 export type MarketSide = "home" | "draw" | "away";
 
 export type GeodesicVetoReason =
@@ -830,38 +749,38 @@ export interface GeodesicSideEvaluation {
   prob: number;
   decimalOdds: number;
   impliedProbRaw: number;
-  /** Ventaja en probabilidad frente a la cuota ofrecida: `prob - 1 / decimalOdds`. */
+
   edge: number;
-  /** Valor esperado por unidad apostada (ROI): `prob * decimalOdds - 1`. */
+
   ev: number;
-  /** Quarter-Kelly (`0.25x` por defecto) teórico antes del veto institucional. */
+
   kellyFraction: number;
-  /** Divergencia de dinero profesional (`% money - % tickets`) en pp sobre este lado. */
+
   sharpMoneyDivergenceOnSide: number;
-  /** `true` si este lado es bloqueado por ir contra un RLM institucional o tener divergencia sharp <= -12.0 pp. */
+
   vetoedByRlm: boolean;
   vetoReason: GeodesicVetoReason;
-  /** `true` cuando hay valor ejecutable y tanto el modelo como `sharp_divergence >= +10 pp` / RLM coinciden. */
+
   institutionalConfirmation: boolean;
-  /** Stake final recomendado (`0` si fue vetado, no alcanza `minEv` o falla el gate de incertidumbre). */
+
   recommendedStake: number;
 }
 
 export interface GeodesicV2GateInput {
-  /** Probabilidades evaluadas (`Singularity v3.0`, 2-way o 3-way). */
+
   probs:
     | ImpliedProbs1X2
     | { readonly pHome: number; readonly pAway: number }
     | readonly [number, number, number]
     | readonly [number, number]
     | readonly number[];
-  /** Cuotas decimales de ejecución disponibles (2-way o 3-way, cada cuota > 1). */
+
   odds:
     | DecimalOdds1X2
     | { readonly oddsHome: number; readonly oddsAway: number }
     | readonly [number, number]
     | readonly number[];
-  /** Probabilidades de mercado sin vig para el control anti-Winner's Curse (opcional; se infiere de `odds` si falta). */
+
   marketProbs?:
     | ImpliedProbs1X2
     | { readonly pHome: number; readonly pAway: number }
@@ -869,13 +788,13 @@ export interface GeodesicV2GateInput {
     | readonly [number, number]
     | readonly number[]
     | null;
-  /** Lado hacia el que apunta un `reverse_line_movement_signal` institucional activo. */
+
   reverseLineMovementSide?: RlmSignalSide;
-  /** Divergencia `(% money - % tickets)` en puntos porcentuales en el lado local. */
+
   sharpMoneyDivergenceHomePct?: number | null;
-  /** Divergencia `(% money - % tickets)` en puntos porcentuales en el empate (solo 3-way, opcional). */
+
   sharpMoneyDivergenceDrawPct?: number | null;
-  /** Divergencia `(% money - % tickets)` en puntos porcentuales en el visitante (si falta, `-sharpMoneyDivergenceHomePct`). */
+
   sharpMoneyDivergenceAwayPct?: number | null;
   kellyScale?: number;
   minEv?: number;
@@ -976,14 +895,6 @@ function parseGateProbsAndOdds(input: GeodesicV2GateInput): {
   return { is3Way, probs: probsArr, odds: oddsArr, mktProbs: mktArr };
 }
 
-/**
- * Selector de ejecución de valor **`PitchLab Geodesic v2.0`** (3-way y 2-way) con Quarter-Kelly (`0.25x`),
- * control anti-Winner's Curse y **Gate Anti-RLM Institucional**:
- *   - Bloquea (`vetoedByRlm: true`, `recommendedStake: 0`) cualquier apuesta cuyo lado vaya en contra
- *     de un `reverse_line_movement_signal` activo o enfrente `sharpMoneyDivergenceOnSide <= -12.0` pp.
- *   - Otorga `institutionalConfirmation: true` cuando el lado tiene valor ejecutable y converge con
- *     `sharp_money_divergence >= +10.0` pp o RLM a favor.
- */
 export function evaluateGeodesicV2ValueGate(input: GeodesicV2GateInput): GeodesicV2GateResult {
   const { is3Way, probs, odds, mktProbs } = parseGateProbsAndOdds(input);
 
@@ -1076,7 +987,6 @@ export function evaluateGeodesicV2ValueGate(input: GeodesicV2GateInput): Geodesi
     };
   });
 
-  // Lado con mayor EV bruto y mejor lado ejecutable tras Gate Anti-RLM
   let topRaw: GeodesicSideEvaluation | null = null;
   let bestBet: GeodesicSideEvaluation | null = null;
   for (let i = 0; i < outcomes.length; i += 1) {

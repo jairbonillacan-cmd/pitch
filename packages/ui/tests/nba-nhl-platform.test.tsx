@@ -46,7 +46,6 @@ import {
   playMatch,
   simulateScore,
 } from "../src/platform/club/match/simulation";
-import { ConfidenceChip } from "../src/platform/components/ConfidenceChip";
 import { HomeMatchCard } from "../src/platform/components/HomeMatchCard";
 import { buildPlatformDataset } from "../src/platform/match-picks-engine";
 import { PlatformProvider } from "../src/platform/platform-provider";
@@ -745,11 +744,9 @@ describe("Dataset, estado vacío y vistas NBA y NHL con fixtures deterministas",
     const emptyCardHtml = renderToStaticMarkup(
       <PlatformProvider dataset={emptyDs} initialRole="member">
         <HomeMatchCard game={noForecastScheduled} />
-        <ConfidenceChip game={noForecastScheduled} />
       </PlatformProvider>,
     );
     expect(emptyCardHtml).toContain("Sin pronóstico publicado");
-    expect(emptyCardHtml).toContain("Sin confianza");
     expect(emptyCardHtml).not.toContain("Activar Pase");
     expect(emptyCardHtml).not.toContain("Pase PitchLab Ultra");
 

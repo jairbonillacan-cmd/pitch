@@ -28,7 +28,13 @@ import {
 } from "@pitchlab/db";
 import { logSecurityEvent } from "./safe-logger";
 import { serverDb } from "./session-user";
-import { loadLeagueSnapshotEnvelope, PRODUCT_LEAGUES, resolveSnapshotsRoot, type ProductLeague } from "./snapshots";
+import {
+  getCachedFileMtimeMs,
+  loadLeagueSnapshotEnvelope,
+  PRODUCT_LEAGUES,
+  resolveSnapshotsRoot,
+  type ProductLeague,
+} from "./snapshots";
 import { evaluateLiveInPlaySoccerV5 } from "./spacetime-v5";
 import { isWebPushConfigured, sendPushToUsers } from "./web-push";
 import {
@@ -382,10 +388,8 @@ const snapshotGamesCache = new Map<string, { mtime: number; games: SnapshotGame[
 
 function snapshotGames(league: LiveLeague): SnapshotGame[] {
   const file = path.join(resolveSnapshotsRoot(), league, "latest.json");
-  let mtime = 0;
-  try {
-    mtime = fs.statSync(file).mtimeMs;
-  } catch {
+  const mtime = getCachedFileMtimeMs(file);
+  if (mtime <= 0) {
     return [];
   }
   const hit = snapshotGamesCache.get(league);

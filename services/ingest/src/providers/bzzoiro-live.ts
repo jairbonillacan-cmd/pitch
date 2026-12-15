@@ -331,7 +331,6 @@ export function linkLiveEvents(events: readonly BzLiveEvent[], candidates: reado
         const sa = teamSimilarity(away, slugifyTeamName(c.awayName));
         return { c, sh, sa, total: sh + sa };
       })
-      // Al menos un nombre casi igual y el otro con algo en común, o ambos parecidos.
       .filter((x) => (Math.max(x.sh, x.sa) >= 0.85 && Math.min(x.sh, x.sa) > 0) || (x.sh >= 0.5 && x.sa >= 0.5))
       .sort((a, b) => b.total - a.total);
     const best = scored[0];

@@ -1,9 +1,6 @@
-import fs from "node:fs";
 import path from "node:path";
-import { z } from "zod";
 import {
   COMPETITION_BY_ID,
-  LeagueInjuriesFileSchema,
   cleanTeamRouteSlug,
   getLeagueCapability,
   isSafePublicLabel,
@@ -21,7 +18,7 @@ import type {
   NbaPlayerPropStatKey,
 } from "@pitchlab/ui/picks-catalog";
 import type { PlatformDataset, PlatformGame } from "@pitchlab/ui/types";
-import { BoundedStampCache, safeStatMtimeMs } from "./perf-cache";
+import { BoundedStampCache, readTailLines } from "./perf-cache";
 import {
   FOOTBALL_STARTER_MIN_MINUTES,
   NBA_STARTER_MIN_MINUTES,
@@ -29,7 +26,16 @@ import {
   parseStatNumeric,
   type CachedTeamHistoryEntry,
 } from "./pick-lab-bars";
-import { LEAGUE_LABELS, resolveSnapshotsRoot, type ProductLeague } from "./snapshots";
+import {
+  getCachedFileMtimeMs,
+  LEAGUE_LABELS,
+  resolveSnapshotsRoot,
+  type ProductLeague,
+} from "./snapshots";
+import {
+  loadCachedLeagueInjuries as loadSharedLeagueInjuries,
+  loadCachedSeasonResults,
+} from "./snapshot-sidecars";
 import { readSquadsFile as readSharedSquadsFile } from "./props-explorer";
 
 export interface HistoryCandidateBundleContext {
@@ -41,8 +47,6 @@ export interface HistoryCandidateBundleContext {
 export function clearPlatformHistoryCandidateCaches(): void {
   footballTeamCandidatesMemo.clear();
   nbaTeamCandidatesMemo.clear();
-  injuriesFileCache.clear();
-  rawSeasonResultsCache.clear();
   rawHistoryJsonlCache.clear();
 }
 
@@ -55,20 +59,6 @@ interface RawSeasonResultRow {
   readonly homeScore: number;
   readonly awayScore: number;
 }
-
-const RawSeasonResultsFileSchema = z.object({
-  matches: z.array(
-    z.object({
-      id: z.string().optional(),
-      date: z.string().min(8),
-      startTime: z.string().optional(),
-      homeTeam: z.string().min(1),
-      awayTeam: z.string().min(1),
-      homeScore: z.number().int().nonnegative(),
-      awayScore: z.number().int().nonnegative(),
-    }),
-  ),
-});
 
 const HISTORY_FILENAME_OVERRIDES: Readonly<Record<string, string>> = {
   laliga: "la-liga.jsonl",
@@ -113,12 +103,10 @@ const footballTeamCandidatesMemo = new BoundedStampCache<
 const nbaTeamCandidatesMemo = new BoundedStampCache<
   readonly Omit<NbaPlayerPropCandidateInput, "teamSide" | "teamName">[]
 >(256);
-const injuriesFileCache = new Map<string, { readonly mtimeMs: number; readonly entries: readonly TeamInjuryEntry[] }>();
-const rawSeasonResultsCache = new Map<string, { readonly mtimeMs: number; readonly rows: readonly RawSeasonResultRow[] }>();
 const rawHistoryJsonlCache = new Map<string, { readonly mtimeMs: number; readonly rows: readonly RawSeasonResultRow[] }>();
 
 export function safeStatMtime(filePath: string): number {
-  return safeStatMtimeMs(filePath);
+  return getCachedFileMtimeMs(filePath);
 }
 
 export function canonicalTeamSlugKey(rawTeamIdOrSlug: string): string {
@@ -153,43 +141,11 @@ export function loadCachedLeagueSquads(league: string): LeagueSquadsFile | null 
 }
 
 export function loadCachedLeagueInjuries(league: string): readonly TeamInjuryEntry[] {
-  const filePath = path.join(resolveSnapshotsRoot(), league, "injuries.json");
-  const mtimeMs = safeStatMtime(filePath);
-  if (mtimeMs === 0) return [];
-  const cached = injuriesFileCache.get(filePath);
-  if (cached && cached.mtimeMs === mtimeMs) return cached.entries;
-  try {
-    const parsed = LeagueInjuriesFileSchema.safeParse(
-      JSON.parse(fs.readFileSync(filePath, "utf8")),
-    );
-    const entries = parsed.success ? parsed.data.entries : [];
-    injuriesFileCache.set(filePath, { mtimeMs, entries });
-    return entries;
-  } catch (err) {
-    void err;
-    injuriesFileCache.set(filePath, { mtimeMs, entries: [] });
-    return [];
-  }
+  return loadSharedLeagueInjuries(league)?.entries ?? [];
 }
 
 function loadCachedSeasonResultsRows(league: string): readonly RawSeasonResultRow[] {
-  const filePath = path.join(resolveSnapshotsRoot(), league, "season-results.json");
-  const mtimeMs = safeStatMtime(filePath);
-  if (mtimeMs === 0) return [];
-  const cached = rawSeasonResultsCache.get(filePath);
-  if (cached && cached.mtimeMs === mtimeMs) return cached.rows;
-  try {
-    const parsed = RawSeasonResultsFileSchema.safeParse(
-      JSON.parse(fs.readFileSync(filePath, "utf8")),
-    );
-    const rows = parsed.success ? parsed.data.matches : [];
-    rawSeasonResultsCache.set(filePath, { mtimeMs, rows });
-    return rows;
-  } catch (err) {
-    void err;
-    rawSeasonResultsCache.set(filePath, { mtimeMs, rows: [] });
-    return [];
-  }
+  return loadCachedSeasonResults(league);
 }
 
 function loadCachedHistoryJsonlRows(league: string): readonly RawSeasonResultRow[] {
@@ -201,13 +157,11 @@ function loadCachedHistoryJsonlRows(league: string): readonly RawSeasonResultRow
   const cached = rawHistoryJsonlCache.get(filePath);
   if (cached && cached.mtimeMs === mtimeMs) return cached.rows;
   try {
-    const raw = fs.readFileSync(filePath, "utf8").trim();
-    if (!raw) {
+    const tail = readTailLines(filePath, 600);
+    if (tail.length === 0) {
       rawHistoryJsonlCache.set(filePath, { mtimeMs, rows: [] });
       return [];
     }
-    const lines = raw.split(/\r?\n/);
-    const tail = lines.slice(-600);
     const rows: RawSeasonResultRow[] = [];
     for (const line of tail) {
       if (!line) continue;

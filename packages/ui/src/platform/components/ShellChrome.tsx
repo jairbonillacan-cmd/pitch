@@ -22,17 +22,21 @@ import { ThemeToggle } from "../../primitives";
 import { EmblemSurfaceProvider } from "../../sports-badges";
 import { THEME_CHANGE_EVENT, applyThemeMode } from "../../theme-controller";
 import { useSafeEffect } from "../hooks";
+import { ensureLazyCss } from "../lazy-css-registry";
 import { ProgressiveImage } from "./ProgressiveImage";
 import { encodeForensicTag, getSessionWatermark } from "../access-guard";
 import {
   ownHandleFor,
   useAuraColors,
   useJournalEntries,
+  useModalOverlayState,
   useOptionalHomeNavFilter,
-  useOverlayState,
   useParlayState,
+  usePlatformAccountMeta,
   usePlatformActions,
-  usePlatformCore,
+  usePlatformDataset,
+  usePlatformDisplayPrefs,
+  useToasts,
 } from "../platform-provider";
 import {
   ALL,
@@ -47,12 +51,8 @@ import {
 } from "../club/home/home-model";
 import { HomeLeagueStrip, HomeSportStrip } from "../club/home/HomeSportStrip";
 import type { JournalEntry, OddsFormat, ViewerRole } from "../types";
-import {
-  MaestroIcon,
-  UltraTag,
-  VerifiedBadge,
-  type MaestroIconName,
-} from "./MaestroPrimitives";
+import { MaestroIcon, type MaestroIconName } from "./MaestroIcon";
+import { UltraTag, VerifiedBadge } from "./MaestroPrimitives";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { NotificationBell } from "./NotificationInbox";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
@@ -107,7 +107,7 @@ function LazyRoleSimulatorSlot({
 }: {
   activePath?: string;
 }): React.JSX.Element | null {
-  const { allowRoleSimulation } = usePlatformCore();
+  const { allowRoleSimulation } = usePlatformAccountMeta();
   if (!allowRoleSimulation) return null;
   return (
     <Suspense fallback={null}>
@@ -117,7 +117,7 @@ function LazyRoleSimulatorSlot({
 }
 
 function LazyToastViewportSlot(): React.JSX.Element | null {
-  const { toasts } = useOverlayState();
+  const toasts = useToasts();
   const [everShown, setEverShown] = useState<boolean>(false);
   useSafeEffect(() => {
     if (toasts.length > 0 && !everShown) {
@@ -166,40 +166,13 @@ function formatHeaderUnits(units: number): string {
 }
 
 function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Element {
-  const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useOverlayState();
+  const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useModalOverlayState();
   const { requestFullShell } = usePlatformActions();
   const [cmdkMounted, setCmdkMounted] = useState(false);
 
   useSafeEffect(() => {
-    if (!inClubApp || cmdkPreloaded || typeof window === "undefined") return;
-    let cancelled = false;
-    let idleHandle: number | null = null;
-    let fallbackHandle: number | null = null;
-    const preload = () => {
-      if (!cancelled) prepareCommandPalette();
-    };
-    const timer = window.setTimeout(() => {
-      if (cancelled) return;
-      if (typeof window.requestIdleCallback === "function") {
-        idleHandle = window.requestIdleCallback(preload, { timeout: 2500 });
-        return;
-      }
-      fallbackHandle = window.setTimeout(preload, 200);
-    }, 1800);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleHandle);
-      }
-      if (fallbackHandle !== null) {
-        window.clearTimeout(fallbackHandle);
-      }
-    };
-  }, [inClubApp]);
-
-  useSafeEffect(() => {
     if (!inClubApp || !cmdkOpen || typeof window === "undefined") return;
+    prepareCommandPalette();
     let cancelled = false;
     let raf1: number | null = null;
     let raf2: number | null = null;
@@ -243,53 +216,11 @@ function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Eleme
     <Suspense fallback={null}>
       {inClubApp && composerPick ? <LazyPickComposerModal /> : null}
       {inClubApp && shareTicket ? <LazyShareTicketModal /> : null}
-      {inClubApp && (cmdkOpen || cmdkMounted) ? <LazyCommandPaletteModal /> : null}
+      {inClubApp && (cmdkOpen || cmdkMounted) ? (
+        <LazyCommandPaletteModal deferSecondaryOnMount />
+      ) : null}
       {betaPinOpen ? <LazyBetaPinModal /> : null}
     </Suspense>
-  );
-}
-
-const ODDS_FORMAT_OPTIONS: ReadonlyArray<{ value: OddsFormat; label: string }> = [
-  { value: "american", label: "Momio" },
-  { value: "decimal", label: "Decimal" },
-];
-
-export function OddsFormatSegment(): React.JSX.Element {
-  const { oddsFormat } = usePlatformCore();
-  const { setOddsFormat } = usePlatformActions();
-  const refs = useRef<Array<HTMLButtonElement | null>>([]);
-  const onKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    e.preventDefault();
-    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
-    const next = (idx + step + ODDS_FORMAT_OPTIONS.length) % ODDS_FORMAT_OPTIONS.length;
-    setOddsFormat(ODDS_FORMAT_OPTIONS[next]!.value);
-    refs.current[next]?.focus();
-  };
-  return (
-    <div className="seg-well" role="radiogroup" aria-label="Formato de momio">
-      {ODDS_FORMAT_OPTIONS.map((o, idx) => {
-        const on = oddsFormat === o.value;
-        return (
-          <button
-            key={o.value}
-            ref={(el) => {
-              refs.current[idx] = el;
-            }}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            data-active={on}
-            tabIndex={on ? 0 : -1}
-            className="seg-btn text-xs"
-            onClick={() => setOddsFormat(o.value)}
-            onKeyDown={(e) => onKeyDown(e, idx)}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
   );
 }
 
@@ -312,23 +243,6 @@ function useDocumentTheme(): "dark" | "light" {
 
 function applyTheme(next: "dark" | "light", syncServer = false): void {
   applyThemeMode(next, { persistStorage: true, syncServer });
-}
-
-export type VisualStyle = "solid" | "glass";
-
-export function useDocumentStyle(): VisualStyle {
-  return "solid";
-}
-
-export function applyVisualStyle(_next?: VisualStyle): void {
-  void _next;
-  if (typeof document === "undefined") return;
-  document.documentElement.dataset.style = "solid";
-  try {
-    window.localStorage.setItem("pl-style", "solid");
-  } catch (err) {
-    void err;
-  }
 }
 
 function MenuSegment<T extends string>({
@@ -386,7 +300,8 @@ function FloatingQuickJumpBar({
 }: {
   activePath?: string;
 }): React.JSX.Element | null {
-  const { rawDataset, allowRoleSimulation } = usePlatformCore();
+  const { rawDataset } = usePlatformDataset();
+  const { allowRoleSimulation } = usePlatformAccountMeta();
   const { openBetaPin, navigateTo } = usePlatformActions();
   const [collapsed, setCollapsed] = useState<boolean>(true);
   const [clientPath, setClientPath] = useState<string>(activePath ?? "");
@@ -622,7 +537,7 @@ export function PublicHeaderV4({
 }: {
   activePath?: string;
 }): React.JSX.Element {
-  const { viewerRole } = usePlatformCore();
+  const { viewerRole } = usePlatformAccountMeta();
   const { navigateTo } = usePlatformActions();
 
   const navItems = [
@@ -807,9 +722,16 @@ interface PrimaryNavItem {
   href: string;
   label: string;
   icon: MaestroIconName;
-  badge?: string;
-  badgeBrand?: boolean;
+  badgeKind?: "parlay" | "journal";
 }
+
+const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
+  { href: "/app", label: "Hoy", icon: "calendar" },
+  { href: "/app/picks", label: "Picks", icon: "target-picks" },
+  { href: "/app/parlays", label: "Parlays", icon: "layers", badgeKind: "parlay" },
+  { href: "/app/social", label: "Comunidad", icon: "users" },
+  { href: "/app/lab", label: "Mi récord", icon: "ticket", badgeKind: "journal" },
+];
 
 const PICKS_SECTION_PATHS: ReadonlySet<string> = new Set([
   "/app/picks",
@@ -904,12 +826,12 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
   const {
     viewerRole,
     allowRoleSimulation,
-    oddsFormat,
     viewerIdentity,
     hasAccountSession,
     hasAccountSessionAuth,
     upgradeHref,
-  } = usePlatformCore();
+  } = usePlatformAccountMeta();
+  const { oddsFormat } = usePlatformDisplayPrefs();
   const { setViewerRole, logoutSession, navigateTo, prefetchRoute, setOddsFormat } =
     usePlatformActions();
   const journal = useJournalEntries();
@@ -994,17 +916,6 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
 
   return (
     <>
-      <div className="pl-profile-menu-sheet-top pl-sheet-drag-zone">
-        <span className="pl-profile-menu-grab" aria-hidden="true" />
-        <button
-          type="button"
-          className="pl-profile-menu-close"
-          aria-label="Cerrar menú de tu cuenta"
-          onClick={onClose}
-        >
-          <MaestroIcon name="x" size={16} />
-        </button>
-      </div>
       {viewerRole === "visitor" && hasAccountSession && viewerIdentity ? (
         <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
           <div className="flex items-center gap-3">
@@ -1254,11 +1165,12 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
   readonly activePath: string;
   readonly normalizedPath: string;
 }): React.JSX.Element {
-  const { viewerRole, viewerIdentity } = usePlatformCore();
+  const { viewerRole, viewerIdentity } = usePlatformAccountMeta();
   const profileTriggerRef = useRef<HTMLButtonElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
   const profileMenuId = `pl-profile-menu${useId().replace(/:/g, "")}`;
   const [profileMenuOpen, setProfileMenuOpen] = useState<boolean>(false);
+  const [profileMenuPrewarmed, setProfileMenuPrewarmed] = useState<boolean>(false);
   const [brokenAvatarUrl, setBrokenAvatarUrl] = useState<string | null>(null);
   const positionedRef = useRef<boolean>(false);
 
@@ -1276,7 +1188,7 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
 
   useSafeEffect(() => {
     const trigger = profileTriggerRef.current;
-    if (!trigger || typeof window === "undefined") return;
+    if (!profileMenuOpen || !trigger || typeof window === "undefined") return;
     let rafHandle: number | null = null;
     const scheduleSync = () => {
       if (rafHandle !== null) return;
@@ -1289,7 +1201,6 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
         syncMenuPosition();
       }
     };
-    scheduleSync();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(scheduleSync) : null;
     observer?.observe(trigger);
     window.addEventListener("resize", scheduleSync, { passive: true });
@@ -1300,13 +1211,19 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
         window.cancelAnimationFrame(rafHandle);
       }
     };
-  }, [syncMenuPosition]);
+  }, [profileMenuOpen, syncMenuPosition]);
 
   useSafeEffect(() => {
     const menu = profileMenuRef.current;
     if (!menu) return;
     const onToggle = (e: Event) => {
       const nextOpen = (e as ToggleEvent).newState === "open";
+      if (nextOpen) {
+        ensureLazyCss("profile-menu");
+        setProfileMenuPrewarmed(true);
+      } else {
+        positionedRef.current = false;
+      }
       setProfileMenuOpen(nextOpen);
       if (nextOpen && !positionedRef.current && typeof window !== "undefined") {
         if (typeof window.requestAnimationFrame === "function") {
@@ -1378,7 +1295,9 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
     setBrokenAvatarUrl(profileAvatarUrl);
   }, [profileAvatarUrl]);
 
-  const prepareDesktopPosition = useCallback(() => {
+  const prepareProfileMenu = useCallback(() => {
+    ensureLazyCss("profile-menu");
+    setProfileMenuPrewarmed(true);
     if (!positionedRef.current) {
       syncMenuPosition();
     }
@@ -1394,8 +1313,9 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
         aria-haspopup="dialog"
         aria-expanded={profileMenuOpen}
         data-profile-menu-trigger=""
-        onPointerEnter={prepareDesktopPosition}
-        onFocus={prepareDesktopPosition}
+        onPointerEnter={prepareProfileMenu}
+        onPointerDown={prepareProfileMenu}
+        onFocus={prepareProfileMenu}
       >
         {viewerRole === "visitor" ? (
           <>
@@ -1444,19 +1364,32 @@ const ProfileMenuControl = memo(function ProfileMenuControl({
         style={profileSheetSwipe.sheetStyle}
         {...profileSheetSwipe.handleProps}
       >
-        <ProfileMenuBody
-          activePath={activePath}
-          normalizedPath={normalizedPath}
-          profileMenuId={profileMenuId}
-          ownHandle={ownHandle}
-          profileHandle={profileHandle}
-          profileAvatarUrl={profileAvatarUrl}
-          showProfileAvatarImg={showProfileAvatarImg}
-          profileInitials={profileInitials}
-          profileGrad={profileGrad}
-          onAvatarError={handleAvatarError}
-          onClose={closeProfileMenu}
-        />
+        <div className="pl-profile-menu-sheet-top pl-sheet-drag-zone">
+          <span className="pl-profile-menu-grab" aria-hidden="true" />
+          <button
+            type="button"
+            className="pl-profile-menu-close"
+            aria-label="Cerrar menú de tu cuenta"
+            onClick={closeProfileMenu}
+          >
+            <MaestroIcon name="x" size={16} />
+          </button>
+        </div>
+        {profileMenuOpen || profileMenuPrewarmed ? (
+          <ProfileMenuBody
+            activePath={activePath}
+            normalizedPath={normalizedPath}
+            profileMenuId={profileMenuId}
+            ownHandle={ownHandle}
+            profileHandle={profileHandle}
+            profileAvatarUrl={profileAvatarUrl}
+            showProfileAvatarImg={showProfileAvatarImg}
+            profileInitials={profileInitials}
+            profileGrad={profileGrad}
+            onAvatarError={handleAvatarError}
+            onClose={closeProfileMenu}
+          />
+        ) : null}
       </div>
     </>
   );
@@ -1481,35 +1414,156 @@ function ClubWatermarkLayer({ label, handle }: { label: string; handle: string |
   return null;
 }
 
-function ClubWorkspaceShellImpl({
-  activePath,
-  children,
+function NavCountBadge({
+  kind,
+  slot,
+}: {
+  readonly kind: "parlay" | "journal";
+  readonly slot: "desktop" | "mobile-glyph" | "mobile-sr";
+}): React.JSX.Element | null {
+  return kind === "parlay" ? (
+    <NavParlayBadge slot={slot} />
+  ) : (
+    <NavJournalBadge slot={slot} />
+  );
+}
+
+function renderNavCount(
+  count: number,
+  brand: boolean,
+  slot: "desktop" | "mobile-glyph" | "mobile-sr",
+): React.JSX.Element | null {
+  if (count <= 0) return null;
+  if (slot === "desktop") {
+    return (
+      <>
+        <span
+          className={`pl-header-nav-badge num ${brand ? "pl-header-nav-badge--brand" : ""}`.trim()}
+          aria-hidden="true"
+        >
+          {count}
+        </span>
+        <span className="sr-only"> ({count})</span>
+      </>
+    );
+  }
+  if (slot === "mobile-glyph") {
+    return (
+      <span
+        className={`pl-mobile-dock-badge num ${brand ? "is-brand" : ""}`.trim()}
+        aria-hidden="true"
+      >
+        {count}
+      </span>
+    );
+  }
+  return <span className="sr-only"> ({count})</span>;
+}
+
+function NavParlayBadge({
+  slot,
+}: {
+  readonly slot: "desktop" | "mobile-glyph" | "mobile-sr";
+}): React.JSX.Element | null {
+  const { parlayLegs } = useParlayState();
+  return renderNavCount(parlayLegs.length, true, slot);
+}
+
+function NavJournalBadge({
+  slot,
+}: {
+  readonly slot: "desktop" | "mobile-glyph" | "mobile-sr";
+}): React.JSX.Element | null {
+  const journal = useJournalEntries();
+  return renderNavCount(journal.length, false, slot);
+}
+
+function MobileParlaySheetSlot(): React.JSX.Element | null {
+  const { parlayLegs } = useParlayState();
+  if (parlayLegs.length === 0) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyMobileParlaySheet />
+    </Suspense>
+  );
+}
+
+function HomeLogoLink(): React.JSX.Element {
+  const homeNav = useOptionalHomeNavFilter();
+  const { navigateTo } = usePlatformActions();
+  return (
+    <a
+      href="/app"
+      onClick={(e) => {
+        e.preventDefault();
+        homeNav?.resetFilters();
+        navigateTo("/app");
+      }}
+      className="pl-header-logo inline-flex items-center gap-2 no-underline shrink-0 min-h-11"
+      aria-label="PitchLab Inicio"
+    >
+      <BrandLogo variant="horizontal" width={120} height={24} alt="" />
+    </a>
+  );
+}
+
+function CmdKSearchButton(): React.JSX.Element {
+  const { setCmdkOpen } = usePlatformActions();
+  const [isApplePlatform, setIsApplePlatform] = useState(false);
+  useSafeEffect(() => {
+    const plat = typeof navigator !== "undefined" ? `${navigator.platform} ${navigator.userAgent}` : "";
+    if (/Mac|iPhone|iPad|iPod/i.test(plat)) {
+      setIsApplePlatform(true);
+    }
+  }, []);
+  return (
+    <button
+      type="button"
+      className="pl-btn-glass pl-header-search text-[13px] min-h-11 px-2.5 sm:px-3 inline-flex items-center justify-between gap-2"
+      aria-keyshortcuts={isApplePlatform ? "Meta+K" : "Control+K"}
+      aria-haspopup="dialog"
+      onPointerEnter={prepareCommandPalette}
+      onPointerDown={prepareCommandPalette}
+      onFocus={prepareCommandPalette}
+      onClick={() => {
+        prepareCommandPalette();
+        setCmdkOpen(true);
+      }}
+    >
+      <span className="sr-only">Buscar partido, liga o @socio</span>
+      <span className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 sm:flex-1 overflow-hidden" style={{ color: "var(--pl-text-secondary)" }} aria-hidden="true">
+        <MaestroIcon name="search" size={16} className="shrink-0" />
+        <span className="hidden sm:inline">Buscar</span>
+        <span className="pl-header-search-short sm:hidden font-semibold whitespace-nowrap">Buscar</span>
+      </span>
+      <span className="pl-header-kbd-group items-center shrink-0" aria-hidden="true">
+        <kbd className="pl-header-kbd" aria-hidden="true">
+          {isApplePlatform ? <MaestroIcon name="command" size={11} /> : "Ctrl"}
+        </kbd>
+        <kbd className="pl-header-kbd pl-header-kbd--key" aria-hidden="true">K</kbd>
+      </span>
+    </button>
+  );
+}
+
+const HomeShellSportBand = memo(function HomeShellSportBand({
+  isHomeRoute,
   initialHomeDay,
   initialHomeToday,
-  initialHomeSport = ALL,
-  initialHomeLeague = ALL,
-}: ClubWorkspaceShellProps): React.JSX.Element {
-  const { dataset, viewerRole, favoriteLeagues, viewerIdentity, userTimezone } = usePlatformCore();
-  const { setCmdkOpen, navigateTo, prefetchRoute } = usePlatformActions();
-  const { parlayLegs } = useParlayState();
-  const journal = useJournalEntries();
+  initialHomeSport,
+  initialHomeLeague,
+  onLeaguesOpenChange,
+}: {
+  readonly isHomeRoute: boolean;
+  readonly initialHomeDay?: DaySelection;
+  readonly initialHomeToday?: string;
+  readonly initialHomeSport: SportFilter;
+  readonly initialHomeLeague: LeagueFilter;
+  readonly onLeaguesOpenChange: (open: boolean) => void;
+}): React.JSX.Element {
+  const { dataset } = usePlatformDataset();
+  const { favoriteLeagues, userTimezone } = usePlatformDisplayPrefs();
   const homeNav = useOptionalHomeNavFilter();
-  const normalizedPath = (activePath.split(/[?#]/, 1)[0] ?? "/").replace(/\/+$/, "") || "/";
-  const isHomeRoute = normalizedPath === "/app";
-  const isDetailRoute =
-    normalizedPath.includes("/g/") ||
-    normalizedPath.includes("/games/") ||
-    normalizedPath.includes("/t/") ||
-    normalizedPath.includes("/team/") ||
-    normalizedPath.includes("/p/") ||
-    normalizedPath.includes("/player/") ||
-    normalizedPath.includes("/r/") ||
-    normalizedPath.startsWith("/app/u/");
-  const shellContext: "home" | "detail" | "section" = isHomeRoute
-    ? "home"
-    : isDetailRoute
-      ? "detail"
-      : "section";
   const homeToday = homeNav?.todayOverride ?? initialHomeToday ?? todayId(userTimezone || "America/Mexico_City");
   const homeChosenDay = homeNav?.chosenDay ?? initialHomeDay ?? null;
   const homeActiveDay = isHomeRoute
@@ -1541,6 +1595,10 @@ function ClubWorkspaceShellImpl({
   const hasLeaguesOpen = Boolean(
     isHomeRoute && homeNav && homeSport !== ALL && homeSportLeagues.length > 1,
   );
+  useSafeEffect(() => {
+    onLeaguesOpenChange(hasLeaguesOpen);
+  }, [hasLeaguesOpen, onLeaguesOpenChange]);
+
   const activeLeagueSnapshot = useMemo(
     () =>
       hasLeaguesOpen
@@ -1565,6 +1623,87 @@ function ClubWorkspaceShellImpl({
   }, [activeLeagueSnapshot]);
 
   const displayedLeagues = activeLeagueSnapshot ?? lastLeaguesSnapshot;
+
+  return (
+    <>
+      {isHomeRoute ? (
+        <div className="pl-header-sportband">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-7">
+            {homeNav ? (
+              <HomeSportStrip
+                dayGames={homeDayGames}
+                sport={homeSport}
+                onSelectSport={homeNav.pickSport}
+                variant="header"
+                scrollToTopOnSelect
+              />
+            ) : (
+              <div className="h-[44px]" aria-hidden="true" />
+            )}
+          </div>
+        </div>
+      ) : null}
+
+      {homeNav ? (
+        <div
+          className="pl-header-leagueband"
+          data-open={hasLeaguesOpen ? "true" : "false"}
+          aria-hidden={!hasLeaguesOpen || undefined}
+          inert={!hasLeaguesOpen ? true : undefined}
+        >
+          <div className="pl-header-leagueband-inner">
+            {displayedLeagues ? (
+              <div
+                key={displayedLeagues.sport}
+                className="pl-header-leagueband-content max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-7"
+              >
+                <HomeLeagueStrip
+                  leagues={displayedLeagues.leagues}
+                  sportDayGamesCount={displayedLeagues.count}
+                  league={displayedLeagues.league}
+                  onSelectLeague={homeNav.setLeague}
+                  favoriteLeagues={favoriteLeagues}
+                />
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+});
+
+function ClubWorkspaceShellImpl({
+  activePath,
+  children,
+  initialHomeDay,
+  initialHomeToday,
+  initialHomeSport = ALL,
+  initialHomeLeague = ALL,
+}: ClubWorkspaceShellProps): React.JSX.Element {
+  const { viewerRole, viewerIdentity } = usePlatformAccountMeta();
+  const { navigateTo, prefetchRoute } = usePlatformActions();
+  const normalizedPath = (activePath.split(/[?#]/, 1)[0] ?? "/").replace(/\/+$/, "") || "/";
+  const isHomeRoute = normalizedPath === "/app";
+  const isDetailRoute =
+    normalizedPath.includes("/g/") ||
+    normalizedPath.includes("/games/") ||
+    normalizedPath.includes("/t/") ||
+    normalizedPath.includes("/team/") ||
+    normalizedPath.includes("/p/") ||
+    normalizedPath.includes("/player/") ||
+    normalizedPath.includes("/r/") ||
+    normalizedPath.startsWith("/app/u/");
+  const shellContext: "home" | "detail" | "section" = isHomeRoute
+    ? "home"
+    : isDetailRoute
+      ? "detail"
+      : "section";
+  const [hasLeaguesOpen, setHasLeaguesOpen] = useState<boolean>(false);
+
+  useSafeEffect(() => {
+    if (!isHomeRoute) setHasLeaguesOpen(false);
+  }, [isHomeRoute]);
 
   useSafeEffect(() => {
     if (typeof window === "undefined") return;
@@ -1593,30 +1732,36 @@ function ClubWorkspaceShellImpl({
     }
   }, [activePath]);
 
-  const [isApplePlatform, setIsApplePlatform] = useState(false);
-  useSafeEffect(() => {
-    const plat = typeof navigator !== "undefined" ? `${navigator.platform} ${navigator.userAgent}` : "";
-    setIsApplePlatform(/Mac|iPhone|iPad|iPod/i.test(plat));
-  }, []);
-
   const headerRef = useRef<HTMLElement>(null);
+  const lastHeaderHeightRef = useRef<number>(0);
   const [headerCompact, setHeaderCompact] = useState<boolean>(false);
 
   useSafeEffect(() => {
     const el = headerRef.current;
     if (!el || typeof document === "undefined") return;
-    const syncHeaderHeight = () => {
-      const height = Math.round(el.getBoundingClientRect().height);
-      if (height > 0) {
-        document.documentElement.style.setProperty("--pl-header-h", `${height}px`);
-      }
+    const applyHeight = (rawHeight: number) => {
+      const height = Math.round(rawHeight);
+      if (height <= 0 || height === lastHeaderHeightRef.current) return;
+      lastHeaderHeightRef.current = height;
+      document.documentElement.style.setProperty("--pl-header-h", `${height}px`);
     };
-    syncHeaderHeight();
-    if (typeof ResizeObserver !== "function") return;
-    const observer = new ResizeObserver(syncHeaderHeight);
+    if (typeof ResizeObserver !== "function") {
+      applyHeight(el.getBoundingClientRect().height);
+      return;
+    }
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry) return;
+      const borderBox = entry.borderBoxSize?.[0];
+      const measured =
+        borderBox && typeof borderBox.blockSize === "number" && borderBox.blockSize > 0
+          ? borderBox.blockSize
+          : entry.contentRect.height;
+      applyHeight(measured);
+    });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isHomeRoute, hasLeaguesOpen, headerCompact]);
+  }, []);
 
   useSafeEffect(() => {
     if (!isHomeRoute || hasLeaguesOpen || typeof window === "undefined") {
@@ -1666,11 +1811,6 @@ function ClubWorkspaceShellImpl({
     };
   }, [isHomeRoute, hasLeaguesOpen]);
 
-  const navItems = useMemo(
-    () => primaryNavItems(parlayLegs.length, journal.length),
-    [journal.length, parlayLegs.length],
-  );
-
   return (
     <>
       {viewerRole === "visitor" ? null : (
@@ -1689,25 +1829,14 @@ function ClubWorkspaceShellImpl({
         <div className="pl-header-grid max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-7 h-14 sm:h-16">
           <div className="pl-header-bar flex items-center justify-between gap-2 xl:gap-3 h-full min-w-0">
             <div className="pl-header-left flex items-center gap-2 xl:gap-3 min-w-0 flex-1 h-full">
-              <a
-                href="/app"
-                onClick={(e) => {
-                  e.preventDefault();
-                  homeNav?.resetFilters();
-                  navigateTo("/app");
-                }}
-                className="pl-header-logo inline-flex items-center gap-2 no-underline shrink-0 min-h-11"
-                aria-label="PitchLab Inicio"
-              >
-                <BrandLogo variant="horizontal" width={120} height={24} alt="" />
-              </a>
+              <HomeLogoLink />
 
               <nav
                 aria-label="Menú de PitchLab"
                 className="hidden lg:flex h-full items-center pl-header-nav shrink-0"
               >
                 <div className="pl-header-nav-bar">
-                  {navItems.map((item) => {
+                  {PRIMARY_NAV_ITEMS.map((item) => {
                     const active = isPrimaryNavActive(item.href, normalizedPath);
                     return (
                       <a
@@ -1728,16 +1857,8 @@ function ClubWorkspaceShellImpl({
                           <MaestroIcon name={item.icon} size={16} />
                         </span>
                         <span className="pl-header-nav-label">{item.label}</span>
-                        {item.badge ? (
-                          <>
-                            <span
-                              className={`pl-header-nav-badge num ${item.badgeBrand ? "pl-header-nav-badge--brand" : ""}`.trim()}
-                              aria-hidden="true"
-                            >
-                              {item.badge}
-                            </span>
-                            <span className="sr-only"> ({item.badge})</span>
-                          </>
+                        {item.badgeKind ? (
+                          <NavCountBadge kind={item.badgeKind} slot="desktop" />
                         ) : null}
                       </a>
                     );
@@ -1745,29 +1866,7 @@ function ClubWorkspaceShellImpl({
                 </div>
               </nav>
 
-              <button
-                type="button"
-                className="pl-btn-glass pl-header-search text-[13px] min-h-11 px-2.5 sm:px-3 inline-flex items-center justify-between gap-2"
-                aria-keyshortcuts={isApplePlatform ? "Meta+K" : "Control+K"}
-                aria-haspopup="dialog"
-                onPointerEnter={prepareCommandPalette}
-                onPointerDown={prepareCommandPalette}
-                onFocus={prepareCommandPalette}
-                onClick={() => setCmdkOpen(true)}
-              >
-                <span className="sr-only">Buscar partido, liga o @socio</span>
-                <span className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 sm:flex-1 overflow-hidden" style={{ color: "var(--pl-text-secondary)" }} aria-hidden="true">
-                  <MaestroIcon name="search" size={16} className="shrink-0" />
-                  <span className="hidden sm:inline">Buscar</span>
-                  <span className="pl-header-search-short sm:hidden font-semibold whitespace-nowrap">Buscar</span>
-                </span>
-                <span className="pl-header-kbd-group items-center shrink-0" aria-hidden="true">
-                  <kbd className="pl-header-kbd" aria-hidden="true">
-                    {isApplePlatform ? <MaestroIcon name="command" size={11} /> : "Ctrl"}
-                  </kbd>
-                  <kbd className="pl-header-kbd pl-header-kbd--key" aria-hidden="true">K</kbd>
-                </span>
-              </button>
+              <CmdKSearchButton />
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -1779,47 +1878,14 @@ function ClubWorkspaceShellImpl({
         </div>
 
         {isHomeRoute ? (
-          <div className="pl-header-sportband">
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-7">
-              {homeNav ? (
-                <HomeSportStrip
-                  dayGames={homeDayGames}
-                  sport={homeSport}
-                  onSelectSport={homeNav.pickSport}
-                  variant="header"
-                  scrollToTopOnSelect
-                />
-              ) : (
-                <div className="h-[44px]" aria-hidden="true" />
-              )}
-            </div>
-          </div>
-        ) : null}
-
-        {homeNav ? (
-          <div
-            className="pl-header-leagueband"
-            data-open={hasLeaguesOpen ? "true" : "false"}
-            aria-hidden={!hasLeaguesOpen || undefined}
-            inert={!hasLeaguesOpen ? true : undefined}
-          >
-            <div className="pl-header-leagueband-inner">
-              {displayedLeagues ? (
-                <div
-                  key={displayedLeagues.sport}
-                  className="pl-header-leagueband-content max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-7"
-                >
-                  <HomeLeagueStrip
-                    leagues={displayedLeagues.leagues}
-                    sportDayGamesCount={displayedLeagues.count}
-                    league={displayedLeagues.league}
-                    onSelectLeague={homeNav.setLeague}
-                    favoriteLeagues={favoriteLeagues}
-                  />
-                </div>
-              ) : null}
-            </div>
-          </div>
+          <HomeShellSportBand
+            isHomeRoute={isHomeRoute}
+            initialHomeDay={initialHomeDay}
+            initialHomeToday={initialHomeToday}
+            initialHomeSport={initialHomeSport}
+            initialHomeLeague={initialHomeLeague}
+            onLeaguesOpenChange={setHasLeaguesOpen}
+          />
         ) : null}
       </header>
 
@@ -1836,7 +1902,7 @@ function ClubWorkspaceShellImpl({
         aria-label="Navegación móvil"
         className="mobile-dock glass-pill-bar glass-ring"
       >
-        {navItems.map((item) => {
+        {PRIMARY_NAV_ITEMS.map((item) => {
           const active = isPrimaryNavActive(item.href, normalizedPath);
           return (
             <a
@@ -1854,50 +1920,24 @@ function ClubWorkspaceShellImpl({
             >
               <span className="pl-mobile-dock-glyph" aria-hidden="true">
                 <MaestroIcon name={item.icon} size={15} />
-                {item.badge ? (
-                  <span
-                    className={`pl-mobile-dock-badge num ${item.badgeBrand ? "is-brand" : ""}`.trim()}
-                    aria-hidden="true"
-                  >
-                    {item.badge}
-                  </span>
+                {item.badgeKind ? (
+                  <NavCountBadge kind={item.badgeKind} slot="mobile-glyph" />
                 ) : null}
               </span>
               <span className="truncate max-w-full">
                 {item.label}
-                {item.badge ? <span className="sr-only"> ({item.badge})</span> : null}
+                {item.badgeKind ? (
+                  <NavCountBadge kind={item.badgeKind} slot="mobile-sr" />
+                ) : null}
               </span>
             </a>
           );
         })}
       </nav>
 
-      {activePath !== "/app/parlays" && parlayLegs.length > 0 ? (
-        <Suspense fallback={null}>
-          <LazyMobileParlaySheet />
-        </Suspense>
-      ) : null}
+      {activePath !== "/app/parlays" ? <MobileParlaySheetSlot /> : null}
     </>
   );
 }
 
-function primaryNavItems(parlayCount: number, journalCount: number): PrimaryNavItem[] {
-  return [
-    { href: "/app", label: "Hoy", icon: "calendar" },
-    { href: "/app/picks", label: "Picks", icon: "target-picks" },
-    {
-      href: "/app/parlays",
-      label: "Parlays",
-      icon: "layers",
-      badge: parlayCount > 0 ? `${parlayCount}` : undefined,
-      badgeBrand: parlayCount > 0,
-    },
-    { href: "/app/social", label: "Comunidad", icon: "users" },
-    {
-      href: "/app/lab",
-      label: "Mi récord",
-      icon: "ticket",
-      badge: journalCount > 0 ? `${journalCount}` : undefined,
-    },
-  ];
-}
+export { ProfileMenuBody };

@@ -4,7 +4,7 @@ import React, { memo, useCallback, useId, useMemo, useState } from "react";
 import {
   sportForLeague,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -19,9 +19,9 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { TeamBadge } from "../../sports";
+import { TeamBadge } from "../../sports-badges";
 import { decimalToAmericanInt, formatOddsValue } from "../access-guard";
-import { PropBetLabChart, type PropBetLabPoint } from "../atomic";
+import { PropBetLabChart, type PropBetLabPoint } from "../atomic/PropBetLabChart";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import {
   PlayerPropStreakCard,

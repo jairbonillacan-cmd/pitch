@@ -1,4 +1,6 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { Writable } from "node:stream";
+import type React from "react";
+import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { asLeagueId, asMarketKey, type LiveMatchDetail } from "@pitchlab/contracts";
 import {
@@ -21,6 +23,30 @@ import {
 } from "../src/platform/record-stats";
 import { makeStoryMatch } from "../src/platform/story-fixtures";
 import type { JournalEntry } from "../src/platform/types";
+
+async function renderHtmlAsync(element: React.ReactElement): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    const writable = new Writable({
+      write(chunk, _enc, cb) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        cb();
+      },
+    });
+    const { pipe } = renderToPipeableStream(element, {
+      onAllReady() {
+        pipe(writable);
+      },
+      onError(err) {
+        reject(err);
+      },
+    });
+    writable.on("finish", () =>
+      resolve(Buffer.concat(chunks).toString("utf8").replace(/<!--\s*-->/g, "")),
+    );
+    writable.on("error", reject);
+  });
+}
 
 const DATASET = buildPlatformDataset([
   {
@@ -299,8 +325,8 @@ describe("Nuevas funciones en gemini-dos (sin simplificación de UX/UI)", () => 
     expect(parseManualOddsInput("abc")).toBeNull();
   });
 
-  it("expone el rail derecho de filtros, selector de casas y comparador manual en Explorar picks y Lista|Calendario en Historial", () => {
-    const finderHtml = renderToStaticMarkup(
+  it("expone el rail derecho de filtros, selector de casas y comparador manual en Explorar picks y Lista|Calendario en Historial", async () => {
+    const finderHtml = await renderHtmlAsync(
       <PlatformProvider dataset={DATASET} initialRole="member">
         <PicksFinderClubView />
       </PlatformProvider>,

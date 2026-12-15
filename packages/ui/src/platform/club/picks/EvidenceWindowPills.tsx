@@ -1,8 +1,7 @@
-"use client";
-
 import React from "react";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import type { PickEvidenceBullet } from "../../match-evidence";
+import { parseFormLetters as parseFormList } from "../../picks-catalog/form-letters";
 import type {
   MatchIntelligenceV5View,
   MatchPick,
@@ -41,17 +40,6 @@ function norm(value: string): string {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-}
-
-function parseFormList(raw: string | undefined): Array<"G" | "E" | "P"> {
-  if (!raw) return [];
-  const head = raw.split("·")[0] ?? raw;
-  return head
-    .toUpperCase()
-    .replace(/[^GEPWLD]/g, "")
-    .split("")
-    .slice(0, 5)
-    .map((ch) => (ch === "W" || ch === "G" ? "G" : ch === "D" || ch === "E" ? "E" : "P"));
 }
 
 function parseSeasonRecord(

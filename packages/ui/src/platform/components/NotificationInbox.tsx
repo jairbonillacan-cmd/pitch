@@ -1,25 +1,22 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import {
-  buildLiveNotifications,
-  buildNotifications,
-  formatBadgeCount,
-  mergePlatformNotifications,
-  unreadCount,
-  type PlatformNotification,
-  type LiveAlertRow,
-  type ServerSocialNotification,
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type {
+  LiveAlertRow,
+  PlatformNotification,
+  ServerSocialNotification,
 } from "../notifications";
 import { useLiveScoreboard } from "../live/live-store";
 import {
   useFollowAlerts,
   useJournalEntries,
+  usePlatformAccountMeta,
   usePlatformActions,
-  usePlatformCore,
+  usePlatformDataset,
+  usePlatformDisplayPrefs,
   useWatchlistGameIds,
 } from "../platform-provider";
-import { MaestroIcon } from "./MaestroPrimitives";
+import { MaestroIcon } from "./MaestroIcon";
 import {
   getEmptyInboxLiveAlerts,
   getEmptyInboxServerRows,
@@ -37,6 +34,7 @@ import {
   unmarkNotificationsRead,
 } from "../notification-inbox-store";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
+import { ensureLazyCss } from "../lazy-css-registry";
 
 function useReadIds(): ReadonlySet<string> {
   return useSyncExternalStore(subscribeNotificationReadIds, loadNotificationReadIds, getEmptyNotificationReadIds);
@@ -63,34 +61,102 @@ function useLiveAlerts(enabled: boolean, trigger: string | null): readonly LiveA
   return enabled ? rows : null;
 }
 
-function useMinuteClock(): Date | null {
+type NotificationsModule = typeof import("../notifications");
+
+let cachedNotificationsModule: NotificationsModule | null = null;
+let notificationsModulePromise: Promise<NotificationsModule> | null = null;
+
+function loadNotificationsModule(): Promise<NotificationsModule> {
+  if (cachedNotificationsModule) return Promise.resolve(cachedNotificationsModule);
+  if (!notificationsModulePromise) {
+    notificationsModulePromise = import("../notifications")
+      .then((mod) => {
+        cachedNotificationsModule = mod;
+        return mod;
+      })
+      .catch((err) => {
+        notificationsModulePromise = null;
+        throw err;
+      });
+  }
+  return notificationsModulePromise;
+}
+
+const EMPTY_NOTIFICATIONS: PlatformNotification[] = [];
+
+function useMinuteClock(enabled: boolean): Date | null {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    if (!enabled) return;
     setNow(new Date());
     const t = window.setInterval(() => setNow(new Date()), 60_000);
     return () => window.clearInterval(t);
-  }, []);
+  }, [enabled]);
   return now;
 }
 
-const LazyNotificationInboxPanel = React.lazy(() =>
-  import("./NotificationInboxPanel").then((m) => ({ default: m.NotificationInboxPanel })),
-);
+const loadNotificationInboxPanel = () =>
+  import("./NotificationInboxPanel").then((m) => ({ default: m.NotificationInboxPanel }));
+
+const LazyNotificationInboxPanel = React.lazy(loadNotificationInboxPanel);
 
 export function NotificationBell(): React.JSX.Element {
-  const { dataset, oddsFormat, favoriteLeagues, hasAccountSessionAuth, viewerIdentity } = usePlatformCore();
+  const { dataset } = usePlatformDataset();
+  const { oddsFormat, favoriteLeagues } = usePlatformDisplayPrefs();
+  const { hasAccountSessionAuth, viewerIdentity } = usePlatformAccountMeta();
   const { navigateTo, prefetchRoute, pushToast } = usePlatformActions();
   const journal = useJournalEntries();
   const watchlistGameIds = useWatchlistGameIds();
   const followAlerts = useFollowAlerts();
+  const [ready, setReady] = useState<boolean>(false);
+  const [notifMod, setNotifMod] = useState<NotificationsModule | null>(cachedNotificationsModule);
+
+  const activate = useCallback(() => {
+    setReady(true);
+    if (!cachedNotificationsModule) {
+      void loadNotificationsModule()
+        .then((mod) => setNotifMod(mod))
+        .catch(() => undefined);
+    }
+  }, []);
+
+  const prewarmPanel = useCallback(() => {
+    ensureLazyCss("profile-menu");
+    ensureLazyCss("notif-inbox");
+    activate();
+    void loadNotificationInboxPanel().catch(() => undefined);
+  }, [activate]);
+
+  useEffect(() => {
+    if (ready || typeof window === "undefined") return;
+    let cancelled = false;
+    const run = () => {
+      if (!cancelled) activate();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(run, { timeout: 1200 });
+      return () => {
+        cancelled = true;
+        if (typeof window.cancelIdleCallback === "function") {
+          window.cancelIdleCallback(idleId);
+        }
+      };
+    }
+    const timerId = window.setTimeout(run, 1200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [activate, ready]);
+
   const socialEnabled = Boolean(hasAccountSessionAuth && viewerIdentity);
   const liveAlertsEnabled = Boolean(
-    socialEnabled && !dataset.isServerRedactedForVisitor && watchlistGameIds.length > 0,
+    ready && socialEnabled && !dataset.isServerRedactedForVisitor && watchlistGameIds.length > 0,
   );
-  const now = useMinuteClock();
+  const now = useMinuteClock(ready);
   const localReadIds = useReadIds();
-  const socialRows = useSocialNotifications(socialEnabled);
-  const board = useLiveScoreboard(watchlistGameIds.length > 0);
+  const socialRows = useSocialNotifications(ready && socialEnabled);
+  const board = useLiveScoreboard(ready && watchlistGameIds.length > 0);
   const followedLive = (board.data?.entries ?? []).some(
     (e) => watchlistGameIds.includes(e.gameId) && e.phase !== "scheduled",
   );
@@ -107,10 +173,13 @@ export function NotificationBell(): React.JSX.Element {
     const menu = menuRef.current;
     if (!menu) return;
     const onBeforeToggle = (e: Event) => {
-      setOpen((e as ToggleEvent).newState === "open");
+      const nextOpen = (e as ToggleEvent).newState === "open";
+      if (nextOpen) prewarmPanel();
+      setOpen(nextOpen);
     };
     const onToggle = (e: Event) => {
       const nextOpen = (e as ToggleEvent).newState === "open";
+      if (nextOpen) prewarmPanel();
       setOpen(nextOpen);
       if (nextOpen && socialEnabled) {
         void markInboxServerRead();
@@ -122,11 +191,11 @@ export function NotificationBell(): React.JSX.Element {
       menu.removeEventListener("beforetoggle", onBeforeToggle);
       menu.removeEventListener("toggle", onToggle);
     };
-  }, [socialEnabled]);
+  }, [prewarmPanel, socialEnabled]);
 
   const { items, effectiveReadIds } = useMemo(() => {
-    if (!now) return { items: [] as PlatformNotification[], effectiveReadIds: localReadIds };
-    const live = buildLiveNotifications({
+    if (!now || !notifMod) return { items: EMPTY_NOTIFICATIONS, effectiveReadIds: localReadIds };
+    const live = notifMod.buildLiveNotifications({
       alerts: liveAlerts,
       entries: board.data?.entries ?? [],
       games: dataset.games,
@@ -138,7 +207,7 @@ export function NotificationBell(): React.JSX.Element {
     const liveGames = new Set(live.map((n) => n.href));
     const derived = [
       ...live,
-      ...buildNotifications({
+      ...notifMod.buildNotifications({
         games: dataset.games,
         watchlistGameIds,
         journal,
@@ -151,7 +220,7 @@ export function NotificationBell(): React.JSX.Element {
     if (socialRows.length === 0) {
       return { items: derived, effectiveReadIds: localReadIds };
     }
-    const merged = mergePlatformNotifications(derived, socialRows, now, 50);
+    const merged = notifMod.mergePlatformNotifications(derived, socialRows, now, 50);
     const combinedRead = new Set(localReadIds);
     for (const id of merged.serverReadIds) combinedRead.add(id);
     return { items: merged.items, effectiveReadIds: combinedRead };
@@ -163,6 +232,7 @@ export function NotificationBell(): React.JSX.Element {
     favoriteLeagues,
     oddsFormat,
     now,
+    notifMod,
     socialRows,
     localReadIds,
     liveAlerts,
@@ -170,10 +240,10 @@ export function NotificationBell(): React.JSX.Element {
     followAlerts,
   ]);
 
-  const count = unreadCount(items, effectiveReadIds);
+  const count = notifMod ? notifMod.unreadCount(items, effectiveReadIds) : 0;
 
   useEffect(() => {
-    if (typeof navigator === "undefined") return;
+    if (!ready || typeof navigator === "undefined") return;
     const nav = navigator as Navigator & {
       setAppBadge?: (contents?: number) => Promise<void>;
       clearAppBadge?: () => Promise<void>;
@@ -187,7 +257,7 @@ export function NotificationBell(): React.JSX.Element {
     } catch (err) {
       void err;
     }
-  }, [count]);
+  }, [count, ready]);
 
   const close = () => {
     try {
@@ -214,7 +284,11 @@ export function NotificationBell(): React.JSX.Element {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={count > 0 ? `Notificaciones, ${count} sin leer` : "Notificaciones"}
+        onPointerEnter={prewarmPanel}
+        onPointerDown={prewarmPanel}
+        onFocus={prewarmPanel}
         onClick={() => {
+          prewarmPanel();
           const rect = triggerRef.current?.getBoundingClientRect();
           const menu = menuRef.current;
           if (rect && menu) {
@@ -227,9 +301,9 @@ export function NotificationBell(): React.JSX.Element {
         }}
       >
         <MaestroIcon name={count > 0 ? "notifications-unread" : "bell"} size={16} />
-        {count > 0 ? (
+        {count > 0 && notifMod ? (
           <span className="pl-bell-count num" aria-hidden="true">
-            {formatBadgeCount(count)}
+            {notifMod.formatBadgeCount(count)}
           </span>
         ) : null}
       </button>

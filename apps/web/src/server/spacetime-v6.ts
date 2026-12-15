@@ -1,5 +1,8 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { parseStrictFiniteNumber } from "@pitchlab/contracts";
-import { probabilityToFairOdds, type FairOdds } from "@pitchlab/spacetime";
+import { probabilityToFairOdds, type FairOdds } from "@pitchlab/spacetime/outlook";
 import {
   buildSoccerMicroMatchOutlookV5,
   buildUnifiedMatchIntelligenceV6,
@@ -75,7 +78,9 @@ import {
   type VennAbersPlayableEvaluationV60,
 } from "@pitchlab/spacetime/v6";
 import type { SgpCopulaAuditView } from "@pitchlab/ui/types";
-import { readSpacetimeDataJson, teamScore } from "./spacetime";
+import { safeStatMtimeMs } from "./perf-cache";
+import { readSpacetimeDataJson, resolveSpacetimeDataDir } from "./snapshots-config";
+import { teamScore } from "./spacetime";
 
 interface RawCandidateRegistryJson {
   readonly schema_version: string;
@@ -961,6 +966,133 @@ export function calibratePlayableOddsV6(params: {
   );
 }
 
+const V6_RECAL_MEMO_MAX = 4_096;
+const V6_RECAL_DISK_MAX = 2_048;
+const V6_SOLVE_MEMO_MAX = 2_048;
+const V6_PREGAME_EP_MEMO_MAX = 2_048;
+const V6_EVAL_CORE_MEMO_MAX = 1_024;
+const V6_RECAL_DISK_NAME = "pitchlab-v6-recal-v1.json";
+
+function v6RecalDiskFile(): string {
+  return path.join(os.tmpdir(), V6_RECAL_DISK_NAME);
+}
+
+type DiagonalMatrixSolvedResult = ReturnType<typeof solveDiagonalScoreMatrix4ParamV60>;
+
+interface CachedSoccer57EvalCore {
+  readonly base: Omit<Soccer57V6MatchEvaluation, "asianHandicap">;
+  readonly scoreMatrix: readonly (readonly number[])[];
+  readonly asianHandicapByLinesKey: Map<string, readonly AsianHandicapLineV6[]>;
+}
+
+const recalSoccer57Memo = new Map<string, Soccer57PrekickoffRecalibratedOutlookV60 | null>();
+const solveMatrix4ParamMemo = new Map<string, DiagonalMatrixSolvedResult>();
+const pregameEarlyPayoutMemo = new Map<string, SoccerEarlyPayoutAndInPlayResult>();
+const soccer57EvalCoreMemo = new Map<string, CachedSoccer57EvalCore>();
+let cachedV6RecalArtifactStamp: string | null | undefined;
+let recalDiskHydratedStamp: string | null = null;
+let recalDiskDirtyCount = 0;
+let recalDiskFlushScheduled = false;
+
+function setBoundedV6Memo<V>(map: Map<string, V>, key: string, value: V, maxEntries: number): V {
+  if (map.size >= maxEntries) {
+    const oldest = map.keys().next().value;
+    if (oldest !== undefined) {
+      map.delete(oldest);
+    }
+  }
+  map.set(key, value);
+  return value;
+}
+
+function resolveV6RecalArtifactStamp(): string | null {
+  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") {
+    return null;
+  }
+  if (cachedV6RecalArtifactStamp !== undefined) {
+    return cachedV6RecalArtifactStamp;
+  }
+  try {
+    const dir = resolveSpacetimeDataDir();
+    const s57Mtime = safeStatMtimeMs(path.join(dir, FILE_SOCCER_57_V6));
+    const fbMtime = safeStatMtimeMs(path.join(dir, FILE_LIVE_FEEDBACK_V52));
+    cachedV6RecalArtifactStamp = s57Mtime > 0 ? `${s57Mtime}:${fbMtime}` : null;
+    return cachedV6RecalArtifactStamp;
+  } catch (err) {
+    void err;
+    cachedV6RecalArtifactStamp = null;
+    return null;
+  }
+}
+
+function hydrateV6RecalDiskCache(artifactStamp: string): void {
+  if (recalDiskHydratedStamp === artifactStamp) return;
+  recalDiskHydratedStamp = artifactStamp;
+  try {
+    const raw = JSON.parse(fs.readFileSync(v6RecalDiskFile(), "utf8")) as {
+      schemaVersion?: unknown;
+      artifactStamp?: unknown;
+      entries?: Record<string, Soccer57PrekickoffRecalibratedOutlookV60>;
+    };
+    if (
+      !isRecord(raw) ||
+      raw.schemaVersion !== 1 ||
+      raw.artifactStamp !== artifactStamp ||
+      !isRecord(raw.entries)
+    ) {
+      return;
+    }
+    for (const [k, entry] of Object.entries(raw.entries)) {
+      if (recalSoccer57Memo.size >= V6_RECAL_MEMO_MAX) break;
+      if (
+        isRecord(entry) &&
+        typeof entry.league === "string" &&
+        typeof entry.muHome === "number" &&
+        typeof entry.muAway === "number" &&
+        isRecord(entry.markets) &&
+        isRecord(entry.playableVennAbers)
+      ) {
+        recalSoccer57Memo.set(k, Object.freeze(entry));
+      }
+    }
+  } catch (err) {
+    void err;
+  }
+}
+
+function scheduleV6RecalDiskFlush(artifactStamp: string): void {
+  recalDiskDirtyCount += 1;
+  if (recalDiskFlushScheduled || recalDiskDirtyCount > V6_RECAL_DISK_MAX * 2) return;
+  recalDiskFlushScheduled = true;
+  const timer = setTimeout(() => {
+    recalDiskFlushScheduled = false;
+    try {
+      const entries: Record<string, Soccer57PrekickoffRecalibratedOutlookV60> = {};
+      let count = 0;
+      for (const [k, v] of recalSoccer57Memo.entries()) {
+        if (!v) continue;
+        entries[k] = v;
+        count += 1;
+        if (count >= V6_RECAL_DISK_MAX) break;
+      }
+      if (count === 0) return;
+      const diskFile = v6RecalDiskFile();
+      const tmp = `${diskFile}.${process.pid}.tmp`;
+      fs.writeFileSync(
+        tmp,
+        JSON.stringify({ schemaVersion: 1, artifactStamp, entries }),
+        "utf8",
+      );
+      fs.renameSync(tmp, diskFile);
+    } catch (err) {
+      void err;
+    }
+  }, 50);
+  if (typeof timer === "object" && timer !== null && "unref" in timer && typeof timer.unref === "function") {
+    timer.unref();
+  }
+}
+
 export function recalibrateSoccer57MatchServerV6(params: {
   readonly league: string;
   readonly rawProjHome: number;
@@ -983,7 +1115,17 @@ export function recalibrateSoccer57MatchServerV6(params: {
       ? params.causalLeagueEnvGoals
       : compSpec.causal_env_goals_final ?? envFromFeedback ?? 2.7;
 
-  return recalibrateSoccer57PrekickoffV60({
+  const artifactStamp = resolveV6RecalArtifactStamp();
+  if (artifactStamp !== null) {
+    hydrateV6RecalDiskCache(artifactStamp);
+  }
+  const cacheKey = `${slug}|${params.rawProjHome}|${params.rawProjAway}|${params.rawX12[0] ?? ""}|${params.rawX12[1] ?? ""}|${params.rawX12[2] ?? ""}|${causalEnv}`;
+  const cached = recalSoccer57Memo.get(cacheKey);
+  if (cached !== undefined) {
+    return cached;
+  }
+
+  const computed = recalibrateSoccer57PrekickoffV60({
     league: slug,
     rawProjHome: params.rawProjHome,
     rawProjAway: params.rawProjAway,
@@ -991,6 +1133,11 @@ export function recalibrateSoccer57MatchServerV6(params: {
     causalLeagueEnvGoals: causalEnv,
     artifact: soccer57Artifact,
   });
+  setBoundedV6Memo(recalSoccer57Memo, cacheKey, computed, V6_RECAL_MEMO_MAX);
+  if (artifactStamp !== null) {
+    scheduleV6RecalDiskFlush(artifactStamp);
+  }
+  return computed;
 }
 
 export function projectSoccer57MatchServerV6(
@@ -1192,6 +1339,19 @@ export function evaluateSoccer57V6Match(
 
   const rhoPrior = compSpec?.rho_prior ?? -0.105;
   const dispersionR = compSpec?.dispersion_r ?? 500;
+  const requestedLines = input.asianHandicapLines ?? DEFAULT_ASIAN_HANDICAP_LINES;
+  const linesKey =
+    input.asianHandicapLines === undefined ? "__default__" : requestedLines.join(",");
+  const coreKey = `${slug}|${input.matchId}|${input.homeTeam}|${input.awayTeam}|${normH}|${normD}|${normA}|${defaultTotal}|${input.projectedHomeGoals ?? ""}|${input.projectedAwayGoals ?? ""}|${input.refereeName ?? ""}|${input.mode ?? ""}|${input.causalLeagueEnvGoals ?? ""}`;
+  const cachedCore = soccer57EvalCoreMemo.get(coreKey);
+  if (cachedCore) {
+    let asianHandicap = cachedCore.asianHandicapByLinesKey.get(linesKey);
+    if (!asianHandicap) {
+      asianHandicap = deriveAsianHandicapFromMatrixV6(cachedCore.scoreMatrix, requestedLines);
+      cachedCore.asianHandicapByLinesKey.set(linesKey, asianHandicap);
+    }
+    return Object.freeze({ ...cachedCore.base, asianHandicap });
+  }
 
   let rec: Soccer57PrekickoffRecalibratedOutlookV60 | null = null;
   if (
@@ -1243,16 +1403,21 @@ export function evaluateSoccer57V6Match(
     });
   } else {
     totalGoalsTarget = defaultTotal;
-    const solved = solveDiagonalScoreMatrix4ParamV60({
-      pHome: normH,
-      pDraw: normD,
-      pAway: normA,
-      totalGoalsTarget,
-      rhoPrior,
-      dispersionR,
-      maxGoals: DEFAULT_SOCCER_V60_MAX_GOALS,
-      rhoDrawBlendWeight: 0.0,
-    });
+    const solveKey = `${normH}|${normD}|${normA}|${totalGoalsTarget}|${rhoPrior}|${dispersionR}`;
+    let solved = solveMatrix4ParamMemo.get(solveKey);
+    if (!solved) {
+      solved = solveDiagonalScoreMatrix4ParamV60({
+        pHome: normH,
+        pDraw: normD,
+        pAway: normA,
+        totalGoalsTarget,
+        rhoPrior,
+        dispersionR,
+        maxGoals: DEFAULT_SOCCER_V60_MAX_GOALS,
+        rhoDrawBlendWeight: 0.0,
+      });
+      setBoundedV6Memo(solveMatrix4ParamMemo, solveKey, solved, V6_SOLVE_MEMO_MAX);
+    }
     muHome = solved.muHome;
     muAway = solved.muAway;
     rhoEff = solved.rhoEff;
@@ -1270,10 +1435,7 @@ export function evaluateSoccer57V6Match(
     scoreMatrix = solved.matrix;
   }
 
-  const asianHandicap = deriveAsianHandicapFromMatrixV6(
-    scoreMatrix,
-    input.asianHandicapLines ?? DEFAULT_ASIAN_HANDICAP_LINES,
-  );
+  const asianHandicap = deriveAsianHandicapFromMatrixV6(scoreMatrix, requestedLines);
 
   const officialPrior = resolveOfficialPriorServerV6({
     refereeName: input.refereeName ?? null,
@@ -1325,21 +1487,26 @@ export function evaluateSoccer57V6Match(
     modelArtifact: microArtifact,
   });
 
-  const inPlayPregameAnchor = evaluateSoccerEarlyPayoutAndInPlay({
-    pregameMuHome: lh,
-    pregameMuAway: la,
-    currentMinute: 0,
-    currentHomeGoals: 0,
-    currentAwayGoals: 0,
-    redCardsHome: 0,
-    redCardsAway: 0,
-    corePHome: markets["1x2"].home,
-    corePDraw: markets["1x2"].draw,
-    corePAway: markets["1x2"].away,
-    artifact: getInplayArtifactMemo(),
-  });
+  const epKey = `${lh}|${la}|${markets["1x2"].home}|${markets["1x2"].draw}|${markets["1x2"].away}`;
+  let inPlayPregameAnchor = pregameEarlyPayoutMemo.get(epKey);
+  if (!inPlayPregameAnchor) {
+    inPlayPregameAnchor = evaluateSoccerEarlyPayoutAndInPlay({
+      pregameMuHome: lh,
+      pregameMuAway: la,
+      currentMinute: 0,
+      currentHomeGoals: 0,
+      currentAwayGoals: 0,
+      redCardsHome: 0,
+      redCardsAway: 0,
+      corePHome: markets["1x2"].home,
+      corePDraw: markets["1x2"].draw,
+      corePAway: markets["1x2"].away,
+      artifact: getInplayArtifactMemo(),
+    });
+    setBoundedV6Memo(pregameEarlyPayoutMemo, epKey, inPlayPregameAnchor, V6_PREGAME_EP_MEMO_MAX);
+  }
 
-  return Object.freeze({
+  const baseEval: Omit<Soccer57V6MatchEvaluation, "asianHandicap"> = {
     league: slug,
     isRegisteredLeague,
     confederationGroup: confGroup,
@@ -1353,12 +1520,24 @@ export function evaluateSoccer57V6Match(
     totalGoalsTarget,
     expectedTotalImplied,
     markets,
-    asianHandicap,
     playableVennAbers,
     officialPrior,
     microMarkets,
     earlyPayout2Goals: inPlayPregameAnchor.earlyPayout2Goals,
     inPlayPregameAnchor,
+  };
+  const asianHandicapByLinesKey = new Map<string, readonly AsianHandicapLineV6[]>();
+  asianHandicapByLinesKey.set(linesKey, asianHandicap);
+  setBoundedV6Memo(
+    soccer57EvalCoreMemo,
+    coreKey,
+    { base: baseEval, scoreMatrix, asianHandicapByLinesKey },
+    V6_EVAL_CORE_MEMO_MAX,
+  );
+
+  return Object.freeze({
+    ...baseEval,
+    asianHandicap,
   });
 }
 

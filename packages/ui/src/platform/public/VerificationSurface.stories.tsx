@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { EmblemSurfaceProvider } from "../../sports";
+import { EmblemSurfaceProvider } from "../../sports-badges";
 import { useSafeEffect } from "../hooks";
 import { VerificationSurface } from "./VerificationSurface";
 

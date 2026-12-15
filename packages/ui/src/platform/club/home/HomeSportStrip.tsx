@@ -1,10 +1,9 @@
 "use client";
 
-import React, { memo, useCallback, useMemo, useRef, useState } from "react";
+import React, { Suspense, lazy, memo, useCallback, useMemo, useRef, useState } from "react";
 import { usePackIconBase } from "../../../pack-icon-theme";
 import { LeagueBadge } from "../../../sports-badges";
-import { LeagueCategorySheet } from "../../components/LeagueCategorySheet";
-import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { MaestroIcon } from "../../components/MaestroIcon";
 import { useSafeEffect } from "../../hooks";
 import type { PlatformGame } from "../../types";
 import {
@@ -14,6 +13,12 @@ import {
   type LeagueFilter,
   type SportFilter,
 } from "./home-model";
+
+const loadLeagueCategorySheet = () =>
+  import("../../components/LeagueCategorySheet").then((m) => ({
+    default: m.LeagueCategorySheet,
+  }));
+const LazyLeagueCategorySheet = lazy(loadLeagueCategorySheet);
 
 export type HomeSportKey = SportFilter | "mlb";
 type SportAssetKey = "football";
@@ -100,12 +105,16 @@ export function partitionHomeLeagues(
   };
 }
 
+const MAX_EAGER_STRIP_PILLS = 6;
+
 export function SportThumb({
   def,
   size = 20,
+  eager = true,
 }: {
   def: HomeSportDef;
   size?: number;
+  eager?: boolean;
 }): React.JSX.Element {
   const iconBase = usePackIconBase();
   if (def.officialLeague) {
@@ -115,7 +124,7 @@ export function SportThumb({
         label={def.label}
         size={size}
         decorative
-        eager
+        eager={eager}
       />
     );
   }
@@ -134,6 +143,7 @@ export function SportThumb({
       aria-hidden="true"
       width={size}
       height={size}
+      loading="lazy"
       decoding="async"
       draggable={false}
     />
@@ -291,7 +301,7 @@ export const HomeSportStrip = memo(function HomeSportStrip({
     [dayGames, sport],
   );
 
-  const buttons = orderedSports.map(({ def, count }) => {
+  const buttons = orderedSports.map(({ def, count }, index) => {
     const on = !def.soon && sport === def.id;
     const isEmpty = !def.soon && def.id !== ALL && count === 0;
     const badgeText = def.soon ? "Pronto" : String(count);
@@ -330,7 +340,7 @@ export const HomeSportStrip = memo(function HomeSportStrip({
         }}
       >
         <span className={classes.icon} aria-hidden="true">
-          <SportThumb def={def} size={isHeader ? 20 : 22} />
+          <SportThumb def={def} size={isHeader ? 20 : 22} eager={index < MAX_EAGER_STRIP_PILLS} />
         </span>
         <strong className={classes.label}>{def.label}</strong>
         {isHeader ? <span className="sr-only">{srSuffixAfterLabel}</span> : null}
@@ -413,7 +423,7 @@ export function HomeLeagueStrip({
           <span className="pl-astro-sport-count num">{sportDayGamesCount}</span>
         </button>
 
-        {inlineLeagues.map((lg) => {
+        {inlineLeagues.map((lg, index) => {
           const on = league === lg.league;
           const isEmpty = lg.dayCount === 0;
           return (
@@ -439,7 +449,7 @@ export function HomeLeagueStrip({
                   logoUrl={lg.logoUrl}
                   size={18}
                   decorative
-                  eager
+                  eager={index < MAX_EAGER_STRIP_PILLS}
                 />
               </span>
               <strong className="pl-astro-sport-label">{lg.label}</strong>
@@ -453,6 +463,9 @@ export function HomeLeagueStrip({
             type="button"
             className="pl-astro-sport-tab pl-astro-sport-tab--league pl-astro-sport-tab--more"
             data-more-leagues-trigger=""
+            onPointerEnter={() => {
+              void loadLeagueCategorySheet().catch(() => undefined);
+            }}
             onClick={() => setSheetOpen(true)}
           >
             <span className="pl-astro-sport-icon" aria-hidden="true">
@@ -468,23 +481,27 @@ export function HomeLeagueStrip({
         ) : null}
       </HeaderScrollTrack>
 
-      <LeagueCategorySheet
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        title="Ligas y copas activas"
-        selectedLeague={league}
-        onSelect={(next) => onSelectLeague(next === "all" ? ALL : next)}
-        allCount={sportDayGamesCount}
-        leagues={leagues.map((lg) => ({
-          league: lg.league,
-          label: lg.label,
-          logoUrl: lg.logoUrl,
-          activeCount: lg.totalCount,
-          dayCount: lg.dayCount,
-          isFavorite: favSet.has(lg.league),
-          isActive: true,
-        }))}
-      />
+      {sheetOpen ? (
+        <Suspense fallback={null}>
+          <LazyLeagueCategorySheet
+            open={sheetOpen}
+            onClose={() => setSheetOpen(false)}
+            title="Ligas y copas activas"
+            selectedLeague={league}
+            onSelect={(next) => onSelectLeague(next === "all" ? ALL : next)}
+            allCount={sportDayGamesCount}
+            leagues={leagues.map((lg) => ({
+              league: lg.league,
+              label: lg.label,
+              logoUrl: lg.logoUrl,
+              activeCount: lg.totalCount,
+              dayCount: lg.dayCount,
+              isFavorite: favSet.has(lg.league),
+              isActive: true,
+            }))}
+          />
+        </Suspense>
+      ) : null}
     </>
   );
 }

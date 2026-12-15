@@ -3,10 +3,16 @@
   "version": "0.0.1-alpha",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./index.ts",
     "./v5": "./src/v5_index.ts",
     "./v6": "./src/v6_index.ts",
+    "./ledger": "./src/ledger.ts",
+    "./math": "./src/math.ts",
+    "./outlook": "./src/outlook.ts",
+    "./service": "./src/service.ts",
+    "./outlook-derived": "./derived/outlook_derived.ts",
     "./data/*": "./data/*"
   },
   "scripts": {

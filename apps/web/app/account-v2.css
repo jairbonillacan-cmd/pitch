@@ -93,8 +93,6 @@
   font-size: 0.84rem;
   font-weight: 650;
 }
-
-/* ---------- Preferencias: búsqueda de ligas + switch en pausa ---------- */
 .pl-prefs-inactive-switch {
   display: inline-flex;
   align-items: center;
@@ -134,8 +132,6 @@
   border: 1px solid var(--pl-border);
   color: var(--pl-text-muted);
 }
-
-/* ---------- Mi plan (pasos SPEI) + Invitar amigos (franja de beneficios) ---------- */
 .pl-acct-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2410,20 +2406,6 @@ html[data-theme="light"] .pl-acct-seg-btn[aria-pressed="true"] {
   font-size: 12px;
   line-height: 1.45;
   color: var(--pl-text-muted);
-}
-
-.pl-acct-switch.switch {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-end;
-  min-width: 48px;
-  min-height: 44px;
-  --switch-control-bg: color-mix(in srgb, var(--pl-text) 20%, transparent);
-  --switch-control-bg-hover: color-mix(in srgb, var(--pl-text) 26%, transparent);
-  --switch-control-bg-pressed: color-mix(in srgb, var(--pl-text) 30%, transparent);
-  --switch-control-bg-checked: var(--pl-success);
-  --switch-control-bg-checked-hover: color-mix(in srgb, var(--pl-success) 88%, var(--pl-text));
 }
 
 .pl-acct-switch .switch__control,

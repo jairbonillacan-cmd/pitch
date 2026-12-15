@@ -1,5 +1,6 @@
 import { containsExternalLink, MAX_PROFILE_BIO_LENGTH, profileBioLength, type PublicMemberProfile } from "@pitchlab/contracts";
-import { checkHandleFormat, cleanDisplayName, createDb, publicProfileByHandle, type Db } from "@pitchlab/db";
+import { checkHandleFormat, cleanDisplayName, publicProfileByHandle } from "@pitchlab/db";
+import { serverDb } from "./session-user";
 
 type ProfileChanges = {
   displayName?: string;
@@ -44,13 +45,12 @@ export function parseProfileChanges(raw: unknown): { changes: ProfileChanges } |
   return Object.keys(changes).length ? { changes } : { error: "datos_invalidos" };
 }
 
-let profileDb: Db | undefined;
-
 export async function loadPublicMemberProfile(handle: string): Promise<PublicMemberProfile | null> {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  profileDb ??= createDb(url);
-  const row = await publicProfileByHandle(profileDb, handle);
+  const db = serverDb(url);
+  if (!db) return null;
+  const row = await publicProfileByHandle(db, handle);
   if (!row?.handle) return null;
   return {
     displayName: row.displayName || row.handle,

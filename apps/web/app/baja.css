@@ -1,0 +1,43 @@
+@layer components {
+.pl-prof-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid var(--pl-border-strong);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pl-prof-btn--primary {
+  background: var(--pl-btn-primary-bg);
+  color: var(--pl-btn-primary-fg);
+  border-color: transparent;
+}
+
+.pl-prof-btn--primary:hover {
+  opacity: 0.92;
+}
+
+.pl-prof-btn--ghost {
+  background: var(--pl-surface);
+  color: var(--pl-text);
+  border-color: var(--pl-border-strong);
+}
+
+.pl-prof-btn--ghost:hover {
+  background: var(--pl-surface-hover);
+}
+}

@@ -11,7 +11,7 @@ import {
   type SofascoreKpiItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../sports";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
 import {
   badgeFactsFromEntries,
@@ -25,10 +25,8 @@ import {
   getExampleAnalystSpec,
 } from "../community-examples";
 import { BadgePickerDialog } from "../components/BadgePickerDialog";
-import {
-  MaestroIcon,
-  TipsterVerifiedBadge,
-} from "../components/MaestroPrimitives";
+import { TipsterVerifiedBadge } from "../components/BadgePrimitives";
+import { MaestroIcon } from "../components/MaestroPrimitives";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import {

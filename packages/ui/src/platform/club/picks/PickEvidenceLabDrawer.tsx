@@ -22,6 +22,9 @@ import type {
 import { useOptionalPlatformCore } from "../../platform-provider";
 import type { OddsFormat, PlatformGame } from "../../types";
 import { PersonAvatar } from "../team/PersonAvatar";
+import { ensureLazyCss } from "../../lazy-css-registry";
+
+ensureLazyCss("picks-secondary");
 
 export interface PickLabCustomSelection {
   readonly metricKey: string;

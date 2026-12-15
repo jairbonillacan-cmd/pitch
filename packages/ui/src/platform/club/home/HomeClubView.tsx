@@ -12,18 +12,23 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import {
+  canonicalTeamHref,
   cleanTeamRouteSlug,
   competitionPrestigeScore,
   getLeagueCapability,
   isLeagueHealthyForUi,
+  isLivePhaseActive,
   isSafePublicLabel,
   parseLeagueId,
+  sportScoringUnit,
   type LeagueId,
   type LiveScoreboard,
   type LiveScoreboardEntry,
 } from "@pitchlab/contracts/client";
-import { isPickUnlocked } from "../../access-guard";
-import { LivePicksTrackerStrip } from "../../components/LivePicksTrackerStrip";
+import { LeagueBadge } from "../../../league-badge";
+import { TeamBadge } from "../../../sports-badges";
+import { isPickUnlocked, isPreGameIntelUnlocked } from "../../access-guard";
+import { AtomicFormStrip } from "../../atomic/AtomicFormStrip";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { AtmosphereStage, ClubWorkspaceShell } from "../../components/ShellChrome";
 import {
@@ -41,7 +46,7 @@ import {
   useWatchlistGameIds,
 } from "../../platform-provider";
 import { SAVED_SCREENER_VIEWS_STORAGE_KEY } from "../../screener-views";
-import type { MatchPick, PlatformGame } from "../../types";
+import type { MatchPick, PlatformGame, ViewerRole } from "../../types";
 import { teamTopicKey, useFollowedTopics } from "../followed-topics";
 import { AstroMatchRow, HomeMatchCardsSection } from "./AstroMatchRow";
 import {
@@ -51,8 +56,6 @@ import {
   type CalendarEventDaysSummary,
 } from "./HomeFilterBar";
 import type { HomeMatchDetailPanelProps } from "./HomeMatchDetailPanel";
-import { HomeParlayHubCard } from "./HomeParlayHubCard";
-import { HomeRightRail } from "./HomeRightRail";
 import {
   ALL,
   addDays,
@@ -61,6 +64,7 @@ import {
   gamesForSelection,
   getTrendingMatches,
   groupMatchesByDayAndLeague,
+  longDayLabel,
   resolveHomeDay,
   todayId,
   topPrincipalPicks,
@@ -71,6 +75,8 @@ import {
 } from "./home-model";
 import {
   ALL_KNOWN_COUNTRIES,
+  formatGameKickoffTime,
+  formatLiveChipPhase,
   isEffectiveLiveGame,
   leagueRegionOf,
   type HomeBoardView,
@@ -91,35 +97,258 @@ const loadHomeMatchDetailPanel = () =>
   }));
 const LazyHomeMatchDetailPanel = lazy(loadHomeMatchDetailPanel);
 
-function HomeMatchDetailFallback(): React.JSX.Element {
+const loadHomeRightRail = () =>
+  import("./HomeRightRail").then((mod) => ({
+    default: mod.HomeRightRail,
+  }));
+const LazyHomeRightRail = lazy(loadHomeRightRail);
+
+const LazyLivePicksTrackerStrip = lazy(() =>
+  import("../../components/LivePicksTrackerStrip").then((mod) => ({
+    default: mod.LivePicksTrackerStrip,
+  })),
+);
+
+function HomeRightRailFallback({
+  embedded = false,
+}: {
+  readonly embedded?: boolean;
+}): React.JSX.Element {
   return (
     <div
-      className="pl-home-md-panel pl-skel-card p-4 space-y-4"
-      style={{ minBlockSize: "520px" }}
+      className={embedded ? "pl-home-rail pl-home-rail--embedded" : "pl-home-rail"}
+      style={{ minBlockSize: embedded ? "520px" : "640px" }}
       role="status"
       aria-busy="true"
-      aria-label="Cargando detalle del partido"
+      aria-label="Cargando centro de parlays"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="pl-skel-bar h-4 w-36 rounded-md" />
-        <div className="pl-skel-bar h-4 w-20 rounded-md" />
+      <div className="pl-home-rail-card pl-skel-card p-4 space-y-3" style={{ minBlockSize: "260px" }}>
+        <div className="pl-skel-bar h-5 w-40 rounded-md" />
+        <div className="pl-skel-bar h-10 w-full rounded-xl" />
+        <div className="pl-skel-bar h-20 w-full rounded-xl" />
       </div>
-      <div className="grid grid-cols-3 items-center gap-3 py-2">
-        <div className="pl-skel-bar h-12 rounded-xl" />
-        <div className="pl-skel-bar h-10 rounded-xl" />
-        <div className="pl-skel-bar h-12 rounded-xl" />
-      </div>
-      <div className="flex gap-2">
-        <div className="pl-skel-bar h-8 w-20 rounded-lg" />
-        <div className="pl-skel-bar h-8 w-24 rounded-lg" />
-        <div className="pl-skel-bar h-8 w-20 rounded-lg" />
-      </div>
-      <div className="space-y-2.5">
-        <div className="pl-skel-bar h-20 rounded-xl" />
-        <div className="pl-skel-bar h-20 rounded-xl" />
-        <div className="pl-skel-bar h-16 rounded-xl" />
+      <div className="pl-home-rail-card pl-skel-card p-4 space-y-3" style={{ minBlockSize: "220px" }}>
+        <div className="pl-skel-bar h-5 w-44 rounded-md" />
+        <div className="pl-skel-bar h-14 w-full rounded-xl" />
+        <div className="pl-skel-bar h-14 w-full rounded-xl" />
       </div>
     </div>
+  );
+}
+
+interface HomeMatchDetailFallbackProps {
+  readonly game: PlatformGame | null;
+  readonly liveEntry?: LiveScoreboardEntry;
+  readonly viewerRole: ViewerRole;
+  readonly userTimezone: string;
+  readonly isWatched: boolean;
+  readonly homeForm?: React.ComponentProps<typeof AtomicFormStrip>["form"] | null;
+  readonly awayForm?: React.ComponentProps<typeof AtomicFormStrip>["form"] | null;
+  readonly onNavigate: (href: string) => void;
+  readonly onToggleWatchlist: (gameId: string) => void;
+}
+
+function HomeMatchDetailFallback({
+  game,
+  liveEntry,
+  viewerRole,
+  userTimezone,
+  isWatched,
+  homeForm,
+  awayForm,
+  onNavigate,
+  onToggleWatchlist,
+}: HomeMatchDetailFallbackProps): React.JSX.Element {
+  if (!game) {
+    return (
+      <div
+        className="pl-home-md-panel pl-skel-card p-4 space-y-4"
+        style={{ minBlockSize: "520px" }}
+        role="status"
+        aria-busy="true"
+        aria-label="Cargando detalle del partido"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="pl-skel-bar h-4 w-36 rounded-md" />
+          <div className="pl-skel-bar h-4 w-20 rounded-md" />
+        </div>
+        <div className="grid grid-cols-3 items-center gap-3 py-2">
+          <div className="pl-skel-bar h-12 rounded-xl" />
+          <div className="pl-skel-bar h-10 rounded-xl" />
+          <div className="pl-skel-bar h-12 rounded-xl" />
+        </div>
+      </div>
+    );
+  }
+  const matchLabel = `${game.home.name} contra ${game.away.name}`;
+  const live =
+    (liveEntry ? isLivePhaseActive(liveEntry.phase) : false) || String(game.status) === "LIVE";
+  const isFinished = !live && (game.status === "FT" || liveEntry?.phase === "final");
+  const intelUnlocked = isFinished || isPreGameIntelUnlocked(game, viewerRole);
+  const activeScore = liveEntry?.score ?? game.score ?? null;
+  const activeProjection = intelUnlocked ? game.projection : null;
+  const unit = sportScoringUnit(game.sport);
+  const kickoffTime = formatGameKickoffTime(game, userTimezone);
+  const clockLabel = live
+    ? formatLiveChipPhase(liveEntry)
+    : isFinished
+      ? "Finalizado"
+      : kickoffTime;
+  const homeHref = canonicalTeamHref(game.league, game.home.slug);
+  const awayHref = canonicalTeamHref(game.league, game.away.slug);
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(href);
+  };
+  return (
+    <section
+      aria-label={`Detalle de ${matchLabel}`}
+      aria-busy="true"
+      className="pl-home-md-panel glass-card glass-ring"
+      data-home-detail-hero-ssr={game.id}
+    >
+      <header className="pl-home-md-hero">
+        <div className="pl-home-md-hero-top">
+          <div className="pl-home-md-hero-league">
+            <LeagueBadge
+              league={game.league}
+              label={game.leagueLabel}
+              logoUrl={game.leagueLogoUrl}
+              size={20}
+            />
+            <span className="pl-home-md-hero-league-name truncate">{game.leagueLabel}</span>
+            {game.round ? (
+              <span className="pl-home-md-hero-round truncate">· {game.round}</span>
+            ) : null}
+          </div>
+          <div className="pl-home-md-hero-top-right">
+            <span className="pl-home-md-hero-date num">
+              {longDayLabel(game.dayId)} · {kickoffTime}
+            </span>
+            <button
+              type="button"
+              className={`pl-home-md-star-btn ${isWatched ? "is-fav" : ""}`.trim()}
+              aria-pressed={isWatched}
+              aria-label={
+                isWatched ? `Quitar ${matchLabel} de favoritos` : `Seguir ${matchLabel}`
+              }
+              title={isWatched ? "Siguiendo partido" : "Seguir partido"}
+              onClick={() => onToggleWatchlist(game.id)}
+            >
+              <MaestroIcon name="star" size={14} />
+            </button>
+          </div>
+        </div>
+        <div className="pl-home-md-scoreboard">
+          <div className="pl-home-md-side">
+            <a
+              href={homeHref}
+              onClick={(e) => handleLinkClick(e, homeHref)}
+              className="pl-home-md-side-link no-underline"
+            >
+              <TeamBadge
+                league={game.league}
+                slug={game.home.slug}
+                name={game.home.name}
+                logoUrl={game.home.logoUrl}
+                size={40}
+              />
+              <strong className="pl-home-md-side-name">{game.home.name}</strong>
+            </a>
+            <div className="pl-home-md-form-slot" aria-hidden={!homeForm ? true : undefined}>
+              {homeForm ? (
+                <AtomicFormStrip
+                  form={homeForm}
+                  sport={game.sport}
+                  max={5}
+                  size="xs"
+                  teamName={game.home.shortName || game.home.name}
+                  emptyFallback={null}
+                />
+              ) : null}
+            </div>
+          </div>
+          <div className="pl-home-md-center-score num">
+            {live || isFinished ? (
+              <>
+                <strong className={`pl-home-md-score-big ${live ? "is-live" : ""}`.trim()}>
+                  {activeScore ? `${activeScore.home} – ${activeScore.away}` : "—"}
+                </strong>
+                <span className={`pl-home-md-score-state ${live ? "is-live" : ""}`.trim()}>
+                  {live ? (
+                    <>
+                      <span className="pl-home-live-dot" aria-hidden="true" />
+                      <span>{clockLabel}</span>
+                    </>
+                  ) : (
+                    "Finalizado"
+                  )}
+                </span>
+              </>
+            ) : (
+              <>
+                <strong className="pl-home-md-score-big num">{kickoffTime}</strong>
+                <span className="pl-home-md-score-state">Inicio</span>
+                {intelUnlocked && activeProjection ? (
+                  <span className="pl-home-md-hero-exp num" data-home-md-expected="">
+                    {unit.plural === "puntos" ? "Puntos" : "Goles"} esperados:{" "}
+                    {activeProjection.home.toFixed(unit.decimals)} –{" "}
+                    {activeProjection.away.toFixed(unit.decimals)} (Total{" "}
+                    {(activeProjection.home + activeProjection.away).toFixed(unit.decimals)})
+                  </span>
+                ) : null}
+              </>
+            )}
+          </div>
+          <div className="pl-home-md-side">
+            <a
+              href={awayHref}
+              onClick={(e) => handleLinkClick(e, awayHref)}
+              className="pl-home-md-side-link no-underline"
+            >
+              <TeamBadge
+                league={game.league}
+                slug={game.away.slug}
+                name={game.away.name}
+                logoUrl={game.away.logoUrl}
+                size={40}
+              />
+              <strong className="pl-home-md-side-name">{game.away.name}</strong>
+            </a>
+            <div className="pl-home-md-form-slot" aria-hidden={!awayForm ? true : undefined}>
+              {awayForm ? (
+                <AtomicFormStrip
+                  form={awayForm}
+                  sport={game.sport}
+                  max={5}
+                  size="xs"
+                  teamName={game.away.shortName || game.away.name}
+                  emptyFallback={null}
+                />
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </header>
+      <div
+        className="p-4 space-y-3"
+        style={{ minBlockSize: "340px" }}
+        role="status"
+        aria-label="Cargando detalle del partido"
+      >
+        <div className="flex gap-2">
+          <div className="pl-skel-bar h-8 w-20 rounded-lg" />
+          <div className="pl-skel-bar h-8 w-24 rounded-lg" />
+          <div className="pl-skel-bar h-8 w-20 rounded-lg" />
+        </div>
+        <div className="space-y-2.5">
+          <div className="pl-skel-bar h-20 rounded-xl" />
+          <div className="pl-skel-bar h-20 rounded-xl" />
+          <div className="pl-skel-bar h-16 rounded-xl" />
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -127,8 +356,6 @@ export {
   AstroMatchRow,
   HomeBoardBar,
   HomeFilterHeader,
-  HomeParlayHubCard,
-  HomeRightRail,
   HomeTrendingStrip,
   type HomeMatchDetailPanelProps,
 };
@@ -329,20 +556,17 @@ export function HomeClubView({
       return undefined;
     }
     let cancelled = false;
-    let raf1: number | null = null;
-    let raf2: number | null = null;
+    let raf: number | null = null;
     let timer: number | null = null;
+    void loadHomeMatchDetailPanel();
     const activate = () => {
       if (cancelled) return;
-      void loadHomeMatchDetailPanel();
       startTransition(() => {
         setDetailPanelReady(true);
       });
     };
     if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
-      raf1 = window.requestAnimationFrame(() => {
-        raf2 = window.requestAnimationFrame(activate);
-      });
+      raf = window.requestAnimationFrame(activate);
     } else if (typeof window !== "undefined") {
       timer = window.setTimeout(activate, 0);
     } else {
@@ -351,8 +575,7 @@ export function HomeClubView({
     return () => {
       cancelled = true;
       if (typeof window !== "undefined") {
-        if (raf1 !== null) window.cancelAnimationFrame(raf1);
-        if (raf2 !== null) window.cancelAnimationFrame(raf2);
+        if (raf !== null) window.cancelAnimationFrame(raf);
         if (timer !== null) window.clearTimeout(timer);
       }
     };
@@ -401,7 +624,31 @@ export function HomeClubView({
   const [activePinnedViewId, setActivePinnedViewId] = useState<string | null>(null);
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
   const [rightMode, setRightMode] = useState<"match" | "parlay">("match");
+  const [mobileRailReady, setMobileRailReady] = useState<boolean>(false);
   const desktopPaneRef = useRef<HTMLElement | null>(null);
+  const mobileRailRef = useRef<HTMLDivElement | null>(null);
+
+  useSafeEffect(() => {
+    if (isDesktop || mobileRailReady) return undefined;
+    const node = mobileRailRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      void loadHomeRightRail();
+      startTransition(() => setMobileRailReady(true));
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void loadHomeRightRail();
+          startTransition(() => setMobileRailReady(true));
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isDesktop, mobileRailReady]);
 
   const favoriteLeagueSet = useMemo(() => {
     const s = new Set<string>(favoriteLeagues);
@@ -518,12 +765,28 @@ export function HomeClubView({
     [dayGames, deferredSport, deferredLeague],
   );
 
+  const hasLivePendingJournal = useMemo(() => {
+    if (journal.length === 0) return false;
+    let liveGameIds: Set<string> | null = null;
+    for (const entry of journal) {
+      if (entry.status !== "pending") continue;
+      const sb = liveByGameId.get(entry.gameId);
+      if (sb && isLivePhaseActive(sb.phase)) return true;
+      if (!liveGameIds) {
+        liveGameIds = new Set<string>();
+        for (const g of games) {
+          if (String(g.status) === "LIVE") liveGameIds.add(g.id);
+        }
+      }
+      if (liveGameIds.has(entry.gameId)) return true;
+    }
+    return false;
+  }, [games, journal, liveByGameId]);
+
   const isUnlocked = useCallback(
     (pick: MatchPick, game: PlatformGame) => isPickUnlocked(pick, game.status, viewerRole),
     [viewerRole],
   );
-  const top = useMemo(() => topPrincipalPicks(visible, 4, isUnlocked), [visible, isUnlocked]);
-  const value = useMemo(() => valuePicks(visible, isUnlocked), [visible, isUnlocked]);
 
   const liveVisibleCount = useMemo(() => {
     let count = 0;
@@ -835,6 +1098,17 @@ export function HomeClubView({
   const effectiveRightMode: "match" | "parlay" =
     rightMode === "match" && selectedGame !== null ? "match" : "parlay";
 
+  const shouldComputeRightRail =
+    (isDesktop && effectiveRightMode === "parlay") || (!isDesktop && mobileRailReady);
+  const top = useMemo(
+    () => (shouldComputeRightRail ? topPrincipalPicks(visible, 4, isUnlocked) : []),
+    [isUnlocked, shouldComputeRightRail, visible],
+  );
+  const value = useMemo(
+    () => (shouldComputeRightRail ? valuePicks(visible, isUnlocked) : []),
+    [isUnlocked, shouldComputeRightRail, visible],
+  );
+
   const handleBoardViewChange = useCallback((next: HomeBoardView) => {
     startTransition(() => {
       setBoardView(next);
@@ -878,6 +1152,7 @@ export function HomeClubView({
   );
 
   const handleOpenParlay = useCallback(() => {
+    void loadHomeRightRail();
     if (isDesktop) {
       startTransition(() => {
         setRightMode((prev) => (prev === "parlay" && selectedGame !== null ? "match" : "parlay"));
@@ -894,6 +1169,7 @@ export function HomeClubView({
       }
       return;
     }
+    setMobileRailReady(true);
     if (typeof document !== "undefined") {
       const el = document.querySelector<HTMLElement>("[data-home-mobile-parlay]");
       el?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1109,7 +1385,11 @@ export function HomeClubView({
         initialHomeSport={initialSport}
         initialHomeLeague={initialLeague}
       >
-        <LivePicksTrackerStrip journal={journal} games={games} onNavigate={navigateTo} />
+        {hasLivePendingJournal ? (
+          <Suspense fallback={null}>
+            <LazyLivePicksTrackerStrip journal={journal} games={games} onNavigate={navigateTo} />
+          </Suspense>
+        ) : null}
 
         <HomeTrendingStrip
           orderedChips={orderedChips}
@@ -1233,10 +1513,8 @@ export function HomeClubView({
             className="pl-home-md-detail-pane"
             data-home-detail-pane=""
           >
-            {isDesktop ? (
-              <>
-                <div
-                  className="pl-home-md-mode-bar"
+            <div
+              className="pl-home-md-mode-bar"
                   role="tablist"
                   aria-label="Cambiar panel derecho"
                   {...({ focusgroup: "tablist nomemory" } as React.HTMLAttributes<HTMLDivElement>)}
@@ -1273,7 +1551,12 @@ export function HomeClubView({
                     tabIndex={effectiveRightMode === "parlay" ? 0 : -1}
                     data-home-right-mode="parlay"
                     className={`pl-home-md-mode-btn ${effectiveRightMode === "parlay" ? "is-active" : ""}`.trim()}
-                    onClick={() => startTransition(() => setRightMode("parlay"))}
+                    onPointerEnter={() => void loadHomeRightRail()}
+                    onFocus={() => void loadHomeRightRail()}
+                    onClick={() => {
+                      void loadHomeRightRail();
+                      startTransition(() => setRightMode("parlay"));
+                    }}
                     onKeyDown={(e) => {
                       if ((e.key === "ArrowLeft" || e.key === "Home") && selectedGame) {
                         e.preventDefault();
@@ -1303,8 +1586,22 @@ export function HomeClubView({
                     >
                       {effectiveRightMode === "match" ? (
                         <div className="pl-home-md-mode-panel-inner">
-                          {detailPanelReady ? (
-                            <Suspense fallback={<HomeMatchDetailFallback />}>
+                          {isDesktop && detailPanelReady ? (
+                            <Suspense
+                              fallback={
+                                <HomeMatchDetailFallback
+                                  game={panelSelectedGame}
+                                  liveEntry={liveByGameId.get(panelSelectedGame.id)}
+                                  viewerRole={viewerRole}
+                                  userTimezone={userTimezone}
+                                  isWatched={watchlistSet.has(panelSelectedGame.id)}
+                                  homeForm={selectedHomeForm}
+                                  awayForm={selectedAwayForm}
+                                  onNavigate={navigateTo}
+                                  onToggleWatchlist={toggleWatchlistGame}
+                                />
+                              }
+                            >
                               <LazyHomeMatchDetailPanel
                                 game={panelSelectedGame}
                                 liveEntry={liveByGameId.get(panelSelectedGame.id)}
@@ -1318,7 +1615,17 @@ export function HomeClubView({
                               />
                             </Suspense>
                           ) : (
-                            <HomeMatchDetailFallback />
+                            <HomeMatchDetailFallback
+                              game={panelSelectedGame}
+                              liveEntry={liveByGameId.get(panelSelectedGame.id)}
+                              viewerRole={viewerRole}
+                              userTimezone={userTimezone}
+                              isWatched={watchlistSet.has(panelSelectedGame.id)}
+                              homeForm={selectedHomeForm}
+                              awayForm={selectedAwayForm}
+                              onNavigate={navigateTo}
+                              onToggleWatchlist={toggleWatchlistGame}
+                            />
                           )}
                         </div>
                       ) : null}
@@ -1331,40 +1638,51 @@ export function HomeClubView({
                     hidden={effectiveRightMode !== "parlay"}
                     className="pl-home-md-mode-panel"
                   >
-                    {effectiveRightMode === "parlay" ? (
+                    {isDesktop && effectiveRightMode === "parlay" ? (
                       <div className="pl-home-md-mode-panel-inner">
-                        <HomeRightRail
-                          visibleGames={visible}
-                          allGames={dataset.games}
-                          selectedDay={day}
-                          today={today}
-                          isPastDay={isPast}
-                          activeLeague={league === ALL ? null : league}
-                          topPicks={top}
-                          valuePicks={value}
-                          embedded
-                          onSelectGame={handleSelectDesktopGame}
-                        />
+                        <Suspense fallback={<HomeRightRailFallback embedded />}>
+                          <LazyHomeRightRail
+                            visibleGames={visible}
+                            allGames={dataset.games}
+                            selectedDay={day}
+                            today={today}
+                            isPastDay={isPast}
+                            activeLeague={league === ALL ? null : league}
+                            topPicks={top}
+                            valuePicks={value}
+                            embedded
+                            onSelectGame={handleSelectDesktopGame}
+                          />
+                        </Suspense>
                       </div>
                     ) : null}
                   </div>
                 </div>
-              </>
-            ) : null}
           </aside>
 
           {!isDesktop ? (
-            <div className="pl-home-md-mobile-rail" data-home-mobile-parlay="">
-              <HomeRightRail
-                visibleGames={visible}
-                allGames={dataset.games}
-                selectedDay={day}
-                today={today}
-                isPastDay={isPast}
-                activeLeague={league === ALL ? null : league}
-                topPicks={top}
-                valuePicks={value}
-              />
+            <div
+              ref={mobileRailRef}
+              className="pl-home-md-mobile-rail"
+              data-home-mobile-parlay=""
+              style={{ minBlockSize: "640px" }}
+            >
+              {mobileRailReady ? (
+                <Suspense fallback={<HomeRightRailFallback />}>
+                  <LazyHomeRightRail
+                    visibleGames={visible}
+                    allGames={dataset.games}
+                    selectedDay={day}
+                    today={today}
+                    isPastDay={isPast}
+                    activeLeague={league === ALL ? null : league}
+                    topPicks={top}
+                    valuePicks={value}
+                  />
+                </Suspense>
+              ) : (
+                <HomeRightRailFallback />
+              )}
             </div>
           ) : null}
         </div>

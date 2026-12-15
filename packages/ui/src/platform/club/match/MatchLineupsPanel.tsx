@@ -426,7 +426,7 @@ export function MatchLineupsPanel({
                     e.preventDefault();
                     navigateSafe(selectedHref);
                   }}
-                  className="pl-btn-accent text-xs min-h-10 px-3.5 inline-flex items-center justify-center gap-1.5 no-underline"
+                  className="pl-btn-accent text-xs min-h-11 [@media(min-width:768px)_and_(pointer:fine)]:min-h-10 px-3.5 inline-flex items-center justify-center gap-1.5 no-underline"
                   data-lineup-player-link=""
                 >
                   <span>Ver jugador</span>

@@ -1,9 +1,3 @@
-/**
- * Barrel canónico de la Suite Candidata `PitchLab v5.1` (`EXP_V50`–`EXP_V56` + Remediación `REM_00`–`REM_08`).
- * Centraliza los exportables TS puros para consumo de `apps/web` y auditorías Red-Team
- * sin tocar los 11 artefactos congelados `v3.0/v3.1/v3.2`.
- */
-
 export * from "./diagonal_score_matrix";
 export * from "./epistemic_conformal";
 export * from "./gbm";

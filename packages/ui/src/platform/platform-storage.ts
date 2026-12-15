@@ -2,8 +2,8 @@ import {
   DEFAULT_STORED_PREFS_V1,
   formatKickoffByTimezone,
   sanitizeCsvCell,
-} from "./club/account/account-helpers";
-import { isCredibleClvPct, isParlayClvEntry } from "./record-stats";
+} from "./stored-prefs";
+import { isCredibleClvPct, isParlayClvEntry } from "./clv-bounds";
 import type {
   JournalEntry,
   PlatformDataset,

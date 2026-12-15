@@ -8,16 +8,9 @@ import "../../record-v2.css";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { buildPlatformDataset } from "@pitchlab/ui/picks-engine";
 import { PublicAnalystProfileSurface } from "@pitchlab/ui/public-profile";
-import { PlatformClientBridge } from "../../../src/client/platform-client-bridge";
-import { paymentMode } from "../../../src/server/billing/payment-mode";
-import {
-  accountsEnabled,
-  loadMonth1Flag,
-  loadViewerIdentity,
-  previewToolsEnabled,
-} from "../../../src/server/platform-data";
+import { AuthNavBridge } from "../../../src/client/auth-nav-bridge";
+import { accountsEnabled } from "../../../src/server/platform-data";
 import { loadPublicShareProfile } from "../../../src/server/public-profile";
 import { getViewerAccess } from "../../../src/server/viewer-access";
 
@@ -95,35 +88,15 @@ export default async function PublicShareProfilePage({
     notFound();
   }
 
-  const [serverMonth1NoCardMode, viewerIdentity] = await Promise.all([
-    loadMonth1Flag(),
-    loadViewerIdentity(),
-  ]);
-  const initialRole = access.fullAccess
-    ? access.isAdmin
-      ? "admin"
-      : access.isTipster
-        ? "tipster"
-        : "member"
-    : "visitor";
-
   return (
-    <PlatformClientBridge
-      dataset={buildPlatformDataset([])}
-      initialRole={initialRole}
-      allowRoleSimulation={access.fullAccess && previewToolsEnabled(access.isAdmin)}
-      accountsEnabled={accountsEnabled()}
-      viewerVia={access.via}
-      paymentMode={paymentMode()}
-      serverMonth1NoCardMode={serverMonth1NoCardMode}
-      viewerIdentity={viewerIdentity}
-    >
+    <AuthNavBridge accountsEnabled={accountsEnabled()}>
       <PublicAnalystProfileSurface
         profile={data.profile}
         publicRecord={data.publicRecord}
         badges={data.badges}
         hasSession={access.fullAccess}
+        hasAccountSession={Boolean(access.profile)}
       />
-    </PlatformClientBridge>
+    </AuthNavBridge>
   );
 }

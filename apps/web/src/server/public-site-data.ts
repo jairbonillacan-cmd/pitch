@@ -3,7 +3,7 @@ import {
   getLeagueEmblemPath,
   getResolvedTeamEmblem,
   hasLeagueAsset,
-} from "@pitchlab/sports-assets";
+} from "@pitchlab/sports-assets/client";
 import { redactDatasetForVisitor } from "@pitchlab/ui/access-guard";
 import {
   buildFeaturedCommunityPick,
@@ -15,11 +15,14 @@ import {
   type LandingHeroLeagueCard,
   type LandingParlayDemoData,
 } from "@pitchlab/ui/landing-builders";
+import type { PlatformGame } from "@pitchlab/ui/types";
 import {
   buildServerRawPlatformDataset,
+  loadFinishedPlatformGames,
   loadSelectivePublicPreviewDataset,
   withoutGameDetail,
 } from "./platform-data";
+import { projectShellGame } from "./platform-shell-projection";
 
 export type { LandingFeaturedCommunityPick };
 
@@ -115,6 +118,16 @@ interface LandingViewPropsResult {
 let landingSelectiveMemo: {
   readonly datasetRef: ReturnType<typeof buildServerRawPlatformDataset>;
   readonly value: LandingViewPropsResult;
+} | null = null;
+
+let comoFuncionaMemo: {
+  readonly datasetRef: ReturnType<typeof buildServerRawPlatformDataset>;
+  readonly heroCards: LandingHeroLeagueCard[];
+} | null = null;
+
+let finishedResultsFastMemo: {
+  readonly gamesRef: readonly PlatformGame[];
+  readonly results: LandingFinishedResultItem[];
 } | null = null;
 
 function buildEnrichedHeroCards(
@@ -260,18 +273,44 @@ export async function loadLandingViewProps(): Promise<LandingViewPropsResult> {
 export async function loadComoFuncionaViewProps(): Promise<{
   heroCards: LandingHeroLeagueCard[];
 }> {
+  if (!publicSiteMemo) {
+    const selective = loadSelectivePublicPreviewDataset(LANDING_PREVIEW_LEAGUE_ORDER, 8);
+    if (selective) {
+      if (comoFuncionaMemo && comoFuncionaMemo.datasetRef === selective) {
+        return { heroCards: comoFuncionaMemo.heroCards };
+      }
+      const heroCards = buildEnrichedHeroCards(selective);
+      if (heroCards.length >= 4) {
+        comoFuncionaMemo = { datasetRef: selective, heroCards };
+        return { heroCards };
+      }
+    }
+  }
   const memo = getPublicSiteMemo();
   return {
     heroCards: getPublicHeroCards(memo),
   };
 }
 
+function getAllFinishedResultsFast(): LandingFinishedResultItem[] {
+  const rawFinished = loadFinishedPlatformGames();
+  if (finishedResultsFastMemo && finishedResultsFastMemo.gamesRef === rawFinished) {
+    return finishedResultsFastMemo.results;
+  }
+  const nowMs = Date.now();
+  const projected = rawFinished.map((g) =>
+    projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
+  );
+  const results = buildEnrichedFinishedResults(projected);
+  finishedResultsFastMemo = { gamesRef: rawFinished, results };
+  return results;
+}
+
 export async function loadResultadosViewProps(): Promise<{
   results: LandingFinishedResultItem[];
 }> {
-  const memo = getPublicSiteMemo();
   return {
-    results: getPublicAllFinishedResults(memo),
+    results: getAllFinishedResultsFast(),
   };
 }
 
@@ -286,8 +325,7 @@ export async function loadResultadosPageData(options?: {
   readonly offset?: number;
   readonly league?: string;
 }): Promise<ResultadosPageData> {
-  const memo = getPublicSiteMemo();
-  const all = getPublicAllFinishedResults(memo);
+  const all = getAllFinishedResultsFast();
   const leagueFilter = options?.league?.trim().toLowerCase();
   const filtered =
     leagueFilter && leagueFilter !== "all"
@@ -377,6 +415,8 @@ function buildLoginPreviewFromDataset(
 export function clearPublicSiteMemoForTests(): void {
   publicSiteMemo = null;
   landingSelectiveMemo = null;
+  comoFuncionaMemo = null;
+  finishedResultsFastMemo = null;
   loginPreviewMemo = null;
 }
 

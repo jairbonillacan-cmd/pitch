@@ -4,6 +4,7 @@ import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "r
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import { GlossaryHint } from "../components/GlossaryHint";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
+import { scrollNearestIntoView as scrollRecordTabIntoView } from "../components/scroll-helpers";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import {
   useAbortableJson,
@@ -128,25 +129,6 @@ interface ServerPreferencesEnvelope {
     readonly recordPrivacy?: unknown;
     readonly bankrollStartMxnCentavos?: number | null;
   };
-}
-
-type NearestScrollIntoViewOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-function scrollRecordTabIntoView(element: HTMLButtonElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollIntoViewOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
 }
 
 function mergeRecordPrefs(

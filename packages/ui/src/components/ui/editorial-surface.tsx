@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useRef } from "react";
+import { scrollNearestIntoView as scrollTabIntoView } from "../../platform/components/scroll-helpers";
 import { Button } from "./button";
 
 function joinClasses(
@@ -382,25 +383,6 @@ export interface EditorialTabsProps {
   variant?: "underline" | "segmented";
   ariaLabel: string;
   className?: string;
-}
-
-type NearestScrollIntoViewOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-function scrollTabIntoView(element: HTMLButtonElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollIntoViewOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
 }
 
 export function EditorialTabs({

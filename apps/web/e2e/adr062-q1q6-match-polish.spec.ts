@@ -94,17 +94,25 @@ test.describe("ADR-062 · Pulido Q1–Q6, bordes nativos y paneles profundos", (
     if (!isMobile) {
       const detailPane = page.locator("[data-home-detail-pane]");
       if ((await detailPane.count()) > 0 && (await detailPane.isVisible())) {
+        const panel = page.locator("[data-home-detail-panel]").first();
+        await expect(panel).toBeVisible();
         const footballRow = page
           .locator("button, [role='button']")
           .filter({ hasText: /FC Barcelona|Barcelona|Chivas|Liverpool/i })
           .first();
         if ((await footballRow.count()) > 0) {
           await footballRow.click();
+          await expect(panel).toContainText(/FC Barcelona|Barcelona|Chivas|Liverpool/i);
+          await expect(panel.locator("[data-home-detail-tabs]")).toBeVisible();
         }
-        const standingsTab = page.locator('[data-home-detail-tab="standings"]');
-        const injuriesTab = page.locator('[data-home-detail-tab="injuries"]');
+        const standingsTab = panel.locator('[data-home-detail-tab="standings"]');
+        const injuriesTab = panel.locator('[data-home-detail-tab="injuries"]');
         if ((await standingsTab.count()) > 0 && (await injuriesTab.count()) > 0) {
           await expect(standingsTab).toBeVisible();
+          await expect(injuriesTab).toBeVisible();
+          await injuriesTab.click();
+          await expect(injuriesTab).toHaveAttribute("aria-selected", "true");
+        } else if ((await injuriesTab.count()) > 0) {
           await expect(injuriesTab).toBeVisible();
           await injuriesTab.click();
           await expect(injuriesTab).toHaveAttribute("aria-selected", "true");

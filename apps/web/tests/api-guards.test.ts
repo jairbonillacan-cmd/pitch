@@ -1494,3 +1494,39 @@ describe("middleware y /api/auth/[...all]", () => {
     expect(unavailableGet.headers.get("retry-after")).toBe("30");
   });
 });
+
+describe("serverDb pool lookup (H-1)", () => {
+  it('devuelve null antes de inicializar el pool y retorna el pool existente en serverDb("") sin setSessionDbForTests', async () => {
+    const actual = await vi.importActual<typeof import("../src/server/session-user")>(
+      "../src/server/session-user",
+    );
+    const initializedPool = { __pool: "primary" } as unknown as Db;
+    mocks.createDb.mockClear();
+    mocks.createDb.mockReturnValue(initializedPool);
+    delete process.env.PITCHLAB_DB_POOL_MAX;
+    actual.setSessionDbForTests(null);
+    try {
+      delete process.env.DATABASE_URL;
+      expect(actual.serverDb("")).toBeNull();
+      expect(mocks.createDb).not.toHaveBeenCalled();
+
+      const primaryUrl = "postgres://postgres:postgres@127.0.0.1:5432/pitchlab_h1_primary";
+      process.env.DATABASE_URL = primaryUrl;
+      expect(actual.serverDb("")).toBeNull();
+      expect(mocks.createDb).not.toHaveBeenCalled();
+
+      const created = actual.serverDb();
+      expect(created).toBe(initializedPool);
+      expect(mocks.createDb).toHaveBeenCalledTimes(1);
+
+      expect(actual.serverDb("")).toBe(initializedPool);
+      expect(mocks.createDb).toHaveBeenCalledTimes(1);
+
+      process.env.DATABASE_URL = "postgres://postgres:postgres@127.0.0.1:5432/pitchlab_h1_other";
+      expect(actual.serverDb("")).toBeNull();
+      expect(mocks.createDb).toHaveBeenCalledTimes(1);
+    } finally {
+      actual.setSessionDbForTests(null);
+    }
+  });
+});

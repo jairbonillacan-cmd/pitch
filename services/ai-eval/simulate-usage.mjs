@@ -136,19 +136,19 @@ const DEFAULTS = {
   seed: 20261108,
   out: "Reportes/ai",
   route: "oficial",
-  reasoning: "low", // off | low | high (high = el default del catálogo)
+  reasoning: "low",
   cache: true,
   retries: true,
-  creditFee: 0.055, // comisión de recarga de OpenRouter (supuesto, confirmar)
+  creditFee: 0.055,
 };
 const TOKENS = {
-  prefix: 3200, // system (6 reglas) + 9 esquemas de herramientas + SportContext
+  prefix: 3200,
   question: 35,
-  cacheHitFirst: 0.65, // el prefijo es idéntico entre usuarios: caché tibio
-  cacheHitNext: 0.9, // dentro de la misma conversación
-  toolCallOutput: [70, 160], // JSON del tool call + una línea de texto
-  answerJitter: 0.2, // ±20 % sobre la respuesta final
-  toolJitter: 0.15, // ±15 % sobre cada resultado de herramienta
+  cacheHitFirst: 0.65,
+  cacheHitNext: 0.9,
+  toolCallOutput: [70, 160],
+  answerJitter: 0.2,
+  toolJitter: 0.15,
   groundingRetryRate: 0.12,
   providerRetryRate: 0.02,
   reasoningPerStep: {

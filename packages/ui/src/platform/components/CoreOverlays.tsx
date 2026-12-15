@@ -3,10 +3,10 @@
 import React, { useRef, useState } from "react";
 import { useSafeEffect } from "../hooks";
 import {
-  useOverlayState,
   usePlatformActions,
   usePlatformCore,
-} from "../platform-provider";
+  useToasts,
+} from "../platform-contexts";
 import type { ViewerRole } from "../types";
 import { MaestroIcon } from "./MaestroIcon";
 import { TopLayerModalDialog } from "./TopLayerModalDialog";
@@ -222,7 +222,7 @@ function areRenderedToastsEqual(
 }
 
 export function ToastViewport(): React.JSX.Element | null {
-  const { toasts } = useOverlayState();
+  const toasts = useToasts();
   const { dismissToast, setToastPaused } = usePlatformActions();
   const [rendered, setRendered] = useState<RenderedToastItem[]>(() =>
     toasts.map((t) => ({ ...t, closing: false })),

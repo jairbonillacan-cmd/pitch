@@ -6,10 +6,10 @@ import {
   LEAGUE_REGIONS,
   type LeagueId,
   type LeagueRegionKey,
-} from "@pitchlab/contracts";
-import { LeagueBadge } from "../../sports";
+} from "@pitchlab/contracts/client";
+import { LeagueBadge } from "../../sports-badges";
 import { useMediaQuery, useSafeEffect } from "../hooks";
-import { MaestroIcon } from "./MaestroPrimitives";
+import { MaestroIcon } from "./MaestroIcon";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
 export interface LeaguePickerEntry {

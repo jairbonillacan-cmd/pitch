@@ -1,24 +1,3 @@
-/**
- * PitchLab Spacetime Multi-Sport v3.6 Candidate (`EXP_V42`) —
- * Evolución candidata para `MLB`, `NHL` y `NBA` en TypeScript puro con paridad IEEE-754 `< 1e-13`
- * frente a `run_multisport_v3_6.py`.
- *
- * Corrige tres fallas estructurales clave en modelado multi-deporte:
- *  1. MLB (`Kepler v3.6 Candidate`):
- *     - Soporte continuo de entradas del abridor `E[IP_SP] ∈ [1.0, 6.8]` (incl. *openers* `1.2 IP`),
- *       contracción Empirical Bayes de `FIP/ERA` (`kappa_ip = 45`), *platoon splits* y ventaja local.
- *     - Mercados `F5` (`pHome`, `pTie`, `pAway`, `pOver4_5`) y **Cadena de Markov exacta de Extra Innings**
- *       (Regla Manfred corredor en 2.ª + *walk-off* local) que elimina el sesgo de truncamiento `-2.5..-4.0 pp`
- *       en `Totals Over` de juego completo.
- *  2. NHL (`Curvature v3.6 Candidate`):
- *     - Equipos especiales (`PP%` vs `PK%`), fatiga *back-to-back* de portero, bandera de confirmación de
- *       guardameta y régimen de **Portería Vacía (*Empty-Net*)** con identidad exacta de conservación
- *       `(E[G_H] - E[G_H,reg]) + (E[G_A] - E[G_A,reg]) === P(OT)` para `Puck Line ±1.5` y `Totals 5.5/6.0/6.5`.
- *  3. NBA (`Tensor v3.6 Candidate`):
- *     - Descuento directo por impacto de bajas titulares (`missingImpactPts` / `BPM`) + ensanchamiento de
- *       `sigma_margin` ante incertidumbre `GTD/Questionable` + fatiga `B2B / 3-in-4` + probabilidad de prórroga.
- */
-
 import { clamp, normalCdf } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
 
@@ -42,9 +21,9 @@ export interface MultiSportV36ConfigArtifact {
     readonly r_disp_f5: number;
     readonly r_disp_late4: number;
     readonly manfred_runner_boost_runs: number;
-    /** Piso lineal wRAA de wOBA (`0.195` en v5.1; `0.0` retrocompatible v3.6). */
+
     readonly woba_zero_floor?: number;
-    /** Multiplicador de carreras sucias / RA-sobre-FIP (`~1.032` en v5.1; `1.0` retrocompatible v3.6). */
+
     readonly unearned_runs_mult?: number;
   };
   readonly nhl: {
@@ -56,7 +35,7 @@ export interface MultiSportV36ConfigArtifact {
     readonly b2b_sv_pct_penalty: number;
     readonly empty_net_leader_goal_prob: number;
     readonly empty_net_puller_tie_prob: number;
-    /** Diferenciación física Empty-Net `diff == ±2` vs `±1` (`v5.1`). */
+
     readonly empty_net_diff2_leader_prob?: number;
     readonly empty_net_diff2_puller_prob?: number;
     readonly empty_net_two_goal_prob?: number;
@@ -121,10 +100,6 @@ function convolve1dExact(a: Float64Array, b: Float64Array, maxK: number): Float6
   }
   return out;
 }
-
-// ============================================================================
-// 1. MLB — PitchLab Kepler MLB v3.6 Candidate
-// ============================================================================
 
 export interface MLBV36Input {
   readonly home_woba?: number;
@@ -304,7 +279,6 @@ export function projectMlbV36Outlook(
     }
   }
 
-  // Operador de Cadena de Markov Exacta de Extra Innings (Regla Manfred + Walk-Off Local)
   const manfredBoost = c.manfred_runner_boost_runs;
   const lamExtA = clamp((aBpFip * 0.0 + hBpFip / 9.0) * aOffMult + manfredBoost, 0.35, 1.85);
   const lamExtH = clamp(
@@ -341,7 +315,7 @@ export function projectMlbV36Outlook(
       } else {
         let remMass = p9;
         for (let mStep = 0; mStep < 4; mStep += 1) {
-          // Python `round()` usa half-to-even; replicar idéntico para paridad IEEE-754
+
           const rawTie = mStep * meanTiedRuns;
           const fl = Math.floor(rawTie);
           const diffF = rawTie - fl;
@@ -459,10 +433,6 @@ export function projectMlbV36Outlook(
     }),
   });
 }
-
-// ============================================================================
-// 2. NHL — PitchLab Curvature NHL v3.6 Candidate
-// ============================================================================
 
 export interface NHLV36Input {
   readonly base_goals_60_home?: number;
@@ -704,10 +674,6 @@ export function projectNhlV36Outlook(
   });
 }
 
-// ============================================================================
-// 3. NBA — PitchLab Tensor NBA v3.6 Candidate
-// ============================================================================
-
 export interface NBAV36Input {
   readonly structural_margin_with_hca?: number;
   readonly structural_total_points?: number;
@@ -827,10 +793,6 @@ export function projectNbaV36Outlook(
   });
 }
 
-// ============================================================================
-// 4. Multi-Sport v4.0 Unified Suite (`EXP_V47`: MLB + NHL + NBA + NCAAF Horizon v4.0)
-// ============================================================================
-
 export const MULTISPORT_V40_SCHEMA_VERSION = "multisport_v4.0.0" as const;
 
 export interface NCAAFV40Input {
@@ -884,12 +846,6 @@ const NCAAF_KEY_NUMBERS_WEIGHTS: Readonly<Record<number, number>> = Object.freez
   28: 1.32,
 });
 
-/**
- * Motor `PitchLab Horizon NCAAF v4.0`:
- *  - Incorpora ventaja local colegial (`+2.85` pts), choque de altitud (`WYO/AFA/BYU/COL`),
- *    descuento por baja/portal de QB titular y amortiguamiento de varianza en *garbage-time* cuando `|margin| > 17`.
- *  - Construye una PMF discreta inclinada en `-65..+65` con picos colegiales exactos (`3, 7, 10, 14, 17, 21`).
- */
 export function projectNcaafV40Outlook(inp: NCAAFV40Input): NCAAFV40Outlook {
   const hca = inp.neutral_site ? 0.0 : 2.85;
   const elH = inp.home_elevation_m ?? 180.0;
@@ -907,12 +863,10 @@ export function projectNcaafV40Outlook(inp: NCAAFV40Input): NCAAFV40Outlook {
   const rawTotal = 0.5 * (hOff + aDef + aOff + hDef) - 0.35 * ((inp.home_qb_out_penalty_pts ?? 0.0) + (inp.away_qb_out_penalty_pts ?? 0.0));
   const expTotal = clamp(rawTotal, 34.0, 82.0);
 
-  // En NCAAF, las palizas > 17 pts meten suplentes en 4Q (*garbage time*), estabilizando ligeramente sigma relativo
   const blowoutExtra = Math.min(3.2, 0.06 * Math.max(0.0, Math.abs(expMargin) - 14.0));
   const sigmaEff = 15.6 + blowoutExtra;
   const sigmaTot = 16.2;
 
-  // PMF discreta de números clave colegiales en `m = -65..+65` (`m != 0`, sin empates tras OT colegial)
   const maxM = 65;
   const pmf = new Float64Array(2 * maxM + 1);
   let totW = 0.0;

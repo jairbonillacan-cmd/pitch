@@ -43,7 +43,7 @@ import {
   type SealedPreKickoffRecordV6,
   type SnapshotCausalityObservationV6,
 } from "@pitchlab/spacetime/v6";
-import multisportArtifactJson from "@pitchlab/spacetime/data/model_multisport_v6_0_candidate.json";
+import type { default as MultisportArtifactJson } from "@pitchlab/spacetime/data/model_multisport_v6_0_candidate.json";
 import {
   getBzzoiroLeagueEmblemUrl,
   getBzzoiroTeamEmblemUrl,
@@ -51,15 +51,30 @@ import {
   getOfficialEspnTeamLogoUrl,
 } from "@pitchlab/sports-assets";
 import { logSecurityEvent } from "./safe-logger";
-import { safeStatMtimeMs } from "./perf-cache";
 import {
+  clearCachedFileMtimeCache,
+  getCachedFileMtimeMs,
+  getEffectiveStampTtlMs,
+  setCachedFileMtimeMs,
+  setStampTtlOverrideMs,
+} from "./perf-cache";
+import {
+  clearSnapshotsRootCacheForTests,
   LEAGUE_LABELS,
   PRODUCT_LEAGUES,
+  readSpacetimeDataJson,
   resolveSnapshotsRoot,
   type ProductLeague,
 } from "./snapshots-config";
 
-export { LEAGUE_LABELS, PRODUCT_LEAGUES, resolveSnapshotsRoot, type ProductLeague };
+export {
+  getCachedFileMtimeMs,
+  getEffectiveStampTtlMs,
+  LEAGUE_LABELS,
+  PRODUCT_LEAGUES,
+  resolveSnapshotsRoot,
+  type ProductLeague,
+};
 
 export interface ClientLeagueSnapshot {
   schemaVersion: 1;
@@ -99,6 +114,9 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function buildNarrowedMultiSportArtifactV6(): MultiSportModelArtifactV60 {
+  const multisportArtifactJson = readSpacetimeDataJson<typeof MultisportArtifactJson>(
+    "model_multisport_v6_0_candidate.json",
+  );
   const teamsState: Record<string, PostWalkforwardTeamStateV60> = {};
   for (const [key, entry] of Object.entries(
     multisportArtifactJson.teams_post_walkforward_state_2026,
@@ -180,15 +198,8 @@ function getMultisportArtifactNoNbaInjuriesV6Local(): MultiSportModelArtifactV60
 const preKickoffSealLedger = new Map<string, SealedPreKickoffRecordV6>();
 const sealVersionByLeague = new Map<string, number>();
 const leagueCausalityAuditCache = new Map<string, PreKickoffCausalityAuditReportV6>();
-const DEFAULT_RUNTIME_STAMP_TTL_MS = 5_000;
-const MAX_MTIME_TTL_ENTRIES = 1024;
 const MAX_STAMP_TTL_ENTRIES = 64;
 let sealLedgerGeneration = 0;
-let stampTtlOverrideMs: number | null = null;
-const fileMtimeTtlCache = new Map<
-  string,
-  { readonly mtimeMs: number; readonly expiresAtMs: number }
->();
 
 interface SnapshotsStampCacheEntry {
   readonly root: string;
@@ -201,42 +212,14 @@ interface SnapshotsStampCacheEntry {
 
 const snapshotsRootStampCache = new Map<string, SnapshotsStampCacheEntry>();
 
-export function getEffectiveStampTtlMs(): number {
-  if (stampTtlOverrideMs !== null) {
-    return stampTtlOverrideMs > 0 ? stampTtlOverrideMs : 0;
-  }
-  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") {
-    return 0;
-  }
-  return DEFAULT_RUNTIME_STAMP_TTL_MS;
-}
-
 export function invalidateSnapshotsStampCache(): void {
   snapshotsRootStampCache.clear();
-  fileMtimeTtlCache.clear();
+  clearCachedFileMtimeCache();
 }
 
 export function setSnapshotsStampTtlMsForTests(ttlMs: number | null): void {
-  stampTtlOverrideMs = ttlMs;
+  setStampTtlOverrideMs(ttlMs);
   invalidateSnapshotsStampCache();
-}
-
-export function getCachedFileMtimeMs(filePath: string, nowMs: number = Date.now()): number {
-  const ttlMs = getEffectiveStampTtlMs();
-  if (ttlMs > 0) {
-    const cached = fileMtimeTtlCache.get(filePath);
-    if (cached && nowMs < cached.expiresAtMs) {
-      return cached.mtimeMs;
-    }
-  }
-  const mtimeMs = safeStatMtimeMs(filePath);
-  if (ttlMs > 0) {
-    if (fileMtimeTtlCache.size >= MAX_MTIME_TTL_ENTRIES) {
-      fileMtimeTtlCache.clear();
-    }
-    fileMtimeTtlCache.set(filePath, { mtimeMs, expiresAtMs: nowMs + ttlMs });
-  }
-  return mtimeMs;
 }
 
 function getLeagueSealVersion(leagueKey: string): number {
@@ -1349,6 +1332,7 @@ interface PreStattedLeagueFiles {
 function loadLeagueSnapshotEnvelopeInternal(
   leagueKey: ProductLeague,
   preStatted?: PreStattedLeagueFiles,
+  preParsedLatestRaw?: unknown,
 ): SnapshotEnvelope {
   const root = resolveSnapshotsRoot();
   const leagueDir = path.join(root, leagueKey);
@@ -1400,7 +1384,10 @@ function loadLeagueSnapshotEnvelopeInternal(
     if (rawCached && rawCached.mtime === snapshotMtime) {
       parsed = rawCached.snapshot;
     } else {
-      const raw: unknown = JSON.parse(fs.readFileSync(latestPath, "utf8"));
+      const raw: unknown =
+        preParsedLatestRaw !== undefined
+          ? preParsedLatestRaw
+          : JSON.parse(fs.readFileSync(latestPath, "utf8"));
       parsed = LeagueSnapshotSchema.parse(raw);
       rawSnapshotCache.set(leagueKey, { mtime: snapshotMtime, snapshot: parsed });
     }
@@ -1522,6 +1509,7 @@ export function clearSnapshotCausalityCachesForTests(): void {
   allSnapshotsMemo = null;
   shellIndexCache = null;
   shellLeagueMetaCache = null;
+  causalityCutDiskMemo = null;
   preKickoffSealLedger.clear();
   sealVersionByLeague.clear();
   sealLedgerGeneration = 0;
@@ -1533,6 +1521,7 @@ export function clearSnapshotCausalityCachesForTests(): void {
   marketPulseCache.clear();
   injuriesCache.clear();
   cortexWriteupCache.clear();
+  clearSnapshotsRootCacheForTests();
   invalidateSnapshotsStampCache();
 }
 
@@ -1585,8 +1574,8 @@ function isProductLeagueKey(raw: string): raw is ProductLeague {
 let shellIndexCache: CachedShellIndexEntry | null = null;
 let shellLeagueMetaCache: CachedShellLeagueMetaEntry | null = null;
 
-function shellLeagueMetaDiskPath(root: string): string {
-  return path.join(os.tmpdir(), `pitchlab-shell-league-meta-v1-${sha256Hex(root).slice(0, 16)}.json`);
+function shellLeagueMetaDiskPath(): string {
+  return path.join(os.tmpdir(), "pitchlab-shell-league-meta-v1.json");
 }
 
 function buildShellLeagueMetaMap(
@@ -1648,25 +1637,60 @@ function isValidShellLeagueMeta(value: unknown): value is ShellLeagueMeta {
   );
 }
 
+function extractValidShellLeagueMetaMap(
+  rawLeagues: Record<string, unknown>,
+): Record<string, ShellLeagueMeta> {
+  const leagues: Record<string, ShellLeagueMeta> = {};
+  for (const [k, entry] of Object.entries(rawLeagues)) {
+    if (isProductLeagueKey(k) && isValidShellLeagueMeta(entry)) {
+      leagues[k] = entry;
+    }
+  }
+  return leagues;
+}
+
+function readPrebuiltShellLeagueMetaFile(
+  root: string,
+  indexMtime: number,
+): CachedShellLeagueMetaEntry | null {
+  if (indexMtime <= 0) return null;
+  const metaPath = path.join(root, "shell-league-meta.json");
+  const metaMtime = fileMtime(metaPath);
+  if (metaMtime <= 0) return null;
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+    if (!isPlainRecord(raw) || raw.schemaVersion !== 1 || !isPlainRecord(raw.leagues)) {
+      return null;
+    }
+    const matchesMtime =
+      (typeof raw.indexMtime === "number" && raw.indexMtime === indexMtime) ||
+      (raw.indexMtime === undefined && metaMtime >= indexMtime);
+    if (!matchesMtime) {
+      return null;
+    }
+    if (typeof raw.root === "string" && raw.root.length > 0 && raw.root !== root && metaMtime < indexMtime) {
+      return null;
+    }
+    return { root, mtime: indexMtime, leagues: extractValidShellLeagueMetaMap(raw.leagues) };
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
 function readShellLeagueMetaDiskFile(
   root: string,
   indexMtime: number,
 ): CachedShellLeagueMetaEntry | null {
   if (indexMtime <= 0) return null;
   try {
-    const raw: unknown = JSON.parse(fs.readFileSync(shellLeagueMetaDiskPath(root), "utf8"));
+    const raw: unknown = JSON.parse(fs.readFileSync(shellLeagueMetaDiskPath(), "utf8"));
     if (!isPlainRecord(raw)) return null;
     if (raw.schemaVersion !== 1 || raw.root !== root || raw.indexMtime !== indexMtime) {
       return null;
     }
     if (!isPlainRecord(raw.leagues)) return null;
-    const leagues: Record<string, ShellLeagueMeta> = {};
-    for (const [k, entry] of Object.entries(raw.leagues)) {
-      if (isProductLeagueKey(k) && isValidShellLeagueMeta(entry)) {
-        leagues[k] = entry;
-      }
-    }
-    return { root, mtime: indexMtime, leagues };
+    return { root, mtime: indexMtime, leagues: extractValidShellLeagueMetaMap(raw.leagues) };
   } catch (err) {
     void err;
     return null;
@@ -1723,13 +1747,18 @@ export function readShellLeagueIndexMetaFast(): CachedShellLeagueMetaEntry | nul
   if (shellIndexCache && shellIndexCache.root === root && shellIndexCache.mtime === mtime) {
     const leagues = buildShellLeagueMetaMap(shellIndexCache.leagues);
     shellLeagueMetaCache = { root, mtime, leagues };
-    writeJsonFileAtomic(shellLeagueMetaDiskPath(root), {
+    writeJsonFileAtomic(shellLeagueMetaDiskPath(), {
       schemaVersion: 1,
       root,
       indexMtime: mtime,
       leagues,
     } satisfies ShellLeagueMetaDiskFile);
     return shellLeagueMetaCache;
+  }
+  const fromPrebuilt = readPrebuiltShellLeagueMetaFile(root, mtime);
+  if (fromPrebuilt) {
+    shellLeagueMetaCache = fromPrebuilt;
+    return fromPrebuilt;
   }
   const fromDisk = readShellLeagueMetaDiskFile(root, mtime);
   if (fromDisk) {
@@ -1740,7 +1769,7 @@ export function readShellLeagueIndexMetaFast(): CachedShellLeagueMetaEntry | nul
   if (!fullIndex) return null;
   const leagues = buildShellLeagueMetaMap(fullIndex.leagues);
   shellLeagueMetaCache = { root, mtime, leagues };
-  writeJsonFileAtomic(shellLeagueMetaDiskPath(root), {
+  writeJsonFileAtomic(shellLeagueMetaDiskPath(), {
     schemaVersion: 1,
     root,
     indexMtime: mtime,
@@ -1818,12 +1847,9 @@ function statLeagueSnapshotFiles(
   const dir = safeStatMtimeAndSize(leagueDir);
   if (ttlMs > 0) {
     const expiresAtMs = nowMs + ttlMs;
-    if (fileMtimeTtlCache.size >= MAX_MTIME_TTL_ENTRIES) {
-      fileMtimeTtlCache.clear();
-    }
-    fileMtimeTtlCache.set(latestPath, { mtimeMs: latest.mtimeMs, expiresAtMs });
-    fileMtimeTtlCache.set(injuriesPath, { mtimeMs: injuries.mtimeMs, expiresAtMs });
-    fileMtimeTtlCache.set(pulsePath, { mtimeMs: pulse.mtimeMs, expiresAtMs });
+    setCachedFileMtimeMs(latestPath, latest.mtimeMs, expiresAtMs);
+    setCachedFileMtimeMs(injuriesPath, injuries.mtimeMs, expiresAtMs);
+    setCachedFileMtimeMs(pulsePath, pulse.mtimeMs, expiresAtMs);
   }
   return {
     latestM: latest.mtimeMs,
@@ -1945,18 +1971,34 @@ function isValidCausalityCutAudit(value: unknown): value is PreKickoffCausalityA
   );
 }
 
+let causalityCutDiskMemo: {
+  readonly key: string;
+  readonly value: CausalityCutDiskFile | null;
+} | null = null;
+
 function readCausalityCutDiskFile(
   root: string,
   indexMtime: number,
 ): CausalityCutDiskFile | null {
   if (indexMtime <= 0) return null;
+  const memoKey = `${root}|${indexMtime}`;
+  if (causalityCutDiskMemo && causalityCutDiskMemo.key === memoKey) {
+    return causalityCutDiskMemo.value;
+  }
   try {
     const raw: unknown = JSON.parse(fs.readFileSync(causalityCutDiskPath(root), "utf8"));
-    if (!isPlainRecord(raw)) return null;
-    if (raw.schemaVersion !== 1 || raw.root !== root || raw.indexMtime !== indexMtime) {
+    if (!isPlainRecord(raw)) {
+      causalityCutDiskMemo = { key: memoKey, value: null };
       return null;
     }
-    if (!isPlainRecord(raw.leagues)) return null;
+    if (raw.schemaVersion !== 1 || raw.root !== root || raw.indexMtime !== indexMtime) {
+      causalityCutDiskMemo = { key: memoKey, value: null };
+      return null;
+    }
+    if (!isPlainRecord(raw.leagues)) {
+      causalityCutDiskMemo = { key: memoKey, value: null };
+      return null;
+    }
     const validLeagues: Record<string, CausalityCutLeagueDiskEntry> = {};
     for (const [k, entry] of Object.entries(raw.leagues)) {
       if (
@@ -1967,14 +2009,17 @@ function readCausalityCutDiskFile(
         validLeagues[k] = { stamp: entry.stamp, audit: entry.audit };
       }
     }
-    return {
+    const parsed: CausalityCutDiskFile = {
       schemaVersion: 1,
       root,
       indexMtime,
       leagues: validLeagues,
     };
+    causalityCutDiskMemo = { key: memoKey, value: parsed };
+    return parsed;
   } catch (err) {
     void err;
+    causalityCutDiskMemo = { key: memoKey, value: null };
     return null;
   }
 }
@@ -1995,8 +2040,13 @@ function writeJsonFileAtomic(target: string, payload: unknown): void {
 }
 
 function writeCausalityCutDiskFileAtomic(payload: CausalityCutDiskFile): void {
+  causalityCutDiskMemo = { key: `${payload.root}|${payload.indexMtime}`, value: payload };
   writeJsonFileAtomic(causalityCutDiskPath(payload.root), payload);
 }
+
+type SkewReuseResult =
+  | { readonly envelope: SnapshotEnvelope; readonly fromPre: true }
+  | { readonly parsedRaw: unknown; readonly fromPre: false };
 
 function tryReusePrecompiledOnCheckoutSkew(
   root: string,
@@ -2004,45 +2054,52 @@ function tryReusePrecompiledOnCheckoutSkew(
   precompiled: CachedShellIndexEntry,
   pre: SnapshotEnvelope,
   files: PreStattedLeagueFiles,
-): { readonly envelope: SnapshotEnvelope; readonly fromPre: true } | null {
+): SkewReuseResult | null {
   if (!pre.data || files.latestM <= 0) return null;
   const leagueDir = path.join(root, league);
   const latestPath = path.join(leagueDir, "latest.json");
+  let raw: unknown;
   try {
-    const raw: unknown = JSON.parse(fs.readFileSync(latestPath, "utf8"));
-    if (!isPlainRecord(raw)) return null;
+    raw = JSON.parse(fs.readFileSync(latestPath, "utf8"));
+  } catch (err) {
+    void err;
+    return null;
+  }
+  try {
+    const miss: SkewReuseResult = { parsedRaw: raw, fromPre: false };
+    if (!isPlainRecord(raw)) return miss;
     if (raw.provenance === "demo") {
       assertNotDemoInProduction("demo");
-      return null;
+      return miss;
     }
     if (typeof raw.provenance !== "string" || raw.provenance.length === 0) {
-      return null;
+      return miss;
     }
     assertNotDemoInProduction("derived");
-    if (raw.updatedAt !== pre.generatedAt) return null;
+    if (raw.updatedAt !== pre.generatedAt) return miss;
     const rawGames = Array.isArray(raw.games) ? raw.games : null;
-    if (!rawGames || rawGames.length !== pre.data.games.length) return null;
+    if (!rawGames || rawGames.length !== pre.data.games.length) return miss;
 
     const rawAnalyses = isPlainRecord(raw.analyses) ? raw.analyses : null;
     for (let i = 0; i < rawGames.length; i += 1) {
       const rg = rawGames[i];
       const pg = pre.data.games[i];
-      if (!isPlainRecord(rg) || !pg) return null;
+      if (!isPlainRecord(rg) || !pg) return miss;
       if (rg.id !== pg.id || rg.status !== pg.status || rg.startTime !== pg.kickoffUtc) {
-        return null;
+        return miss;
       }
-      if (Boolean(rg.neutralSite) !== Boolean(pg.neutralSite)) return null;
+      if (Boolean(rg.neutralSite) !== Boolean(pg.neutralSite)) return miss;
       const rScore = isPlainRecord(rg.score) ? rg.score : null;
       const rHomeScore = rScore && typeof rScore.home === "number" ? rScore.home : null;
       const rAwayScore = rScore && typeof rScore.away === "number" ? rScore.away : null;
       const pHomeScore = pg.score ? pg.score.home : null;
       const pAwayScore = pg.score ? pg.score.away : null;
-      if (rHomeScore !== pHomeScore || rAwayScore !== pAwayScore) return null;
+      if (rHomeScore !== pHomeScore || rAwayScore !== pAwayScore) return miss;
       const ra = rawAnalyses ? rawAnalyses[pg.id] : undefined;
       const rX12 = isPlainRecord(ra) && Array.isArray(ra.x12) ? ra.x12 : null;
       if (pg.x12) {
         const rx0 = rX12 ? parseStrictFiniteNumber(rX12[0]) : null;
-        if (rx0 === null || Math.abs(rx0 - pg.x12[0]) > 1e-5) return null;
+        if (rx0 === null || Math.abs(rx0 - pg.x12[0]) > 1e-5) return miss;
       }
     }
 
@@ -2061,7 +2118,7 @@ function tryReusePrecompiledOnCheckoutSkew(
           (homeInj.length > 0 && JSON.stringify(homeInj) !== JSON.stringify(prevHome)) ||
           (awayInj.length > 0 && JSON.stringify(awayInj) !== JSON.stringify(prevAway))
         ) {
-          return null;
+          return miss;
         }
       }
     }
@@ -2071,7 +2128,7 @@ function tryReusePrecompiledOnCheckoutSkew(
       for (const pg of pre.data.games) {
         const p = pulses.get(pg.id);
         if (JSON.stringify(p ?? null) !== JSON.stringify(pg.marketPulse ?? null)) {
-          return null;
+          return miss;
         }
       }
     }
@@ -2095,7 +2152,7 @@ function tryReusePrecompiledOnCheckoutSkew(
     };
   } catch (err) {
     void err;
-    return null;
+    return { parsedRaw: raw, fromPre: false };
   }
 }
 
@@ -2105,6 +2162,7 @@ function resolveLeagueEnvelopeWithPrecompiledDetailed(
   precompiled: CachedShellIndexEntry | null,
   files: PreStattedLeagueFiles,
 ): { readonly envelope: SnapshotEnvelope; readonly fromPre: boolean } {
+  let preParsedLatestRaw: unknown;
   if (precompiled) {
     const pre = precompiled.leagues[league];
     if (pre) {
@@ -2126,23 +2184,80 @@ function resolveLeagueEnvelopeWithPrecompiledDetailed(
       }
       const reused = tryReusePrecompiledOnCheckoutSkew(root, league, precompiled, pre, files);
       if (reused) {
-        return reused;
+        if (reused.fromPre) {
+          return reused;
+        }
+        preParsedLatestRaw = reused.parsedRaw;
       }
     }
   }
   return {
-    envelope: loadLeagueSnapshotEnvelopeInternal(league, files),
+    envelope: loadLeagueSnapshotEnvelopeInternal(league, files, preParsedLatestRaw),
     fromPre: false,
   };
 }
 
-function resolveLeagueEnvelopeWithPrecompiled(
+function resolveLeaguesWithDiskCut(
   root: string,
-  league: ProductLeague,
+  leagues: readonly ProductLeague[],
   precompiled: CachedShellIndexEntry | null,
-  files: PreStattedLeagueFiles,
-): SnapshotEnvelope {
-  return resolveLeagueEnvelopeWithPrecompiledDetailed(root, league, precompiled, files).envelope;
+  indexMtime: number,
+  stattedByLeague: ReadonlyMap<ProductLeague, PreStattedLeagueFiles>,
+): Map<ProductLeague, SnapshotEnvelope> {
+  const diskCut = precompiled ? readCausalityCutDiskFile(root, indexMtime) : null;
+  const nextDiskLeagues: Record<string, CausalityCutLeagueDiskEntry> = diskCut
+    ? { ...diskCut.leagues }
+    : {};
+  let diskCutDirty = false;
+  const out = new Map<ProductLeague, SnapshotEnvelope>();
+
+  for (const league of leagues) {
+    const files = stattedByLeague.get(league) ?? statLeagueSnapshotFiles(root, league);
+    const pre = precompiled?.leagues[league];
+    const currentCutStamp = causalityCutDiskStamp(files);
+    if (
+      precompiled &&
+      pre &&
+      pre.state === "ready" &&
+      pre.data &&
+      getLeagueSealVersion(league) === 0
+    ) {
+      const diskEntry = diskCut?.leagues[league];
+      if (diskEntry && diskEntry.stamp === currentCutStamp) {
+        out.set(
+          league,
+          applyCausalityAuditToPreEnvelope(
+            league,
+            pre,
+            diskEntry.audit,
+            indexMtime,
+            files.latestM,
+          ),
+        );
+        continue;
+      }
+    }
+
+    const resolved = resolveLeagueEnvelopeWithPrecompiledDetailed(root, league, precompiled, files);
+    if (precompiled && resolved.fromPre) {
+      const audit = leagueCausalityAuditCache.get(league);
+      if (audit) {
+        nextDiskLeagues[league] = { stamp: currentCutStamp, audit };
+        diskCutDirty = true;
+      }
+    }
+    out.set(league, resolved.envelope);
+  }
+
+  if (precompiled && diskCutDirty) {
+    writeCausalityCutDiskFileAtomic({
+      schemaVersion: 1,
+      root,
+      indexMtime,
+      leagues: nextDiskLeagues,
+    });
+  }
+  return out;
 }
 
 export function loadSelectedLeagueSnapshots(
@@ -2150,7 +2265,6 @@ export function loadSelectedLeagueSnapshots(
 ): Partial<Record<ProductLeague, SnapshotEnvelope>> {
   const root = resolveSnapshotsRoot();
   const precompiled = readFreshShellIndex(root);
-  const result: Partial<Record<ProductLeague, SnapshotEnvelope>> = {};
   const uniqueLeagues: ProductLeague[] = [];
   const seen = new Set<ProductLeague>();
   for (const league of leagues) {
@@ -2159,9 +2273,20 @@ export function loadSelectedLeagueSnapshots(
     uniqueLeagues.push(league);
   }
   const stampEntry = computeSnapshotsStampEntry(root, uniqueLeagues, Date.now());
+  const indexMtime = precompiled?.mtime ?? stampEntry.indexMtime;
+  const resolved = resolveLeaguesWithDiskCut(
+    root,
+    uniqueLeagues,
+    precompiled,
+    indexMtime,
+    stampEntry.stattedByLeague,
+  );
+  const result: Partial<Record<ProductLeague, SnapshotEnvelope>> = {};
   for (const league of uniqueLeagues) {
-    const files = stampEntry.stattedByLeague.get(league) ?? statLeagueSnapshotFiles(root, league);
-    result[league] = resolveLeagueEnvelopeWithPrecompiled(root, league, precompiled, files);
+    const env = resolved.get(league);
+    if (env) {
+      result[league] = env;
+    }
   }
   return result;
 }
@@ -2177,58 +2302,16 @@ export function loadAllActiveLeagueSnapshots(): Record<ProductLeague, SnapshotEn
   const precompiled = readFreshShellIndex(root);
   const indexMtime = precompiled?.mtime ?? stampEntry.indexMtime;
   const stattedByLeague = stampEntry.stattedByLeague;
-
-  const diskCut = precompiled ? readCausalityCutDiskFile(root, indexMtime) : null;
-  const nextDiskLeagues: Record<string, CausalityCutLeagueDiskEntry> = diskCut
-    ? { ...diskCut.leagues }
-    : {};
-  let diskCutDirty = false;
-
-  const entries = PRODUCT_LEAGUES.map((league) => {
-    const files = stattedByLeague.get(league)!;
-    const pre = precompiled?.leagues[league];
-    const currentCutStamp = causalityCutDiskStamp(files);
-    if (
-      precompiled &&
-      pre &&
-      pre.state === "ready" &&
-      pre.data &&
-      getLeagueSealVersion(league) === 0
-    ) {
-      const diskEntry = diskCut?.leagues[league];
-      if (diskEntry && diskEntry.stamp === currentCutStamp) {
-        return [
-          league,
-          applyCausalityAuditToPreEnvelope(
-            league,
-            pre,
-            diskEntry.audit,
-            indexMtime,
-            files.latestM,
-          ),
-        ] as [ProductLeague, SnapshotEnvelope];
-      }
-    }
-
-    const resolved = resolveLeagueEnvelopeWithPrecompiledDetailed(root, league, precompiled, files);
-    if (precompiled && resolved.fromPre) {
-      const audit = leagueCausalityAuditCache.get(league);
-      if (audit) {
-        nextDiskLeagues[league] = { stamp: currentCutStamp, audit };
-        diskCutDirty = true;
-      }
-    }
-    return [league, resolved.envelope] as [ProductLeague, SnapshotEnvelope];
-  });
-
-  if (precompiled && diskCutDirty) {
-    writeCausalityCutDiskFileAtomic({
-      schemaVersion: 1,
-      root,
-      indexMtime,
-      leagues: nextDiskLeagues,
-    });
-  }
+  const resolvedMap = resolveLeaguesWithDiskCut(
+    root,
+    PRODUCT_LEAGUES,
+    precompiled,
+    indexMtime,
+    stattedByLeague,
+  );
+  const entries = PRODUCT_LEAGUES.map(
+    (league) => [league, resolvedMap.get(league)!] as [ProductLeague, SnapshotEnvelope],
+  );
 
   const afterStampParts: string[] = [root, String(indexMtime)];
   for (const league of PRODUCT_LEAGUES) {

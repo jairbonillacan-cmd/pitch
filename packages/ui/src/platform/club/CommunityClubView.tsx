@@ -9,7 +9,7 @@ import {
   SofascoreTable,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge, TeamBadge } from "../../sports";
+import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
 import { getExampleAnalystSpec } from "../community-examples";
 import {
@@ -23,7 +23,8 @@ import {
   type ConsensusGame,
   type WinnerVoteTally,
 } from "../community-stats";
-import { ExampleBadge, MaestroIcon, VerifiedSeal } from "../components/MaestroPrimitives";
+import { VerifiedSeal } from "../components/BadgePrimitives";
+import { ExampleBadge, MaestroIcon } from "../components/MaestroPrimitives";
 import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../hooks";

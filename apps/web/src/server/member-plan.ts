@@ -1,6 +1,7 @@
 import {
   accessUntil,
   and,
+  ANNUAL_PRICE_CENTAVOS,
   desc,
   ensureUserSpeiReference,
   entitlementGrants,
@@ -120,11 +121,22 @@ export interface MemberPlanSummary {
   latestApprovedTransfer: TransferRequestSummary | null;
 }
 
+export interface LoadMemberPlanPreloaded {
+  readonly referrals?:
+    | Awaited<ReturnType<typeof myReferrals>>
+    | Promise<Awaited<ReturnType<typeof myReferrals>>>;
+  readonly user?:
+    | { readonly createdAt: Date }
+    | null
+    | Promise<{ readonly createdAt: Date } | null | undefined>;
+}
+
 export async function loadMemberPlanSummary(
   db: Db,
   userId: string,
   now: Date = new Date(),
   stripeConfiguredOverride?: boolean,
+  preloaded?: LoadMemberPlanPreloaded,
 ): Promise<MemberPlanSummary> {
   const activeMode: PaymentMode =
     stripeConfiguredOverride === undefined
@@ -134,30 +146,36 @@ export async function loadMemberPlanSummary(
         : "transfer";
   const stripeConfigured = activeMode === "stripe";
   const bankConfig = getTransferBankConfig();
+  const referralsPromise =
+    preloaded?.referrals !== undefined ? Promise.resolve(preloaded.referrals) : myReferrals(db, userId);
+  const userPromise =
+    preloaded?.user !== undefined
+      ? Promise.resolve(preloaded.user)
+      : db
+          .select({ createdAt: users.createdAt })
+          .from(users)
+          .where(eq(users.id, userId))
+          .limit(1)
+          .then((rows) => rows[0] ?? null);
   const [
     active,
     until,
     referrals,
     [sub],
-    [u],
+    u,
     giftedRenewal,
     monthlyQuote,
-    annualQuote,
     activeGrants,
     rawTransfers,
     speiReferenceCode,
   ] = await Promise.all([
     hasActivePaseTotal(db, userId, now),
     accessUntil(db, userId, now),
-    myReferrals(db, userId),
+    referralsPromise,
     db.select().from(subscriptions).where(eq(subscriptions.userId, userId)),
-    db
-      .select({ createdAt: users.createdAt })
-      .from(users)
-      .where(eq(users.id, userId)),
+    userPromise,
     hasAppliedRewardGrant(db, userId),
     quoteTransferAmountCentavos(db, userId, "monthly"),
-    quoteTransferAmountCentavos(db, userId, "annual"),
     db
       .select({
         id: entitlementGrants.id,
@@ -243,7 +261,7 @@ export async function loadMemberPlanSummary(
     accessSourceKind: sub ? "subscription" : topGrant?.sourceKind ?? null,
     eligibleForReferralDiscount: monthlyQuote.referralDiscountApplied,
     quotedMonthlyCentavos: monthlyQuote.amountCentavosMxn,
-    quotedAnnualCentavos: annualQuote.amountCentavosMxn,
+    quotedAnnualCentavos: ANNUAL_PRICE_CENTAVOS,
     speiReferenceCode,
     transferBank: {
       ...bankConfig,

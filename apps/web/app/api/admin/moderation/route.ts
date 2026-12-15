@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSanitizedErrorPayload, parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { createSanitizedErrorPayload } from "@pitchlab/contracts";
 import {
   applyModerationAction,
   listModerationPanelData,
   MODERATION_ACTIONS,
   type ModerationPanelData,
 } from "@pitchlab/db";
-import { withAdminMutation } from "../../../../src/server/api-guards";
+import {
+  parseBoundedLimit,
+  readJsonBody,
+  withAdminMutation,
+} from "../../../../src/server/api-guards";
 import { sendContentRemovedEmail } from "../../../../src/server/lifecycle-emails";
 import { getMailer } from "../../../../src/server/mailer";
 
@@ -28,14 +32,6 @@ const ACTION_MESSAGES: Record<string, { status: number; code: string; error: str
     error: "Ese contenido o socio ya no existe.",
   },
 };
-
-function parseBoundedLimit(request: Request, defaultLimit: number): number {
-  const raw = new URL(request.url).searchParams.get("limit");
-  if (raw === null || raw.trim() === "") return defaultLimit;
-  const parsed = parseStrictFiniteNumber(raw);
-  if (parsed === null || !Number.isInteger(parsed)) return defaultLimit;
-  return Math.max(1, Math.min(MAX_ADMIN_LIST_LIMIT, parsed));
-}
 
 function boundModerationPanelData(data: ModerationPanelData, limit: number): ModerationPanelData {
   return {
@@ -64,15 +60,6 @@ function invalidModerationResponse(
   );
 }
 
-async function readJsonBody(request: Request): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch (err) {
-    void err;
-    return null;
-  }
-}
-
 const moderationActionBodySchema = z
   .object({
     action: z.enum(MODERATION_ACTIONS),
@@ -96,7 +83,9 @@ const moderationActionBodySchema = z
 export const GET = withAdminMutation(
   { bucket: "admin-moderation-read", allowGet: true, limit: 60 },
   async ({ request, user }) => {
-    const limit = parseBoundedLimit(request, MAX_ADMIN_LIST_LIMIT);
+    const limit = parseBoundedLimit(request, MAX_ADMIN_LIST_LIMIT, MAX_ADMIN_LIST_LIMIT, {
+      requireInteger: true,
+    });
     const moderation = boundModerationPanelData(await listModerationPanelData(user.db), limit);
     return NextResponse.json(moderation);
   },

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isSafePublicLabel, MARKET_FAMILY_IDS } from "@pitchlab/contracts";
-import { createDb, FLAG_AI_ENABLED, getBoolFlag, type Db } from "@pitchlab/db";
+import { FLAG_AI_ENABLED, getBoolFlag, type Db } from "@pitchlab/db";
 import {
   ALERT_TRIGGERS,
   AlertRejectCodeSchema,
@@ -10,6 +10,7 @@ import {
   type AlertRejectCode,
   type MarketAlertRule,
 } from "./market-alerts-engine";
+import { serverDb } from "./session-user";
 import { PRODUCT_LEAGUES } from "./snapshots";
 
 export const DEFAULT_ALERTS_COPILOT_MODEL = "deepseek/deepseek-v4.1-flash-1017";
@@ -75,11 +76,9 @@ const COPILOT_SYSTEM_PROMPT = [
   'Esquema de rechazo: {"outcome":"reject","rejectCode":"unsupported_sport|unsupported_league|unsupported_market_family|forbidden_betting_or_execution|forbidden_fd16|prompt_injection|invalid_prompt","message":"..."}.',
 ].join(" ");
 
-let cachedFlagDb: Db | null = null;
 let cachedAiFlag: { readonly value: boolean; readonly at: number } | null = null;
 
 export function resetAlertsCopilotCacheForTests(): void {
-  cachedFlagDb = null;
   cachedAiFlag = null;
 }
 
@@ -87,8 +86,7 @@ function resolveCopilotDb(dbOverride?: Db): Db | null {
   if (dbOverride) return dbOverride;
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  cachedFlagDb ??= createDb(url);
-  return cachedFlagDb;
+  return serverDb(url);
 }
 
 async function isAlertsCopilotAiEnabled(dbOverride?: Db): Promise<boolean> {

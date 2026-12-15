@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   isPermittedMarketQuoteBook,
   parseStrictFiniteNumber,
@@ -14,11 +13,17 @@ import {
   type LiveMatchupPrediction,
   type TeamMasterFeatureRecord,
   type TeamMasterIndex,
-} from "@pitchlab/spacetime";
+} from "@pitchlab/spacetime/service";
 import type { SpacetimeSignal } from "@pitchlab/ui/types";
-import { safeStatMtimeMs } from "./perf-cache";
 import { logSecurityEvent } from "./safe-logger";
-import { resolveSnapshotsRoot } from "./snapshots-config";
+import { getCachedFileMtimeMs } from "./snapshots";
+import {
+  readSpacetimeDataJson,
+  resolveSnapshotsRoot,
+  resolveSpacetimeDataDir,
+} from "./snapshots-config";
+
+export { readSpacetimeDataJson, resolveSpacetimeDataDir };
 
 interface LiveSnapshot {
   generated_at: string;
@@ -33,8 +38,28 @@ interface LiveOutlooksEdgeEnvelope {
 
 const LIVE_SNAPSHOT_FILE = "live_matchday_v3_snapshot.json";
 export const LIVE_OUTLOOKS_FILE = "live-outlooks.json";
-let cachedSpacetimeDataDir: string | null = null;
-const spacetimeJsonMemo = new Map<string, unknown>();
+export const V3_FIXTURE_EDGE_LEAGUES: ReadonlySet<string> = new Set([
+  "bundesliga",
+  "epl",
+  "laliga",
+  "liga-mx",
+  "ligue-1",
+  "mlb",
+  "nba",
+  "ncaaf",
+  "nfl",
+  "nhl",
+  "serie-a",
+]);
+export const V3_FIXTURE_OUTLOOK_LEAGUES: ReadonlySet<string> = new Set([
+  "bundesliga",
+  "epl",
+  "laliga",
+  "liga-mx",
+  "ligue-1",
+  "nfl",
+  "serie-a",
+]);
 let liveSnapshotMemo: LiveSnapshot | null = null;
 let artifactsMemo: LiveInferenceArtifacts | null = null;
 let cachedLiveGeneratedAt: string | null | undefined;
@@ -44,61 +69,10 @@ let liveOutlooksMemo: {
   mtimeMs: number;
   data: unknown;
 } | null = null;
-
-function readModuleDir(): string | null {
-  try {
-    return path.dirname(fileURLToPath(import.meta.url));
-  } catch {
-    return typeof __dirname === "string" ? __dirname : null;
-  }
-}
-
-function probeSpacetimeDataDirFrom(startDir: string): string | null {
-  let cursor = path.resolve(startDir);
-  for (let depth = 0; depth < 8; depth += 1) {
-    const pkgPath = path.join(cursor, "node_modules", "@pitchlab", "spacetime", "package.json");
-    if (fs.existsSync(pkgPath)) {
-      try {
-        const realPkgDir = path.dirname(fs.realpathSync(pkgPath));
-        const pkgDataDir = path.join(realPkgDir, "data");
-        if (fs.existsSync(path.join(pkgDataDir, LIVE_SNAPSHOT_FILE))) {
-          return pkgDataDir;
-        }
-      } catch (err) {
-        logSecurityEvent("warn", "spacetime_realpath_failed", {
-          pkgPath,
-          error: err,
-        });
-      }
-    }
-    const workspaceDataDir = path.join(cursor, "packages", "spacetime", "data");
-    if (fs.existsSync(path.join(workspaceDataDir, LIVE_SNAPSHOT_FILE))) {
-      return workspaceDataDir;
-    }
-    const directDataDir = path.join(cursor, "data");
-    if (fs.existsSync(path.join(directDataDir, LIVE_SNAPSHOT_FILE))) {
-      return directDataDir;
-    }
-    const parent = path.dirname(cursor);
-    if (parent === cursor) break;
-    cursor = parent;
-  }
-  return null;
-}
-
-export function resolveSpacetimeDataDir(): string {
-  if (cachedSpacetimeDataDir) return cachedSpacetimeDataDir;
-  const roots = [process.cwd(), path.join(process.cwd(), "apps", "web"), readModuleDir()];
-  for (const root of roots) {
-    if (!root) continue;
-    const found = probeSpacetimeDataDirFrom(root);
-    if (found) {
-      cachedSpacetimeDataDir = found;
-      return found;
-    }
-  }
-  throw new Error(`Unable to locate @pitchlab/spacetime/data (${LIVE_SNAPSHOT_FILE})`);
-}
+let liveEdgeLeaguesMemo: {
+  stamp: string;
+  leagues: ReadonlySet<string>;
+} | null = null;
 
 export function resolveLiveOutlooksFilePath(customPath?: string): string {
   if (customPath) return customPath;
@@ -111,7 +85,7 @@ export function readLiveOutlooksJsonIfExists<T>(
   customPath?: string,
 ): { readonly data: T; readonly mtimeMs: number; readonly filePath: string } | null {
   const filePath = resolveLiveOutlooksFilePath(customPath);
-  const mtimeMs = safeStatMtimeMs(filePath);
+  const mtimeMs = getCachedFileMtimeMs(filePath);
   if (mtimeMs <= 0) {
     if (liveOutlooksMemo?.filePath === filePath) {
       liveOutlooksMemo = null;
@@ -142,14 +116,18 @@ export function readLiveOutlooksJsonIfExists<T>(
   }
 }
 
-export function readSpacetimeDataJson<T>(fileName: string): T {
-  if (spacetimeJsonMemo.has(fileName)) {
-    return spacetimeJsonMemo.get(fileName) as T;
+function getLiveOutlooksEdgeLeagues(): ReadonlySet<string> {
+  const liveOutlooks = readLiveOutlooksJsonIfExists<LiveOutlooksEdgeEnvelope>();
+  const stamp = liveOutlooks ? `${liveOutlooks.filePath}:${liveOutlooks.mtimeMs}` : "none";
+  if (liveEdgeLeaguesMemo && liveEdgeLeaguesMemo.stamp === stamp) {
+    return liveEdgeLeaguesMemo.leagues;
   }
-  const filePath = path.join(resolveSpacetimeDataDir(), fileName);
-  const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
-  spacetimeJsonMemo.set(fileName, parsed);
-  return parsed;
+  const leagues = new Set<string>();
+  for (const rec of liveOutlooks?.data.edge_matrix_live ?? []) {
+    if (rec.league) leagues.add(rec.league);
+  }
+  liveEdgeLeaguesMemo = { stamp, leagues };
+  return leagues;
 }
 
 function readGeneratedAtFromHead(filePath: string): string | null {
@@ -168,7 +146,7 @@ function readGeneratedAtFromHead(filePath: string): string | null {
 
 export function readLiveSnapshotGeneratedAtFast(): string | null {
   const livePath = resolveLiveOutlooksFilePath();
-  const liveMtime = safeStatMtimeMs(livePath);
+  const liveMtime = getCachedFileMtimeMs(livePath);
   if (liveMtime > 0) {
     if (cachedLiveGeneratedAt !== undefined && cachedLiveGeneratedAtMtimeMs === liveMtime) {
       return cachedLiveGeneratedAt;
@@ -333,31 +311,60 @@ export function formatBookLabel(book: string): string {
     .join(" ");
 }
 
+const TOKEN_DIACRITICS_RE = /[\u0300-\u036f]/g;
+const TOKEN_NON_ALNUM_RE = /[^a-z0-9]+/g;
+const TEAM_TOKENS_MEMO_MAX = 4_096;
+const TEAM_TOKENS_MEMO_MAX_LEN = 160;
+const aliasTokensMemo = new Map<string, { readonly list: readonly string[]; readonly set: ReadonlySet<string> }>();
+
 function tokens(raw: string): string[] {
-  return raw
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
+  let isAscii = true;
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw.charCodeAt(i) > 0x7f) {
+      isAscii = false;
+      break;
+    }
+  }
+  const folded = isAscii
+    ? raw.toLowerCase()
+    : raw.normalize("NFD").replace(TOKEN_DIACRITICS_RE, "").toLowerCase();
+  return folded
+    .replace(TOKEN_NON_ALNUM_RE, " ")
     .trim()
     .split(" ")
     .filter((t) => t.length > 0 && !GENERIC_TOKENS.has(t))
     .map((t) => TOKEN_ALIASES[t] ?? t);
 }
 
-function aliasTokens(raw: string): string[] {
+function aliasTokens(raw: string): { readonly list: readonly string[]; readonly set: ReadonlySet<string> } {
+  const cacheable = raw.length <= TEAM_TOKENS_MEMO_MAX_LEN;
+  if (cacheable) {
+    const cached = aliasTokensMemo.get(raw);
+    if (cached !== undefined) return cached;
+  }
   const t = tokens(raw);
   const alias = TEAM_ALIASES[t.join(" ")];
-  return alias ? tokens(alias) : t;
+  const list = alias ? tokens(alias) : t;
+  const entry = { list, set: new Set(list) };
+  if (cacheable) {
+    if (aliasTokensMemo.size >= TEAM_TOKENS_MEMO_MAX) {
+      const oldest = aliasTokensMemo.keys().next().value;
+      if (oldest !== undefined) aliasTokensMemo.delete(oldest);
+    }
+    aliasTokensMemo.set(raw, entry);
+  }
+  return entry;
 }
 
 export function teamScore(a: string, b: string): number {
   const ta = aliasTokens(a);
   const tb = aliasTokens(b);
-  if (ta.length === 0 || tb.length === 0) return 0;
-  const [short, long] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
-  const longSet = new Set(long);
-  return short.every((t) => longSet.has(t)) ? short.length / long.length : 0;
+  if (ta.list.length === 0 || tb.list.length === 0) return 0;
+  const [short, long] = ta.list.length <= tb.list.length ? [ta, tb] : [tb, ta];
+  for (let i = 0; i < short.list.length; i += 1) {
+    if (!long.set.has(short.list[i]!)) return 0;
+  }
+  return short.list.length / long.list.length;
 }
 
 function best<T>(items: readonly T[], score: (item: T) => number): T | null {
@@ -455,9 +462,22 @@ function recordFor(game: MatchAnalysis, v3League: string, index: LeagueIndex): L
   } as LiveMatchupEdgeRecord;
 }
 
+let cachedMaxOddsAgeHours: number | null = null;
+
 export function maxOddsAgeHours(): number {
+  if (
+    cachedMaxOddsAgeHours !== null &&
+    process.env.VITEST !== "true" &&
+    process.env.NODE_ENV !== "test"
+  ) {
+    return cachedMaxOddsAgeHours;
+  }
   const raw = parseStrictFiniteNumber(process.env.PITCHLAB_MAX_ODDS_AGE_HOURS);
-  return raw !== null && raw > 0 ? raw : 72;
+  const resolved = raw !== null && raw > 0 ? raw : 72;
+  if (process.env.VITEST !== "true" && process.env.NODE_ENV !== "test") {
+    cachedMaxOddsAgeHours = resolved;
+  }
+  return resolved;
 }
 
 const MAX_FUTURE_SKEW_MS = 6 * 3_600_000;
@@ -567,7 +587,11 @@ function toSignal(
 }
 
 export function spacetimeSignalFor(game: MatchAnalysis): SpacetimeSignal | null {
-  if (game.sport !== "football" && game.sport !== "american-football") {
+  if (game.status === "FT" || (game.sport !== "football" && game.sport !== "american-football")) {
+    return null;
+  }
+  const v3League = LEAGUE_TO_V3[game.league] ?? game.league;
+  if (!V3_FIXTURE_EDGE_LEAGUES.has(v3League) && !getLiveOutlooksEdgeLeagues().has(v3League)) {
     return null;
   }
   const { teamIndex, byLeague, signals } = getCache();
@@ -575,9 +599,8 @@ export function spacetimeSignalFor(game: MatchAnalysis): SpacetimeSignal | null 
   if (signals.has(key)) return signals.get(key) ?? null;
 
   let signal: SpacetimeSignal | null = null;
-  const v3League = LEAGUE_TO_V3[game.league] ?? game.league;
   const index = byLeague.get(v3League);
-  if (index && game.status !== "FT") {
+  if (index) {
     const rec = recordFor(game, v3League, index);
     if (rec) {
       try {
@@ -619,6 +642,9 @@ export function findSpacetimeTeamRecord(
   teamSlug?: string,
 ): TeamMasterFeatureRecord | null {
   const v3League = LEAGUE_TO_V3[league] ?? league;
+  if (!V3_FIXTURE_EDGE_LEAGUES.has(v3League)) {
+    return null;
+  }
   const index = getCache().byLeague.get(v3League);
   if (!index) return null;
   const byName = findTeam(index, teamName);

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { checkHandleFormat, isHandleAvailable } from "@pitchlab/db";
 import { withPublicRead } from "../../../../src/server/api-guards";
 import { getAuth } from "../../../../src/server/auth";
+import { hasBetterAuthSessionHint } from "../../../../src/server/beta-pin-flag";
 import { profileIdForAuthUser } from "../../../../src/server/member-data";
 import { serverDb } from "../../../../src/server/session-user";
 
@@ -28,7 +29,7 @@ export const GET = withPublicRead(
     }
 
     let ownId: string | undefined;
-    const auth = getAuth();
+    const auth = hasBetterAuthSessionHint(request.headers) ? getAuth() : null;
     if (auth) {
       const session = await auth.api.getSession({ headers: request.headers }).catch(() => null);
       if (session) {

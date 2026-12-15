@@ -39,7 +39,7 @@ import {
 } from "../src/platform/club/AccountReferralsClubView";
 import { ClubResponsiblePlayView } from "../src/platform/club/ClubResponsiblePlayView";
 import { BadgeChip } from "../src/platform/club/badges/ProfileBadges";
-import { TipsterVerifiedBadge } from "../src/platform/components/MaestroPrimitives";
+import { TipsterVerifiedBadge } from "../src/platform/components/BadgePrimitives";
 import { resolveEffectiveTheme, shouldHydrateServerThemeMode } from "../src/theme-controller";
 import {
   annualSavingsMxn,

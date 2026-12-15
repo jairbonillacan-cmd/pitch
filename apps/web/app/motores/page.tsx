@@ -3,7 +3,7 @@ import "../sofascore-kit.css";
 import "../editorial-verificacion.css";
 import React from "react";
 import type { Metadata } from "next";
-import { MotoresPageSurface } from "@pitchlab/ui/public-sections";
+import { MotoresPageSurface } from "@pitchlab/ui/public-motores";
 import { SPACETIME_ENGINES } from "@pitchlab/ui/spacetime-catalog";
 import { JsonLd } from "../../src/server/json-ld";
 import { getSiteUrl } from "../../src/server/site-url";

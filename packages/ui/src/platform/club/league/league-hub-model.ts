@@ -10,6 +10,7 @@ import {
 } from "@pitchlab/contracts";
 import { isPreGameIntelUnlocked } from "../../access-guard";
 import { normalizeBookKey, resolvePreferredBookQuote } from "../../bookmakers";
+import { scrollNearestIntoView } from "../../components/scroll-helpers";
 import type {
   LeagueNewsCategory,
   LeagueNewsItem,
@@ -191,24 +192,7 @@ export function safePublicText(raw: string | null | undefined, fallback: string)
   return trimmed;
 }
 
-type NearestScrollIntoViewOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-export function scrollLeagueTabIntoView(element: HTMLButtonElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollIntoViewOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
-}
+export const scrollLeagueTabIntoView = scrollNearestIntoView;
 
 export function extractRoundOrder(label: string): number {
   const match = /(\d{1,3})/.exec(label);

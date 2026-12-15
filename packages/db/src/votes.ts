@@ -1,5 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 import type { Db } from "./billing";
+import { parseStrictDbNumber } from "./number-utils";
 import { matchVotes } from "./schema";
 
 export const MATCH_VOTE_CHOICES = {
@@ -13,20 +14,6 @@ export interface MatchVoteTally {
   mine: { ganador: string | null; pick: string | null };
 }
 const GAME_ID_RE = /^[a-zA-Z0-9._-]{1,128}$/;
-const STRICT_CANONICAL_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
-
-function parseStrictDbNumber(raw: unknown): number | null {
-  if (typeof raw === "number") {
-    return Number.isFinite(raw) ? (raw === 0 ? 0 : raw) : null;
-  }
-  if (typeof raw === "string") {
-    const trimmed = raw.trim();
-    if (!STRICT_CANONICAL_NUMBER_RE.test(trimmed)) return null;
-    const parsed = Number.parseFloat(trimmed);
-    return Number.isFinite(parsed) ? (parsed === 0 ? 0 : parsed) : null;
-  }
-  return null;
-}
 export function isValidMatchVote(question: unknown, choice: unknown): question is MatchVoteQuestion {
   if (question !== "ganador" && question !== "pick") return false;
   return (MATCH_VOTE_CHOICES[question] as readonly string[]).includes(String(choice));

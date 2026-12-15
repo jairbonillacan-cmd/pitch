@@ -129,7 +129,7 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
 
   it("retira filter: blur de transiciones de ruta y elimina opacity: 0 bloqueante de LCP en login-motion.css", () => {
     const v4Css = readRepoFile("apps/web/app/pitchlab-v4.css");
-    const homeCss = readRepoFile("apps/web/app/club-home.css");
+    const homeCss = `${readRepoFile("apps/web/app/club-home.css")}\n${readRepoFile("apps/web/app/club-home-detail.css")}`;
     const shellCss = readRepoFile("apps/web/app/shell-ergonomics.css");
     const loginCss = readRepoFile("apps/web/app/login-motion.css");
 
@@ -332,12 +332,15 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(dynamicPublicHtml).not.toContain("speculationrules");
   });
 
-  it("Ola 2 · precarga CommandPalette en idle post-LCP, difiere requestFullShell tras paint y aísla ProfileMenuControl sin reflow en click", () => {
+  it("Ola 2 · precarga CommandPalette solo bajo intención, difiere requestFullShell tras paint y aísla ProfileMenuControl sin reflow en click", () => {
     const shellSrc = readRepoFile("packages/ui/src/platform/components/ShellChrome.tsx");
     const cmdkSrc = readRepoFile("packages/ui/src/platform/components/CommandPaletteModal.tsx");
 
     expect(shellSrc).toContain("let cmdkPreloaded = false;");
-    expect(shellSrc).toContain("window.requestIdleCallback(preload");
+    expect(shellSrc).not.toContain("window.requestIdleCallback(preload");
+    expect(shellSrc).toContain("onPointerEnter={prepareCommandPalette}");
+    expect(shellSrc).toContain("onPointerDown={prepareCommandPalette}");
+    expect(shellSrc).toContain("onFocus={prepareCommandPalette}");
     expect(shellSrc).toContain("const ProfileMenuBody = memo(");
     expect(shellSrc).toContain("const ProfileMenuControl = memo(");
     expect(shellSrc).toContain("const ClubFooter = memo(");
@@ -352,7 +355,7 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
 
   it("Ola 2 · blinda CLS en /app móvil (P1 intacto) y /app/parlays y recorta trabajo síncrono/DOM móvil en /app/picks", () => {
     const homeSrc = readRepoFile("packages/ui/src/platform/club/home/HomeClubView.tsx");
-    const homeCss = readRepoFile("apps/web/app/club-home.css");
+    const homeCss = `${readRepoFile("apps/web/app/club-home.css")}\n${readRepoFile("apps/web/app/club-home-detail.css")}`;
     const parlaysSrc = readRepoFile("packages/ui/src/platform/club/ParlayAndQuantViews.tsx");
     const parlaysCss = readRepoFile("apps/web/app/parlays-builder.css");
     const picksViewSrc = readRepoFile("packages/ui/src/platform/club/PicksFinderView.tsx");

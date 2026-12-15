@@ -1,16 +1,3 @@
-/**
- * Suite Calibrada `PitchLab Spacetime Multi-Sport v3.0` (`NHL`, `MLB`, `NBA`, `NCAAF`).
- *
- * Espejo determinista 1:1 en TypeScript puro de `research/prediction-lab/models/multisport/train_multisport.py`
- * entrenado sobre transiciones causales inter-temporada $S-1 \to S$ (`0` data leakage temporal).
- *
- * Motores:
- *  - `NHL`: `PitchLab Curvature NHL v3.0` (32 equipos; Log5/Logit regularizado sobre xG%, Corsi%, Fenwick%, HD xGF/60, Pythag 2.15 + portero SV%/GAA + lesiones + altitud).
- *  - `MLB`: `PitchLab Kepler MLB v3.0` (30 equipos; Híbrido Pythag 1.83 + FIP/(ERA-FIP) + wOBA/OPS+ + abridor + física barométrica Coors/Open-Meteo + Bill James Log5 con Pythagenpat dinámico).
- *  - `NBA`: `PitchLab Tensor NBA v3.0` (30 equipos; NetRtg, SRS, Pythag 13.91, Pace, Four Factors + HCA +2.4 + fatiga altitud Denver/Utah + lesiones, CDF Normal $\sigma = 11.8$).
- *  - `NCAAF`: `PitchLab Horizon NCAAF v3.0` (138 programas FBS; ESPN FPI, SRS, SOS Power-4 vs G5, Net YPP, Pythag 2.37 + HFA +2.8 + shock altitud WYO/AFA/BYU/COL/UTA/UNM/UTEP + clima Open-Meteo, $\sigma = 13.8$).
- */
-
 import { clamp, logit, normalCdf, sigmoid } from "./math";
 
 export { clamp, logit, normalCdf, sigmoid };
@@ -118,7 +105,6 @@ export interface MultiSportMatchupInput {
   neutralSite?: boolean;
   neutral_site?: boolean;
 
-  // Common stadium / weather / injuries
   isDome?: boolean | null;
   is_dome?: boolean | null;
   roofOpen?: boolean | null;
@@ -147,7 +133,6 @@ export interface MultiSportMatchupInput {
   home_injuries_questionable?: number | null;
   away_injuries_questionable?: number | null;
 
-  // NHL specific
   homeGoalieSvPct?: number | null;
   awayGoalieSvPct?: number | null;
   homeGoalieGaa?: number | null;
@@ -185,7 +170,6 @@ export interface MultiSportMatchupInput {
   home_games_played?: number | null;
   away_games_played?: number | null;
 
-  // MLB specific
   homeStarterFip?: number | null;
   awayStarterFip?: number | null;
   homeStarterEra?: number | null;
@@ -199,13 +183,11 @@ export interface MultiSportMatchupInput {
   home_starter_confirmed?: boolean | null;
   away_starter_confirmed?: boolean | null;
 
-  // NBA specific
   homePace?: number | null;
   awayPace?: number | null;
   home_pace?: number | null;
   away_pace?: number | null;
 
-  // NCAAF specific
   homeQbInjured?: number | null;
   awayQbInjured?: number | null;
   home_qb_injured?: number | null;
@@ -247,10 +229,6 @@ export interface MultiSportModelArtifact {
     ncaaf: SportEngineConfig;
   };
 }
-
-// ============================================================================
-// Primitivas matemáticas exactas IEEE-754 (centralizadas en `./math.js`)
-// ============================================================================
 
 export function logistic(z: number): number {
   return sigmoid(clamp(z, -35.0, 35.0));
@@ -355,10 +333,6 @@ export function assertValidMultiSportModel(
     }
   }
 }
-
-// ============================================================================
-// 1. NHL — PitchLab Curvature NHL v3.0
-// ============================================================================
 
 export function predictNHL(
   matchup: MultiSportMatchupInput,
@@ -610,10 +584,6 @@ export function predictNHL(
   };
 }
 
-// ============================================================================
-// 2. MLB — PitchLab Kepler MLB v3.0
-// ============================================================================
-
 export function predictMLB(
   matchup: MultiSportMatchupInput,
   artifact: MultiSportModelArtifact | SportEngineConfig,
@@ -824,10 +794,6 @@ export function predictMLB(
   };
 }
 
-// ============================================================================
-// 3. NBA — PitchLab Tensor NBA v3.0
-// ============================================================================
-
 export function predictNBA(
   matchup: MultiSportMatchupInput,
   artifact: MultiSportModelArtifact | SportEngineConfig,
@@ -955,10 +921,6 @@ export function predictNBA(
     drivers,
   };
 }
-
-// ============================================================================
-// 4. NCAAF — PitchLab Horizon NCAAF v3.0
-// ============================================================================
 
 export function predictNCAAF(
   matchup: MultiSportMatchupInput,

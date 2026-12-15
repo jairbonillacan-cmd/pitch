@@ -3,10 +3,11 @@ import "../../auth-surfaces.css";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTeamColors } from "@pitchlab/sports-assets";
 import { normalizeReferralCode } from "@pitchlab/ui/account-helpers";
-import { PublicSharedPickSurface as PublicTipsterPickSurface } from "@pitchlab/ui/auth";
+import { PublicSharedPickSurface as PublicTipsterPickSurface } from "@pitchlab/ui/shared-pick";
 import { TIPSTER_CREATORS } from "@pitchlab/ui/spacetime-catalog";
-import { PlatformClientBridge } from "../../../src/client/platform-client-bridge";
+import { AuthNavBridge } from "../../../src/client/auth-nav-bridge";
 import { buildServerRawPlatformDataset, loadPublicPlatformState } from "../../../src/server/platform-data";
 import { hasPublicSessionCookie } from "../../../src/server/public-session";
 
@@ -59,22 +60,37 @@ export default async function PublicTipsterPickPage({
     notFound();
   }
 
+  const targetGame =
+    state.dataset.games.find((g) =>
+      g.picks.some(
+        (p) =>
+          p.tipsterSlug === pickId ||
+          (state.initialRole !== "visitor" && p.id === pickId),
+      ),
+    ) ??
+    state.dataset.games.find((g) => g.picks.some((p) => Boolean(p.isTipsterWeeklyOpen))) ??
+    state.dataset.games.find((g) => g.status !== "FT") ??
+    state.dataset.games[0];
+  const homeColor = targetGame
+    ? (getTeamColors(targetGame.league, targetGame.home.slug)?.[0] ?? "var(--pl-orb-violet)")
+    : "var(--pl-orb-violet)";
+  const awayColor = targetGame
+    ? (getTeamColors(targetGame.league, targetGame.away.slug)?.[0] ?? "var(--pl-orb-emerald)")
+    : "var(--pl-orb-emerald)";
+
   return (
-    <PlatformClientBridge
-      dataset={state.dataset}
-      initialRole={state.initialRole}
-      allowRoleSimulation={state.allowRoleSimulation}
-      accountsEnabled={state.accountsEnabled}
-      viewerVia={state.viewerVia}
-      paymentMode={state.paymentMode}
-      serverMonth1NoCardMode={state.serverMonth1NoCardMode}
-      viewerIdentity={state.viewerIdentity}
-    >
+    <AuthNavBridge accountsEnabled={state.accountsEnabled}>
       <PublicTipsterPickSurface
         pickSlug={pickId}
         inviteCode={inviteCode}
         hasSession={hasSession}
+        games={state.dataset.games}
+        viewerRole={state.initialRole}
+        month1NoCardMode={state.serverMonth1NoCardMode}
+        hasAccountSession={Boolean(state.viewerIdentity)}
+        homeColor={homeColor}
+        awayColor={awayColor}
       />
-    </PlatformClientBridge>
+    </AuthNavBridge>
   );
 }

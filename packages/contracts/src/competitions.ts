@@ -1,5 +1,4 @@
 import { asLeagueId, type LeagueId } from "./ids-pure";
-import { getLeagueCapability } from "./league-capabilities.js";
 import type { PlatformSport } from "./view-models";
 
 export type LeagueRegionKey =
@@ -128,16 +127,20 @@ export const COMPETITION_BY_ID: Readonly<Record<string, CompetitionMeta>> = Obje
   COMPETITION_CATALOG.map((c) => [c.id, c]),
 );
 
+const TIER1_CORE_FOOTBALL_IDS: ReadonlySet<string> = new Set([
+  "liga-mx",
+  "premier-league",
+  "laliga",
+  "bundesliga",
+  "serie-a",
+  "ligue-1",
+]);
+
 export const BZZOIRO_EXPANSION_COMPETITIONS: readonly CompetitionMeta[] = COMPETITION_CATALOG.filter(
-  (c) => {
-    const capability = getLeagueCapability(c.id);
-    return (
-      typeof c.bzzoiroId === "number" &&
-      capability !== undefined &&
-      capability.sport === "football" &&
-      capability.tier !== "tier1_core"
-    );
-  },
+  (c) =>
+    typeof c.bzzoiroId === "number" &&
+    c.sport === "football" &&
+    !TIER1_CORE_FOOTBALL_IDS.has(c.id),
 );
 
 export function getCompetitionMeta(league: string): CompetitionMeta | undefined {

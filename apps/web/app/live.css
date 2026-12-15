@@ -1,16 +1,9 @@
 @layer components {
-/* ==========================================================================
-   Match Center en vivo (EN-VIVO-1): marcador del día, ficha en vivo, «Siguiendo»
-   100 % tokens @pitchlab/tokens · Cero hex · Cero backdrop-filter · Container queries
-   Local/visita = aura de la marca (validada con el skill dataviz en ambos temas).
-   ========================================================================== */
 
 :root {
   --pl-live-home: var(--pl-aura-default-home);
   --pl-live-away: var(--pl-aura-default-away);
 }
-
-/* ---------- Estado del partido ---------- */
 
 .pl-live-phase {
   display: inline-flex;
@@ -68,15 +61,11 @@
     transform: scale(0.88);
   }
 }
-
-/* Mantiene alineados fase y liga entre filas activas y finales sin botón Seguir */
 .pl-live-board:has(.pl-live-follow) .pl-live-row:not(:has(.pl-live-follow))::after {
   content: "";
   inline-size: 40px;
   flex: 0 0 40px;
 }
-
-/* ---------- «Siguiendo» ---------- */
 
 .pl-live-follow {
   display: inline-flex;
@@ -274,8 +263,6 @@
   content: "✓ ";
 }
 
-/* ---------- Marcador del día ---------- */
-
 .pl-live-board {
   container-type: inline-size;
   border-radius: 20px;
@@ -387,8 +374,6 @@
   align-items: flex-end;
   gap: 6px;
 }
-
-/* ---------- Ficha en vivo ---------- */
 
 .pl-live-panel {
   container-type: inline-size;
@@ -589,8 +574,6 @@
   background: var(--pl-surface-hover);
 }
 
-/* ---------- Gráficas ---------- */
-
 .pl-live-chart {
   margin: 0;
   display: flex;
@@ -736,8 +719,6 @@
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-
-/* Gol en Momentum: balón vectorial plano sobre/bajo el eje; local arriba, visita abajo. */
 .pl-live-goal {
   position: absolute;
   display: inline-flex;
@@ -826,8 +807,6 @@
   text-align: end;
 }
 
-/* ---------- Barras pareadas ---------- */
-
 .pl-live-stats {
   display: flex;
   flex-direction: column;
@@ -902,8 +881,6 @@
 
 .pl-live-stat-track--home span { background: var(--pl-live-home); }
 .pl-live-stat-track--away span { background: var(--pl-live-away); }
-
-/* Métricas negativas (p. ej. Goles evitados -0.54 vs -0.44): nunca quedan vacías */
 .pl-live-stat-track span[data-negative="true"] {
   background: color-mix(in srgb, var(--pl-danger) 72%, var(--pl-warning));
   opacity: 0.65;
@@ -917,8 +894,6 @@
   .pl-live-stat-track span { transition: none; }
 }
 
-/* ---------- Línea de tiempo ---------- */
-
 .pl-live-timeline {
   list-style: none;
   margin: 0;
@@ -926,9 +901,6 @@
   display: flex;
   flex-direction: column;
 }
-
-/* En una sola columna (< 820 px) la lista fluye completa para no atrapar el scroll táctil;
-   el scroll acotado vive solo en el panel de dos columnas de escritorio. */
 @container (min-width: 820px) {
   .pl-live-timeline {
     max-block-size: 520px;
@@ -1007,8 +979,6 @@
   font-weight: 800;
   font-size: 13px;
 }
-
-/* Móvil: escudo arriba y nombre abajo para que el nombre no se corte junto al marcador. */
 @container (max-width: 460px) {
   .pl-live-panel { padding: 14px; }
   .pl-live-score { gap: 8px; }
@@ -1023,8 +993,6 @@
   .pl-live-score-team--away > :first-child { order: 2; }
   .pl-live-score-team span { white-space: normal; overflow-wrap: anywhere; }
 }
-
-/* ---------- Pestañas WAI-ARIA, narración y jugadores en vivo ---------- */
 
 .pl-live-broadcasts {
   display: flex;

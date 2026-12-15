@@ -2,7 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import { ExampleBadge } from "../components/MaestroPrimitives";
-import { MEMBERSHIP_SPEC, TIPSTER_CREATORS } from "../spacetime-catalog";
+import { MEMBERSHIP_SPEC } from "../membership-spec";
+import { TIPSTER_CREATORS } from "../tipster-creators";
 import { ReferralCard3D } from "./ReferralCard3D";
 
 export interface ReferralInviteInput {

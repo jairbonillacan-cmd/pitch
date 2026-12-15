@@ -1,8 +1,4 @@
 @layer components {
-/* ==========================================================================
-   LOGIN-2 · Superficie /login (escritorio Main.dc.html + móvil Mobile.dc.html)
-   Degradados puros sobre tokens --pl-*, cero hex y cero desenfoques en vivo.
-   ========================================================================== */
 
 .pl-stage.pl-auth {
   --pl-auth-l1: color-mix(in srgb, var(--pl-orb-violet) 42%, transparent);
@@ -68,8 +64,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   border: 1px solid var(--pl-border);
   box-shadow: none;
 }
-
-/* Barra superior */
 .pl-auth-header {
   position: relative;
   z-index: 1;
@@ -109,8 +103,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
 .pl-auth-back-link:hover {
   color: var(--pl-text);
 }
-
-/* Contenedor principal y hoja de vidrio */
 .pl-auth-main {
   position: relative;
   z-index: 1;
@@ -149,8 +141,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   width: 100%;
   max-width: 360px;
 }
-
-/* Aviso de invitación o código */
 .pl-auth-promo {
   display: flex;
   align-items: center;
@@ -177,8 +167,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   background: var(--pl-success);
   flex-shrink: 0;
 }
-
-/* Encabezado y controles del formulario */
 .pl-auth-head {
   text-align: center;
 }
@@ -451,8 +439,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   opacity: 0.65;
   cursor: not-allowed;
 }
-
-/* Estado Revisa tu correo */
 .pl-auth-sent {
   text-align: center;
 }
@@ -493,8 +479,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   gap: 20px;
   margin-top: 28px;
 }
-
-/* Bloque Crear cuenta */
 .pl-auth-signup-note {
   margin: 32px 0 0;
   padding-top: 22px;
@@ -540,8 +524,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   font-size: 12px;
   color: var(--pl-text-muted);
 }
-
-/* Columna derecha: vista previa del producto */
 .pl-auth-preview {
   position: relative;
   border-radius: 24px;
@@ -703,8 +685,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
 .pl-auth-split {
   margin-top: 18px;
 }
-
-/* ProbSplit dentro del login: favorito en verde y corte a 45 grados */
 .pl-stage.pl-auth .psplit {
   height: 8px;
   gap: 3px;
@@ -759,8 +739,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   color: var(--pl-text);
   font-weight: 600;
 }
-
-/* Segunda fila compacta de partido */
 .pl-auth-secondary-card {
   margin-top: 10px;
   border-radius: 18px;
@@ -818,8 +796,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   line-height: 1.5;
   color: var(--pl-text-muted);
 }
-
-/* Pie de página */
 .pl-auth-footer {
   position: relative;
   z-index: 1;
@@ -844,24 +820,10 @@ html[data-theme="light"] .pl-stage.pl-auth,
   font-size: 12px;
   color: var(--pl-text-muted);
 }
-
-/* Foco visible con --pl-brand */
 .pl-auth a:focus-visible,
 .pl-auth button:focus-visible {
   outline: 2px solid var(--pl-brand);
   outline-offset: 3px;
-}
-
-/* Movimiento: entrada suave de cada estado (opacidad + 6 px, 300 ms) */
-@keyframes pl-auth-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .pl-auth-fade {
@@ -879,8 +841,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
     transition: none;
   }
 }
-
-/* Debajo de 900 px de ancho: sin vista previa y hoja de 460 px */
 @media (max-width: 899px) {
   .pl-auth-preview {
     display: none !important;
@@ -890,8 +850,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* Debajo de 760 px de alto: ocultar segunda fila de partido y compactar respiro */
 @media (max-height: 760px) {
   .pl-auth-secondary-card {
     display: none !important;
@@ -930,9 +888,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
     padding-bottom: clamp(6px, 1.2vh, 14px);
   }
 }
-
-/* Móvil (Mobile.dc.html): barra centrada con flecha 44 px, título arriba de la hoja de vidrio,
-   Crear cuenta debajo y PIN + aviso legal al pie. Cero scroll vertical >= 667 px. */
 @media (max-width: 640px) {
   .pl-stage.pl-auth {
     --pl-auth-l1: color-mix(in srgb, var(--pl-orb-violet) 46%, transparent);
@@ -1176,8 +1131,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
     font-size: 27px;
   }
 }
-
-/* Diálogo .pin-dialog en modo sólido con contraste neto */
 .pin-dialog.glass-lens {
   border-radius: 28px;
   background: var(--pl-glass-modal);
@@ -1194,11 +1147,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   border-radius: 14px;
   font-weight: 600;
 }
-
-/* ==========================================================================
-   SIGNUP-2 · Superficie /signup (Signup.dc.html + SignupMobile.dc.html)
-   Reutiliza el marco de LOGIN-2; luces espejadas y haces a 62 grados.
-   ========================================================================== */
 
 .pl-auth--signup .pl-auth-atmo {
   background:
@@ -1250,8 +1198,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
 .pl-auth-trial-note {
   margin: 0;
 }
-
-/* Aviso de invitación */
 .pl-auth-invite {
   display: flex;
   align-items: center;
@@ -1285,8 +1231,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-
-/* Barra de progreso de 2 tramos */
 .pl-auth-steps {
   display: flex;
   gap: 6px;
@@ -1341,8 +1285,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
 .pl-auth--signup .pl-auth-beta-notice {
   margin-top: 16px;
 }
-
-/* Paso 2: fecha y consentimientos */
 .pl-auth-details-form {
   margin-top: 28px;
 }
@@ -1460,8 +1402,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
 .pl-auth--signup .pl-auth-sent-actions {
   margin-top: 20px;
 }
-
-/* Vista previa: Tu momio */
 .pl-auth-most-pct--sm {
   font-size: 36px;
 }
@@ -1630,8 +1570,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
     transition: none;
   }
 }
-
-/* Móvil (SignupMobile.dc.html) */
 @media (max-width: 640px) {
   .pl-auth--signup .pl-auth-atmo {
     background:
@@ -1745,8 +1683,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
     margin-top: 12px;
   }
 }
-
-/* SESION-PERFIL */
 .pl-email-confirmation {
   padding-block: 2rem;
   text-align: center;
@@ -1766,7 +1702,6 @@ html[data-theme="light"] .pl-stage.pl-auth,
   min-height: 44px;
   margin-top: 1.25rem;
 }
-
 
 .pl-profile-x-link:focus-visible {
   outline: 2px solid var(--pl-brand);

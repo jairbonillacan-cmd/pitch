@@ -1,3 +1,5 @@
+import { roundedRectPath as rr } from "./canvas-utils";
+
 export type WinningAspect = "4:5" | "9:16";
 export interface WinningTicketContent {
   aspect: WinningAspect;
@@ -20,15 +22,6 @@ const SIZES: Record<WinningAspect, { width: number; height: number }> = {
 function token(el: Element, name: string, fallback: string): string {
   const style = getComputedStyle(el);
   return style.getPropertyValue(name).trim() || style.getPropertyValue(fallback).trim() || style.color;
-}
-function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
 }
 function wrap(ctx: CanvasRenderingContext2D, text: string, max: number): string[] {
   const out: string[] = [];

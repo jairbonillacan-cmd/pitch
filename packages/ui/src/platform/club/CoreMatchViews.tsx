@@ -9,8 +9,8 @@ import {
   type StandingRow,
 } from "@pitchlab/contracts/client";
 import { getCachedTeamColors, loadTeamColors } from "@pitchlab/sports-assets/client";
-import { useSafeEffect } from "../hooks";
-import { parseUserOdds } from "../../sports-badges";
+import { useSafeEffect } from "../hooks/useSafeEffect";
+import { parseUserOdds } from "../../public-badges";
 import {
   decimalToAmericanInt,
   getSessionWatermark,
@@ -25,7 +25,6 @@ import {
 } from "./match/MatchHeroAndRail";
 import { MatchPicksEvidenceBoard } from "./match/MatchPicksEvidenceBoard";
 import { MatchTabPanel, MatchTabs, useMatchUrlTab } from "./match/MatchTabs";
-import { PreMatchModule } from "./match/PreMatchModule";
 import { useLiveMatch } from "../live/live-store";
 import {
   AtmosphereStage,
@@ -48,6 +47,9 @@ import type {
 const loadMatchPlayerPicksBoard = () =>
   import("./match/MatchPlayerPicksBoard").then((m) => ({ default: m.MatchPlayerPicksBoard }));
 const LazyMatchPlayerPicksBoard = lazy(loadMatchPlayerPicksBoard);
+const LazyPreMatchModule = lazy(() =>
+  import("./match/PreMatchModule").then((m) => ({ default: m.PreMatchModule })),
+);
 const LazySportOutlookCard = lazy(() =>
   import("./match/sport-outlook/GameSportOutlookSection").then((m) => ({
     default: m.GameSportOutlookSection,
@@ -481,7 +483,11 @@ export function MatchStudioClubView({
                 </Suspense>
               ) : null}
 
-              {isFinished ? null : <PreMatchModule game={game} detail={detail} />}
+              {isTabMounted("resumen") && !isFinished ? (
+                <Suspense fallback={<MatchTabFallback />}>
+                  <LazyPreMatchModule game={game} detail={detail} />
+                </Suspense>
+              ) : null}
               {isTabMounted("resumen") && !isFinished ? (
                 <Suspense fallback={<MatchTabFallback />}>
                   <LazySportOutlookCard

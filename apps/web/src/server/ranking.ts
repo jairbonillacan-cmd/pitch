@@ -12,7 +12,7 @@ import {
   type RankingRowPayload,
 } from "@pitchlab/ui/ranking";
 import type { PlatformGame } from "@pitchlab/ui/types";
-import { buildServerRawPlatformDataset } from "./platform-data";
+import { loadFinishedPlatformGames } from "./platform-data";
 
 const DAY_MS = 86_400_000;
 const RANKING_TTL_MS = 2 * 60_000;
@@ -57,10 +57,11 @@ async function persistFinishedResults(db: Db, games: readonly PlatformGame[]): P
 export async function loadCommunityBadgeExtras(
   db: Db,
   now: Date = new Date(),
-  games: readonly PlatformGame[] = buildServerRawPlatformDataset().games,
+  games?: readonly PlatformGame[],
 ): Promise<CommunityBadgeExtras> {
   if (extrasMemo && now.getTime() - extrasMemo.at < EXTRAS_TTL_MS) return extrasMemo.value;
-  await persistFinishedResults(db, games);
+  const resolvedGames = games ?? loadFinishedPlatformGames();
+  await persistFinishedResults(db, resolvedGames);
   const [people, results] = await Promise.all([loadRankingParticipants(db), loadMatchResults(db)]);
   const votes = await loadWinnerVotes(db, [...results.keys()]);
   const value: CommunityBadgeExtras = {

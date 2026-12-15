@@ -1202,14 +1202,13 @@ test.describe("Ola 7 · Auditoría E2E de Usabilidad, Íconos WebP, Logos, Ligas
     if ((await clearBtn.count()) > 0 && (await clearBtn.isVisible())) {
       await clearBtn.click();
       const confirmDialog = page.locator("dialog[open]").last();
-      if ((await confirmDialog.count()) > 0 && (await confirmDialog.isVisible())) {
-        await confirmDialog
-          .locator("button")
-          .filter({ hasText: /Limpiar|Confirmar|Vaciar/i })
-          .first()
-          .click();
-        await expect(page.locator("dialog[open]")).toHaveCount(0);
-      }
+      await expect(confirmDialog).toBeVisible();
+      await confirmDialog
+        .locator("button")
+        .filter({ hasText: /Limpiar|Confirmar|Vaciar/i })
+        .first()
+        .click();
+      await expect(page.locator("dialog[open]")).toHaveCount(0);
       await expect(slipLegs).toHaveCount(0);
       const clearedSlipText =
         (await page.locator('aside[aria-label="Boleto combinado activo"]').first().innerText()) ?? "";

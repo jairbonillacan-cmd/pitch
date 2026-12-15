@@ -9,7 +9,7 @@ import { SignupPreviewPanel } from "@pitchlab/ui/signup-preview";
 import { AuthNavBridge } from "../../src/client/auth-nav-bridge";
 import { authPageRedirect } from "../../src/server/auth-page";
 import { sanitizeNextPath } from "../../src/server/beta-auth";
-import { accountsEnabled } from "../../src/server/platform-data";
+import { accountsEnabled } from "../../src/server/runtime-flags";
 import { loadLoginPreviewData } from "../../src/server/public-site-data";
 import { getViewerAccess } from "../../src/server/viewer-access";
 

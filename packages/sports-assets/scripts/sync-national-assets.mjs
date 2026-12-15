@@ -20,6 +20,7 @@ const ROOT_DIR = resolve(PKG_DIR, "..", "..");
 const COUNTRIES_DIR = join(ROOT_DIR, "apps", "web", "public", "brand", "official", "countries");
 const COMPETITIONS_DIR = join(ROOT_DIR, "apps", "web", "public", "brand", "official", "competitions");
 const OUT_FILE = join(PKG_DIR, "src", "national-assets.generated.ts");
+const COMP_OUT_FILE = join(PKG_DIR, "src", "national-competitions.generated.ts");
 
 function toResizedUrl(rawUrl) {
   const parsed = new URL(rawUrl);
@@ -80,6 +81,16 @@ async function main() {
   const sortedCountries = [...syncedCountries].sort();
   const sortedComps = [...syncedCompetitions].sort();
 
+  const compSource = [
+    "// Archivo generado por `node packages/sports-assets/scripts/sync-national-assets.mjs`.",
+    "// Lista las competencias internacionales con emblema local en `/brand/official/competitions/`.",
+    "",
+    "export const NATIONAL_COMPETITION_ASSETS: ReadonlySet<string> = new Set([",
+    ...sortedComps.map((s) => `  ${JSON.stringify(s)},`),
+    "]);",
+    "",
+  ].join("\n");
+
   const source = [
     "// Archivo generado por `node packages/sports-assets/scripts/sync-national-assets.mjs`.",
     "// Lista los emblemas locales descargados en `/brand/official/{countries|competitions}/`.",
@@ -88,12 +99,11 @@ async function main() {
     ...sortedCountries.map((s) => `  ${JSON.stringify(s)},`),
     "]);",
     "",
-    "export const NATIONAL_COMPETITION_ASSETS: ReadonlySet<string> = new Set([",
-    ...sortedComps.map((s) => `  ${JSON.stringify(s)},`),
-    "]);",
+    'export { NATIONAL_COMPETITION_ASSETS } from "./national-competitions.generated";',
     "",
   ].join("\n");
 
+  writeFileSync(COMP_OUT_FILE, compSource, "utf8");
   writeFileSync(OUT_FILE, source, "utf8");
   console.log(
     `OK [@pitchlab/sports-assets]: ${sortedCountries.length}/${NATIONAL_TEAMS.length} selecciones y ${sortedComps.length}/${compEntries.length} competencias sincronizadas.`,

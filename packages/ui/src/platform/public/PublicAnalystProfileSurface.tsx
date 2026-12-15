@@ -1,43 +1,324 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
 import type { PublicMemberProfile } from "@pitchlab/contracts/client";
 import {
   Button,
   EditorialCard,
   EditorialEmptyState,
+  SofascoreCard,
 } from "../../components/ui/primitives";
+import { formatOddsValue } from "../access-guard";
+import { useAuthSurfaceRuntime } from "../auth-runtime-context";
 import type { BadgeView } from "../badges";
 import {
   FeaturedBadgeRow,
   ProfileBadgesSection,
 } from "../club/badges/ProfileBadges";
+import { TipsterVerifiedBadge } from "../components/BadgePrimitives";
+import { MaestroIcon } from "../components/MaestroIcon";
+import { Avatar } from "../components/UserAvatar";
+import { useSafeEffect } from "../hooks";
 import {
-  Avatar,
-  ProfileVerificationReceipt,
-  ShareIcon,
-  buildPublicProfileReceipt,
-  shareUrl,
-  shortDate,
-} from "../club/community-ui";
-import { PublicRecordPreviewCard } from "../club/record/PublicRecordSections";
-import {
-  MaestroIcon,
-  TipsterVerifiedBadge,
-} from "../components/MaestroPrimitives";
-import {
-  usePlatformActions,
-  usePlatformCore,
-} from "../platform-provider";
-import type { PublicRecordPayload } from "../record-stats";
+  useOptionalPlatformActions,
+  useOptionalPlatformCore,
+} from "../platform-contexts";
+import type { PublicRecordPayload, PublicRecordView } from "../record-stats";
 import type { OddsFormat } from "../types";
-import { PublicSiteShell } from "./PublicSiteSections";
+import { PublicSiteShell } from "./PublicSiteShell";
+import {
+  StandaloneToastViewport,
+  useStandaloneToast,
+  type StandaloneToastTone,
+} from "./standalone-toast";
+
+const SHORT_DATE_MX = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "short",
+  timeZone: "America/Mexico_City",
+});
+
+function formatJoinedShortDate(iso?: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return SHORT_DATE_MX.format(d).replace(/\./g, "");
+}
+
+async function sharePublicProfileUrl(
+  url: string,
+  title: string,
+  onCopied: () => void,
+  onError: () => void,
+): Promise<void> {
+  const absolute =
+    typeof window !== "undefined" ? new URL(url, window.location.origin).toString() : url;
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      await navigator.share({ title, url: absolute });
+      return;
+    }
+    await navigator.clipboard.writeText(absolute);
+    onCopied();
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") return;
+    onError();
+  }
+}
+
+function formatSignedUnits(u: number): string {
+  if (Object.is(u, -0) || u === 0) return "0.00u";
+  return u > 0 ? `+${u.toFixed(2)}u` : `−${Math.abs(u).toFixed(2)}u`;
+}
+
+function formatSignedPct(v: number): string {
+  if (Math.abs(v) < 0.0005) return "0.0 %";
+  return v > 0 ? `+${v.toFixed(1)} %` : `−${Math.abs(v).toFixed(1)} %`;
+}
+
+function hasExpandedRecordDetails(view: PublicRecordView | null): boolean {
+  if (!view) return false;
+  const hasMonths = Boolean(view.months && (view.months.best || view.months.worst));
+  return Boolean(
+    hasMonths ||
+      (view.curve && view.curve.length > 0) ||
+      (view.byLeague && view.byLeague.length > 0) ||
+      (view.byMarket && view.byMarket.length > 0) ||
+      (view.settledPicks && view.settledPicks.length > 0),
+  );
+}
+
+const LazyPublicRecordPreviewCard = lazy(() =>
+  import("../club/record/PublicRecordSections").then((mod) => ({
+    default: mod.PublicRecordPreviewCard,
+  })),
+);
+
+interface DeferredReceiptProps {
+  readonly handle: string;
+  readonly publicRecord: PublicRecordPayload | null;
+  readonly onNavigate: (href: string) => void;
+  readonly onNotify: (message: string, tone?: "default" | "success" | "warning") => void;
+}
+
+const LazyProfileVerificationReceipt = lazy(() =>
+  import("../club/community-ui").then((mod) => ({
+    default: function DeferredProfileVerificationReceipt({
+      handle,
+      publicRecord,
+      onNavigate,
+      onNotify,
+    }: DeferredReceiptProps): React.JSX.Element {
+      const receipt = useMemo(
+        () => mod.buildPublicProfileReceipt(handle, publicRecord),
+        [handle, publicRecord],
+      );
+      return (
+        <mod.ProfileVerificationReceipt
+          handle={handle}
+          receiptPayload={receipt.payload}
+          settledCount={receipt.settled}
+          isPrivate={receipt.isPrivate}
+          onNavigate={onNavigate}
+          onNotify={onNotify}
+        />
+      );
+    },
+  })),
+);
+
+function PublicRecordSummaryCard({
+  handle,
+  hidden,
+  settled,
+  view,
+  oddsFormat,
+  hasDeferredDetails,
+}: {
+  readonly handle: string;
+  readonly hidden: boolean;
+  readonly settled: number;
+  readonly view: PublicRecordView | null;
+  readonly oddsFormat: OddsFormat;
+  readonly hasDeferredDetails: boolean;
+}): React.JSX.Element {
+  if (hidden || !view) {
+    return (
+      <div data-public-record-state="hidden">
+        <SofascoreCard
+          as="div"
+          title="Récord privado"
+          meta={<span className="pl-pill">Privado</span>}
+        >
+          <p className="pl-rec-hint [text-wrap:pretty]">
+            @{handle} eligió mantener su récord en privado.
+          </p>
+        </SofascoreCard>
+      </div>
+    );
+  }
+
+  const statItems: Array<{
+    key: string;
+    label: string;
+    value: string;
+    sub: string;
+    tone?: "pos" | "neg";
+  }> = [];
+
+  if (view.netUnits !== null) {
+    statItems.push({
+      key: "netUnits",
+      label: "Saldo",
+      value: formatSignedUnits(view.netUnits),
+      sub: "En unidades",
+      tone: view.netUnits > 0 ? "pos" : view.netUnits < 0 ? "neg" : undefined,
+    });
+  }
+  if (view.wonLost !== null) {
+    statItems.push({
+      key: "wonLost",
+      label: "Ganados y perdidos",
+      value: `${view.wonLost.won}G – ${view.wonLost.lost}P`,
+      sub: `${view.wonLost.settled} cerrados`,
+    });
+  }
+  if (view.hitRatePct !== null) {
+    statItems.push({
+      key: "hitRate",
+      label: "Acierto",
+      value: `${view.hitRatePct.toFixed(1)} %`,
+      sub: "Sobre cerrados",
+    });
+  }
+  if (view.yieldPct !== null) {
+    statItems.push({
+      key: "yield",
+      label: "Rendimiento",
+      value: formatSignedPct(view.yieldPct),
+      sub: "Sobre unidades jugadas",
+      tone: view.yieldPct > 0 ? "pos" : view.yieldPct < 0 ? "neg" : undefined,
+    });
+  }
+  if (view.roiPct !== null) {
+    statItems.push({
+      key: "roi",
+      label: "Retorno sobre banca",
+      value: formatSignedPct(view.roiPct),
+      sub: "En unidades (sin pesos)",
+      tone: view.roiPct > 0 ? "pos" : view.roiPct < 0 ? "neg" : undefined,
+    });
+  }
+  if (view.avgClvPct !== null) {
+    statItems.push({
+      key: "clv",
+      label: "Ventaja promedio",
+      value: formatSignedPct(view.avgClvPct),
+      sub: "CLV contra momio justo",
+      tone: view.avgClvPct > 0 ? "pos" : view.avgClvPct < 0 ? "neg" : undefined,
+    });
+  }
+  if (view.avgOddsDecimal !== null) {
+    statItems.push({
+      key: "avgOdds",
+      label: "Momio promedio",
+      value: formatOddsValue(view.avgOddsDecimal, oddsFormat),
+      sub: "Picks cerrados",
+    });
+  }
+  if (view.streaks !== null) {
+    const cur = view.streaks.current;
+    const curLabel =
+      cur.kind === "won"
+        ? `${cur.length}G seguidos`
+        : cur.kind === "lost"
+          ? `${cur.length}P seguidos`
+          : "—";
+    statItems.push({
+      key: "streaks",
+      label: "Racha",
+      value: curLabel,
+      sub: `Mejor racha: ${view.streaks.bestWin}G`,
+      tone: cur.kind === "won" ? "pos" : cur.kind === "lost" ? "neg" : undefined,
+    });
+  }
+
+  return (
+    <div data-public-record-state="visible">
+      <SofascoreCard
+        as="div"
+        title={`Récord público de @${handle}`}
+        meta={<span className="pl-pill pl-pill--success">Público</span>}
+      >
+        <div className="space-y-3.5">
+          <p className="pl-rec-card-meta">
+            @{handle} · {settled} {settled === 1 ? "pick cerrado" : "picks cerrados"} · cero montos
+            en pesos
+          </p>
+
+          {statItems.length === 0 && !hasDeferredDetails ? (
+            <p className="pl-rec-hint [text-wrap:pretty]">
+              {settled === 0
+                ? "Todavía no hay picks cerrados para mostrar."
+                : `@${handle} mantiene estas cifras en privado.`}
+            </p>
+          ) : null}
+
+          {statItems.length > 0 ? (
+            <dl className="pl-rec-pub-grid num">
+              {statItems.map((item) => (
+                <div key={item.key} className="pl-rec-pub-stat">
+                  <dt className="pl-rec-pub-dt">{item.label}</dt>
+                  <dd
+                    className={[
+                      "pl-rec-pub-dd",
+                      item.tone === "pos"
+                        ? "pl-rec-pos"
+                        : item.tone === "neg"
+                          ? "pl-rec-neg"
+                          : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    {item.value}
+                  </dd>
+                  <dd className="pl-rec-pub-sub">{item.sub}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
+      </SofascoreCard>
+    </div>
+  );
+}
+
+function VerificationReceiptFallback(): React.JSX.Element {
+  return (
+    <SofascoreCard
+      as="section"
+      density="compact"
+      title="Recibo verificable"
+      meta={
+        <span className="pl-prof-receipt-badge num">
+          <MaestroIcon name="shield" size={12} />
+          SHA-256
+        </span>
+      }
+      className="pl-prof-receipt-card"
+    >
+      <div className="pl-prof-receipt" style={{ minBlockSize: "64px" }} />
+    </SofascoreCard>
+  );
+}
 
 export interface PublicAnalystProfileSurfaceProps {
   profile: PublicMemberProfile;
   publicRecord: PublicRecordPayload | null;
   badges?: { public: BadgeView[]; featured: BadgeView[] } | null;
   hasSession?: boolean;
+  hasAccountSession?: boolean;
   signupHref?: string;
   oddsFormat?: OddsFormat;
 }
@@ -47,14 +328,77 @@ export function PublicAnalystProfileSurface({
   publicRecord,
   badges = null,
   hasSession = false,
+  hasAccountSession: hasAccountSessionProp,
   signupHref = "/signup",
   oddsFormat: oddsFormatProp,
 }: PublicAnalystProfileSurfaceProps): React.JSX.Element {
-  const { oddsFormat: platformOddsFormat, hasAccountSession } = usePlatformCore();
-  const { navigateTo, pushToast } = usePlatformActions();
-  const oddsFormat = oddsFormatProp ?? platformOddsFormat;
+  const platformCore = useOptionalPlatformCore();
+  const platformActions = useOptionalPlatformActions();
+  const authRuntime = useAuthSurfaceRuntime(platformCore?.accountsEnabled);
+  const { toast, showToast, dismissToast } = useStandaloneToast();
+  const [localOddsFormat, setLocalOddsFormat] = useState<OddsFormat>("american");
+  const receiptAnchorRef = useRef<HTMLDivElement | null>(null);
+  const [showReceipt, setShowReceipt] = useState<boolean>(false);
+
+  useSafeEffect(() => {
+    if (oddsFormatProp || platformCore || typeof window === "undefined") return;
+    try {
+      const saved = window.localStorage.getItem("pl-odds-fmt");
+      if (saved === "decimal" || saved === "american") {
+        setLocalOddsFormat(saved);
+      }
+    } catch (err) {
+      void err;
+    }
+  }, [oddsFormatProp, platformCore]);
+
+  useSafeEffect(() => {
+    if (showReceipt || typeof window === "undefined") return;
+    const node = receiptAnchorRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShowReceipt(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          setShowReceipt(true);
+        }
+      },
+      { rootMargin: "240px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [showReceipt]);
+
+  const navigateTo = useCallback(
+    (href: string) => {
+      if (platformActions) {
+        platformActions.navigateTo(href);
+        return;
+      }
+      authRuntime.navigateTo(href);
+    },
+    [authRuntime, platformActions],
+  );
+
+  const pushToast = useCallback(
+    (text: string, tone: StandaloneToastTone = "default") => {
+      if (platformActions) {
+        platformActions.pushToast(text, tone);
+        return;
+      }
+      showToast(text, tone);
+    },
+    [platformActions, showToast],
+  );
+
+  const oddsFormat = oddsFormatProp ?? platformCore?.oddsFormat ?? localOddsFormat;
+  const hasAccountSession =
+    hasAccountSessionProp ?? platformCore?.hasAccountSession ?? false;
   const sessionActive = hasSession || hasAccountSession;
-  const joined = shortDate(profile.joinedAt);
+  const joined = formatJoinedShortDate(profile.joinedAt);
   const initials =
     profile.displayName
       .split(/\s+/)
@@ -67,13 +411,14 @@ export function PublicAnalystProfileSurface({
     () => (badges?.featured ?? []).slice(0, 3),
     [badges?.featured],
   );
-  const receipt = useMemo(
-    () => buildPublicProfileReceipt(profile.handle, publicRecord),
-    [profile.handle, publicRecord],
-  );
+
+  const recordHidden = Boolean(publicRecord?.hidden);
+  const recordSettled = publicRecord && !publicRecord.hidden ? publicRecord.settled : 0;
+  const recordView = publicRecord && !publicRecord.hidden ? publicRecord.view : null;
+  const recordHasDetails = hasExpandedRecordDetails(recordView);
 
   const onShare = (): void => {
-    void shareUrl(
+    void sharePublicProfileUrl(
       `/u/${profile.handle}`,
       `${profile.displayName} (@${profile.handle}) en PitchLab`,
       () => pushToast("Copiamos el enlace público del perfil.", "success"),
@@ -166,7 +511,7 @@ export function PublicAnalystProfileSurface({
                 onClick={onShare}
                 aria-label="Copiar enlace público del perfil"
               >
-                <ShareIcon size={16} />
+                <MaestroIcon name="share" size={16} />
                 <span>Compartir</span>
               </Button>
               <Button
@@ -188,26 +533,54 @@ export function PublicAnalystProfileSurface({
                 description="Todas las cifras públicas se expresan en unidades, sin montos en pesos."
               />
             </EditorialCard>
+          ) : recordHasDetails ? (
+            <Suspense
+              fallback={
+                <PublicRecordSummaryCard
+                  handle={profile.handle}
+                  hidden={recordHidden}
+                  settled={recordSettled}
+                  view={recordView}
+                  oddsFormat={oddsFormat}
+                  hasDeferredDetails
+                />
+              }
+            >
+              <LazyPublicRecordPreviewCard
+                handle={profile.handle}
+                hidden={recordHidden}
+                settled={recordSettled}
+                view={recordView}
+                oddsFormat={oddsFormat}
+                summaryOnly={false}
+              />
+            </Suspense>
           ) : (
-            <PublicRecordPreviewCard
+            <PublicRecordSummaryCard
               handle={profile.handle}
-              hidden={publicRecord.hidden}
-              settled={publicRecord.hidden ? 0 : publicRecord.settled}
-              view={publicRecord.hidden ? null : publicRecord.view}
+              hidden={recordHidden}
+              settled={recordSettled}
+              view={recordView}
               oddsFormat={oddsFormat}
-              summaryOnly={false}
+              hasDeferredDetails={false}
             />
           )}
         </section>
 
-        <ProfileVerificationReceipt
-          handle={profile.handle}
-          receiptPayload={receipt.payload}
-          settledCount={receipt.settled}
-          isPrivate={receipt.isPrivate}
-          onNavigate={navigateTo}
-          onNotify={(msg, tone) => pushToast(msg, tone)}
-        />
+        <div ref={receiptAnchorRef}>
+          {showReceipt ? (
+            <Suspense fallback={<VerificationReceiptFallback />}>
+              <LazyProfileVerificationReceipt
+                handle={profile.handle}
+                publicRecord={publicRecord}
+                onNavigate={navigateTo}
+                onNotify={pushToast}
+              />
+            </Suspense>
+          ) : (
+            <VerificationReceiptFallback />
+          )}
+        </div>
 
         {badges?.public.length ? (
           <ProfileBadgesSection isOwn={false} publicBadges={badges.public} />
@@ -237,6 +610,9 @@ export function PublicAnalystProfileSurface({
           </div>
         </EditorialCard>
       </div>
+      {!platformActions ? (
+        <StandaloneToastViewport toast={toast} onDismiss={dismissToast} />
+      ) : null}
     </PublicSiteShell>
   );
 }

@@ -10,7 +10,7 @@ import {
   type LiveMatchDetail,
   type PlatformSport,
 } from "@pitchlab/contracts/client";
-import { LeagueBadge, ProbSplit, TeamBadge } from "../../../sports";
+import { LeagueBadge, ProbSplit, TeamBadge } from "../../../sports-badges";
 import { AtomicFormStrip } from "../../atomic/AtomicFormStrip";
 import { ContextualBackButton } from "../../components/ContextualBackButton";
 import { CrestPedestal, MaestroIcon } from "../../components/MaestroPrimitives";

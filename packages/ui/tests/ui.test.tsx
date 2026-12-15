@@ -1,24 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { asLeagueId } from "@pitchlab/contracts";
 import {
   Button,
   Tag,
   ThemeToggle,
   Panel,
-  Notice,
-  Field,
-  Mascot,
   BrandLogo,
   EmblemSurfaceProvider,
   LeagueBadge,
   TeamBadge,
   ProbSplit,
-  MatchCard,
-  ResultsSection,
-  MarketTable,
-  CalcTrace,
-  FactorsList,
 } from "../src/index";
 
 describe("@pitchlab/ui components", () => {
@@ -27,19 +18,19 @@ describe("@pitchlab/ui components", () => {
       <div>
         <Button>Entrar</Button>
         <Panel>Contenido</Panel>
-        <Notice>Aviso</Notice>
-        <Field id="f1" label="Correo" />
-        <Mascot edition="radar" />
         <BrandLogo variant="horizontal" />
       </div>,
     );
-    expect(html).toContain("data-slot=\"button\"");
+    expect(html).toContain('data-slot="button"');
     expect(html).toContain("bg-primary");
-    expect(html).toContain("/brand/mascot/r1/radar.webp");
   });
 
-  it("renders Tag and ThemeToggle with the shadcn slots", () => {
-    const tag = renderToStaticMarkup(<Tag variant="info" dot>Beta</Tag>);
+  it("renders Tag and ThemeToggle with expected slots and theme icons", () => {
+    const tag = renderToStaticMarkup(
+      <Tag variant="info" dot>
+        Beta
+      </Tag>,
+    );
     const toggle = renderToStaticMarkup(<ThemeToggle />);
 
     expect(tag).toContain('data-slot="badge"');
@@ -47,149 +38,23 @@ describe("@pitchlab/ui components", () => {
     expect(tag).toContain('class="dot"');
     expect(toggle).toContain('data-slot="button"');
     expect(toggle).toContain('data-theme-toggle=""');
+    expect(toggle).toContain("min-h-11 min-w-11");
+    expect(toggle).toContain("moon");
+    expect(toggle).toContain("sun");
   });
 
-  it("renders sports components without leaking internal model names", () => {
+  it("renders ProbSplit cleanly without leaking internal model names", () => {
     const outcomes = [
-      {
-        key: "home" as const,
-        label: "Arsenal",
-        probability: 0.453,
-        fairOdds: { decimal: 2.21, american: 121 },
-      },
-      {
-        key: "draw" as const,
-        label: "Empate",
-        probability: 0.258,
-        fairOdds: { decimal: 3.88, american: 288 },
-      },
-      {
-        key: "away" as const,
-        label: "Newcastle",
-        probability: 0.289,
-        fairOdds: { decimal: 3.46, american: 246 },
-      },
+      { key: "home" as const, label: "Arsenal", probability: 0.453, fairOdds: { decimal: 2.21, american: 121 } },
+      { key: "draw" as const, label: "Empate", probability: 0.258, fairOdds: { decimal: 3.88, american: 288 } },
+      { key: "away" as const, label: "Chelsea", probability: 0.289, fairOdds: { decimal: 3.46, american: 246 } },
     ];
-    const html = renderToStaticMarkup(
-      <div>
-        <ProbSplit outcomes={outcomes} />
-        <MarketTable outcomes={outcomes} />
-        <CalcTrace trace={[{ step: "Datos de entrada", value: "45 partidos" }]} />
-        <FactorsList
-          factors={[
-            { label: "Goles esperados", detail: "Proyección", impact: "1.6 vs 1.1" },
-          ]}
-        />
-        <MatchCard
-          match={{
-            id: "epl-ars-new",
-            league: asLeagueId("premier-league"),
-            leagueLabel: "Premier League",
-            sport: "football",
-            round: "Jornada 10",
-            day: "sab",
-            dayLabel: "Sáb 7 nov",
-            kickoffUtc: "2026-11-07T15:00:00Z",
-            kickoffLocal: "09:00 CDMX",
-            venue: "Emirates Stadium",
-            status: "NS",
-            home: {
-              slug: "arsenal",
-              name: "Arsenal",
-              shortName: "ARS",
-              record: "3G-1E-1P · 10 pts",
-            },
-            away: {
-              slug: "newcastle-united",
-              name: "Newcastle",
-              shortName: "NEW",
-              record: "2G-2E-1P · 8 pts",
-            },
-            outcomes,
-            factors: [
-              {
-                label: "Goles esperados",
-                detail: "Proyección",
-                impact: "1.6 vs 1.1",
-              },
-            ],
-            trace: [{ step: "Datos de entrada", value: "45 partidos" }],
-          }}
-        />
-      </div>,
-    );
-
-    expect(html).toContain("45.3 %");
-    expect(html).toContain("2.21");
-    expect(html).toContain("Emirates Stadium");
-  });
-
-  it("colors finished MatchCards green (final-hit) or red (final-miss) and renders ResultsSection", () => {
-    const outcomes = [
-      {
-        key: "home" as const,
-        label: "Arsenal gana",
-        probability: 0.56,
-        fairOdds: { decimal: 1.79, american: -127 },
-      },
-      {
-        key: "draw" as const,
-        label: "Empate",
-        probability: 0.24,
-        fairOdds: { decimal: 4.17, american: 317 },
-      },
-      {
-        key: "away" as const,
-        label: "Newcastle gana",
-        probability: 0.2,
-        fairOdds: { decimal: 5.0, american: 400 },
-      },
-    ];
-    const baseMatch = {
-      id: "epl-ars-new-ft",
-      league: asLeagueId("premier-league"),
-      leagueLabel: "Premier League",
-      sport: "football" as const,
-      round: "Jornada 10",
-      day: "sab",
-      dayLabel: "Sáb 7 nov",
-      kickoffUtc: "2026-11-07T15:00:00Z",
-      kickoffLocal: "09:00",
-      venue: "Emirates Stadium",
-      status: "FT" as const,
-      x12: [0.56, 0.24, 0.2] as [number, number, number],
-      home: {
-        slug: "arsenal",
-        name: "Arsenal",
-        shortName: "Arsenal",
-        record: "10 PJ",
-      },
-      away: {
-        slug: "newcastle-united",
-        name: "Newcastle",
-        shortName: "Newcastle",
-        record: "10 PJ",
-      },
-      outcomes,
-      factors: [],
-      trace: [],
-    };
-
-    const wonMatch = { ...baseMatch, id: "m-won", score: { home: 2, away: 0 } };
-    const lostMatch = { ...baseMatch, id: "m-lost", score: { home: 0, away: 1 } };
-
-    const html = renderToStaticMarkup(
-      <ResultsSection matches={[wonMatch, lostMatch]} leagueLabel="Premier League" />,
-    );
-
-    expect(html).toContain("final-hit");
-    expect(html).toContain("final-miss");
-    expect(html).toContain("1 ganado");
-    expect(html).toContain("1 perdido");
+    const html = renderToStaticMarkup(<ProbSplit outcomes={outcomes} />);
+    expect(html).toContain("Arsenal");
+    expect(html.toLowerCase()).not.toContain("dixon");
   });
 
   it("renders Bzzoiro crests only inside /app surface, with lazy/no-referrer attributes and initials fallback", () => {
-    // Superficie pública por omisión (landing/auth): cero llamadas a Bzzoiro aun con logoUrl.
     const publicHtml = renderToStaticMarkup(
       <div>
         <TeamBadge
@@ -215,7 +80,6 @@ describe("@pitchlab/ui components", () => {
     expect(publicHtml).toContain("badge-fallback");
     expect(publicHtml).not.toContain("sports.bzzoiro.com");
 
-    // Superficie /app: usa escudos externos de Bzzoiro con lazy, async, no-referrer y tamaño fijo.
     const appHtml = renderToStaticMarkup(
       <EmblemSurfaceProvider surface="app">
         <div>
@@ -254,7 +118,6 @@ describe("@pitchlab/ui components", () => {
     expect(appHtml).toContain('height="36"');
     expect(appHtml).toContain('alt="Arsenal"');
 
-    // editorialOnly usa SVG local; dentro de /app sin editorialOnly, NFL y NHL resuelven su logo oficial en ESPN CDN con respaldo SVG.
     const localHtml = renderToStaticMarkup(
       <EmblemSurfaceProvider surface="app">
         <div>
@@ -275,7 +138,6 @@ describe("@pitchlab/ui components", () => {
     expect(localHtml).toContain('src="/brand/official/mlb/new-york-yankees.png"');
     expect(localHtml).not.toContain("sports.bzzoiro.com");
 
-    // Sin escudo (logoUrl null / vacío o sin coincidencia) cae automáticamente a iniciales.
     const fallbackHtml = renderToStaticMarkup(
       <EmblemSurfaceProvider surface="app">
         <div>

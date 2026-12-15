@@ -1,4 +1,4 @@
-import type { Brand } from "./ids.js";
+import type { Brand } from "./ids-pure.js";
 
 export type { Brand };
 
@@ -571,7 +571,43 @@ export function createSanitizedErrorPayload(
   return payload as SanitizedErrorPayload;
 }
 
+const FD16_MEMO_MAX = 2_048;
+const FD16_MEMO_MAX_LEN = 160;
+const BOOK_MEMO_MAX = 2_048;
+const BOOK_MEMO_MAX_LEN = 256;
+const fd16TermMemo = new Map<string, boolean>();
+const blockedBookMemo = new Map<string, boolean>();
+const permittedBookMemo = new Map<string, boolean>();
+
+function setBoundedBoolean(
+  map: Map<string, boolean>,
+  key: string,
+  value: boolean,
+  maxEntries: number,
+): boolean {
+  if (map.size >= maxEntries) {
+    const oldest = map.keys().next().value;
+    if (oldest !== undefined) {
+      map.delete(oldest);
+    }
+  }
+  map.set(key, value);
+  return value;
+}
+
+function isAsciiOnly(raw: string): boolean {
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw.charCodeAt(i) > 0x7f) {
+      return false;
+    }
+  }
+  return true;
+}
+
 function foldFd16Text(raw: string): string {
+  if (isAsciiOnly(raw)) {
+    return raw.toLowerCase();
+  }
   return raw.normalize("NFD").replace(DIACRITICS_RE, "").toLowerCase();
 }
 
@@ -583,25 +619,37 @@ export function containsForbiddenFd16Term(text: string): boolean {
   if (trimmed.length === 0) {
     return false;
   }
-  if (EXPLICIT_URL_SCHEME_RE.test(trimmed) || FD16_DOMAIN_RE.test(trimmed)) {
-    return true;
-  }
-  const folded = foldFd16Text(trimmed);
-  const compact = folded.replace(FD16_SEPARATOR_RE, "");
-  for (const token of FD16_COMPACT_PROVIDER_TOKENS) {
-    if (compact.includes(token)) {
-      return true;
+  const cacheable = trimmed.length <= FD16_MEMO_MAX_LEN;
+  if (cacheable) {
+    const cached = fd16TermMemo.get(trimmed);
+    if (cached !== undefined) {
+      return cached;
     }
   }
-  const spaced = folded.replace(FD16_WORD_SEPARATOR_RE, " ");
-  if (
-    FD16_ALGORITHM_RE.test(spaced) ||
-    FD16_RAW_NUMERIC_ID_RE.test(spaced) ||
-    FD16_EDITORIAL_JARGON_RE.test(spaced)
-  ) {
-    return true;
+  let result = false;
+  if (EXPLICIT_URL_SCHEME_RE.test(trimmed) || FD16_DOMAIN_RE.test(trimmed)) {
+    result = true;
+  } else {
+    const folded = foldFd16Text(trimmed);
+    const compact = folded.replace(FD16_SEPARATOR_RE, "");
+    for (const token of FD16_COMPACT_PROVIDER_TOKENS) {
+      if (compact.includes(token)) {
+        result = true;
+        break;
+      }
+    }
+    if (!result) {
+      const spaced = folded.replace(FD16_WORD_SEPARATOR_RE, " ");
+      if (
+        FD16_ALGORITHM_RE.test(spaced) ||
+        FD16_RAW_NUMERIC_ID_RE.test(spaced) ||
+        FD16_EDITORIAL_JARGON_RE.test(spaced)
+      ) {
+        result = true;
+      }
+    }
   }
-  return false;
+  return cacheable ? setBoundedBoolean(fd16TermMemo, trimmed, result, FD16_MEMO_MAX) : result;
 }
 
 export const BLOCKED_BOOK_IDS: ReadonlySet<string> = new Set([
@@ -667,55 +715,88 @@ export function isSafePublicLabel(text: string): boolean {
   return !containsForbiddenFd16Term(trimmed);
 }
 
-export function isBlockedMarketQuoteBook(
-  bookId?: string | null,
-  bookLabel?: string | null,
-): boolean {
-  const hasId = typeof bookId === "string" && bookId.trim().length > 0;
-  const hasLabel = typeof bookLabel === "string" && bookLabel.trim().length > 0;
-  if (!hasId && !hasLabel) {
+function isBlockedMarketBookLabel(rawLabel: string): boolean {
+  const trimmedLabel = rawLabel.trim();
+  if (!isSafePublicLabel(trimmedLabel)) {
     return true;
   }
-  if (hasId) {
-    const idToken = normalizeMarketBookToken(bookId);
-    if (
-      !idToken ||
-      BLOCKED_BOOK_IDS.has(idToken) ||
-      containsForbiddenFd16Term(idToken.replace(/_/g, " "))
-    ) {
-      return true;
-    }
+  const labelToken = normalizeMarketBookToken(trimmedLabel);
+  if (!labelToken || BLOCKED_BOOK_IDS.has(labelToken)) {
+    return true;
   }
-  if (hasLabel) {
-    const trimmedLabel = bookLabel.trim();
-    if (!isSafePublicLabel(trimmedLabel)) {
-      return true;
-    }
-    const labelToken = normalizeMarketBookToken(trimmedLabel);
-    const primarySegment = trimmedLabel.split(/[·|]/)[0] ?? trimmedLabel;
+  const primarySegment = trimmedLabel.split(/[·|]/)[0] ?? trimmedLabel;
+  if (primarySegment !== trimmedLabel) {
     const primaryToken = normalizeMarketBookToken(primarySegment);
-    if (
-      !labelToken ||
-      BLOCKED_BOOK_IDS.has(labelToken) ||
-      !primaryToken ||
-      BLOCKED_BOOK_IDS.has(primaryToken)
-    ) {
+    if (!primaryToken || BLOCKED_BOOK_IDS.has(primaryToken)) {
       return true;
     }
   }
   return false;
 }
 
+function evaluateMarketBookToken(rawId: string): string | null {
+  const idToken = normalizeMarketBookToken(rawId);
+  if (
+    !idToken ||
+    BLOCKED_BOOK_IDS.has(idToken) ||
+    containsForbiddenFd16Term(idToken.replace(/_/g, " "))
+  ) {
+    return null;
+  }
+  return idToken;
+}
+
+export function isBlockedMarketQuoteBook(
+  bookId?: string | null,
+  bookLabel?: string | null,
+): boolean {
+  const rawId = typeof bookId === "string" ? bookId : "";
+  const rawLabel = typeof bookLabel === "string" ? bookLabel : "";
+  const hasId = rawId.trim().length > 0;
+  const hasLabel = rawLabel.trim().length > 0;
+  if (!hasId && !hasLabel) {
+    return true;
+  }
+  const cacheable = rawId.length + rawLabel.length + 1 <= BOOK_MEMO_MAX_LEN;
+  const cacheKey = cacheable ? `${rawId.length}:${rawId}\0${rawLabel}` : "";
+  if (cacheable) {
+    const cached = blockedBookMemo.get(cacheKey);
+    if (cached !== undefined) {
+      return cached;
+    }
+  }
+  let blocked = false;
+  if (hasId && evaluateMarketBookToken(rawId) === null) {
+    blocked = true;
+  } else if (hasLabel && isBlockedMarketBookLabel(rawLabel)) {
+    blocked = true;
+  }
+  return cacheable ? setBoundedBoolean(blockedBookMemo, cacheKey, blocked, BOOK_MEMO_MAX) : blocked;
+}
+
 export function isPermittedMarketQuoteBook(
   bookId?: string | null,
   bookLabel?: string | null,
 ): boolean {
-  if (isBlockedMarketQuoteBook(bookId, bookLabel)) {
+  const rawId = typeof bookId === "string" ? bookId : "";
+  if (rawId.trim().length === 0) {
     return false;
   }
-  if (typeof bookId !== "string" || bookId.trim().length === 0) {
-    return false;
+  const rawLabel = typeof bookLabel === "string" ? bookLabel : "";
+  const cacheable = rawId.length + rawLabel.length + 1 <= BOOK_MEMO_MAX_LEN;
+  const cacheKey = cacheable ? `${rawId.length}:${rawId}\0${rawLabel}` : "";
+  if (cacheable) {
+    const cached = permittedBookMemo.get(cacheKey);
+    if (cached !== undefined) {
+      return cached;
+    }
   }
-  const idToken = normalizeMarketBookToken(bookId);
-  return PERMITTED_MARKET_QUOTE_BOOK_IDS.has(idToken);
+  const idToken = evaluateMarketBookToken(rawId);
+  const permitted =
+    idToken !== null &&
+    PERMITTED_MARKET_QUOTE_BOOK_IDS.has(idToken) &&
+    (rawLabel.trim().length === 0 || !isBlockedMarketBookLabel(rawLabel));
+  return cacheable
+    ? setBoundedBoolean(permittedBookMemo, cacheKey, permitted, BOOK_MEMO_MAX)
+    : permitted;
 }

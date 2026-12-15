@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSanitizedErrorPayload } from "@pitchlab/contracts";
 import { toggleCouponActive } from "@pitchlab/db";
-import { withAdminMutation, type AdminMutationContext } from "../../../../../src/server/api-guards";
+import {
+  invalidInputResponse,
+  readJsonBody,
+  withAdminMutation,
+  type AdminMutationContext,
+} from "../../../../../src/server/api-guards";
 import { trialHashes } from "../../../../../src/server/signup";
 import { UUID_RE } from "../../../../../src/server/transfer-helpers";
 
@@ -16,23 +20,6 @@ const toggleCouponBodySchema = z
     active: z.boolean(),
   })
   .strict();
-
-function invalidInputResponse(code: string, message: string, status = 400): NextResponse {
-  const payload = createSanitizedErrorPayload(code, message);
-  return NextResponse.json(
-    { ok: false, error: payload.message, code: payload.code, message: payload.message },
-    { status },
-  );
-}
-
-async function readJsonBody(request: Request): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch (err) {
-    void err;
-    return null;
-  }
-}
 
 export const PATCH = withAdminMutation(
   { bucket: "admin-coupons-toggle", limit: 60 },

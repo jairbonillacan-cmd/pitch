@@ -5,7 +5,7 @@ import {
   isLeagueActiveInWindow,
   isNationalCompetition,
   type LeagueId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import type { MatchPick, PlatformGame, PlatformLeagueSummary } from "../../types";
 export type SportId = "futbol" | "selecciones" | "nfl" | "nba" | "nhl" | "mlb";
 export const ALL = "all" as const;

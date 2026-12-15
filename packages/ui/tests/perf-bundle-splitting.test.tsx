@@ -163,7 +163,7 @@ describe("Frente B: code-splitting JS, sports-assets liviano, zonas horarias y C
 
     expect(bzzoiroSrc).not.toContain("registry.generated");
     expect(clientSrc).not.toMatch(/^import\s+[^;]*from\s+["']\.\/registry\.generated["']/m);
-    expect(clientSrc).toContain('import("./registry.generated")');
+    expect(clientSrc).toContain('import("./team-colors.generated")');
     expect(badgesSrc).toContain('from "@pitchlab/sports-assets/client"');
     expect(badgesSrc).not.toMatch(/from\s+["']@pitchlab\/sports-assets["']/);
 

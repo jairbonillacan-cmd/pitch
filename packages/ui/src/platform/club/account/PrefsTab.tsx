@@ -21,7 +21,7 @@ import {
   resolveThemedPackUrl,
   usePackIconBase,
 } from "../../../pack-icon-theme";
-import { LeagueBadge } from "../../../sports";
+import { LeagueBadge } from "../../../sports-badges";
 import {
   THEME_CHANGE_EVENT,
   applyThemeMode,
@@ -39,7 +39,7 @@ import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
 import { ConfirmActionDialog } from "../../components/CoreOverlays";
 import { TopLayerModalDialog } from "../../components/TopLayerModalDialog";
 import { SettingsGroup, SettingsRow } from "../../components/SettingsGroup";
-import { type VisualStyle } from "../../components/ShellChrome";
+import { scrollNearestIntoView as scrollNavChipIntoView } from "../../components/scroll-helpers";
 import { useAbortableJson, useSafeEffect } from "../../hooks";
 import { handleRovingTablistKeyDown } from "../../navigation-helpers";
 import {
@@ -91,7 +91,7 @@ export interface PrefsTabStoryOverride {
   accountsEnabled?: boolean;
   email?: string | null;
   initialPrefs?: Partial<StoredAccountPrefsV1>;
-  visualStyle?: VisualStyle;
+  visualStyle?: "solid" | "glass";
   blockedUsers?: readonly BlockedSocialUserView[];
 }
 
@@ -292,25 +292,6 @@ function formatPauseChoiceLabel(choice: PauseChoice): string {
   if (choice === "7d") return "Pausa · 7 días";
   if (choice === "30d") return "Pausa · 30 días";
   return "Sin pausa";
-}
-
-type NearestScrollIntoViewOptions = ScrollIntoViewOptions & {
-  readonly container?: "all" | "nearest";
-};
-
-function scrollNavChipIntoView(element: HTMLElement | null): void {
-  if (!element || typeof element.scrollIntoView !== "function") return;
-  const opts: NearestScrollIntoViewOptions = {
-    block: "nearest",
-    inline: "nearest",
-    container: "nearest",
-  };
-  try {
-    element.scrollIntoView(opts);
-  } catch (err) {
-    void err;
-    element.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
 }
 
 function applyDocumentThemeMode(mode: ThemePreference): void {

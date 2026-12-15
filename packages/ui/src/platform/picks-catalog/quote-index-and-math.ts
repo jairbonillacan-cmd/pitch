@@ -2,8 +2,8 @@ import {
   MAX_POSITIVE_DECIMAL_ODDS,
   isPermittedMarketQuoteBook,
   parseStrictFiniteNumber,
-} from "@pitchlab/contracts";
-import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets";
+} from "@pitchlab/contracts/client";
+import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets/person-photo";
 import { normalCdf } from "../spacetime-markets";
 import type {
   BookQuoteItem,

@@ -63,6 +63,55 @@ export function safeStatMtimeMs(filePath: string): number {
   }
 }
 
+const DEFAULT_RUNTIME_STAMP_TTL_MS = 5_000;
+const MAX_MTIME_TTL_ENTRIES = 1024;
+let stampTtlOverrideMs: number | null = null;
+const fileMtimeTtlCache = new Map<
+  string,
+  { readonly mtimeMs: number; readonly expiresAtMs: number }
+>();
+
+export function getEffectiveStampTtlMs(): number {
+  if (stampTtlOverrideMs !== null) {
+    return stampTtlOverrideMs > 0 ? stampTtlOverrideMs : 0;
+  }
+  if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") {
+    return 0;
+  }
+  return DEFAULT_RUNTIME_STAMP_TTL_MS;
+}
+
+export function setStampTtlOverrideMs(ttlMs: number | null): void {
+  stampTtlOverrideMs = ttlMs;
+  fileMtimeTtlCache.clear();
+}
+
+export function clearCachedFileMtimeCache(): void {
+  fileMtimeTtlCache.clear();
+}
+
+export function setCachedFileMtimeMs(filePath: string, mtimeMs: number, expiresAtMs: number): void {
+  if (fileMtimeTtlCache.size >= MAX_MTIME_TTL_ENTRIES) {
+    fileMtimeTtlCache.clear();
+  }
+  fileMtimeTtlCache.set(filePath, { mtimeMs, expiresAtMs });
+}
+
+export function getCachedFileMtimeMs(filePath: string, nowMs: number = Date.now()): number {
+  const ttlMs = getEffectiveStampTtlMs();
+  if (ttlMs > 0) {
+    const cached = fileMtimeTtlCache.get(filePath);
+    if (cached && nowMs < cached.expiresAtMs) {
+      return cached.mtimeMs;
+    }
+  }
+  const mtimeMs = safeStatMtimeMs(filePath);
+  if (ttlMs > 0) {
+    setCachedFileMtimeMs(filePath, mtimeMs, nowMs + ttlMs);
+  }
+  return mtimeMs;
+}
+
 export interface EntityLookupIndex<T> {
   readonly byId: ReadonlyMap<string, T>;
   readonly byKey: ReadonlyMap<string, T>;
@@ -131,4 +180,66 @@ export function buildServerTimingHeader(entries: readonly ServerTimingEntry[]): 
     parts.push(`${safeStage};dur=${duration.toFixed(1)}`);
   }
   return parts.join(", ");
+}
+
+let cachedMxDayFormatter: Intl.DateTimeFormat | null | undefined;
+
+function getMxDayFormatter(): Intl.DateTimeFormat | null {
+  if (cachedMxDayFormatter !== undefined) return cachedMxDayFormatter;
+  try {
+    cachedMxDayFormatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Mexico_City",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  } catch {
+    cachedMxDayFormatter = null;
+  }
+  return cachedMxDayFormatter;
+}
+
+export function mxDayId(nowMs: number = Date.now()): string {
+  const date = new Date(nowMs);
+  const formatter = getMxDayFormatter();
+  return formatter ? formatter.format(date) : date.toISOString().slice(0, 10);
+}
+
+const TAIL_LINE_SPLIT_RE = /\r?\n/;
+
+export function readTailLines(
+  filePath: string,
+  maxLines: number,
+  initialChunkBytes: number = 524_288,
+): string[] {
+  if (maxLines <= 0) return [];
+  const fd = fs.openSync(filePath, "r");
+  try {
+    const fileSize = fs.fstatSync(fd).size;
+    if (fileSize <= 0) return [];
+    let chunkSize = Math.min(fileSize, Math.max(4_096, initialChunkBytes));
+    while (true) {
+      const start = fileSize - chunkSize;
+      const buf = Buffer.allocUnsafe(chunkSize);
+      let totalRead = 0;
+      while (totalRead < chunkSize) {
+        const n = fs.readSync(fd, buf, totalRead, chunkSize - totalRead, start + totalRead);
+        if (n <= 0) break;
+        totalRead += n;
+      }
+      const text = buf.toString("utf8", 0, totalRead);
+      const rawLines = text.split(TAIL_LINE_SPLIT_RE);
+      if (start === 0) {
+        const nonEmpty = rawLines.filter((line) => line.length > 0);
+        return nonEmpty.length > maxLines ? nonEmpty.slice(-maxLines) : nonEmpty;
+      }
+      const completeLines = rawLines.slice(1).filter((line) => line.length > 0);
+      if (completeLines.length >= maxLines) {
+        return completeLines.slice(-maxLines);
+      }
+      chunkSize = Math.min(fileSize, chunkSize * 2);
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
 }

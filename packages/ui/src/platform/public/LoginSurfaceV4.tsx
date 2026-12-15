@@ -10,12 +10,10 @@ import {
 import { MaestroIcon } from "../components/MaestroIcon";
 import { useSafeEffect } from "../hooks";
 import { useCountdownSeconds } from "../hooks/usePublicSurfaceEffects";
-import { sanitizeInternalHref } from "../navigation-helpers";
-import {
-  getTurnstileToken,
-  TURNSTILE_ACTION_MAGIC_LINK,
-  turnstileSiteKey,
-} from "../turnstile-client";
+import { GoogleMark } from "./GoogleMark";
+import { requestLoginMagicLink, startLoginSocialSignIn } from "./auth-requests";
+
+export { requestLoginMagicLink, startLoginSocialSignIn };
 
 import {
   EmailConfirmationStatus,
@@ -53,100 +51,6 @@ function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
     !event.ctrlKey &&
     !event.shiftKey &&
     !event.altKey
-  );
-}
-export async function requestLoginMagicLink(
-  email: string,
-  callbacks: ReturnType<typeof emailConfirmationCallbacks>,
-): Promise<boolean> {
-  try {
-    const headers: Record<string, string> = { "content-type": "application/json" };
-    if (turnstileSiteKey()) {
-      const token = await getTurnstileToken(TURNSTILE_ACTION_MAGIC_LINK);
-      if (!token) return false;
-      headers["x-captcha-response"] = token;
-    }
-    const res = await fetch("/api/auth/sign-in/magic-link", {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ email, ...callbacks }),
-    });
-    return res.ok;
-  } catch (err) {
-    void err;
-    return false;
-  }
-}
-export async function startLoginSocialSignIn(
-  provider: "google",
-  callbackURL: string,
-): Promise<boolean> {
-  try {
-    const res = await fetch("/api/auth/sign-in/social", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ provider, callbackURL }),
-    });
-    if (!res.ok) return false;
-    const json = (await res.json()) as { url?: string };
-    const safeOauthUrl = (() => {
-      const internal = sanitizeInternalHref(json.url);
-      if (internal) return internal;
-      if (typeof json.url !== "string") return null;
-      const trimmed = json.url.trim();
-      if (!trimmed || /[\u0000-\u001f\u007f]/.test(trimmed)) return null;
-      try {
-        const parsed = new URL(trimmed);
-        const host = parsed.hostname.toLowerCase();
-        if (
-          parsed.protocol !== "https:" ||
-          parsed.port !== "" ||
-          parsed.username ||
-          parsed.password ||
-          host !== "accounts.google.com"
-        ) {
-          return null;
-        }
-        return parsed.toString();
-      } catch (err) {
-        void err;
-        return null;
-      }
-    })();
-    if (!safeOauthUrl) return false;
-    window.location.assign(safeOauthUrl);
-    return true;
-  } catch (err) {
-    void err;
-    return false;
-  }
-}
-function GoogleMark(): React.JSX.Element {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        fill="var(--pl-google-blue)"
-        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"
-      />
-      <path
-        fill="var(--pl-google-green)"
-        d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"
-      />
-      <path
-        fill="var(--pl-google-yellow)"
-        d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8l4-3z"
-      />
-      <path
-        fill="var(--pl-google-red)"
-        d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"
-      />
-    </svg>
   );
 }
 function MailEnvelopeIcon(): React.JSX.Element {

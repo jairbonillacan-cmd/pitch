@@ -1,6 +1,15 @@
 import type { GameDTO, StandingFormToken, StandingRow } from "@pitchlab/contracts";
-import type { NflTeamRateInput } from "@pitchlab/engines-reference";
 import { NFL_SHORT_NAMES } from "./mappings.js";
+
+export interface NflStandingsTeamInput {
+  readonly teamId: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly code: string;
+  readonly pointsFor: number;
+  readonly pointsAgainst: number;
+  readonly gamesPlayed: number;
+}
 export interface TeamDivisionMeta {
   conference: string;
   division: string;
@@ -207,7 +216,7 @@ export function finalizeConferenceStandings(
 }
 export function computeNflStandings(
   seasonGames: readonly GameDTO[],
-  teamInputs: readonly NflTeamRateInput[],
+  teamInputs: readonly NflStandingsTeamInput[],
   resolveLogo: (teamId: string) => string | undefined,
 ): StandingRow[] {
   const table = new Map<string, StandingRow>();

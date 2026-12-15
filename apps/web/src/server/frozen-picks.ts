@@ -1,8 +1,6 @@
 import {
-  createDb,
   getFrozenMatchMainPick,
   getOrFreezeMatchMainPick,
-  type Db,
   type StoredFrozenPick,
 } from "@pitchlab/db";
 import {
@@ -23,6 +21,7 @@ import {
   parseKickoffUtcMs,
 } from "@pitchlab/ui/pre-match";
 import type { FrozenMainPickSnapshot, PlatformGame } from "@pitchlab/ui/types";
+import { serverDb } from "./session-user";
 
 export interface FrozenMainPickResolveOptions {
   readonly now?: Date;
@@ -34,10 +33,35 @@ export interface FrozenMainPickResolveOptions {
 export type ServerFrozenPickGameInput = Pick<PlatformGame, "id" | "kickoffUtc" | "status" | "picks"> &
   Partial<Pick<PlatformGame, "league" | "sport" | "home" | "away" | "x12" | "projection">>;
 
+const MAX_NULL_CACHE_ENTRIES = 4_096;
+const NULL_CACHE_TTL_MS = 60_000;
+
+interface NullFrozenCacheEntry {
+  readonly cachedAtMs: number;
+  readonly untilMs: number;
+}
+
 const memoryFrozenByGame = new Map<string, FrozenMainPickSnapshot>();
 const memorySealRecordByGame = new Map<string, SealedPreKickoffRecordV6>();
+const memoryNullUntilByGame = new Map<string, NullFrozenCacheEntry>();
 
-let frozenDb: Db | null = null;
+function cacheNullFrozenPick(gameId: string, untilMs: number, nowMs: number): void {
+  if (untilMs <= nowMs) return;
+  if (memoryNullUntilByGame.size >= MAX_NULL_CACHE_ENTRIES) {
+    for (const [key, entry] of memoryNullUntilByGame) {
+      if (nowMs >= entry.untilMs) {
+        memoryNullUntilByGame.delete(key);
+      }
+      if (memoryNullUntilByGame.size < MAX_NULL_CACHE_ENTRIES * 0.8) break;
+    }
+    while (memoryNullUntilByGame.size >= MAX_NULL_CACHE_ENTRIES) {
+      const oldest = memoryNullUntilByGame.keys().next().value;
+      if (oldest === undefined) break;
+      memoryNullUntilByGame.delete(oldest);
+    }
+  }
+  memoryNullUntilByGame.set(gameId, { cachedAtMs: nowMs, untilMs });
+}
 
 function mapStoredFrozenPick(stored: StoredFrozenPick): FrozenMainPickSnapshot {
   return {
@@ -186,38 +210,57 @@ export async function resolveServerFrozenMainPick(
   const options: FrozenMainPickResolveOptions =
     nowOrOptions instanceof Date ? { now: nowOrOptions } : nowOrOptions;
   const now = options.now ?? new Date();
+  const nowMs = now.getTime();
   const kickoffMs = resolveKickoffEpochMs(game.kickoffUtc);
   if (kickoffMs === null) {
     return null;
   }
-  const kickoffUtcCanonical = formatEpochMsUtc(kickoffMs);
-  const meta = resolveGameMeta(game);
+  const freezeAtMs = kickoffMs - PRE_MATCH_FREEZE_WINDOW_MS;
   const lifecycleStatus = normalizeLifecycleStatusV6(game.status);
 
   let existingFrozen = memoryFrozenByGame.get(game.id) ?? null;
   let existingSeal = memorySealRecordByGame.get(game.id) ?? null;
 
   const dbUrl = process.env.DATABASE_URL;
-  if (!existingFrozen && dbUrl) {
+  const cachedNull = memoryNullUntilByGame.get(game.id);
+  const hasValidNullCache =
+    lifecycleStatus === "scheduled" &&
+    cachedNull !== undefined &&
+    nowMs >= cachedNull.cachedAtMs &&
+    nowMs < cachedNull.untilMs &&
+    nowMs < freezeAtMs;
+  if (!existingFrozen && !hasValidNullCache && dbUrl) {
     try {
-      frozenDb ??= createDb(dbUrl);
-      const storedExisting = await getFrozenMatchMainPick(frozenDb, game.id);
+      const activeDb = serverDb(dbUrl);
+      const storedExisting = activeDb ? await getFrozenMatchMainPick(activeDb, game.id) : null;
       if (storedExisting) {
         existingFrozen = mapStoredFrozenPick(storedExisting);
         memoryFrozenByGame.set(game.id, existingFrozen);
+        memoryNullUntilByGame.delete(game.id);
+      } else if (activeDb && lifecycleStatus === "scheduled" && freezeAtMs > nowMs + 1_000) {
+        cacheNullFrozenPick(game.id, Math.min(nowMs + NULL_CACHE_TTL_MS, freezeAtMs - 1_000), nowMs);
       }
     } catch (err) {
       void err;
     }
   }
 
-  if (existingFrozen && !existingSeal) {
-    existingSeal = createExistingSealFromSnapshot(game, existingFrozen, kickoffMs);
-    if (existingSeal) {
-      memorySealRecordByGame.set(game.id, existingSeal);
+  if (existingFrozen) {
+    if (!existingSeal) {
+      existingSeal = createExistingSealFromSnapshot(game, existingFrozen, kickoffMs);
+      if (existingSeal) {
+        memorySealRecordByGame.set(game.id, existingSeal);
+      }
     }
+    return existingFrozen;
   }
 
+  if (lifecycleStatus === "scheduled" && nowMs < freezeAtMs) {
+    return null;
+  }
+
+  const kickoffUtcCanonical = formatEpochMsUtc(kickoffMs);
+  const meta = resolveGameMeta(game);
   const candidateSnapshot = createFrozenMainPickSnapshot(game);
 
   let incomingAnalysis: PreKickoffAnalysisPayloadV6 | null = null;
@@ -236,7 +279,7 @@ export async function resolveServerFrozenMainPick(
         candidateSnapshot,
         now.toISOString(),
       );
-    } else if (now.getTime() > kickoffMs) {
+    } else if (nowMs > kickoffMs) {
       incomingAnalysis = buildAnalysisPayloadFromSnapshot(
         game,
         candidateSnapshot,
@@ -254,28 +297,6 @@ export async function resolveServerFrozenMainPick(
           options.causalBackfillInputsAsOfUtc,
         )
       : null;
-
-  if (existingFrozen) {
-    sealPreKickoffOutlookV6({
-      matchId: game.id,
-      sport: meta.sport,
-      league: meta.league,
-      homeTeam: meta.homeTeam,
-      awayTeam: meta.awayTeam,
-      kickoffUtc: kickoffUtcCanonical,
-      status: game.status,
-      incomingAnalysis,
-      existingSealedRecord: existingSeal,
-      causalBackfillAnalysis,
-      allowPreKickoffRefresh: false,
-    });
-    return existingFrozen;
-  }
-
-  const freezeAtMs = kickoffMs - PRE_MATCH_FREEZE_WINDOW_MS;
-  if (lifecycleStatus === "scheduled" && now.getTime() < freezeAtMs) {
-    return null;
-  }
 
   const sealOutcome = sealPreKickoffOutlookV6({
     matchId: game.id,
@@ -311,28 +332,31 @@ export async function resolveServerFrozenMainPick(
 
   if (dbUrl) {
     try {
-      frozenDb ??= createDb(dbUrl);
+      const activeDb = serverDb(dbUrl);
       const freezeAnchorDate =
-        now.getTime() >= freezeAtMs ? now : new Date(Math.min(kickoffMs, freezeAtMs));
-      const stored = await getOrFreezeMatchMainPick(
-        frozenDb,
-        {
-          gameId: resolvedSnapshot.gameId,
-          pickId: resolvedSnapshot.pickId,
-          pickLabel: resolvedSnapshot.label,
-          categoryLabel: resolvedSnapshot.categoryLabel,
-          marketGroup: resolvedSnapshot.marketGroup,
-          selectionKey: resolvedSnapshot.selectionKey,
-          probability: resolvedSnapshot.p,
-          fairDecimal: resolvedSnapshot.fairDecimal,
-          fairAmerican: resolvedSnapshot.fairAmerican,
-          kickoffAt: new Date(kickoffMs),
-        },
-        freezeAnchorDate,
-      );
+        nowMs >= freezeAtMs ? now : new Date(Math.min(kickoffMs, freezeAtMs));
+      const stored = activeDb
+        ? await getOrFreezeMatchMainPick(
+            activeDb,
+            {
+              gameId: resolvedSnapshot.gameId,
+              pickId: resolvedSnapshot.pickId,
+              pickLabel: resolvedSnapshot.label,
+              categoryLabel: resolvedSnapshot.categoryLabel,
+              marketGroup: resolvedSnapshot.marketGroup,
+              selectionKey: resolvedSnapshot.selectionKey,
+              probability: resolvedSnapshot.p,
+              fairDecimal: resolvedSnapshot.fairDecimal,
+              fairAmerican: resolvedSnapshot.fairAmerican,
+              kickoffAt: new Date(kickoffMs),
+            },
+            freezeAnchorDate,
+          )
+        : null;
       if (stored) {
         const mapped = mapStoredFrozenPick(stored);
         memoryFrozenByGame.set(game.id, mapped);
+        memoryNullUntilByGame.delete(game.id);
         const matchesCandidate =
           mapped.pickId === resolvedSnapshot.pickId &&
           mapped.selectionKey === resolvedSnapshot.selectionKey &&
@@ -354,6 +378,7 @@ export async function resolveServerFrozenMainPick(
   }
 
   memoryFrozenByGame.set(game.id, resolvedSnapshot);
+  memoryNullUntilByGame.delete(game.id);
   memorySealRecordByGame.set(game.id, sealOutcome.sealedRecord);
   return resolvedSnapshot;
 }
@@ -361,5 +386,5 @@ export async function resolveServerFrozenMainPick(
 export function clearServerFrozenPicksCacheForTests(): void {
   memoryFrozenByGame.clear();
   memorySealRecordByGame.clear();
-  frozenDb = null;
+  memoryNullUntilByGame.clear();
 }

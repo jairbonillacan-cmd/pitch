@@ -4,7 +4,6 @@ import {
   LeagueSnapshotSchema,
   asGameId,
   asLeagueId,
-  asSeasonId,
   asTeamId,
   parseStrictFiniteNumber,
   type GameDTO,

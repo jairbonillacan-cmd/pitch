@@ -16,6 +16,7 @@ import { redactDatasetForVisitor } from "../src/platform/access-guard";
 import { ShareTicketModal } from "../src/platform/components/PlatformOverlays";
 import { winningContentFromEntry } from "../src/platform/components/WinningTicketDialog";
 import { HomeClubView } from "../src/platform/club/home/HomeClubView";
+import { HomeParlayHubCard } from "../src/platform/club/home/HomeParlayHubCard";
 import { OfficialDailyParlayCard } from "../src/platform/club/home/OfficialDailyParlayCard";
 import { HistorialClubView } from "../src/platform/club/HistorialClubView";
 import { ParlayBuilderClubView } from "../src/platform/club/ParlayAndQuantViews";
@@ -470,11 +471,38 @@ describe("Parlay oficial del día y generador personal (Punto 4)", () => {
         <HomeClubView />
       </PlatformProvider>,
     );
-    expect(homeHtml).toContain("Parlay del día");
-    expect(homeHtml).toContain("Conservador");
-    expect(homeHtml).toContain("Arriesgado");
-    expect(homeHtml).toContain("Momio justo");
+    expect(homeHtml).toContain('data-home-mobile-parlay=""');
     expect(homeHtml).not.toMatch(/Poisson|Dixon-Coles|sigma|matriz|tipstar/i);
+
+    const hubHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={dataset} initialRole="member">
+        <HomeParlayHubCard
+          visibleGames={dataset.games}
+          allGames={dataset.games}
+          selectedDay="2026-11-14"
+          today="2026-11-14"
+          isPastDay={false}
+          activeLeague={null}
+        />
+      </PlatformProvider>,
+    );
+    expect(hubHtml).toContain("Parlay del día");
+    expect(hubHtml).not.toMatch(/Poisson|Dixon-Coles|sigma|matriz|tipstar/i);
+
+    const dailyCardHtml = renderToStaticMarkup(
+      <PlatformProvider dataset={dataset} initialRole="member">
+        <OfficialDailyParlayCard
+          games={dataset.games}
+          selectedDay="2026-11-14"
+          today="2026-11-14"
+        />
+      </PlatformProvider>,
+    );
+    expect(dailyCardHtml).toContain("Parlay del día");
+    expect(dailyCardHtml).toContain("Conservador");
+    expect(dailyCardHtml).toContain("Arriesgado");
+    expect(dailyCardHtml).toContain("Momio justo");
+    expect(dailyCardHtml).not.toMatch(/Poisson|Dixon-Coles|sigma|matriz|tipstar/i);
 
     const emptyDailyHtml = renderToStaticMarkup(
       <PlatformProvider dataset={dataset} initialRole="member">

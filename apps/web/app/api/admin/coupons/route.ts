@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createSanitizedErrorPayload, parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts";
 import { createAccessCoupon, listCouponsAdmin, type AccessCouponRow } from "@pitchlab/db";
-import { withAdminMutation } from "../../../../src/server/api-guards";
+import {
+  invalidInputResponse,
+  parseBoundedLimit,
+  readJsonBody,
+  withAdminMutation,
+} from "../../../../src/server/api-guards";
 import { trialHashes } from "../../../../src/server/signup";
 
 export const runtime = "nodejs";
@@ -10,37 +15,12 @@ export const dynamic = "force-dynamic";
 
 const MAX_ADMIN_LIST_LIMIT = 40;
 
-function parseBoundedLimit(request: Request, defaultLimit: number): number {
-  const raw = new URL(request.url).searchParams.get("limit");
-  if (raw === null || raw.trim() === "") return defaultLimit;
-  const parsed = parseStrictFiniteNumber(raw);
-  if (parsed === null || !Number.isInteger(parsed)) return defaultLimit;
-  return Math.max(1, Math.min(MAX_ADMIN_LIST_LIMIT, parsed));
-}
-
 function parseStrictIntInRange(raw: number | string, min: number, max: number): number | null {
   const parsed = parseStrictFiniteNumber(raw);
   if (parsed === null || !Number.isInteger(parsed) || parsed < min || parsed > max) {
     return null;
   }
   return parsed;
-}
-
-function invalidInputResponse(code: string, message: string, status = 400): NextResponse {
-  const payload = createSanitizedErrorPayload(code, message);
-  return NextResponse.json(
-    { ok: false, error: payload.message, code: payload.code, message: payload.message },
-    { status },
-  );
-}
-
-async function readJsonBody(request: Request): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch (err) {
-    void err;
-    return null;
-  }
 }
 
 function parseOptionalExpiry(raw: string | null | undefined): { ok: true; value: Date | null } | { ok: false } {
@@ -100,7 +80,9 @@ function serializeCoupon(row: AccessCouponRow) {
 export const GET = withAdminMutation(
   { bucket: "admin-coupons-read", allowGet: true, limit: 60 },
   async ({ request, user }) => {
-    const limit = parseBoundedLimit(request, MAX_ADMIN_LIST_LIMIT);
+    const limit = parseBoundedLimit(request, MAX_ADMIN_LIST_LIMIT, MAX_ADMIN_LIST_LIMIT, {
+      requireInteger: true,
+    });
     const rows = await listCouponsAdmin(user.db, limit);
     return NextResponse.json({ coupons: rows.map(serializeCoupon) });
   },

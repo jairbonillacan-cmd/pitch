@@ -1,0 +1,807 @@
+@layer components {
+:root {
+  --pl-atom-home: var(--pl-live-home, var(--pl-aura-default-home, var(--pl-brand)));
+  --pl-atom-away: var(--pl-live-away, var(--pl-aura-default-away, var(--pl-info)));
+  --pl-atom-jersey-home: color-mix(in oklab, var(--pl-atom-home) 82%, var(--pl-surface));
+  --pl-atom-jersey-away: color-mix(in oklab, var(--pl-atom-away) 78%, var(--pl-surface));
+  --pl-atom-pitch-bg: color-mix(in oklab, var(--pl-success) 10%, var(--pl-surface-elevated));
+  --pl-atom-pitch-stroke: color-mix(in oklab, var(--pl-text) 24%, var(--pl-border-strong));
+  --pl-atom-rating-mix: 18%;
+  --pl-form-win-bg: color-mix(in oklab, var(--pl-orb-emerald) 72%, var(--pl-surface));
+  --pl-form-draw-bg: var(--pl-border-strong);
+  --pl-form-loss-bg: color-mix(in oklab, var(--pl-google-red) 84%, var(--pl-surface));
+  --pl-form-fg: var(--pl-on-solid);
+}
+
+html[data-theme="light"] {
+  --pl-atom-jersey-home: color-mix(in oklab, var(--pl-atom-home) 78%, var(--pl-text));
+  --pl-atom-jersey-away: color-mix(in oklab, var(--pl-atom-away) 76%, var(--pl-text));
+  --pl-atom-pitch-bg: color-mix(in oklab, var(--pl-success) 11%, var(--pl-surface));
+  --pl-atom-pitch-stroke: color-mix(in oklab, var(--pl-text) 28%, var(--pl-border-strong));
+  --pl-atom-rating-mix: 12%;
+  --pl-form-win-bg: color-mix(in oklab, var(--pl-success) 55%, var(--pl-orb-emerald));
+  --pl-form-draw-bg: var(--pl-text-muted);
+  --pl-form-loss-bg: color-mix(in oklab, var(--pl-danger) 58%, var(--pl-google-red));
+  --pl-form-fg: var(--pl-on-solid);
+}
+
+.pl-atom-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-overlay, 16px);
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface);
+  color: var(--pl-text);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.pl-atom-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--pl-text);
+  text-wrap: balance;
+}
+
+.pl-atom-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--pl-text-muted);
+  text-wrap: pretty;
+}
+
+.pl-atom-team-dot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+.pl-atom-team-dot.is-home { background: var(--pl-atom-home); }
+.pl-atom-team-dot.is-away { background: var(--pl-atom-away); }
+
+.pl-atom-sep {
+  color: var(--pl-text-muted);
+  font-weight: 600;
+}
+
+.pl-atom-seg-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--pl-surface-elevated);
+  border: 1px solid var(--pl-border);
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pl-atom-seg-group::-webkit-scrollbar { display: none; }
+
+.pl-atom-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-block-size: 32px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--pl-text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.pl-atom-seg-btn:hover:not(:disabled) {
+  background: var(--pl-surface-hover);
+  color: var(--pl-text);
+}
+
+.pl-atom-seg-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pl-atom-seg-btn.is-active {
+  background: var(--pl-surface);
+  color: var(--pl-text);
+  border-color: var(--pl-border-strong);
+}
+
+.pl-atom-seg-btn.is-active.is-home {
+  border-color: color-mix(in oklab, var(--pl-atom-home) 55%, var(--pl-border-strong));
+}
+
+.pl-atom-seg-btn.is-active.is-away {
+  border-color: color-mix(in oklab, var(--pl-atom-away) 55%, var(--pl-border-strong));
+}
+
+.pl-atom-seg-btn:focus-visible {
+  outline: 2px solid var(--pl-brand);
+  outline-offset: -2px;
+}
+
+.pl-atom-disclosure summary:focus-visible,
+.pl-atom-table-wrap:focus-visible,
+.pl-atom-table-link:focus-visible,
+.pl-atom-node-trigger:focus-visible,
+.pl-atom-betlab-step-btn:focus-visible {
+  outline: 2px solid var(--pl-brand);
+  outline-offset: 2px;
+}
+
+.pl-atom-disclosure {
+  border-block-start: 1px solid var(--pl-border);
+  padding-block-start: 8px;
+}
+
+.pl-atom-disclosure summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding-block: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pl-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.pl-atom-disclosure summary:hover {
+  color: var(--pl-text);
+}
+
+.pl-atom-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pl-atom-legend-hint {
+  color: var(--pl-text-muted);
+  font-weight: 600;
+}
+
+.pl-atom-swatch {
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+}
+
+.pl-atom-swatch.is-goal {
+  background: var(--pl-atom-home);
+  border: 2px solid var(--pl-surface);
+  outline: 1.5px solid var(--pl-atom-home);
+}
+
+.pl-atom-swatch.is-on-target {
+  background: color-mix(in oklab, var(--pl-atom-home) 34%, var(--pl-surface));
+  border: 2px solid var(--pl-atom-home);
+}
+
+.pl-atom-swatch.is-blocked {
+  background: var(--pl-surface);
+  border: 1.5px dashed var(--pl-atom-home);
+}
+
+.pl-atom-swatch.is-miss {
+  background: color-mix(in oklab, var(--pl-text-muted) 18%, transparent);
+  border: 1.5px solid var(--pl-text-muted);
+}
+
+.pl-atom-node-trigger {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 140ms ease;
+}
+
+.pl-atom-node-trigger:hover {
+  transform: scale(1.05);
+}
+
+.pl-atom-node-trigger:hover .pl-atom-player-tag {
+  border-color: var(--pl-brand);
+}
+
+.pl-atom-jersey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(28px * var(--node-scale, 1));
+  block-size: calc(28px * var(--node-scale, 1));
+  border-radius: 999px;
+  border: 2px solid var(--pl-surface);
+  font-size: 0.72rem;
+  font-weight: 850;
+  line-height: 1;
+  color: var(--pl-on-solid);
+}
+
+.pl-atom-jersey.is-home { background: var(--pl-atom-jersey-home); }
+.pl-atom-jersey.is-away { background: var(--pl-atom-jersey-away); }
+
+html[data-theme="light"] .pl-atom-jersey {
+  border-color: var(--pl-surface);
+  outline: 1px solid var(--pl-border-strong);
+}
+
+.pl-atom-player-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-inline-size: 74px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border-strong);
+  color: var(--pl-text);
+  font-size: 0.65rem;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-atom-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  border: 1px solid var(--pl-border);
+}
+
+.pl-atom-status-pill.is-confirmed {
+  background: var(--pl-pill-success-bg);
+  color: var(--pl-pill-success-fg);
+  border-color: var(--pl-pill-success-border);
+}
+
+.pl-atom-status-pill.is-probable {
+  background: var(--pl-pill-warning-bg);
+  color: var(--pl-pill-warning-fg);
+  border-color: var(--pl-pill-warning-border);
+}
+
+.pl-atom-formation {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pl-surface-elevated);
+  border: 1px solid var(--pl-border);
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-rating {
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-start: -16px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.64rem;
+  font-weight: 850;
+  line-height: 1.2;
+  background: var(--pl-surface);
+  color: var(--pl-text);
+  border: 1.5px solid var(--pl-border-strong);
+}
+
+.pl-atom-rating.is-elite {
+  background: color-mix(in oklab, var(--pl-info) var(--pl-atom-rating-mix), var(--pl-surface));
+  color: var(--pl-pill-info-fg);
+  border-color: var(--pl-info);
+}
+
+.pl-atom-rating.is-good {
+  background: color-mix(in oklab, var(--pl-success) var(--pl-atom-rating-mix), var(--pl-surface));
+  color: var(--pl-pill-success-fg);
+  border-color: var(--pl-success);
+}
+
+.pl-atom-rating.is-mid {
+  background: color-mix(in oklab, var(--pl-warning) var(--pl-atom-rating-mix), var(--pl-surface));
+  color: var(--pl-pill-warning-fg);
+  border-color: var(--pl-warning);
+}
+
+.pl-atom-rating.is-low {
+  background: color-mix(in oklab, var(--pl-danger) var(--pl-atom-rating-mix), var(--pl-surface));
+  color: var(--pl-pill-danger-fg);
+  border-color: var(--pl-danger);
+}
+
+.pl-atom-node-events {
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: -14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pl-atom-node-evt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 999px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  color: var(--pl-text);
+}
+
+.pl-atom-cap {
+  text-decoration: none;
+  font-size: 0.58rem;
+  font-weight: 850;
+  color: var(--pl-brand);
+}
+
+.pl-atom-coach {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-coach strong {
+  color: var(--pl-text-secondary);
+  font-weight: 700;
+}
+
+.pl-atom-stat {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.pl-atom-stat-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-stat-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-stat-row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 4.5ch minmax(0, 1fr) minmax(0, 1fr) 4.5ch;
+  align-items: center;
+  gap: 3px;
+}
+
+.pl-atom-stat.has-ranks .pl-atom-stat-row {
+  grid-template-columns: minmax(4.8ch, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(4.8ch, auto);
+  gap: 5px;
+}
+
+.pl-atom-stat--compact .pl-atom-stat-row {
+  grid-template-columns: 3.8ch minmax(0, 1fr) minmax(0, 1fr) 3.8ch;
+  gap: 4px;
+}
+
+.pl-atom-stat--compact.has-ranks .pl-atom-stat-row {
+  grid-template-columns: minmax(4.4ch, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(4.4ch, auto);
+}
+
+.pl-atom-stat-val {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-stat-val.has-rank {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.pl-atom-stat-val:last-child,
+.pl-atom-stat-val--away {
+  text-align: end;
+}
+
+.pl-atom-stat-val--away.has-rank {
+  align-items: flex-end;
+}
+
+.pl-atom-stat-val[data-lead] {
+  color: var(--pl-text);
+  font-weight: 800;
+}
+
+.pl-atom-stat-rank {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text-secondary);
+  font-size: 0.625rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.pl-atom-stat-val[data-lead] .pl-atom-stat-rank {
+  border-color: var(--pl-border-strong);
+  color: var(--pl-text);
+}
+
+.pl-atom-stat--compact .pl-atom-stat-val {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--pl-text);
+}
+
+.pl-atom-stat-track {
+  display: flex;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--pl-surface-hover);
+  overflow: hidden;
+}
+
+.pl-atom-stat-track--home { justify-content: flex-end; }
+.pl-atom-stat-track--away { justify-content: flex-start; }
+
+.pl-atom-stat-track span {
+  display: block;
+  block-size: 100%;
+  min-inline-size: 0;
+  border-radius: 999px;
+  opacity: 0.45;
+  transition: opacity 180ms ease;
+}
+
+.pl-atom-stat-track span[data-lead="true"] { opacity: 1; }
+.pl-atom-stat-track--home span { background: var(--pl-atom-home); }
+.pl-atom-stat-track--away span { background: var(--pl-atom-away); }
+
+.pl-atom-stat-track span[data-negative="true"] {
+  background: color-mix(in oklab, var(--pl-danger) 72%, var(--pl-warning));
+  opacity: 0.68;
+}
+
+.pl-atom-stat-track span[data-negative="true"][data-lead="true"] {
+  background: var(--pl-warning);
+  opacity: 0.92;
+}
+
+.pl-atom-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.pl-atom-form-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  border: 0;
+  color: var(--pl-form-fg, var(--pl-on-solid));
+  user-select: none;
+  flex: none;
+  flex-shrink: 0;
+}
+
+.pl-atom-form-cell.has-tooltip {
+  cursor: help;
+}
+
+.pl-atom-form--xs .pl-atom-form-cell {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 5px;
+  font-size: 0.6875rem;
+}
+
+.pl-atom-form--sm .pl-atom-form-cell {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 5px;
+  font-size: 0.6875rem;
+}
+
+.pl-atom-form--md .pl-atom-form-cell {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+}
+
+.pl-atom-form-cell.is-win {
+  background: var(--pl-form-win-bg);
+  color: var(--pl-form-fg, var(--pl-on-solid));
+}
+
+.pl-atom-form-cell.is-draw {
+  background: var(--pl-form-draw-bg);
+  color: var(--pl-form-fg, var(--pl-on-solid));
+}
+
+.pl-atom-form-cell.is-loss {
+  background: var(--pl-form-loss-bg);
+  color: var(--pl-form-fg, var(--pl-on-solid));
+}
+
+@media (forced-colors: active) {
+  .pl-atom-form-cell {
+    border: 1px solid ButtonText;
+  }
+}
+
+.pl-atom-form-empty {
+  font-size: 0.75rem;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-odds {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--pl-surface-elevated);
+  color: var(--pl-text);
+  min-inline-size: 0;
+}
+
+.pl-atom-odds.is-compact {
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.pl-atom-odds.is-highlight {
+  background: color-mix(in srgb, var(--pl-brand) 7%, var(--pl-surface-elevated));
+  border: 0;
+}
+
+.pl-atom-odds--cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  min-inline-size: 74px;
+  text-align: end;
+}
+
+.pl-atom-odds--cell.is-highlight {
+  background: color-mix(in srgb, var(--pl-brand) 7%, transparent);
+}
+
+.pl-atom-odds--cell.is-compact {
+  padding: 3px 6px;
+  min-inline-size: 64px;
+}
+
+.pl-atom-odds-cell-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  max-inline-size: 100%;
+}
+
+.pl-atom-odds-cell-primary {
+  font-size: 0.875rem;
+  font-weight: 850;
+  line-height: 1.15;
+  color: var(--pl-text);
+}
+
+.pl-atom-odds-cell-indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.pl-atom-odds-cell-fair {
+  font-size: 0.66rem;
+  font-weight: 650;
+  line-height: 1.15;
+  color: var(--pl-text-muted);
+  white-space: nowrap;
+}
+
+.pl-atom-odds-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--pl-text-muted);
+  line-height: 1.2;
+}
+
+.pl-atom-odds-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.pl-atom-odds-fair,
+.pl-atom-odds-market {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.8125rem;
+}
+
+.pl-atom-odds-kicker {
+  font-size: 0.68rem;
+  font-weight: 650;
+  color: var(--pl-text-muted);
+}
+
+.pl-atom-odds-fair strong {
+  font-weight: 850;
+  color: var(--pl-text);
+}
+
+.pl-atom-odds-market strong {
+  font-weight: 800;
+  color: var(--pl-text-secondary);
+}
+
+.pl-atom-odds-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.69rem;
+  font-weight: 750;
+  line-height: 1.2;
+  border: 0;
+  background: transparent;
+}
+
+.pl-atom-odds-delta.is-shortening {
+  color: var(--pl-pill-success-fg);
+}
+
+.pl-atom-odds-delta.is-drifting {
+  color: var(--pl-pill-danger-fg);
+}
+
+.pl-atom-odds-delta.is-steam {
+  color: var(--pl-pill-warning-fg);
+}
+
+.pl-atom-odds-value {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pl-pill-success-fg);
+  border: 0;
+  font-size: 0.69rem;
+  font-weight: 750;
+}
+
+@keyframes pl-atom-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(0.86); }
+}
+
+@supports (corner-shape: squircle) {
+  .pl-atom-card,
+  .pl-atom-pitch-frame,
+  .pl-atom-avgpos-canvas,
+  .pl-atom-lineup-canvas,
+  .pl-atom-odds,
+  .pl-atom-table-wrap,
+  .pl-atom-seg-group,
+  .pl-atom-betlab-canvas,
+  .pl-atom-betlab-kpi,
+  .pl-atom-livebar {
+    corner-shape: squircle;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-atom-seg-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 6px 12px;
+  }
+  .pl-atom-node-trigger {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    justify-content: center;
+  }
+  .pl-atom-disclosure summary {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding-block: 8px;
+  }
+  .pl-atom-card {
+    padding: 12px;
+  }
+  .pl-atom-jersey {
+    inline-size: calc(26px * var(--node-scale, 1));
+    block-size: calc(26px * var(--node-scale, 1));
+    font-size: 0.68rem;
+  }
+  .pl-atom-player-tag {
+    max-inline-size: 66px;
+    font-size: 0.62rem;
+  }
+}
+}

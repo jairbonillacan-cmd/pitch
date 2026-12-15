@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import { getLogoPath } from "@pitchlab/sports-assets";
+import { getLogoPath } from "@pitchlab/sports-assets/brand";
 import {
   Button,
   SofascoreCard,
@@ -13,7 +13,7 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { LeagueBadge } from "../../sports";
+import { LeagueBadge } from "../../league-badge";
 import { formatOddsValue } from "../access-guard";
 import {
   ExampleBadge,
@@ -31,7 +31,7 @@ import {
   usePlatformActions,
   usePlatformCore,
 } from "../platform-provider";
-import { TIPSTER_CREATORS } from "../spacetime-catalog";
+import { TIPSTER_CREATORS } from "../tipster-creators";
 import { publicEngineLabel } from "../engine-label";
 import { shortDateLabel } from "./home/home-model";
 

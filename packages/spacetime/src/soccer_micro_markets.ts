@@ -1,20 +1,3 @@
-/**
- * PitchLab Micro-Outlook & Halves v3.6 Candidate (`EXP_V40`) —
- * Motor causal de micro-mercados de fútbol (`corners`, `yellow_cards`, `fouls`, `shots_on_target`, `shots`),
- * descomposición coherente por mitades (`1H` / `2H` Dixon-Coles) y ajuste Empirical Bayes por árbitro.
- *
- * Supera:
- *  1. El conteo crudo `k/n` multi-ventana sin ajuste de rival ni árbitro.
- *  2. La Binomial Negativa estática en córners al acoplar las tasas esperadas
- *     al guion de partido `(lamHome, lamAway)` (`goal_sup_side`, `tempo_excess`, `match_tightness`) y
- *     al prior Empirical Bayes del árbitro designado (`official_priors_v3_6.json`).
- *
- * Invariantes:
- *  - Paridad IEEE-754 `< 1e-12` frente a `run_micro_markets_experiment.py`.
- *  - Cero campos de apuesta (`stake`, `kelly`, `ev`, `tier`).
- *  - Soporte exacto de `pPush` en líneas enteras (`.0`) con `|pOver + pUnder + pPush - 1| < 1e-13`.
- */
-
 import { devig2Way, overround } from "./devig";
 import { clamp } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
@@ -161,10 +144,6 @@ export interface SoccerMicroMatchOutlook {
   readonly secondHalf: HalfPeriodOutlook;
 }
 
-/**
- * PMF Binomial Negativa exacta en `0..maxK` usando únicamente aritmética elemental IEEE-754.
- * Espejo bit a bit de `nb_pmf_exact` en Python.
- */
 export function computeNegativeBinomialPmfExact(
   mu: number,
   rDisp: number,
@@ -468,7 +447,6 @@ export function buildSoccerMicroMatchOutlook(
     });
   }
 
-  // Mitades 1H / 2H coherentes con (lamHome, lamAway)
   const hcfg = art.halves_config;
   const dsh = divPrior?.ht_goal_share ?? hcfg.ref_div_ht_share;
   const adjSh = dsh / hcfg.ref_div_ht_share;
@@ -521,10 +499,6 @@ export function buildSoccerMicroMatchOutlook(
   });
 }
 
-/**
- * Compara de forma informativa una línea de micro-mercado frente a un par de cuotas reales
- * desmarginadas mediante `devig2Way(..., "adaptive")` (0 stakes, 0 Kelly).
- */
 export function compareMicroLineWithMarketQuote(params: {
   readonly lineProjection: MicroLineProjection;
   readonly oddsOver: number;
@@ -544,10 +518,6 @@ export function compareMicroLineWithMarketQuote(params: {
     probDeltaVsNoVig: params.lineProjection.pOverConditionalNoPush - dev.pHome,
   });
 }
-
-// ============================================================================
-// PitchLab Bivariate Micro-Markets v4.0 (`EXP_V44`: Venue-Split + Cross-Metric + Sarmanov Copula)
-// ============================================================================
 
 export const SOCCER_MICRO_V4_SCHEMA_VERSION = "soccer_micro_markets_v4.0.0" as const;
 
@@ -631,7 +601,7 @@ function buildCenteredSarmanovBasis(
   let meanVal = 0.0;
   for (let k = 0; k < n; k += 1) {
     const z = (k - mu) / sigma;
-    // tanh(z) usando exp elemental IEEE-754 idéntico en Python y V8
+
     const e2 = Math.exp(-2.0 * Math.abs(z));
     const th = z >= 0.0 ? (1.0 - e2) / (1.0 + e2) : -(1.0 - e2) / (1.0 + e2);
     raw[k] = th;
@@ -650,12 +620,6 @@ function buildCenteredSarmanovBasis(
   return out;
 }
 
-/**
- * Construye la distribución conjunta bivariada `P(K_H = i, K_A = j)` mediante núcleo acotado de Sarmanov:
- *  - Preserva exactamente las marginales Binomial Negativa `pmfH` y `pmfA` (`< 1e-15`).
- *  - `omega < 0` modela asedio territorial (córners/tiros); `omega > 0` modela contagio disciplinario (tarjetas/faltas).
- *  - Devuelve simultáneamente `pmfTotal`, `side1X2` y `handicapLines`.
- */
 export function buildBivariateSarmanovNbSummaryV4(params: {
   readonly muHome: number;
   readonly muAway: number;
@@ -682,7 +646,7 @@ export function buildBivariateSarmanovNbSummaryV4(params: {
   const nh = pmfH.length;
   const na = pmfA.length;
   const pmfTotal = new Float64Array(nh + na - 1);
-  // Diferencia `d = i - j` indexada en `d + (na - 1)` (`0 .. nh + na - 2`)
+
   const diffOffset = na - 1;
   const pmfDiff = new Float64Array(nh + na - 1);
 
@@ -860,10 +824,6 @@ export function buildSoccerMicroMatchOutlookV4(params: {
   });
 }
 
-// ============================================================================
-// PitchLab Non-Linear HGB-Poisson & Disciplinary Micro-Markets v5.0 (`EXP_V51`)
-// ============================================================================
-
 export const SOCCER_MICRO_V5_SCHEMA_VERSION = "soccer_micro_markets_v5.0.0" as const;
 
 export interface SerializedPoissonGbmTree {
@@ -897,7 +857,7 @@ export interface SoccerRedCardsModelSpecV5 {
   readonly max_k_side: number;
   readonly copula_omega: number;
   readonly booking_points_omega_yr: number;
-  /** Coeficiente condicional `mu_Y(r) = mu_Y * exp(gamma_R * r) / Z` (`v5.1`: conserva exactamente E[Y] y Var[Y]). */
+
   readonly booking_points_gamma_red?: number;
   readonly booking_points_lines: readonly number[];
   readonly feature_names: readonly string[];
@@ -969,11 +929,6 @@ export interface SoccerMicroMatchOutlookV5 {
   readonly secondHalf: HalfPeriodOutlook;
 }
 
-/**
- * Recorre en TypeScript puro un `HistGradientBoostingRegressor(loss="poisson")` serializado,
- * devolviendo el predictor lineal en escala log-tasa `eta_hgb = baseline + sum_t tree_t(x)`.
- * Paridad IEEE-754 `< 1e-15` frente a `predict_serialized_poisson_gbm_eta` en Python.
- */
 export function evaluateMicroPoissonGbmExact(
   features: readonly number[],
   model: SerializedPoissonGbmRegressor,
@@ -1047,8 +1002,7 @@ export function buildBookingPointsOutlookV5(params: {
   let totMass = 0.0;
 
   if (gammaR > 1e-12) {
-    // Factorización condicional exacta `P(Y=y, R=r) = P(R=r) * P_NB(Y=y | mu_Y(r), r_cond)`:
-    // conserva exactamente E[Y] = mu_Y y la varianza marginal de `pmfYellowTotal`.
+
     let muY = 0.0;
     for (let y = 0; y < ny; y += 1) muY += y * params.pmfYellowTotal[y]!;
     let varY = 0.0;
@@ -1212,7 +1166,6 @@ export function buildSoccerMicroMatchOutlookV5(params: {
     });
   }
 
-  // Tarjetas Rojas (`Over 0.5 Sending Off`) acopladas a amarillas esperadas, árbitro y guion
   const rSpec = art.red_cards_model;
   const divPrior = art.div_priors[params.div];
   const yelOut = metricsOut.yellow_cards;

@@ -1,6 +1,5 @@
 import React from "react";
 import "../public-surfaces.css";
-import "../sofascore-kit.css";
 import "../blog.css";
 
 export default function LegalLayout({

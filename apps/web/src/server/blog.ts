@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { Marked } from "marked";
+import { mxDayId } from "./perf-cache";
 import type { BlogCategoryLink, BlogPostSummaryView, BlogPostView } from "@pitchlab/ui/blog";
 
 export const BLOG_CATEGORIES = [
@@ -56,7 +57,13 @@ export const BLOG_DEFAULT_AUTHOR = "Equipo PitchLab";
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const WORDS_PER_MINUTE = 200;
-const BLOG_TIME_ZONE = "America/Mexico_City";
+
+const BLOG_DATE_FMT = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 type FrontmatterValue = string | boolean | string[];
 
@@ -337,12 +344,7 @@ async function allPosts(): Promise<BlogPost[]> {
 }
 
 export function blogToday(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: BLOG_TIME_ZONE,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
+  return mxDayId(now.getTime());
 }
 
 export function isPublished(post: BlogPost, today: string = blogToday()): boolean {
@@ -383,12 +385,7 @@ export function pickRelatedPosts(post: BlogPost, pool: readonly BlogPost[], limi
 }
 
 export function formatBlogDate(date: string): string {
-  return new Intl.DateTimeFormat("es-MX", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${date}T00:00:00Z`));
+  return BLOG_DATE_FMT.format(new Date(`${date}T00:00:00Z`));
 }
 
 export function blogDateToIso(date: string): string {

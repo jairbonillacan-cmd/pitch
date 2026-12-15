@@ -5,7 +5,7 @@ import {
   SofascoreCard,
   SofascoreEmptyState,
 } from "../../components/ui/primitives";
-import { LeagueBadge } from "../../sports";
+import { LeagueBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import {

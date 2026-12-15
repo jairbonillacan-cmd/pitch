@@ -1,14 +1,3 @@
-/**
- * PitchLab Minkowski v4.0 (`EXP_V45`) —
- * Motor candidato de NFL en TypeScript puro con:
- *  1. PMF Discreta de Números Clave (`±3, ±6, ±7, ±10, ±14`) por inclinación exponencial exacta
- *     resuelta mediante bisección 1D de 56 pasos (`< 1e-14` conservación 1X2 y masa exacta de `push`).
- *  2. Totales desacoplados: volatilidad física real del juego (`sigma_game_physical ≈ 13.5`) vs
- *     contracción Bayesiana posterior hacia línea de mercado (`mu_post = w_m * T_model + (1 - w_m) * L_mkt`).
- *  3. Motor empírico de NFL Player Props validado sobre `pbp_pruned_2012..2024.parquet` (`< 2025-02-02`)
- *     con Reasignación de Volumen por Baja (`Vacancy Carry Redistribution`).
- */
-
 import { clamp, normalCdf } from "./math";
 import { probabilityToFairOdds, type FairOdds } from "./outlook";
 import { computeNegativeBinomialPmfExact } from "./soccer_micro_markets";
@@ -26,7 +15,7 @@ export interface NflKeyNumbersModelArtifactV4 {
   readonly holdout_sealed_untouched: boolean;
   readonly max_abs_margin: number;
   readonly positive_margin_kernel_1_to_45: readonly number[];
-  /** Deconvolución cuadrática `-c_m * m^2` para igualar `Std(M | spread) ≈ 13.31` (default `0.0` retrocompatible v4.0). */
+
   readonly margin_quad_concentration?: number;
   readonly totals_calibration: {
     readonly sigma_game_physical: number;
@@ -87,10 +76,6 @@ export interface NflKeyNumberMarginSolutionV4 {
   readonly pmf: Float64Array;
 }
 
-/**
- * Resuelve por bisección monótona 1D de 56 pasos el parámetro `theta` de inclinación exponencial
- * sobre el kernel empírico de márgenes NFL `|M| = 1..45`, preservando `(pHome, pTie, pAway)` a `< 1e-14`.
- */
 export function solveNflKeyNumberMarginPmfExact(params: {
   readonly pHome: number;
   readonly pTie: number;
@@ -112,7 +97,6 @@ export function solveNflKeyNumberMarginPmfExact(params: {
   const nonTie = ph + pa;
   const targetCond = clamp(ph / Math.max(nonTie, 1e-12), 1e-6, 1.0 - 1e-6);
 
-  // Precomputar kernel deconvolucionado `km_eff = km * exp(-cQuad * m^2)` (cuando cQuad === 0 es idéntico a v4.0)
   const effK = new Float64Array(maxM);
   for (let idx = 0; idx < maxM; idx += 1) {
     const m = idx + 1;
@@ -339,10 +323,6 @@ export function projectNflPlayerPropV4(params: {
   });
 }
 
-// ============================================================================
-// PitchLab Minkowski v5.0 (`EXP_V52`: Drift-Free Discrete Key-Total PMF, Real ATS, Overtime & Sacks/QB-Rush Props)
-// ============================================================================
-
 export const NFL_V5_SCHEMA_VERSION = "nfl_minkowski_v5.0.0" as const;
 
 export type NflPropMarketKeyV5 =
@@ -380,11 +360,6 @@ export interface NflModelArtifactV5 {
   readonly prop_markets: Readonly<Record<NflPropMarketKeyV5, NflPropMarketSpecV4>>;
 }
 
-/**
- * Resuelve la PMF discreta de margen NFL anclada a una esperanza posterior `expectedMarginTarget`
- * (`mu_post = w_sp * mu_model + (1 - w_sp) * (-spreadHome)`) preservando números clave (`±3, ±7`)
- * y la varianza condicional real (`Std ≈ 13.31`).
- */
 export function solveNflKeyNumberMarginByExpectedMeanV5(params: {
   readonly expectedMarginTarget: number;
   readonly pTie?: number;
@@ -451,10 +426,6 @@ export function solveNflKeyNumberMarginByExpectedMeanV5(params: {
   return { theta, expectedMargin, maxAbsMargin: maxM, pmf };
 }
 
-/**
- * Proyección posterior Bayesiana `Real ATS` sobre `spreadHome` (hándicap local, p.ej. `-3.5`):
- * combina `modelExpectedMargin` con el spread implícito del mercado `-spreadHome` usando `w_sp` calibrado en VAL.
- */
 export function projectNflMarketSpreadPosteriorV5(params: {
   readonly modelExpectedMargin: number;
   readonly marketSpreadHome: number;
@@ -482,12 +453,6 @@ export interface NflDiscreteTotalSolutionV5 {
   readonly pmf: Float64Array;
 }
 
-/**
- * Construye por inclinación exponencial exacta (52 pasos de bisección 1D) la PMF discreta de puntos totales NFL
- * `P(Total = k)` en `k = 0..95`, preservando los picos empíricos reales en totales clave
- * (`33, 37, 40, 41, 43, 44, 47, 48, 51, 54`), clavando `E[Total] == expectedTotal` (`< 1e-12`)
- * y otorgando masa exacta de `push` en líneas enteras (`41.0, 44.0, 47.0`).
- */
 export function solveNflDiscreteKeyTotalPmfExactV5(params: {
   readonly expectedTotal: number;
   readonly artifact: NflModelArtifactV5;

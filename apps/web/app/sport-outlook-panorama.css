@@ -1,16 +1,4 @@
 @layer components {
-/* ==========================================================================
-   «Panorama por deporte» (NHL, MLB, NBA, NCAAF) · SportOutlookCard
-   Solo tokens · sin hex · sin backdrop-filter · container queries
-   ========================================================================== */
-
-/* --- Bloques principales: ganador y marcador --------------------------- */
-
-/* --- Líneas ------------------------------------------------------------- */
-
-/* --- Confirmaciones ----------------------------------------------------- */
-
-/* --- Factores ----------------------------------------------------------- */
 
 .pl-lh-shell {
   display: flex;

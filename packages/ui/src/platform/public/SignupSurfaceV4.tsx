@@ -16,13 +16,34 @@ import {
 } from "../funnel-consent";
 import { useMediaQuery, useSafeEffect } from "../hooks";
 import { useCountdownSeconds } from "../hooks/usePublicSurfaceEffects";
-import { TIPSTER_CREATORS } from "../spacetime-catalog";
 import {
   getTurnstileToken,
   TURNSTILE_ACTION_MAGIC_LINK,
   turnstileSiteKey,
 } from "../turnstile-client";
-import { requestLoginMagicLink, startLoginSocialSignIn } from "./LoginSurfaceV4";
+import { GoogleMark } from "./GoogleMark";
+import { requestLoginMagicLink, startLoginSocialSignIn } from "./auth-requests";
+import {
+  flushSignupDetails,
+  readPendingSignupDetails,
+  resolveSignupInvite,
+  SIGNUP_CONSENT_VERSION,
+  submitSignupDetails,
+  type SignupDetails,
+  type SignupFlushResult,
+  type SignupInvite,
+} from "./signup-helpers";
+
+export {
+  flushSignupDetails,
+  readPendingSignupDetails,
+  resolveSignupInvite,
+  SIGNUP_CONSENT_VERSION,
+  submitSignupDetails,
+  type SignupDetails,
+  type SignupFlushResult,
+  type SignupInvite,
+};
 
 import {
   EmailConfirmationStatus,
@@ -50,8 +71,6 @@ export {
 
 export type SignupStep = "method" | "details" | EmailConfirmationStep;
 
-export const SIGNUP_CONSENT_VERSION = "2026-11-11";
-const SIGNUP_DETAILS_STORAGE_KEY = "pitchlab.signup.details";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RESEND_COOLDOWN_SECONDS = 30;
 const MIN_AGE_YEARS = 18;
@@ -86,28 +105,6 @@ const MONTHS_SHORT = [
   "Dic",
 ] as const;
 
-export interface SignupDetails {
-  email?: string;
-  displayName: string;
-  handle: string;
-  birthDate: string;
-  consents: {
-    terms: boolean;
-    analytics: boolean;
-    marketing: boolean;
-    version: string;
-  };
-  referralCode?: string;
-}
-
-export type SignupFlushResult =
-  | { status: "saved"; trial: "concedida" | "ya_usada" | "apagada" }
-  | { status: "none" }
-  | { status: "underage" }
-  | { status: "handle_taken" }
-  | { status: "captcha_required" }
-  | { status: "error" };
-
 export function suggestSignupHandle(base: string): string {
   const ascii = base
     .normalize("NFD")
@@ -119,28 +116,6 @@ export function suggestSignupHandle(base: string): string {
     .replace(/_+$/, "")
     .slice(0, 20);
   return ascii.length >= 3 ? ascii : "";
-}
-
-const SIGNUP_DETAILS_MAX_AGE_MS = 24 * 60 * 60 * 1000;
-
-export interface SignupInvite {
-  code: string;
-  inviterName: string | null;
-  freeDays: number;
-}
-
-export function resolveSignupInvite(rawCode: string): SignupInvite | null {
-  const code = rawCode
-    .trim()
-    .toUpperCase()
-    .replace(/[^A-Z0-9_-]/g, "")
-    .slice(0, 24);
-  if (code.length < 3) return null;
-  const creator = TIPSTER_CREATORS.find(
-    (c) => c.promoCode.toUpperCase() === code,
-  );
-  const firstName = creator?.name.split(" ")[0] ?? null;
-  return { code, inviterName: firstName, freeDays: creator?.freeDays ?? 7 };
 }
 
 export function ageOn(birth: Date, today: Date): number {
@@ -189,77 +164,6 @@ export function checkBirthDate(
   return { ok: true, iso };
 }
 
-export function submitSignupDetails(details: SignupDetails, now: number = Date.now()): void {
-  try {
-    window.localStorage.setItem(
-      SIGNUP_DETAILS_STORAGE_KEY,
-      JSON.stringify({ ...details, savedAt: now }),
-    );
-  } catch (err) {
-    void err;
-  }
-}
-
-export function readPendingSignupDetails(now: number = Date.now()): SignupDetails | null {
-  try {
-    const raw = window.localStorage.getItem(SIGNUP_DETAILS_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as SignupDetails & { savedAt?: number };
-    if (typeof parsed.savedAt !== "number" || now - parsed.savedAt > SIGNUP_DETAILS_MAX_AGE_MS) {
-      window.localStorage.removeItem(SIGNUP_DETAILS_STORAGE_KEY);
-      return null;
-    }
-    const { savedAt: _savedAt, ...details } = parsed;
-    void _savedAt;
-    return details;
-  } catch (err) {
-    void err;
-    return null;
-  }
-}
-
-export async function flushSignupDetails(
-  email?: string,
-  turnstileTokenOverride?: string,
-): Promise<SignupFlushResult> {
-  const details = readPendingSignupDetails();
-  if (!details || (email && details.email && details.email !== email.toLowerCase())) {
-    return { status: "none" };
-  }
-  try {
-    const resolvedToken =
-      turnstileTokenOverride ??
-      (turnstileSiteKey() ? await getTurnstileToken(TURNSTILE_ACTION_MAGIC_LINK) : null);
-    const requestPayload = resolvedToken
-      ? { ...details, turnstileToken: resolvedToken }
-      : details;
-    const res = await fetch("/api/me/signup", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(requestPayload),
-    });
-    if (res.status === 403) {
-      const payload = (await res.json().catch(() => ({}))) as { error?: string };
-      if (payload.error === "verificacion_humana_requerida") {
-        return { status: "captcha_required" };
-      }
-      window.localStorage.removeItem(SIGNUP_DETAILS_STORAGE_KEY);
-      return { status: payload.error === "menor_de_edad" ? "underage" : "error" };
-    }
-    if (res.status === 409) {
-      window.localStorage.removeItem(SIGNUP_DETAILS_STORAGE_KEY);
-      return { status: "handle_taken" };
-    }
-    if (!res.ok) return { status: "error" };
-    const json = (await res.json()) as { trial?: "concedida" | "ya_usada" | "apagada" };
-    window.localStorage.removeItem(SIGNUP_DETAILS_STORAGE_KEY);
-    return { status: "saved", trial: json.trial ?? "apagada" };
-  } catch (err) {
-    void err;
-    return { status: "error" };
-  }
-}
-
 function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
   return (
     event.button === 0 &&
@@ -269,30 +173,6 @@ function isPlainLeftClick(event: React.MouseEvent<HTMLAnchorElement>): boolean {
     !event.altKey
   );
 }
-
-function GoogleMark(): React.JSX.Element {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        fill="var(--pl-google-blue)"
-        d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"
-      />
-      <path
-        fill="var(--pl-google-green)"
-        d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"
-      />
-      <path
-        fill="var(--pl-google-yellow)"
-        d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8l4-3z"
-      />
-      <path
-        fill="var(--pl-google-red)"
-        d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"
-      />
-    </svg>
-  );
-}
-
 
 function GiftIcon(): React.JSX.Element {
   return (

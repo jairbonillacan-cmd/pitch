@@ -14,15 +14,12 @@ import React, {
 import { type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import {
   Button,
-  SofascoreCard,
   SofascoreEmptyState,
-  SofascoreKpiStrip,
-  type SofascoreKpiItem,
 } from "../../components/ui/primitives";
 import { isPickUnlocked } from "../access-guard";
 import { normalizeBookKey } from "../bookmakers";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
-import { MarketCategoryIcon } from "../components/PackSportIcons";
+import { MarketCategoryIcon } from "../components/MarketCategoryIcon";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import {
   useAbortableJson,
@@ -31,14 +28,15 @@ import {
   useSafeEffect,
   useVisibilityPolling,
 } from "../hooks";
+import type { computeLivePickProgress } from "../live/live-pick-progress";
 import { useLiveScoreboard } from "../live/live-store";
-import {
-  catalogPickItemToMatchPick,
-  type CatalogPickItem,
-  type MatchPicksCatalog,
-  type PickLabResponsePayload,
-  type ScreenerApiResponse,
-} from "../picks-catalog";
+import { catalogPickItemToMatchPick } from "../picks-catalog/catalog-adapters";
+import type {
+  CatalogPickItem,
+  MatchPicksCatalog,
+  PickLabResponsePayload,
+  ScreenerApiResponse,
+} from "../picks-catalog/catalog-types";
 import {
   useJournalEntries,
   usePlatformActions,
@@ -70,7 +68,6 @@ import {
   TRIVIAL_ODDS_FLOOR,
   countAdvancedLayerFilters,
   normText,
-  parseLiveTrackedPicksPayload,
   toSavedKind,
   toSavedSort,
   type Band,
@@ -89,7 +86,6 @@ import {
   type TimingMode,
 } from "./picks/picks-finder-model";
 import {
-  MobileFiltersSheet,
   ScreenerMarketGroupHeader,
   ScreenerMatchGroupHeader,
   ScreenerPickTable,
@@ -98,11 +94,9 @@ import {
   loadPickEvidenceLabDrawer,
 } from "./picks/PicksScreenerWidgets";
 
-import { PicksFilterRail } from "./picks/PicksFilterRail";
 import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
 import {
   buildAllScreenerItems,
-  computeSettledScreenerKpis,
   evaluateScreenerSinglePass,
   resolvePicksOfTheDayItems,
 } from "./picks/picks-screener-engine";
@@ -114,6 +108,52 @@ const LazyLivePickProgressBar = lazy(() =>
 const LazyNonLinearOddsSlider = lazy(() =>
   import("./picks/NonLinearOddsSlider").then((m) => ({ default: m.NonLinearOddsSlider })),
 );
+const loadMobileFiltersSheet = () =>
+  import("./picks/MobileFiltersSheet").then((m) => ({ default: m.MobileFiltersSheet }));
+const LazyMobileFiltersSheet = lazy(loadMobileFiltersSheet);
+const loadPicksFilterRail = () =>
+  import("./picks/PicksFilterRail").then((m) => ({ default: m.PicksFilterRail }));
+const LazyPicksFilterRail = lazy(loadPicksFilterRail);
+const loadPicksLiveTrackerSection = () =>
+  import("./picks/PicksLiveTrackerSection").then((m) => ({
+    default: m.PicksLiveTrackerSection,
+  }));
+const LazyPicksLiveTrackerSection = lazy(loadPicksLiveTrackerSection);
+const loadPicksSettledKpiSection = () =>
+  import("./picks/PicksSettledKpiSection").then((m) => ({
+    default: m.PicksSettledKpiSection,
+  }));
+const LazyPicksSettledKpiSection = lazy(loadPicksSettledKpiSection);
+type ComputeLivePickProgressFn = typeof computeLivePickProgress;
+let cachedLivePickProgressFn: ComputeLivePickProgressFn | null = null;
+let pendingLivePickProgressFn: Promise<ComputeLivePickProgressFn> | null = null;
+function loadLivePickProgress(): Promise<ComputeLivePickProgressFn> {
+  if (cachedLivePickProgressFn) return Promise.resolve(cachedLivePickProgressFn);
+  if (!pendingLivePickProgressFn) {
+    pendingLivePickProgressFn = import("../live/live-pick-progress").then((m) => {
+      cachedLivePickProgressFn = m.computeLivePickProgress;
+      return m.computeLivePickProgress;
+    });
+  }
+  return pendingLivePickProgressFn;
+}
+
+function PicksFilterRailFallback(): React.JSX.Element {
+  return (
+    <div
+      className="pl-skel-card rounded-xl p-3 space-y-2.5"
+      style={{ minBlockSize: "480px", inlineSize: "100%" }}
+      role="status"
+      aria-busy="true"
+      aria-label="Cargando filtros"
+    >
+      <div className="pl-skel-bar h-5 w-28 rounded-md" />
+      <div className="pl-skel-bar h-10 w-full rounded-lg" />
+      <div className="pl-skel-bar h-10 w-full rounded-lg" />
+      <div className="pl-skel-bar h-10 w-full rounded-lg" />
+    </div>
+  );
+}
 
 function subscribePageVisibility(onStoreChange: () => void): () => void {
   if (typeof document === "undefined") return () => undefined;
@@ -561,6 +601,8 @@ export function PicksFinderClubView({
       }
       const rawJson: unknown = await response.json();
       if (signal?.aborted) return;
+      const { parseLiveTrackedPicksPayload } = await import("./picks/PicksLiveTrackerSection");
+      if (signal?.aborted) return;
       const parsed = parseLiveTrackedPicksPayload(rawJson);
       if (parsed) {
         setLiveTrackedItems(parsed.items);
@@ -673,13 +715,32 @@ export function PicksFinderClubView({
     [preferredBookSet, preferredBooks, pushToast, setPreferredBooks],
   );
 
+  const [livePickProgressFn, setLivePickProgressFn] = useState<ComputeLivePickProgressFn | null>(
+    () => cachedLivePickProgressFn,
+  );
+  useSafeEffect(() => {
+    if (timing !== "live" || livePickProgressFn) return;
+    let active = true;
+    void loadLivePickProgress().then((fn) => {
+      if (active) {
+        startTransition(() => {
+          setLivePickProgressFn(() => fn);
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [timing, livePickProgressFn]);
+
   const all = useMemo<ScreenerItem[]>(() => buildAllScreenerItems({
     screenerGames,
     liveBoardEntries: liveBoard.data?.entries,
     mergedCatalogs,
     preferredBooks,
     viewerRole,
-  }), [screenerGames, liveBoard.data?.entries, mergedCatalogs, preferredBooks, viewerRole]);
+    computeLiveProgress: livePickProgressFn,
+  }), [screenerGames, liveBoard.data?.entries, mergedCatalogs, preferredBooks, viewerRole, livePickProgressFn]);
 
   const itemByPickId = useMemo(() => {
     const map = new Map<string, ScreenerItem>();
@@ -1054,8 +1115,6 @@ export function PicksFinderClubView({
     return Array.from(seen.entries());
   }, [apiLeagueFacets, localLeagues, sport]);
 
-  const settledKpis = useMemo<readonly SofascoreKpiItem[]>(() => computeSettledScreenerKpis(rows, timing), [rows, timing]);
-
   const allGroupedByMatch = useMemo(() => {
     const map = new Map<
       string,
@@ -1376,144 +1435,70 @@ export function PicksFinderClubView({
     [maxOddsStep, minOddsStep, oddsAccordionOpen, oddsFormat],
   );
   const renderFilterRailContent = (inSheet: boolean) => (
-    <PicksFilterRail
-      inSheet={inSheet}
-      timing={timing}
-      onlyRecommended={onlyRecommended}
-      onlyPositiveEdge={onlyPositiveEdge}
-      includeTrivialOdds={includeTrivialOdds}
-      openAccordions={openAccordions}
-      groupMode={groupMode}
-      sort={sort}
-      pickTypeFilter={pickTypeFilter}
-      directionFilter={directionFilter}
-      periodFilter={periodFilter}
-      family={family}
-      positionFilter={positionFilter}
-      sport={sport}
-      league={league}
-      leagues={leagues}
-      teamFilter={teamFilter}
-      teams={teams}
-      band={band}
-      counts={counts}
-      windowFilter={windowFilter}
-      minOddsStep={minOddsStep}
-      maxOddsStep={maxOddsStep}
-      minOddsVal={minOddsVal}
-      maxOddsVal={maxOddsVal}
-      oddsFormat={oddsFormat}
-      all={all}
-      preferredBooks={preferredBooks}
-      preferredBookSet={preferredBookSet}
-      activeAdvancedCount={activeAdvancedCount}
-      advancedLayerCount={advancedLayerCount}
-      advancedFiltersOpen={advancedFiltersOpen}
-      onAdvancedFiltersToggle={setAdvancedFiltersOpen}
-      savedScreenerViews={savedScreenerViews}
-      activeViewId={activeViewId}
-      oddsSliderSlot={oddsSliderSlot}
-      setActiveViewId={setActiveViewId}
-      setOnlyRecommended={handleRailOnlyRecommended}
-      setOnlyPositiveEdge={handleRailOnlyPositiveEdge}
-      setIncludeTrivialOdds={handleRailIncludeTrivialOdds}
-      setVisibleGamesCount={handleRailVisibleGamesCount}
-      handleAccordionToggle={handleAccordionToggle}
-      setGroupMode={handleRailGroupMode}
-      setSort={handleRailSort}
-      setPickTypeFilter={handleRailPickTypeFilter}
-      setDirectionFilter={handleRailDirectionFilter}
-      setPeriodFilter={handleRailPeriodFilter}
-      setFamily={handleRailFamily}
-      setPositionFilter={handleRailPositionFilter}
-      setSport={handleRailSport}
-      setLeague={handleRailLeague}
-      setTeamFilter={handleRailTeamFilter}
-      setBand={handleRailBand}
-      setWindowFilter={handleRailWindowFilter}
-      togglePreferredBook={togglePreferredBook}
-      navigateTo={navigateTo}
-      resetAllFilters={resetAllFilters}
-      applySavedView={applySavedView}
-      handleSaveView={handleSaveView}
-      handleDeleteSavedView={handleDeleteSavedView}
-    />
-  );
-
-  const renderLiveTrackerCard = () => (
-    <SofascoreCard
-      title="Seguimiento en vivo de tus picks"
-      meta={`${liveTrackedItems.length} ${liveTrackedItems.length === 1 ? "seguido" : "seguidos"}`}
-      density="compact"
-    >
-      {liveTrackedItems.length > 0 ? (
-        <Suspense fallback={null}>
-          <div className="pl-scr-live-tracker-grid" data-live-tracker-strip="">
-            {liveTrackedItems.map((tracked) => (
-              <div
-                key={tracked.id}
-                className="pl-scr-live-tracker-card"
-                data-picks-live-progress=""
-              >
-                <LazyLivePickProgressBar
-                  pickLabel={tracked.pickLabel}
-                  matchLabel={
-                    tracked.leagueLabel
-                      ? `${tracked.leagueLabel} · ${tracked.matchLabel}`
-                      : tracked.matchLabel
-                  }
-                  clockLabel={tracked.clockLabel}
-                  actualValue={tracked.actualValue}
-                  targetLine={tracked.targetLine}
-                  unitLabel={tracked.unitLabel}
-                  direction={tracked.direction}
-                  projectedFinal={tracked.projectedFinal}
-                  asianState={tracked.asianState}
-                  starterAlert={tracked.starterAlert}
-                  starterAlertDetail={tracked.starterAlertDetail}
-                />
-                {tracked.pickKind === "parlay" && tracked.legs.length > 1 ? (
-                  <details className="pl-scr-live-legs">
-                    <summary className="pl-scr-live-legs-summary num">
-                      Ver {tracked.legs.length} piernas del parlay
-                    </summary>
-                    <div className="pl-scr-live-legs-list">
-                      {tracked.legs.map((leg) => (
-                        <LazyLivePickProgressBar
-                          key={leg.pickId}
-                          pickLabel={leg.pickLabel}
-                          matchLabel={
-                            leg.leagueLabel
-                              ? `${leg.leagueLabel} · ${leg.matchLabel}`
-                              : leg.matchLabel
-                          }
-                          clockLabel={leg.clockLabel}
-                          actualValue={leg.actualValue}
-                          targetLine={leg.targetLine}
-                          unitLabel={leg.unitLabel}
-                          direction={leg.direction}
-                          projectedFinal={leg.projectedFinal}
-                          asianState={leg.asianState}
-                          starterAlert={leg.starterAlert}
-                          starterAlertDetail={leg.starterAlertDetail}
-                          compact
-                        />
-                      ))}
-                    </div>
-                  </details>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </Suspense>
-      ) : (
-        <p className="pl-scr-live-tracker-note">
-          {hasAccountSessionAuth && liveTrackerLoaded
-            ? "No tienes picks sellados en juego. Sella uno desde Próximos y aquí verás su avance contra la línea."
-            : "Inicia sesión para seguir en vivo tus picks sellados contra su línea."}
-        </p>
-      )}
-    </SofascoreCard>
+    <Suspense fallback={<PicksFilterRailFallback />}>
+      <LazyPicksFilterRail
+        inSheet={inSheet}
+        timing={timing}
+        onlyRecommended={onlyRecommended}
+        onlyPositiveEdge={onlyPositiveEdge}
+        includeTrivialOdds={includeTrivialOdds}
+        openAccordions={openAccordions}
+        groupMode={groupMode}
+        sort={sort}
+        pickTypeFilter={pickTypeFilter}
+        directionFilter={directionFilter}
+        periodFilter={periodFilter}
+        family={family}
+        positionFilter={positionFilter}
+        sport={sport}
+        league={league}
+        leagues={leagues}
+        teamFilter={teamFilter}
+        teams={teams}
+        band={band}
+        counts={counts}
+        windowFilter={windowFilter}
+        minOddsStep={minOddsStep}
+        maxOddsStep={maxOddsStep}
+        minOddsVal={minOddsVal}
+        maxOddsVal={maxOddsVal}
+        oddsFormat={oddsFormat}
+        all={all}
+        preferredBooks={preferredBooks}
+        preferredBookSet={preferredBookSet}
+        activeAdvancedCount={activeAdvancedCount}
+        advancedLayerCount={advancedLayerCount}
+        advancedFiltersOpen={advancedFiltersOpen}
+        onAdvancedFiltersToggle={setAdvancedFiltersOpen}
+        savedScreenerViews={savedScreenerViews}
+        activeViewId={activeViewId}
+        oddsSliderSlot={oddsSliderSlot}
+        setActiveViewId={setActiveViewId}
+        setOnlyRecommended={handleRailOnlyRecommended}
+        setOnlyPositiveEdge={handleRailOnlyPositiveEdge}
+        setIncludeTrivialOdds={handleRailIncludeTrivialOdds}
+        setVisibleGamesCount={handleRailVisibleGamesCount}
+        handleAccordionToggle={handleAccordionToggle}
+        setGroupMode={handleRailGroupMode}
+        setSort={handleRailSort}
+        setPickTypeFilter={handleRailPickTypeFilter}
+        setDirectionFilter={handleRailDirectionFilter}
+        setPeriodFilter={handleRailPeriodFilter}
+        setFamily={handleRailFamily}
+        setPositionFilter={handleRailPositionFilter}
+        setSport={handleRailSport}
+        setLeague={handleRailLeague}
+        setTeamFilter={handleRailTeamFilter}
+        setBand={handleRailBand}
+        setWindowFilter={handleRailWindowFilter}
+        togglePreferredBook={togglePreferredBook}
+        navigateTo={navigateTo}
+        resetAllFilters={resetAllFilters}
+        applySavedView={applySavedView}
+        handleSaveView={handleSaveView}
+        handleDeleteSavedView={handleDeleteSavedView}
+      />
+    </Suspense>
   );
 
   const featuredPotd = picksOfTheDay[0] ?? null;
@@ -1555,6 +1540,22 @@ export function PicksFinderClubView({
                         tabIndex={isSelected ? 0 : -1}
                         data-pl-sf-tab={tabItem.id}
                         className="pl-sf-tab"
+                        onPointerEnter={() => {
+                          if (tabItem.id === "live") {
+                            void loadPicksLiveTrackerSection();
+                            void loadLivePickProgress();
+                          } else if (tabItem.id === "settled") {
+                            void loadPicksSettledKpiSection();
+                          }
+                        }}
+                        onFocus={() => {
+                          if (tabItem.id === "live") {
+                            void loadPicksLiveTrackerSection();
+                            void loadLivePickProgress();
+                          } else if (tabItem.id === "settled") {
+                            void loadPicksSettledKpiSection();
+                          }
+                        }}
                         onClick={(event) => {
                           const targetBtn = event.currentTarget;
                           if (tabItem.id !== timing) {
@@ -1640,7 +1641,19 @@ export function PicksFinderClubView({
                 aria-expanded={mobileSheetOpen}
                 data-picks-mobile-filters-trigger=""
                 data-mobile-filters-toggle=""
-                onClick={() => setMobileSheetOpen(true)}
+                onPointerEnter={() => {
+                  void loadMobileFiltersSheet();
+                  void loadPicksFilterRail();
+                }}
+                onFocus={() => {
+                  void loadMobileFiltersSheet();
+                  void loadPicksFilterRail();
+                }}
+                onClick={() => {
+                  void loadMobileFiltersSheet();
+                  void loadPicksFilterRail();
+                  setMobileSheetOpen(true);
+                }}
               >
                 <MaestroIcon name="sliders" size={14} />
                 <span>Filtros{activeAdvancedCount > 0 ? ` (${activeAdvancedCount})` : ""}</span>
@@ -1700,10 +1713,21 @@ export function PicksFinderClubView({
                 })}
               </div>
 
-              {timing === "live" ? renderLiveTrackerCard() : null}
+              {timing === "live" ? (
+                <Suspense fallback={null}>
+                  <LazyPicksLiveTrackerSection
+                    liveTrackedItems={liveTrackedItems}
+                    hasAccountSessionAuth={hasAccountSessionAuth}
+                    liveTrackerLoaded={liveTrackerLoaded}
+                    ProgressBar={LazyLivePickProgressBar}
+                  />
+                </Suspense>
+              ) : null}
 
-              {timing === "settled" && settledKpis.length > 0 ? (
-                <SofascoreKpiStrip items={settledKpis} />
+              {timing === "settled" ? (
+                <Suspense fallback={null}>
+                  <LazyPicksSettledKpiSection rows={rows} timing={timing} />
+                </Suspense>
               ) : null}
 
               {rows.length === 0 ? (
@@ -1953,13 +1977,15 @@ export function PicksFinderClubView({
         </div>
 
         {mobileSheetOpen ? (
-          <MobileFiltersSheet
-            resultCount={rows.length}
-            onReset={resetAllFilters}
-            onClose={handleCloseMobileSheet}
-          >
-            {renderFilterRailContent(true)}
-          </MobileFiltersSheet>
+          <Suspense fallback={null}>
+            <LazyMobileFiltersSheet
+              resultCount={rows.length}
+              onReset={resetAllFilters}
+              onClose={handleCloseMobileSheet}
+            >
+              {renderFilterRailContent(true)}
+            </LazyMobileFiltersSheet>
+          </Suspense>
         ) : null}
 
         {builderTarget ? (

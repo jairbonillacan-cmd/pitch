@@ -1,15 +1,3 @@
-/**
- * PitchLab Unified Matchday Intelligence Hub (`v4.0 Candidate` · `EXP_V49`) —
- * Fachada maestra tipada que orquesta en una sola llamada determinista (`< 1 ms`, `0` red):
- *  - Fútbol (`Tachyon v4.0` + Matriz 4-Param Diagonal-Inflada + Micro-Mercados Sarmanov `v4.0` + SGP Copula)
- *  - NFL (`Minkowski v4.0` + PMF Números Clave `3/7/10/14` + Totales Calibrados + SGP Copula)
- *  - Multi-Sport `v4.0` (`MLB Kepler`, `NHL Curvature`, `NBA Tensor`, `NCAAF Horizon`)
- *  - Guardrail Determinista Anti-Alucinación (`VerifiedMatchFactSheet` + `verifiedSummaryEs`)
- *
- * Invariante estricto: `0` campos de `stake`, `kelly`, `ev` o `tier`; `service.ts` y `live_matchday_v3_snapshot.json`
- * permanecen 100% intactos.
- */
-
 import {
   solveDiagonalInflatedScoreMatrix4Param,
   summarizeSoccerMarketsFromMatrixV4,
@@ -121,7 +109,6 @@ export function buildUnifiedSoccerMatchIntelligenceV4(params: {
   });
   const socMarkets = summarizeSoccerMarketsFromMatrixV4(sol4.matrix);
 
-  // Derivar tasas base por división si no se pasan overrides explícitos
   const lh = sol4.muHome;
   const la = sol4.muAway;
   const supH = lh - la;

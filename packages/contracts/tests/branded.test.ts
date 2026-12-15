@@ -18,8 +18,10 @@ import {
   createRedactedVisitorPick,
   createSanitizedErrorPayload,
   createSpacetimeAnchoredQuote,
+  isBlockedMarketQuoteBook,
   isCanonicalPublicSlug,
   isOpaqueResourceId,
+  isPermittedMarketQuoteBook,
   isPositiveDecimalOdds,
   isSafePublicLabel,
   isUnitProbability,
@@ -871,6 +873,18 @@ describe("@pitchlab/contracts · Branded types & Level 1 constructors", () => {
         expect(containsForbiddenFd16Term(sample), sample).toBe(false);
         expect(isSafePublicLabel(sample), sample).toBe(true);
       }
+    });
+
+    it("does not collide memo cache keys across null-byte boundaries in market book checks", () => {
+      expect(isBlockedMarketQuoteBook("pinnacle\0", "x")).toBe(false);
+      expect(isBlockedMarketQuoteBook("pinnacle", "\0x")).toBe(true);
+      expect(isPermittedMarketQuoteBook("pinnacle\0", "x")).toBe(true);
+      expect(isPermittedMarketQuoteBook("pinnacle", "\0x")).toBe(false);
+      expect(isBlockedMarketQuoteBook("pinnacle", "\0Bet365")).toBe(true);
+      expect(isPermittedMarketQuoteBook("pinnacle", "\0Bet365")).toBe(false);
+      expect(isBlockedMarketQuoteBook("1:a", "b")).toBe(false);
+      expect(isBlockedMarketQuoteBook("1:a\0", "b")).toBe(false);
+      expect(isBlockedMarketQuoteBook("1:a", "\0b")).toBe(true);
     });
   });
 });

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { formatOddsCaptureEs, sportHasDraw } from "@pitchlab/contracts";
-import { PBar, TeamBadge } from "../../../sports";
+import { PBar, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import {
   DEFAULT_PREFERRED_BOOKS,

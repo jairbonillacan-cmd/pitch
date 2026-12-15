@@ -196,13 +196,13 @@ html[data-theme="light"] .pl-parallax-hero-bg img.only-light {
   pointer-events: none;
 }
 
-.pl-clean-phones picture {
+.pl-clean-phones > picture {
   position: relative;
   z-index: 2;
   inline-size: 86%;
 }
 
-.pl-clean-phones picture img {
+.pl-clean-phones > picture img {
   display: block;
   inline-size: 100%;
   block-size: auto;

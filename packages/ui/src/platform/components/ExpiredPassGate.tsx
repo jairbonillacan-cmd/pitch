@@ -83,9 +83,7 @@ export function ExpiredPassGate({
         if (!active || !data?.accessUntilIso) return;
         setFetchedEndedIso(data.accessUntilIso);
       })
-      .catch(() => {
-        // Opcional: si falla, el gate sigue mostrando la recuperación sin romper la vista.
-      });
+      .catch(() => undefined);
     return () => {
       active = false;
     };

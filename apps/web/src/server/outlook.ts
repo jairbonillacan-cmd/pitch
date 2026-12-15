@@ -10,7 +10,7 @@ import {
   probabilityToFairOdds,
   type MarketOutlook,
   type MatchOutlook,
-} from "@pitchlab/spacetime";
+} from "@pitchlab/spacetime/outlook";
 import type { MatchOutlookSummary, PlatformMarketRow, SpacetimeSignal } from "@pitchlab/ui/types";
 import {
   bookLabelWithDate,
@@ -21,6 +21,7 @@ import {
   readLiveSnapshotGeneratedAtFast,
   readSpacetimeDataJson,
   teamScore,
+  V3_FIXTURE_OUTLOOK_LEAGUES,
 } from "./spacetime";
 import {
   annotatePublishedRows,
@@ -239,7 +240,9 @@ export function findOutlook(game: TeamNames): MatchOutlook | null {
   const league = LEAGUE_TO_V3[game.league] ?? game.league;
   const top =
     findBestOutlookInList(liveLayer.byLeague.get(league), game) ??
-    findBestOutlookInList(getFixtureOutlooksByLeague().get(league), game);
+    (V3_FIXTURE_OUTLOOK_LEAGUES.has(league)
+      ? findBestOutlookInList(getFixtureOutlooksByLeague().get(league), game)
+      : null);
   if (findOutlookMemo.size >= FIND_OUTLOOK_MEMO_MAX) {
     const oldestKey = findOutlookMemo.keys().next().value;
     if (oldestKey !== undefined) {
