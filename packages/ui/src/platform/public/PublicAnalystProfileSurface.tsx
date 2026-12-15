@@ -6,7 +6,6 @@ import {
   Button,
   EditorialCard,
   EditorialEmptyState,
-  SofascoreCard,
 } from "../../components/ui/primitives";
 import { formatOddsValue } from "../access-guard";
 import { useAuthSurfaceRuntime } from "../auth-runtime-context";
@@ -145,7 +144,7 @@ function PublicRecordSummaryCard({
   if (hidden || !view) {
     return (
       <div data-public-record-state="hidden">
-        <SofascoreCard
+        <EditorialCard
           as="div"
           title="Récord privado"
           meta={<span className="pl-pill">Privado</span>}
@@ -153,7 +152,7 @@ function PublicRecordSummaryCard({
           <p className="pl-rec-hint [text-wrap:pretty]">
             @{handle} eligió mantener su récord en privado.
           </p>
-        </SofascoreCard>
+        </EditorialCard>
       </div>
     );
   }
@@ -245,7 +244,7 @@ function PublicRecordSummaryCard({
 
   return (
     <div data-public-record-state="visible">
-      <SofascoreCard
+      <EditorialCard
         as="div"
         title={`Récord público de @${handle}`}
         meta={<span className="pl-pill pl-pill--success">Público</span>}
@@ -289,14 +288,14 @@ function PublicRecordSummaryCard({
             </dl>
           ) : null}
         </div>
-      </SofascoreCard>
+      </EditorialCard>
     </div>
   );
 }
 
 function VerificationReceiptFallback(): React.JSX.Element {
   return (
-    <SofascoreCard
+    <EditorialCard
       as="section"
       density="compact"
       title="Recibo verificable"
@@ -309,7 +308,7 @@ function VerificationReceiptFallback(): React.JSX.Element {
       className="pl-prof-receipt-card"
     >
       <div className="pl-prof-receipt" style={{ minBlockSize: "64px" }} />
-    </SofascoreCard>
+    </EditorialCard>
   );
 }
 

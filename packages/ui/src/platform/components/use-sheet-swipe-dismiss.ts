@@ -171,6 +171,11 @@ export function useSheetSwipeDismiss({
       lastYRef.current = clientY;
       if (!draggingActiveRef.current) {
         if (delta < DRAG_ACTIVATION_SLOP_PX) return;
+        const scroller = scrollContainerRefRef.current?.current;
+        if (scroller && scroller.scrollTop > 0) {
+          startYRef.current = null;
+          return;
+        }
         draggingActiveRef.current = true;
         if (captureTarget && pointerId !== undefined) {
           try {

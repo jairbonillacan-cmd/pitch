@@ -234,13 +234,14 @@ export function PlanTab({
   const [flipped, setFlipped] = useState(false);
   const [cancelledLocal, setCancelledLocal] = useState<boolean | null>(null);
   const [switchedCycleLocal, setSwitchedCycleLocal] = useState<"mensual" | "anual" | null>(null);
-  const [cycleChoice, setCycleChoice] = useState<"mensual" | "anual" | null>(() => {
-    if (typeof window === "undefined") return null;
+  const [cycleChoice, setCycleChoice] = useState<"mensual" | "anual" | null>(null);
+
+  useSafeEffect(() => {
+    if (typeof window === "undefined") return;
     const p = new URLSearchParams(window.location.search).get("plan");
-    if (p === "annual" || p === "anual") return "anual";
-    if (p === "monthly" || p === "mensual") return "mensual";
-    return null;
-  });
+    if (p === "annual" || p === "anual") setCycleChoice("anual");
+    else if (p === "monthly" || p === "mensual") setCycleChoice("mensual");
+  }, []);
   const [activeDialog, setActiveDialog] = useState<PlanDialogKind>(null);
   const [confirmCancelTransferOpen, setConfirmCancelTransferOpen] = useState(false);
   const [portalNotice, setPortalNotice] = useState<string>("");

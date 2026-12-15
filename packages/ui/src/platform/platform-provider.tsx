@@ -225,6 +225,7 @@ const PRIVATE_LOCAL_STORAGE_KEYS = [
 
 const PRIVATE_SESSION_STORAGE_KEYS = [
   "pl-spei-preview-v1",
+  "pl_preview_spei_v1",
   "pl-route-scroll-v1",
   "pitchlab.signup.trial",
 ] as const;
@@ -252,7 +253,7 @@ export function clearClientSessionArtifacts(): void {
       if (k) existingKeys.push(k);
     }
     for (const k of existingKeys) {
-      if (k.startsWith("pl-") || k.startsWith("pitchlab.")) {
+      if (k.startsWith("pl-") || k.startsWith("pl_") || k.startsWith("pitchlab.")) {
         ss.removeItem(k);
       }
     }

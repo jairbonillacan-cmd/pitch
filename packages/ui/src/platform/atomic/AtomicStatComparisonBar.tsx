@@ -52,13 +52,16 @@ export function computeStatBarWidths(
     };
   }
 
-  const total = h + a;
-  if (total <= 0) {
+  const max = Math.max(Math.abs(h), Math.abs(a));
+  if (max <= 0) {
     return { homePct: 0, awayPct: 0, homeNegative: false, awayNegative: false, lead: "tie" };
   }
+  const scaledH = h / max;
+  const scaledA = a / max;
+  const total = scaledH + scaledA;
   return {
-    homePct: clampPct((h / total) * 100),
-    awayPct: clampPct((a / total) * 100),
+    homePct: clampPct((scaledH / total) * 100),
+    awayPct: clampPct((scaledA / total) * 100),
     homeNegative: false,
     awayNegative: false,
     lead,
