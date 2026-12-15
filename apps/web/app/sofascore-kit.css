@@ -934,6 +934,130 @@
     border-color: var(--pl-pill-info-border);
     color: var(--pl-pill-info-fg);
   }
+
+  :where(
+    .pl-sf-control,
+    .pl-al-input,
+    .pl-al-select,
+    .pl-mc-input,
+    .pl-pb-select,
+    .pl-pb-input,
+    .pl-ver-input,
+    .pl-ver-textarea,
+    .pl-ta-input,
+    .pl-ta-select,
+    .pl-ta-textarea,
+    .pl-rec-input,
+    .pl-acct-input,
+    .pl-scr-search-input
+  ) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    border-radius: var(--radius-control, 8px);
+    border: 1px solid var(--pl-border);
+    background: var(--pl-surface-elevated);
+    color: var(--pl-text);
+    font: inherit;
+    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
+  }
+
+  :where(.pl-sf-control) {
+    padding: 8px 12px;
+    font-size: 16px;
+    line-height: 1.3;
+    box-sizing: border-box;
+  }
+
+  .pl-sf-control:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .pl-sf-control::placeholder,
+  .pl-al-input::placeholder,
+  .pl-ta-input::placeholder,
+  .pl-ta-textarea::placeholder,
+  .pl-acct-search-input::placeholder,
+  .pl-scr-search-input::placeholder {
+    color: var(--pl-text-muted);
+  }
+
+  .pl-al-example-chip:focus-visible,
+  .pl-al-preset-btn:focus-visible,
+  .pl-mc-chip-btn:focus-visible,
+  .pl-pb-league-chip:focus-visible,
+  .pl-pb-chip:focus-visible,
+  .pl-ed-link-btn:focus-visible,
+  .pl-ed-league-btn:focus-visible,
+  .pl-ed-range:focus-visible,
+  .pl-rp-pause-btn:focus-visible,
+  .pl-rp-switch:focus-visible,
+  .pl-rp-tel-btn:focus-visible,
+  .pl-rec-verify-link:focus-visible,
+  .pl-rec-chip:focus-visible,
+  .pl-rec-seg-btn:focus-visible,
+  .pl-rec-disclosure:focus-visible,
+  .pl-rec-leg-toggle:focus-visible,
+  .pl-rec-select:focus-visible,
+  .pl-rec-live-link:focus-visible,
+  .pl-hist-day-nav-btn:focus-visible,
+  .pl-support-chip:focus-visible,
+  .pl-scr-preset-pill:focus-visible,
+  .pl-scr-group-count-btn:focus-visible,
+  .pl-scr-pick-open-btn:focus-visible,
+  .pl-scr-slider:focus-visible,
+  .pl-atom-disclosure summary:focus-visible,
+  .pl-pb-teammate-link:focus-visible,
+  .pl-profile-editor-field .input:focus-visible,
+  .pl-profile-editor-field .textarea:focus-visible,
+  .pl-profile-editor button:focus-visible,
+  .pl-profile-editor-chip:focus-visible,
+  .pl-prof-badges-btn:focus-visible,
+  .pl-prof a:focus-visible,
+  .pl-prof button:focus-visible,
+  .pl-prof select:focus-visible,
+  .pl-prof summary:focus-visible {
+    outline: 2px solid var(--pl-brand);
+    outline-offset: 2px;
+  }
+
+  .pl-mc-match-link:focus-visible,
+  .pl-mc-h2h-link:focus-visible,
+  a.pl-pb-player-name:focus-visible {
+    outline: 2px solid var(--pl-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .pl-pb-stepper-btn:focus-visible,
+  .pl-ed-faq-btn:focus-visible,
+  .pl-ta-pick-option:focus-visible,
+  .pl-rec-watch-summary:focus-visible,
+  .pl-hist-breakdown-row.is-interactive:focus-visible,
+  .pl-scr-adv-summary:focus-visible,
+  .pl-scr-table-wrap:focus-visible,
+  .pl-pb-win-btn:focus-visible {
+    outline: 2px solid var(--pl-brand);
+    outline-offset: -2px;
+  }
+
+  .pl-sf-control:focus-visible,
+  .pl-al-input:focus-visible,
+  .pl-al-select:focus-visible,
+  .pl-mc-input:focus-visible,
+  .pl-pb-select:focus-visible,
+  .pl-pb-input:focus-visible,
+  .pl-ver-input:focus-visible,
+  .pl-ver-textarea:focus-visible,
+  .pl-ta-input:focus-visible,
+  .pl-ta-select:focus-visible,
+  .pl-ta-textarea:focus-visible,
+  .pl-scr-search-input:focus-visible {
+    outline: 2px solid var(--pl-brand);
+    outline-offset: 1px;
+    border-color: var(--pl-brand);
+  }
 }
 
 @layer components {

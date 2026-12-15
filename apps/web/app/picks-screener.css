@@ -174,28 +174,12 @@
 }
 
 .pl-scr-search-input {
-  inline-size: 100%;
-  min-inline-size: 0;
-  min-block-size: 44px;
   padding: 0 12px 0 34px;
   border-radius: 10px;
-  border: 1px solid var(--pl-border);
   background: var(--pl-surface);
-  color: var(--pl-text);
-  font: inherit;
   font-size: 1rem;
   font-weight: 500;
   transition: border-color var(--time-fast, 120ms) ease;
-}
-
-.pl-scr-search-input::placeholder {
-  color: var(--pl-text-muted);
-}
-
-.pl-scr-search-input:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 1px;
-  border-color: var(--pl-brand);
 }
 
 .pl-scr-count-badge {
@@ -564,11 +548,6 @@
   font-weight: 750;
 }
 
-.pl-scr-preset-pill:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-scr-preset-count {
   justify-content: center;
   min-inline-size: 18px;
@@ -675,11 +654,6 @@
 
 .pl-scr-adv-summary:hover {
   background: var(--pl-surface-hover);
-}
-
-.pl-scr-adv-summary:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: -2px;
 }
 
 .pl-scr-adv-summary::before {
@@ -1098,11 +1072,6 @@
   color: var(--pl-text);
 }
 
-.pl-scr-group-count-btn:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-scr-group-count {
   flex: none;
   font-size: 0.7rem;
@@ -1274,11 +1243,6 @@
   overscroll-behavior-x: contain;
 }
 
-.pl-scr-table-wrap:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: -2px;
-}
-
 .pl-scr-table {
   inline-size: 100%;
   border-collapse: separate;
@@ -1437,11 +1401,6 @@
 
 .pl-scr-pick-open-btn:hover .pl-scr-pick-title {
   color: var(--pl-brand);
-}
-
-.pl-scr-pick-open-btn:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
 }
 
 .pl-scr-bet-icon {
@@ -2404,11 +2363,6 @@
   background: var(--slider-thumb-color);
 }
 
-.pl-scr-slider:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-scr-filter-sheet {
   padding: 0;
   border: 0;
@@ -2698,11 +2652,6 @@
 
 .pl-atom-disclosure summary:hover {
   color: var(--pl-text);
-}
-
-.pl-atom-disclosure summary:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
 }
 
 @media (max-width: 767px), (pointer: coarse) {

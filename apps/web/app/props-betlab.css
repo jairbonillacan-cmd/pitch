@@ -359,12 +359,6 @@
     color: var(--pl-brand);
   }
 
-  a.pl-pb-player-name:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
   .pl-pb-player-sub {
     display: inline-flex;
     align-items: center;
@@ -670,31 +664,18 @@
   }
 
   .pl-pb-input {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 6px 10px;
-    border-radius: var(--radius-control, 8px);
     border: 1px solid var(--pl-border-strong);
     background: var(--pl-surface);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
     box-sizing: border-box;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-pb-input::placeholder {
     color: var(--pl-text-muted);
     font-weight: 500;
-  }
-
-  .pl-pb-input:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-pb-comparator-result {
@@ -915,11 +896,6 @@
     cursor: not-allowed;
   }
 
-  .pl-pb-win-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
-  }
-
   .pl-pb-streak-foot {
     display: flex;
     flex-wrap: wrap;
@@ -1028,11 +1004,6 @@
   .pl-pb-teammate-link:hover {
     background: var(--pl-surface-hover);
     border-color: var(--pl-border-strong);
-  }
-
-  .pl-pb-teammate-link:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-pb-teammate-person {

@@ -141,11 +141,6 @@
     border-color: var(--pl-border-strong);
   }
 
-  .pl-ed-link-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-ed-link-btn--primary {
     border-color: var(--pl-brand);
     background: var(--pl-brand);
@@ -274,11 +269,6 @@
   .pl-ed-league-btn[aria-pressed="true"] {
     background: var(--pl-surface-active);
     color: var(--pl-brand);
-  }
-
-  .pl-ed-league-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-ed-match-cell {
@@ -600,11 +590,6 @@
     cursor: pointer;
   }
 
-  .pl-ed-range:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-ed-guarantees {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
@@ -737,15 +722,8 @@
 
   .pl-ver-input,
   .pl-ver-textarea {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 10px 12px;
-    border-radius: var(--radius-control, 8px);
     border: 1px solid var(--pl-border-strong);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 0.9375rem;
     line-height: 1.45;
     transition:
@@ -759,13 +737,6 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.875rem;
     overflow-wrap: anywhere;
-  }
-
-  .pl-ver-input:focus-visible,
-  .pl-ver-textarea:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-ver-input:user-invalid,
@@ -946,11 +917,6 @@
     color: var(--pl-brand);
   }
 
-  .pl-rp-pause-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-rp-pause-sub {
     font-size: 0.72rem;
     font-weight: 500;
@@ -1004,11 +970,6 @@
     color: var(--pl-on-primary, var(--on-primary));
   }
 
-  .pl-rp-switch:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-rp-helplines {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
@@ -1039,11 +1000,6 @@
   .pl-rp-tel-btn:hover {
     background: var(--pl-surface-hover);
     border-color: var(--pl-brand);
-  }
-
-  .pl-rp-tel-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-rp-tel-btn--primary {
@@ -1138,11 +1094,6 @@
     text-align: start;
     cursor: pointer;
     touch-action: manipulation;
-  }
-
-  .pl-ed-faq-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-ed-faq-body {

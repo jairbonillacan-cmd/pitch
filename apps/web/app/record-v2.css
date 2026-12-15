@@ -179,11 +179,6 @@
     text-underline-offset: 2px;
   }
 
-  .pl-rec-verify-link:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-rec-hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -356,15 +351,6 @@
     font-weight: 700;
   }
 
-  .pl-rec-chip:focus-visible,
-  .pl-rec-seg-btn:focus-visible,
-  .pl-rec-disclosure:focus-visible,
-  .pl-rec-leg-toggle:focus-visible,
-  .pl-rec-select:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-rec-empty-state {
     display: flex;
     flex-direction: column;
@@ -500,11 +486,6 @@
     background: var(--pl-surface-hover);
   }
 
-  .pl-rec-watch-summary:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
-  }
-
   .pl-rec-watch-chevron {
     flex-shrink: 0;
     rotate: 0deg;
@@ -593,11 +574,6 @@
     color: inherit;
     text-decoration: none;
     border-radius: 12px;
-  }
-
-  .pl-rec-live-link:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-rec-ledger-wrap {
@@ -742,19 +718,13 @@
   }
 
   .pl-rec-input {
-    inline-size: 100%;
-    min-inline-size: 0;
     min-block-size: 48px;
     padding: 0 54px 0 30px;
     border-radius: 10px;
     border: 1px solid var(--pl-border-strong);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 16px;
     font-weight: 600;
     box-sizing: border-box;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-rec-input:focus-visible {
@@ -1396,11 +1366,6 @@
     cursor: default;
   }
 
-  .pl-hist-day-nav-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-hist-day-nav-label {
     font-size: 0.76rem;
     font-weight: 650;
@@ -1579,11 +1544,6 @@
 
   .pl-hist-breakdown-row.is-interactive[aria-pressed="true"] {
     background: var(--pl-surface-active);
-  }
-
-  .pl-hist-breakdown-row.is-interactive:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-hist-breakdown-top {

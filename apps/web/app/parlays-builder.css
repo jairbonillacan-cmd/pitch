@@ -214,11 +214,6 @@
     color: var(--pl-text);
   }
 
-  .pl-pb-league-chip:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-pb-league-chip-name {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -325,11 +320,6 @@
     cursor: not-allowed;
   }
 
-  .pl-pb-chip:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-pb-chip.is-grow {
     flex: 1 1 72px;
   }
@@ -341,31 +331,15 @@
 
   .pl-pb-select,
   .pl-pb-input {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 6px 12px;
-    border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.3;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-pb-select option {
     background: var(--pl-surface);
     color: var(--pl-text);
-  }
-
-  .pl-pb-select:focus-visible,
-  .pl-pb-input:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-pb-odds-field {
@@ -473,11 +447,6 @@
   .pl-pb-stepper-btn:disabled {
     opacity: 0.38;
     cursor: not-allowed;
-  }
-
-  .pl-pb-stepper-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-pb-stepper-val {

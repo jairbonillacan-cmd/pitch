@@ -45,17 +45,6 @@
   resize: vertical;
 }
 
-.pl-profile-editor-field .input:focus-visible,
-.pl-profile-editor-field .textarea:focus-visible,
-.pl-profile-editor button:focus-visible,
-
-.pl-profile-editor-field .input:focus-visible,
-.pl-profile-editor-field .textarea:focus-visible,
-.pl-profile-editor button:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-profile-editor-field[data-invalid] .input,
 .pl-profile-editor-field[data-invalid] .textarea {
   border-color: var(--pl-danger);
@@ -174,10 +163,6 @@
   color: var(--pl-text);
   background: color-mix(in oklab, var(--pl-brand) 12%, transparent);
 }
-.pl-profile-editor-chip:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
 .pl-profile-editor-chip:disabled {
   opacity: 0.6;
   cursor: default;
@@ -227,11 +212,6 @@
 .pl-prof-badges-btn:hover {
   background: var(--pl-surface-hover);
   border-color: var(--pl-brand);
-}
-
-.pl-prof-badges-btn:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
 }
 
 .pl-bm-section {
@@ -612,14 +592,6 @@
 
 .pl-prof-example-line {
   display: none;
-}
-
-.pl-prof a:focus-visible,
-.pl-prof button:focus-visible,
-.pl-prof select:focus-visible,
-.pl-prof summary:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
 }
 
 .pl-prof-head-card {
