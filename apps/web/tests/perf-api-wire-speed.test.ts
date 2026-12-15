@@ -19,10 +19,13 @@ import { GET as screenerGET } from "../app/api/picks/screener/route";
 import { resetScrapingVelocityForTests } from "../src/server/api-guards";
 import {
   clearPlatformDataCachesForTests,
+  getCompactCatalogDiskPathForTests,
   loadExtendedShellSerializedJson,
   loadGameDetail,
   loadGameSummary,
   loadInitialShellDatasetForAccess,
+  loadLeagueStandings,
+  loadScreenerApiPage,
   loadServerPicksCatalogsForScreener,
   loadShellPlayerProps,
   withoutGameDetail,
@@ -39,6 +42,7 @@ import {
   loadAllActiveLeagueSnapshots,
   loadLeagueSnapshotEnvelope,
   readShellIndexEntryFast,
+  resolveSnapshotsRoot,
 } from "../src/server/snapshots";
 import type { ViewerAccess } from "../src/server/viewer-access";
 
@@ -558,5 +562,197 @@ describe("API wire compression, shell pruning, snapshot cut, props fast-scan and
       expect(g.home.form?.length).toBeGreaterThan(0);
       expect(g.away.form?.length).toBeGreaterThan(0);
     }
+  });
+
+  it("os.tmpdir() L2 compact catalog cache separa estrictamente member vs visitor y rechaza tampering (Cero-Fuga)", async () => {
+    clearSnapshotCausalityCachesForTests();
+    clearPlatformDataCachesForTests();
+
+    const memberPath = getCompactCatalogDiskPathForTests(true);
+    const visitorPath = getCompactCatalogDiskPathForTests(false);
+    expect(memberPath).not.toBe(visitorPath);
+    expect(path.basename(memberPath)).toMatch(/^pitchlab-compact-cat-v1-m-[0-9a-f]{16}\.json$/);
+    expect(path.basename(visitorPath)).toMatch(/^pitchlab-compact-cat-v1-v-[0-9a-f]{16}\.json$/);
+    expect(fs.existsSync(memberPath)).toBe(false);
+    expect(fs.existsSync(visitorPath)).toBe(false);
+
+    const memberCold = await loadServerPicksCatalogsForScreener({ fullAccess: true });
+    expect(Object.keys(memberCold).length).toBeGreaterThan(0);
+    expect(fs.existsSync(memberPath)).toBe(true);
+    expect(fs.existsSync(visitorPath)).toBe(false);
+
+    const memberRaw = JSON.parse(fs.readFileSync(memberPath, "utf8")) as {
+      schemaVersion: number;
+      accessMode: string;
+      root: string;
+      entries: Record<string, { stamp: string; catalog: MatchPicksCatalog }>;
+    };
+    expect(memberRaw.schemaVersion).toBe(1);
+    expect(memberRaw.accessMode).toBe("member");
+    expect(memberRaw.root).toBe(resolveSnapshotsRoot());
+
+    clearPlatformDataCachesForTests({ preserveCompactCatalogDiskCache: true });
+    const readSpy = vi.spyOn(fs, "readFileSync");
+    const writeSpy = vi.spyOn(fs, "writeFileSync");
+    const memberWarm = await loadServerPicksCatalogsForScreener({ fullAccess: true });
+    expect(memberWarm).toEqual(memberCold);
+    expect(readSpy.mock.calls.some((call) => call[0] === memberPath)).toBe(true);
+    expect(readSpy.mock.calls.some((call) => call[0] === visitorPath)).toBe(false);
+    expect(
+      writeSpy.mock.calls.some(
+        (call) => typeof call[0] === "string" && call[0].startsWith(`${memberPath}.tmp-`),
+      ),
+    ).toBe(false);
+
+    readSpy.mockClear();
+    const visitorCatalogs = await loadServerPicksCatalogsForScreener({ fullAccess: false });
+    expect(Object.keys(visitorCatalogs).length).toBeGreaterThan(0);
+    expect(readSpy.mock.calls.some((call) => call[0] === memberPath)).toBe(false);
+    expect(fs.existsSync(visitorPath)).toBe(true);
+
+    const assertVisitorRedacted = (catalogs: Record<string, MatchPicksCatalog>) => {
+      const nonFt = Object.values(catalogs).filter((c) => c.gameStatus !== "FT");
+      expect(nonFt.length).toBeGreaterThan(0);
+      for (const cat of nonFt) {
+        expect(cat.isRedactedForVisitor).toBe(true);
+        for (const pk of cat.picks) {
+          if (!pk.isDailyOpenPromo && !pk.isTipsterWeeklyOpen) {
+            expect(pk.isRedacted).toBe(true);
+          }
+        }
+      }
+    };
+    assertVisitorRedacted(visitorCatalogs);
+
+    vi.restoreAllMocks();
+    fs.copyFileSync(memberPath, visitorPath);
+    clearPlatformDataCachesForTests({ preserveCompactCatalogDiskCache: true });
+    const visitorAfterCopy = await loadServerPicksCatalogsForScreener({ fullAccess: false });
+    assertVisitorRedacted(visitorAfterCopy);
+
+    fs.writeFileSync(
+      visitorPath,
+      JSON.stringify({
+        schemaVersion: 1,
+        accessMode: "visitor",
+        root: memberRaw.root,
+        entries: memberRaw.entries,
+      }),
+      "utf8",
+    );
+    clearPlatformDataCachesForTests({ preserveCompactCatalogDiskCache: true });
+    const visitorAfterSpoof = await loadServerPicksCatalogsForScreener({ fullAccess: false });
+    assertVisitorRedacted(visitorAfterSpoof);
+  });
+
+  it("screener mantiene paridad con unlockedPickTokens perezoso y leaguesById (q vacio y no vacio)", () => {
+    clearSnapshotCausalityCachesForTests();
+    clearPlatformDataCachesForTests();
+
+    const stripTs = (res: ScreenerExtendedApiResponse) => ({
+      fullAccess: res.fullAccess,
+      totalMatchedGames: res.totalMatchedGames,
+      totalMatchedPicks: res.totalMatchedPicks,
+      tabCounts: res.tabCounts,
+      leagueFacets: res.leagueFacets,
+      picksOfTheDay: res.picksOfTheDay,
+      catalogs: res.catalogs,
+    });
+
+    const base = loadScreenerApiPage({ fullAccess: true, page: 1, pageSize: 24, tab: "all" });
+    const emptyQ = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      q: "",
+    });
+    const blankQ = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      q: "   ",
+    });
+    expect(stripTs(emptyQ)).toEqual(stripTs(base));
+    expect(stripTs(blankQ)).toEqual(stripTs(base));
+
+    const teamOnly = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      pickType: "team_match",
+    });
+    const playerOnly = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      pickType: "player",
+    });
+    expect(teamOnly.tabCounts).toEqual(base.tabCounts);
+    expect(playerOnly.tabCounts).toEqual(base.tabCounts);
+    expect(teamOnly.totalMatchedPicks + playerOnly.totalMatchedPicks).toBe(base.totalMatchedPicks);
+
+    let pickQuery = "";
+    let expectedPickId = "";
+    for (const [gameId, cat] of Object.entries(base.catalogs)) {
+      if (cat.gameStatus === "FT") continue;
+      const g = base.games[gameId];
+      if (!g) continue;
+      const gameText = `${g.home.name} ${g.home.shortName} ${g.away.name} ${g.away.shortName} ${g.leagueLabel}`.toLowerCase();
+      for (const pk of cat.picks) {
+        if (pk.isRedacted || pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) continue;
+        const candidate = (pk.playerMeta?.playerName ?? pk.label).trim();
+        const words = candidate.split(/\s+/).filter((w) => w.length >= 5);
+        const uniqueWord = words.find((w) => !gameText.includes(w.toLowerCase()));
+        if (uniqueWord) {
+          pickQuery = uniqueWord;
+          expectedPickId = pk.id;
+          break;
+        }
+      }
+      if (pickQuery) break;
+    }
+    expect(pickQuery.length).toBeGreaterThanOrEqual(5);
+
+    const search1 = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 40,
+      tab: "all",
+      q: pickQuery,
+    });
+    const search2 = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 40,
+      tab: "all",
+      q: pickQuery.toUpperCase(),
+    });
+    expect(stripTs(search2)).toEqual(stripTs(search1));
+    const matchedIds = Object.values(search1.catalogs).flatMap((c) => c.picks.map((p) => p.id));
+    expect(matchedIds).toContain(expectedPickId);
+
+    const visitorSearch = loadScreenerApiPage({
+      fullAccess: false,
+      page: 1,
+      pageSize: 40,
+      tab: "all",
+      q: pickQuery,
+    });
+    for (const cat of Object.values(visitorSearch.catalogs)) {
+      if (cat.gameStatus === "FT") continue;
+      for (const pk of cat.picks) {
+        if (!pk.isDailyOpenPromo && !pk.isTipsterWeeklyOpen) {
+          expect(pk.id).not.toBe(expectedPickId);
+        }
+      }
+    }
+
+    const standings = loadLeagueStandings("liga-mx");
+    expect(Array.isArray(standings)).toBe(true);
+    expect(standings.length).toBeGreaterThan(0);
   });
 });

@@ -1760,6 +1760,26 @@ function readCachedNbaPropSeeds(): NbaPlayerPropSeed[] {
   }
 }
 
+const squadTeamsBySlugCache = new WeakMap<
+  LeagueSquadsFile,
+  ReadonlyMap<string, TeamSquadEntry>
+>();
+
+function getSquadTeamsBySlug(
+  squadsFile: LeagueSquadsFile,
+): ReadonlyMap<string, TeamSquadEntry> {
+  const cached = squadTeamsBySlugCache.get(squadsFile);
+  if (cached) return cached;
+  const bySlug = new Map<string, TeamSquadEntry>();
+  for (const team of squadsFile.teams) {
+    if (!bySlug.has(team.teamSlug)) {
+      bySlug.set(team.teamSlug, team);
+    }
+  }
+  squadTeamsBySlugCache.set(squadsFile, bySlug);
+  return bySlug;
+}
+
 export function loadLeaguePlayerProps(games: readonly PlatformGame[]): PlayerPropItem[] {
   const items: PlayerPropItem[] = [];
   const soccerUpcoming = games
@@ -1786,8 +1806,9 @@ export function loadLeaguePlayerProps(games: readonly PlatformGame[]): PlayerPro
       { slug: game.away.slug, name: game.away.name, opponent: game.home.shortName },
     ];
 
+    const teamsBySlug = getSquadTeamsBySlug(squadsFile);
     for (const side of sides) {
-      const teamEntry = squadsFile.teams.find((t) => t.teamSlug === side.slug);
+      const teamEntry = teamsBySlug.get(side.slug);
       if (!teamEntry) continue;
 
       let pickedForSide = 0;
