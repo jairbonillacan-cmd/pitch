@@ -38,9 +38,8 @@ import {
   type PersonalParlayScope,
 } from "../daily-parlay";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { MobileParlaySheet } from "../components/MobileParlaySheet";
 import { MarketCategoryIcon } from "../components/PackSportIcons";
-import { SgpCopulaAuditCard } from "../components/SgpCopulaAuditCard";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import {
   AtmosphereStage,
   ClubWorkspaceShell,
@@ -94,6 +93,18 @@ const loadConfirmActionDialog = () =>
     default: mod.ConfirmActionDialog,
   }));
 const LazyConfirmActionDialog = lazy(loadConfirmActionDialog);
+
+const loadMobileParlaySheet = () =>
+  import("../components/MobileParlaySheet").then((mod) => ({
+    default: mod.MobileParlaySheet,
+  }));
+const LazyMobileParlaySheet = lazy(loadMobileParlaySheet);
+
+const loadSgpCopulaAuditCard = () =>
+  import("../components/SgpCopulaAuditCard").then((mod) => ({
+    default: mod.SgpCopulaAuditCard,
+  }));
+const LazySgpCopulaAuditCard = lazy(loadSgpCopulaAuditCard);
 
 function prefetchParlayBetBuilderDrawer(): void {
   void loadParlayBetBuilderDrawer();
@@ -1980,12 +1991,32 @@ export function ParlayBuilderClubView(): React.JSX.Element {
                   ) : null}
 
                   {hasSlipLegs && parlaySummary.hasSgpCorrelation ? (
-                    <SgpCopulaAuditCard
-                      legs={parlaySummary.legs}
-                      oddsFormat={oddsFormat}
-                      offeredCombinedDecimalOdds={parsedBookParlayDec}
-                      onAuditResolved={setResolvedSgpAudit}
-                    />
+                    <PanelErrorBoundary
+                      variant="inline"
+                      title="No pudimos cargar la auditoría SGP"
+                      resetKeys={[parlaySummary.legs.length]}
+                    >
+                      <Suspense
+                        fallback={
+                          <div
+                            className="pl-skel-card rounded-xl p-4"
+                            style={{ minBlockSize: "148px" }}
+                            role="status"
+                            aria-busy="true"
+                            aria-label="Cargando auditoría SGP"
+                          >
+                            <div className="pl-skel-bar h-4 w-40 rounded-md" />
+                          </div>
+                        }
+                      >
+                        <LazySgpCopulaAuditCard
+                          legs={parlaySummary.legs}
+                          oddsFormat={oddsFormat}
+                          offeredCombinedDecimalOdds={parsedBookParlayDec}
+                          onAuditResolved={setResolvedSgpAudit}
+                        />
+                      </Suspense>
+                    </PanelErrorBoundary>
                   ) : null}
 
                   <div className="pl-pb-slip-controls">
@@ -2115,34 +2146,56 @@ export function ParlayBuilderClubView(): React.JSX.Element {
         </div>
 
         {isCompactViewport && parlayLegs.length > 0 ? (
-          <MobileParlaySheet
-            variant="builder"
-            offeredCombinedDecimalOdds={parsedBookParlayDec}
-          />
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos abrir el boleto móvil"
+            resetKeys={[parlayLegs.length]}
+          >
+            <Suspense fallback={null}>
+              <LazyMobileParlaySheet
+                variant="builder"
+                offeredCombinedDecimalOdds={parsedBookParlayDec}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
 
         {inspectedRow ? (
-          <Suspense fallback={null}>
-            <LazyBetBuilderDrawer
-              open
-              pick={inspectedRow.pick}
-              game={inspectedRow.game}
-              onClose={handleCloseInspect}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="drawer"
+            title="No pudimos abrir el constructor"
+            resetKeys={[inspectedRow.pick.id]}
+            onClose={handleCloseInspect}
+          >
+            <Suspense fallback={null}>
+              <LazyBetBuilderDrawer
+                open
+                pick={inspectedRow.pick}
+                game={inspectedRow.game}
+                onClose={handleCloseInspect}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
 
         {confirmClearOpen ? (
-          <Suspense fallback={null}>
-            <LazyConfirmActionDialog
-              open={confirmClearOpen}
-              title={`¿Vaciar parlay de ${parlaySummary.legs.length} selecciones?`}
-              description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
-              confirmLabel="Vaciar boleto"
-              onConfirm={clearParlay}
-              onCancel={() => setConfirmClearOpen(false)}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos abrir la confirmación"
+            resetKeys={[confirmClearOpen]}
+            onClose={() => setConfirmClearOpen(false)}
+          >
+            <Suspense fallback={null}>
+              <LazyConfirmActionDialog
+                open={confirmClearOpen}
+                title={`¿Vaciar parlay de ${parlaySummary.legs.length} selecciones?`}
+                description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
+                confirmLabel="Vaciar boleto"
+                onConfirm={clearParlay}
+                onCancel={() => setConfirmClearOpen(false)}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>
@@ -2160,20 +2213,23 @@ export {
 
 export function MomiosExplorerClubView(): React.JSX.Element {
   return (
-    <Suspense
-      fallback={
-        <div
-          className="pl-skel-card p-6 rounded-2xl space-y-3"
-          role="status"
-          aria-busy="true"
-          aria-label="Cargando comparador de momios"
-        >
-          <div className="pl-skel-bar h-5 w-44 rounded-md" />
-          <div className="pl-skel-bar h-32 rounded-xl" />
-        </div>
-      }
-    >
-      <LazyOddsCompareClubView />
-    </Suspense>
+    <PanelErrorBoundary title="No pudimos cargar el comparador de momios">
+      <Suspense
+        fallback={
+          <div
+            className="pl-skel-card p-6 rounded-2xl space-y-3"
+            style={{ minBlockSize: "240px" }}
+            role="status"
+            aria-busy="true"
+            aria-label="Cargando comparador de momios"
+          >
+            <div className="pl-skel-bar h-5 w-44 rounded-md" />
+            <div className="pl-skel-bar h-32 rounded-xl" />
+          </div>
+        }
+      >
+        <LazyOddsCompareClubView />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }

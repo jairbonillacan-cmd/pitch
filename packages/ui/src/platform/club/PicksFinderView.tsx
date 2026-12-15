@@ -20,6 +20,7 @@ import { isPickUnlocked } from "../access-guard";
 import { normalizeBookKey } from "../bookmakers";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
 import { MarketCategoryIcon } from "../components/MarketCategoryIcon";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import {
   useAbortableJson,
@@ -28,6 +29,7 @@ import {
   useSafeEffect,
   useVisibilityPolling,
 } from "../hooks";
+import { ensureLazyCss } from "../lazy-css-registry";
 import type { computeLivePickProgress } from "../live/live-pick-progress";
 import { useLiveScoreboard } from "../live/live-store";
 import { catalogPickItemToMatchPick } from "../picks-catalog/catalog-adapters";
@@ -102,9 +104,12 @@ import {
 } from "./picks/picks-screener-engine";
 const LazyPickEvidenceLabDrawer = lazy(loadPickEvidenceLabDrawer);
 const LazyBetBuilderDrawer = lazy(loadBetBuilderDrawer);
-const LazyLivePickProgressBar = lazy(() =>
-  import("../atomic/LivePickProgressBar").then((m) => ({ default: m.LivePickProgressBar })),
-);
+const LazyLivePickProgressBar = lazy(() => {
+  ensureLazyCss("atomic-livebar");
+  return import("../atomic/LivePickProgressBar").then((m) => ({
+    default: m.LivePickProgressBar,
+  }));
+});
 const LazyNonLinearOddsSlider = lazy(() =>
   import("./picks/NonLinearOddsSlider").then((m) => ({ default: m.NonLinearOddsSlider })),
 );
@@ -1417,25 +1422,35 @@ export function PicksFinderClubView({
   const oddsSliderSlot = useMemo(
     () =>
       oddsAccordionOpen ? (
-        <Suspense fallback={null}>
-          <LazyNonLinearOddsSlider
-            minStep={minOddsStep}
-            maxStep={maxOddsStep}
-            oddsFormat={oddsFormat}
-            compact
-            onChange={(nextMin, nextMax) => {
-              setActiveViewId(null);
-              setMinOddsStep(nextMin);
-              setMaxOddsStep(nextMax);
-              setVisibleGamesCount(INITIAL_GAMES_SHOWN);
-            }}
-          />
-        </Suspense>
+        <PanelErrorBoundary
+          variant="inline"
+          title="No pudimos cargar el selector de momios"
+          resetKeys={[oddsAccordionOpen]}
+        >
+          <Suspense fallback={null}>
+            <LazyNonLinearOddsSlider
+              minStep={minOddsStep}
+              maxStep={maxOddsStep}
+              oddsFormat={oddsFormat}
+              compact
+              onChange={(nextMin, nextMax) => {
+                setActiveViewId(null);
+                setMinOddsStep(nextMin);
+                setMaxOddsStep(nextMax);
+                setVisibleGamesCount(INITIAL_GAMES_SHOWN);
+              }}
+            />
+          </Suspense>
+        </PanelErrorBoundary>
       ) : null,
     [maxOddsStep, minOddsStep, oddsAccordionOpen, oddsFormat],
   );
   const renderFilterRailContent = (inSheet: boolean) => (
-    <Suspense fallback={<PicksFilterRailFallback />}>
+    <PanelErrorBoundary
+      title="No pudimos cargar los filtros"
+      resetKeys={[inSheet, timing]}
+    >
+      <Suspense fallback={<PicksFilterRailFallback />}>
       <LazyPicksFilterRail
         inSheet={inSheet}
         timing={timing}
@@ -1498,7 +1513,8 @@ export function PicksFinderClubView({
         handleSaveView={handleSaveView}
         handleDeleteSavedView={handleDeleteSavedView}
       />
-    </Suspense>
+      </Suspense>
+    </PanelErrorBoundary>
   );
 
   const featuredPotd = picksOfTheDay[0] ?? null;
@@ -1714,20 +1730,30 @@ export function PicksFinderClubView({
               </div>
 
               {timing === "live" ? (
-                <Suspense fallback={null}>
-                  <LazyPicksLiveTrackerSection
-                    liveTrackedItems={liveTrackedItems}
-                    hasAccountSessionAuth={hasAccountSessionAuth}
-                    liveTrackerLoaded={liveTrackerLoaded}
-                    ProgressBar={LazyLivePickProgressBar}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar el seguimiento en vivo"
+                  resetKeys={[timing, liveTrackedItems.length]}
+                >
+                  <Suspense fallback={null}>
+                    <LazyPicksLiveTrackerSection
+                      liveTrackedItems={liveTrackedItems}
+                      hasAccountSessionAuth={hasAccountSessionAuth}
+                      liveTrackerLoaded={liveTrackerLoaded}
+                      ProgressBar={LazyLivePickProgressBar}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
 
               {timing === "settled" ? (
-                <Suspense fallback={null}>
-                  <LazyPicksSettledKpiSection rows={rows} timing={timing} />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar el resumen liquidado"
+                  resetKeys={[timing, rows.length]}
+                >
+                  <Suspense fallback={null}>
+                    <LazyPicksSettledKpiSection rows={rows} timing={timing} />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
 
               {rows.length === 0 ? (
@@ -1977,42 +2003,63 @@ export function PicksFinderClubView({
         </div>
 
         {mobileSheetOpen ? (
-          <Suspense fallback={null}>
-            <LazyMobileFiltersSheet
-              resultCount={rows.length}
-              onReset={resetAllFilters}
-              onClose={handleCloseMobileSheet}
-            >
-              {renderFilterRailContent(true)}
-            </LazyMobileFiltersSheet>
-          </Suspense>
+          <PanelErrorBoundary
+            variant="drawer"
+            title="No pudimos abrir los filtros"
+            resetKeys={[mobileSheetOpen]}
+            onClose={handleCloseMobileSheet}
+          >
+            <Suspense fallback={null}>
+              <LazyMobileFiltersSheet
+                resultCount={rows.length}
+                onReset={resetAllFilters}
+                onClose={handleCloseMobileSheet}
+              >
+                {renderFilterRailContent(true)}
+              </LazyMobileFiltersSheet>
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
 
         {builderTarget ? (
-          <Suspense fallback={null}>
-            <LazyBetBuilderDrawer
-              open
-              pick={builderTarget.pick}
-              game={builderTarget.game}
-              onClose={handleCloseBuilder}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="drawer"
+            title="No pudimos abrir el constructor"
+            resetKeys={[builderTarget.pick.id]}
+            onClose={handleCloseBuilder}
+          >
+            <Suspense fallback={null}>
+              <LazyBetBuilderDrawer
+                open
+                pick={builderTarget.pick}
+                game={builderTarget.game}
+                onClose={handleCloseBuilder}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
 
         {activeLabPickId && resolvedLabPick ? (
-          <Suspense fallback={null}>
-            <LazyPickEvidenceLabDrawer
-              open
-              pick={resolvedLabPick}
-              game={resolvedLabGame}
-              relatedPicks={activeLabRelatedPicks}
-              labDataOverride={resolvedLabDataOverride}
-              onClose={handleCloseLab}
-              onSelectRelatedPick={handleSelectRelatedPick}
-              onAddToParlay={handleLabAddToParlay}
-              onSealPick={handleLabSealPick}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="drawer"
+            title="No pudimos abrir el laboratorio de evidencia"
+            resetKeys={[activeLabPickId]}
+            onClose={handleCloseLab}
+          >
+            <Suspense fallback={null}>
+              <LazyPickEvidenceLabDrawer
+                open
+                pick={resolvedLabPick}
+                game={resolvedLabGame}
+                relatedPicks={activeLabRelatedPicks}
+                labDataOverride={resolvedLabDataOverride}
+                onClose={handleCloseLab}
+                onSelectRelatedPick={handleSelectRelatedPick}
+                onAddToParlay={handleLabAddToParlay}
+                onSealPick={handleLabSealPick}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>

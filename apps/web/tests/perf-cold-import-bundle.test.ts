@@ -188,4 +188,37 @@ describe("Cold import & server bundle elimination for Spacetime JSON", () => {
     expect(picksFinder).toContain("LazyPickEvidenceLabDrawer");
     expect(picksFinder).toContain("LazyBetBuilderDrawer");
   });
+
+  it("keeps secondary admin, parlay, and tipster raster modules dynamically imported", () => {
+    const clubRoot = path.join(REPO_ROOT, "packages", "ui", "src", "platform", "club");
+
+    const founderAdmin = fs.readFileSync(path.join(clubRoot, "FounderAdminClubView.tsx"), "utf8");
+    expect(founderAdmin).not.toMatch(
+      /^import\s+(?!type\b)[^;]*?from\s+["']\.\/AdminPaymentsCouponsSection["']/m,
+    );
+    expect(founderAdmin).not.toMatch(
+      /^import\s+(?!type\b)[^;]*?from\s+["']\.\/AdminSecurityAbuseSection["']/m,
+    );
+    expect(founderAdmin).toContain('import("./AdminPaymentsCouponsSection")');
+    expect(founderAdmin).toContain('import("./AdminSecurityAbuseSection")');
+
+    const parlayViews = fs.readFileSync(path.join(clubRoot, "ParlayAndQuantViews.tsx"), "utf8");
+    expect(parlayViews).not.toMatch(
+      /^import\s+(?!type\b)[^;]*?from\s+["']\.\.\/components\/SgpCopulaAuditCard["']/m,
+    );
+    expect(parlayViews).not.toMatch(
+      /^import\s+(?!type\b)[^;]*?from\s+["']\.\.\/components\/MobileParlaySheet["']/m,
+    );
+    expect(parlayViews).toContain('import("../components/SgpCopulaAuditCard")');
+    expect(parlayViews).toContain('import("../components/MobileParlaySheet")');
+
+    const socialTipster = fs.readFileSync(
+      path.join(clubRoot, "SocialAndTipsterViews.tsx"),
+      "utf8",
+    );
+    expect(socialTipster).not.toMatch(
+      /^import\s+(?!type\b)[^;]*?from\s+["']\.\.\/components\/share-ticket-raster["']/m,
+    );
+    expect(socialTipster).toContain('import("../components/share-ticket-raster")');
+  });
 });

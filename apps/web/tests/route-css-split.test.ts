@@ -124,11 +124,12 @@ describe("CSS dividido por ruta", () => {
       expect(src, rel).not.toMatch(/atomic-(?:kit|table|pitch|betlab|livebar)\.css/);
     }
 
-    for (const rel of ["app/lab/page.tsx", "app/picks/page.tsx"]) {
-      const src = read(rel);
-      expect(src, rel).toContain("atomic-livebar.css");
-      expect(src, rel).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab)\.css/);
-    }
+    const lab = read("app/lab/page.tsx");
+    expect(lab).toContain("atomic-livebar.css");
+    expect(lab).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab)\.css/);
+
+    const picks = read("app/picks/page.tsx");
+    expect(picks).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab|livebar)\.css/);
 
     for (const rel of [
       "app/props/page.tsx",
@@ -195,5 +196,14 @@ describe("CSS dividido por ruta", () => {
       expect(wrapper, key).toContain(`"../../../app/${sheet}"`);
       expect(fs.existsSync(path.join(APP, sheet)), sheet).toBe(true);
     }
+
+    const picksUiRoot = path.resolve(APP, "../../../packages/ui/src/platform/club");
+    const picksFinder = fs.readFileSync(path.join(picksUiRoot, "PicksFinderView.tsx"), "utf8");
+    const picksWidgets = fs.readFileSync(
+      path.join(picksUiRoot, "picks/PicksScreenerWidgets.tsx"),
+      "utf8",
+    );
+    expect(picksFinder).toContain('ensureLazyCss("atomic-livebar")');
+    expect(picksWidgets).toContain('ensureLazyCss("atomic-livebar")');
   });
 });

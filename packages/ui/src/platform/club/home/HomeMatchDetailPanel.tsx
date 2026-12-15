@@ -30,6 +30,7 @@ import {
   type LiveAsianPickState,
 } from "../../atomic";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
 import { SportEventIcon } from "../../components/SportEventIcons";
 import { useClientJsonSwr, useMediaQuery, useSafeEffect } from "../../hooks";
 import { LiveScoreTelemetry } from "../../live/LiveScoreTelemetry";
@@ -94,9 +95,19 @@ const LazyMatchEnfrentamientosPanel = lazy(() =>
     default: m.MatchEnfrentamientosPanel,
   })),
 );
-const LazyStandingsBracketsSection = lazy(() =>
-  import("../StandingsBracketsSection").then((m) => ({ default: m.StandingsBracketsSection })),
-);
+const loadStandingsBracketsSection = () => {
+  ensureLazyCss("standings-brackets");
+  return import("../StandingsBracketsSection").then((m) => ({
+    default: m.StandingsBracketsSection,
+  }));
+};
+const LazyStandingsBracketsSection = lazy(loadStandingsBracketsSection);
+function prefetchStandingsBracketsSection(): void {
+  ensureLazyCss("standings-brackets");
+  void loadStandingsBracketsSection().catch((err) => {
+    void err;
+  });
+}
 const LazyMatchInjuriesPanel = lazy(() =>
   import("../match/MatchInjuriesPanel").then((m) => ({ default: m.MatchInjuriesPanel })),
 );
@@ -1637,6 +1648,8 @@ export function HomeMatchDetailPanel({
               className={`pl-home-md-tab ${selected ? "is-active" : ""}`.trim()}
               onClick={() => selectTab(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
+              onPointerEnter={tab.id === "standings" ? prefetchStandingsBracketsSection : undefined}
+              onFocus={tab.id === "standings" ? prefetchStandingsBracketsSection : undefined}
               {...(selected
                 ? ({ focusgroupstart: "" } as React.ButtonHTMLAttributes<HTMLButtonElement>)
                 : {})}
@@ -1705,24 +1718,29 @@ export function HomeMatchDetailPanel({
             </div>
 
             {activePicksMode === "jugadores" ? (
-              <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando picks de jugadores" />}>
-                <LazyMatchPlayerPicksBoard
-                  compact
-                  picks={playerPicksList}
-                  allowFull={hasFullAccess}
-                  homeLabel={game.home.shortName || game.home.name}
-                  awayLabel={game.away.shortName || game.away.name}
-                  oddsFormat={oddsFormat}
-                  upgradeHref={upgradeHref}
-                  hasAccountSession={hasAccountSession}
-                  parlayPickIds={effectiveParlayIds}
-                  sealedPickIds={sealedIds}
-                  onToggleParlay={handleParlayClick}
-                  onSealPick={handleSealClick}
-                  onNavigate={navigateSafe}
-                  onPrefetch={prefetchSafe}
-                />
-              </Suspense>
+              <PanelErrorBoundary
+                title="No pudimos cargar los picks de jugadores"
+                resetKeys={[game.id, activeTab, activePicksMode]}
+              >
+                <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando picks de jugadores" />}>
+                  <LazyMatchPlayerPicksBoard
+                    compact
+                    picks={playerPicksList}
+                    allowFull={hasFullAccess}
+                    homeLabel={game.home.shortName || game.home.name}
+                    awayLabel={game.away.shortName || game.away.name}
+                    oddsFormat={oddsFormat}
+                    upgradeHref={upgradeHref}
+                    hasAccountSession={hasAccountSession}
+                    parlayPickIds={effectiveParlayIds}
+                    sealedPickIds={sealedIds}
+                    onToggleParlay={handleParlayClick}
+                    onSealPick={handleSealClick}
+                    onNavigate={navigateSafe}
+                    onPrefetch={prefetchSafe}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             ) : (
               <>
                 {intelUnlocked && activeX12 && (activeX12[0] > 0 || activeX12[2] > 0) ? (
@@ -2017,25 +2035,35 @@ export function HomeMatchDetailPanel({
         {activeTab === "timeline" ? (
           <div className="pl-home-md-timeline-pane">
             {momentumPoints.length > 0 ? (
-              <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando gráfica de momento" />}>
-                <LazyMomentumChart
-                  momentum={momentumPoints}
-                  goals={[...goalScorers.home, ...goalScorers.away]}
-                  homeLabel={game.home.shortName}
-                  awayLabel={game.away.shortName}
-                  liveMinute={liveDetail?.entry.minute ?? liveEntry?.minute ?? null}
-                />
-              </Suspense>
+              <PanelErrorBoundary
+                title="No pudimos cargar la gráfica de momento"
+                resetKeys={[game.id, activeTab, momentumPoints.length]}
+              >
+                <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando gráfica de momento" />}>
+                  <LazyMomentumChart
+                    momentum={momentumPoints}
+                    goals={[...goalScorers.home, ...goalScorers.away]}
+                    homeLabel={game.home.shortName}
+                    awayLabel={game.away.shortName}
+                    liveMinute={liveDetail?.entry.minute ?? liveEntry?.minute ?? null}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             ) : null}
 
             {shotItems.length > 0 ? (
-              <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando mapa de tiros" />}>
-                <LazyAtomicShotmapPitch
-                  shots={shotItems}
-                  homeLabel={game.home.shortName}
-                  awayLabel={game.away.shortName}
-                />
-              </Suspense>
+              <PanelErrorBoundary
+                title="No pudimos cargar el mapa de tiros"
+                resetKeys={[game.id, activeTab, shotItems.length]}
+              >
+                <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando mapa de tiros" />}>
+                  <LazyAtomicShotmapPitch
+                    shots={shotItems}
+                    homeLabel={game.home.shortName}
+                    awayLabel={game.away.shortName}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             ) : null}
 
             {timelineEvents.length > 0 ? (
@@ -2071,82 +2099,107 @@ export function HomeMatchDetailPanel({
 
         {activeTab === "lineups" ? (
           enrichedLineups ? (
-            <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando alineaciones" />}>
-              <LazyMatchLineupsPanel
-                compact
-                lineups={enrichedLineups}
-                incidents={liveDetail?.incidents}
-                onNavigate={navigateSafe}
-                onPrefetch={prefetchSafe}
-              />
-            </Suspense>
-          ) : hasRealFootballLineups && activeLineups ? (
-            <div className="pl-home-md-lineups-pane">
-              <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando esquema táctico" />}>
-                <LazyAtomicLineupPitch
-                  homeName={game.home.shortName || game.home.name}
-                  awayName={game.away.shortName || game.away.name}
-                  homeFormation={activeLineups.homeFormation ?? null}
-                  awayFormation={activeLineups.awayFormation ?? null}
-                  homeStarters={homeLineupPlayers}
-                  awayStarters={awayLineupPlayers}
-                  status={
-                    activeLineups.status === "confirmed" || activeLineups.confirmed
-                      ? "confirmed"
-                      : "probable"
-                  }
+            <PanelErrorBoundary
+              title="No pudimos cargar las alineaciones"
+              resetKeys={[game.id, activeTab, "enriched"]}
+            >
+              <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando alineaciones" />}>
+                <LazyMatchLineupsPanel
+                  compact
+                  lineups={enrichedLineups}
                   incidents={liveDetail?.incidents}
+                  onNavigate={navigateSafe}
+                  onPrefetch={prefetchSafe}
                 />
               </Suspense>
+            </PanelErrorBoundary>
+          ) : hasRealFootballLineups && activeLineups ? (
+            <div className="pl-home-md-lineups-pane">
+              <PanelErrorBoundary
+                title="No pudimos cargar el esquema táctico"
+                resetKeys={[game.id, activeTab, "pitch"]}
+              >
+                <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando esquema táctico" />}>
+                  <LazyAtomicLineupPitch
+                    homeName={game.home.shortName || game.home.name}
+                    awayName={game.away.shortName || game.away.name}
+                    homeFormation={activeLineups.homeFormation ?? null}
+                    awayFormation={activeLineups.awayFormation ?? null}
+                    homeStarters={homeLineupPlayers}
+                    awayStarters={awayLineupPlayers}
+                    status={
+                      activeLineups.status === "confirmed" || activeLineups.confirmed
+                        ? "confirmed"
+                        : "probable"
+                    }
+                    incidents={liveDetail?.incidents}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </div>
           ) : null
         ) : null}
 
         {activeTab === "enfrentamientos" ? (
-          <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando enfrentamientos" />}>
-            <LazyMatchEnfrentamientosPanel
-              compact
-              enfrentamientos={resolvedEnfrentamientos}
-              league={game.league}
-              homeName={game.home.shortName || game.home.name}
-              homeSlug={game.home.slug}
-              homeLogoUrl={game.home.logoUrl}
-              awayName={game.away.shortName || game.away.name}
-              awaySlug={game.away.slug}
-              awayLogoUrl={game.away.logoUrl}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            title="No pudimos cargar los enfrentamientos"
+            resetKeys={[game.id, activeTab]}
+          >
+            <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando enfrentamientos" />}>
+              <LazyMatchEnfrentamientosPanel
+                compact
+                enfrentamientos={resolvedEnfrentamientos}
+                league={game.league}
+                homeName={game.home.shortName || game.home.name}
+                homeSlug={game.home.slug}
+                homeLogoUrl={game.home.logoUrl}
+                awayName={game.away.shortName || game.away.name}
+                awaySlug={game.away.slug}
+                awayLogoUrl={game.away.logoUrl}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
 
         {activeTab === "standings" && parsedStandings ? (
           <div className="pl-home-md-standings-pane">
-            <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando clasificación" />}>
-              <LazyStandingsBracketsSection
-                league={game.league}
-                standings={parsedStandings}
-                highlightTeamSlug={game.home.slug}
-                compact
-                onNavigate={navigateSafe}
-              />
-            </Suspense>
+            <PanelErrorBoundary
+              title="No pudimos cargar la clasificación"
+              resetKeys={[game.id, activeTab, game.league]}
+            >
+              <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando clasificación" />}>
+                <LazyStandingsBracketsSection
+                  league={game.league}
+                  standings={parsedStandings}
+                  highlightTeamSlug={game.home.slug}
+                  compact
+                  onNavigate={navigateSafe}
+                />
+              </Suspense>
+            </PanelErrorBoundary>
           </div>
         ) : null}
 
         {activeTab === "injuries" ? (
-          <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando parte médico" />}>
-            <LazyMatchInjuriesPanel
-              injuries={injuriesList}
-              league={game.league}
-              homeName={game.home.name}
-              homeSlug={game.home.slug}
-              homeLogoUrl={game.home.logoUrl}
-              awayName={game.away.name}
-              awaySlug={game.away.slug}
-              awayLogoUrl={game.away.logoUrl}
-              onNavigate={navigateSafe}
-              onPrefetch={prefetchSafe}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            title="No pudimos cargar el parte médico"
+            resetKeys={[game.id, activeTab]}
+          >
+            <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando parte médico" />}>
+              <LazyMatchInjuriesPanel
+                injuries={injuriesList}
+                league={game.league}
+                homeName={game.home.name}
+                homeSlug={game.home.slug}
+                homeLogoUrl={game.home.logoUrl}
+                awayName={game.away.name}
+                awaySlug={game.away.slug}
+                awayLogoUrl={game.away.logoUrl}
+                onNavigate={navigateSafe}
+                onPrefetch={prefetchSafe}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
       </div>
     </section>

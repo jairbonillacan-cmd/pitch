@@ -55,6 +55,7 @@ import { MaestroIcon, type MaestroIconName } from "./MaestroIcon";
 import { UltraTag, VerifiedBadge } from "./MaestroPrimitives";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { NotificationBell } from "./NotificationInbox";
+import { PanelErrorBoundary } from "./PanelErrorBoundary";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
 const LazyRoleSimulatorBar = lazy(() =>
@@ -76,11 +77,14 @@ const LazyPickComposerModal = lazy(() =>
 const LazyShareTicketModal = lazy(() =>
   import("./ShareTicketModal").then((m) => ({ default: m.ShareTicketModal })),
 );
-const loadCommandPalette = () =>
-  import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
+const loadCommandPalette = () => {
+  ensureLazyCss("cmd-palette");
+  return import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
+};
 const LazyCommandPaletteModal = lazy(loadCommandPalette);
 let cmdkPreloaded = false;
 function prepareCommandPalette() {
+  ensureLazyCss("cmd-palette");
   if (cmdkPreloaded) return;
   cmdkPreloaded = true;
   void loadCommandPalette().catch((err) => {
@@ -96,9 +100,15 @@ function LazyParlayDockSlot(): React.JSX.Element | null {
   const { parlaySummary } = useParlayState();
   if (parlaySummary.legs.length === 0) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyParlayFloatingDock />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos cargar el boleto flotante"
+      resetKeys={[parlaySummary.legs.length]}
+    >
+      <Suspense fallback={null}>
+        <LazyParlayFloatingDock />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -110,9 +120,15 @@ function LazyRoleSimulatorSlot({
   const { allowRoleSimulation } = usePlatformAccountMeta();
   if (!allowRoleSimulation) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyRoleSimulatorBar activePath={activePath} />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos cargar el simulador de rol"
+      resetKeys={[activePath ?? ""]}
+    >
+      <Suspense fallback={null}>
+        <LazyRoleSimulatorBar activePath={activePath} />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -126,9 +142,15 @@ function LazyToastViewportSlot(): React.JSX.Element | null {
   }, [everShown, toasts.length]);
   if (!everShown && toasts.length === 0) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyToastViewport />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos mostrar las notificaciones"
+      resetKeys={[toasts.length]}
+    >
+      <Suspense fallback={null}>
+        <LazyToastViewport />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -213,14 +235,20 @@ function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Eleme
   }, [inClubApp, cmdkOpen, cmdkMounted]);
 
   return (
-    <Suspense fallback={null}>
-      {inClubApp && composerPick ? <LazyPickComposerModal /> : null}
-      {inClubApp && shareTicket ? <LazyShareTicketModal /> : null}
-      {inClubApp && (cmdkOpen || cmdkMounted) ? (
-        <LazyCommandPaletteModal deferSecondaryOnMount />
-      ) : null}
-      {betaPinOpen ? <LazyBetaPinModal /> : null}
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos abrir el panel"
+      resetKeys={[inClubApp, Boolean(composerPick), Boolean(shareTicket), cmdkOpen, betaPinOpen]}
+    >
+      <Suspense fallback={null}>
+        {inClubApp && composerPick ? <LazyPickComposerModal /> : null}
+        {inClubApp && shareTicket ? <LazyShareTicketModal /> : null}
+        {inClubApp && (cmdkOpen || cmdkMounted) ? (
+          <LazyCommandPaletteModal deferSecondaryOnMount />
+        ) : null}
+        {betaPinOpen ? <LazyBetaPinModal /> : null}
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -1482,9 +1510,15 @@ function MobileParlaySheetSlot(): React.JSX.Element | null {
   const { parlayLegs } = useParlayState();
   if (parlayLegs.length === 0) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyMobileParlaySheet />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos abrir el boleto móvil"
+      resetKeys={[parlayLegs.length]}
+    >
+      <Suspense fallback={null}>
+        <LazyMobileParlaySheet />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
