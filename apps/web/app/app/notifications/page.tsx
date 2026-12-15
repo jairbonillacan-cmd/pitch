@@ -44,7 +44,7 @@ export default async function NotificationsPage(): Promise<React.JSX.Element> {
   return (
     <NotificationsClubView
       initialItems={rows}
-      initialCursor={last ? `${last.createdAt}|${last.id}` : null}
+      initialCursor={last ? `${last.cursorCreatedAt ?? last.createdAt}|${last.id}` : null}
       accountReady={accountReady}
       nowIso={nowIso}
     />
