@@ -638,7 +638,7 @@ function createCardPOTCanvas(
   },
 ): HTMLCanvasElement {
   const width = texWidth;
-  const height = Math.max(1024, Math.floor(texWidth / 2));
+  const height = Math.max(512, Math.floor(texWidth / 2));
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -866,8 +866,19 @@ export function ReferralCard3D({
       gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic") ||
       gl.getExtension("MOZ_EXT_texture_filter_anisotropic");
 
+    const initialRect = canvas.getBoundingClientRect();
+    let cachedWidth = initialRect.width > 0 ? initialRect.width : 560;
+    let cachedHeight = initialRect.height > 0 ? initialRect.height : 394;
+    let viewportSynced = false;
+
     const maxGpuTex = (gl.getParameter(gl.MAX_TEXTURE_SIZE) as number) || 2048;
-    const potTexWidth = maxGpuTex >= 4096 ? 4096 : 2048;
+    const maxAllowedTex = maxGpuTex >= 2048 ? 2048 : 1024;
+    const initialDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    const targetTexPx = Math.ceil(cachedWidth * initialDpr);
+    let potTexWidth = 1024;
+    while (potTexWidth < targetTexPx && potTexWidth < maxAllowedTex) {
+      potTexWidth *= 2;
+    }
 
     const frontTex = gl.createTexture();
     const backTex = gl.createTexture();
@@ -909,23 +920,57 @@ export function ReferralCard3D({
       }
     };
 
-    const uploadAllTextures = () => {
-      const cardData = { tierLabel, bottomLeftLabel, code, backSubtitle };
+    const cardData = { tierLabel, bottomLeftLabel, code, backSubtitle };
+    let backTexUploaded = false;
+
+    const uploadNeutralBackTexture = () => {
+      if (!backTex) return;
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, backTex);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        1,
+        1,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        new Uint8Array([0, 0, 0, 255]),
+      );
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.uniform1i(uBackTexLoc, 1);
+    };
+
+    const uploadFrontTexture = () => {
       uploadPOTTexture(
         frontTex,
         0,
         createCardPOTCanvas("front", potTexWidth, cardData),
       );
+      gl.uniform1i(uFrontTexLoc, 0);
+    };
+
+    const uploadBackTexture = () => {
+      if (backTexUploaded) return;
+      backTexUploaded = true;
       uploadPOTTexture(
         backTex,
         1,
         createCardPOTCanvas("back", potTexWidth, cardData),
       );
-      gl.uniform1i(uFrontTexLoc, 0);
       gl.uniform1i(uBackTexLoc, 1);
     };
 
-    uploadAllTextures();
+    uploadFrontTexture();
+    if (initialFlippedRef.current) {
+      uploadBackTexture();
+    } else {
+      uploadNeutralBackTexture();
+    }
 
     let disposed = false;
     let inViewport = true;
@@ -985,19 +1030,26 @@ export function ReferralCard3D({
     };
 
     const syncCanvasSize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 3.0);
-      const rect = canvas.getBoundingClientRect();
-      const w = Math.max(300, Math.round((rect.width || 560) * dpr));
-      const h = Math.max(210, Math.round((rect.height || 394) * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      const w = Math.max(300, Math.round(cachedWidth * dpr));
+      const h = Math.max(210, Math.round(cachedHeight * dpr));
+      if (!viewportSynced || canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
+        viewportSynced = true;
+        gl.viewport(0, 0, canvas.width, canvas.height);
       }
-      gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
     const drawFrame = () => {
       if (disposed) return;
+      if (
+        !backTexUploaded &&
+        (Math.cos(pose.yaw) < 0.05 ||
+          Math.cos(pose.baseFlip + pose.autoYaw + pose.targetYaw) < 0.25)
+      ) {
+        uploadBackTexture();
+      }
       syncCanvasSize();
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uRes, canvas.width, canvas.height);
@@ -1177,6 +1229,7 @@ export function ReferralCard3D({
     };
 
     flipHandlerRef.current = () => {
+      uploadBackTexture();
       const combined = pose.baseFlip + pose.autoYaw;
       const curHalfTurns = Math.round(combined / Math.PI);
       const nextHalfTurns = curHalfTurns + 1;
@@ -1189,6 +1242,9 @@ export function ReferralCard3D({
     };
 
     setFlippedFaceRef.current = (wantBack: boolean) => {
+      if (wantBack) {
+        uploadBackTexture();
+      }
       const combined = pose.baseFlip + pose.autoYaw;
       const curHalfTurns = Math.round(combined / Math.PI);
       const curBack = ((curHalfTurns % 2) + 2) % 2 === 1;
@@ -1308,7 +1364,33 @@ export function ReferralCard3D({
       }
     };
 
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const box = Array.isArray(entry.borderBoxSize)
+          ? entry.borderBoxSize[0]
+          : undefined;
+        const nextW = box ? box.inlineSize : entry.contentRect.width;
+        const nextH = box ? box.blockSize : entry.contentRect.height;
+        if (nextW > 0 && nextH > 0) {
+          cachedWidth = nextW;
+          cachedHeight = nextH;
+          wakeSpring();
+        }
+      });
+      ro.observe(canvas);
+    }
+
     const onResize = () => {
+      if (!ro) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          cachedWidth = rect.width;
+          cachedHeight = rect.height;
+        }
+      }
       lightMode = readStageTheme();
       wakeSpring();
     };
@@ -1348,10 +1430,14 @@ export function ReferralCard3D({
       attributeFilter: ["data-theme"],
     });
 
-    if (document.fonts && document.fonts.ready) {
+    if (document.fonts && document.fonts.status !== "loaded" && document.fonts.ready) {
       void document.fonts.ready.then(() => {
         if (!disposed) {
-          uploadAllTextures();
+          uploadFrontTexture();
+          if (backTexUploaded) {
+            backTexUploaded = false;
+            uploadBackTexture();
+          }
           wakeSpring();
         }
       });
@@ -1366,6 +1452,7 @@ export function ReferralCard3D({
       setFlippedFaceRef.current = null;
       motionMql.removeEventListener?.("change", onMotionChange);
       if (pose.rafId) window.cancelAnimationFrame(pose.rafId);
+      ro?.disconnect();
       io?.disconnect();
       mo.disconnect();
       canvas.removeEventListener("pointerdown", onPointerDown);
