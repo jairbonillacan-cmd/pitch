@@ -41,15 +41,7 @@ async function verifyTablistRoving(
     "aria-selected",
     "true",
   );
-  const secondText = ((await tabs.nth(1).textContent()) ?? "").trim();
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        const active = document.activeElement;
-        return active?.getAttribute("role") === "tab" ? active.textContent?.trim() ?? "" : "";
-      }),
-    )
-    .toBe(secondText);
+  await expect(tabs.nth(1), `${label}: ArrowRight debe mover el foco al 2.º tab`).toBeFocused();
 
   if (count > 2) {
     await tabs.nth(1).press("End");
@@ -173,9 +165,11 @@ test.describe("Ergonomía de teclado, skip-links, tablists WAI-ARIA, Cmd+K y red
     ).toEqual([]);
 
     await combobox.fill("mexico");
-    await page.waitForTimeout(180);
-    const mexicoCount = await page.locator('[role="listbox"] [role="option"]').count();
-    expect(mexicoCount).toBeGreaterThanOrEqual(1);
+    await expect
+      .poll(() => page.locator('[role="listbox"] [role="option"]').count(), {
+        message: "La búsqueda sin tildes «mexico» debe devolver al menos un resultado",
+      })
+      .toBeGreaterThanOrEqual(1);
 
     await page.keyboard.press("Escape");
     await expect(combobox).toBeHidden();

@@ -685,10 +685,6 @@ export function PlatformProvider({
   const [viewerRole, setViewerRoleState] = useState<ViewerRole>(initialRole);
   const [viewerIdentity, setViewerIdentity] = useState(initialViewerIdentity);
   const [clientSupplement, setClientSupplement] = useState<ScopedPlatformSupplement | null>(null);
-  const incomingGamesCountRef = useRef<number>(incomingRawDataset.games.length);
-  incomingGamesCountRef.current = incomingRawDataset.games.length;
-  const clientSupplementRef = useRef<ScopedPlatformSupplement | null>(clientSupplement);
-  clientSupplementRef.current = clientSupplement;
   const currentScopeKey = `${viewerRole}:${viewerIdentity?.handle ?? "anon"}:${incomingRawDataset.isServerRedactedForVisitor ? "1" : "0"}`;
   const inboxScopeKey = viewerIdentity?.handle ? `${viewerRole}:${viewerIdentity.handle}` : null;
   useIsomorphicLayoutEffect(() => {
@@ -698,19 +694,14 @@ export function PlatformProvider({
     setNotificationInboxScope(inboxScopeKey);
   }, [inboxScopeKey]);
   const registerClientSupplement = useCallback((payload: ScopedPlatformSupplement) => {
-    const apply = () => {
+    startTransition(() => {
       setClientSupplement((prev) => {
         if (prev && isSameScopedSupplement(prev, payload)) {
           return prev;
         }
         return payload;
       });
-    };
-    if (incomingGamesCountRef.current === 0 && clientSupplementRef.current === null) {
-      apply();
-      return;
-    }
-    startTransition(apply);
+    });
   }, []);
   const supplementContextValue = useMemo<PlatformSupplementContextValue>(
     () => ({ register: registerClientSupplement, activeSupplement: clientSupplement }),
