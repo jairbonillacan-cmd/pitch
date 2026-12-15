@@ -179,9 +179,9 @@ html[data-theme="light"] .pl-referral-stage:not([data-referral-theme="dark"]),
 
 .pl-referral-card-fallback {
   width: 100%;
-  max-width: 440px;
-  aspect-ratio: 1.586 / 1;
-  margin: 18px auto 26px;
+  max-width: 492px;
+  aspect-ratio: 1.42 / 1;
+  margin: 0 auto;
   padding: 1px;
   border-radius: 20px;
   background: linear-gradient(
@@ -191,6 +191,12 @@ html[data-theme="light"] .pl-referral-stage:not([data-referral-theme="dark"]),
     rgb(255 255 255 / 0.22) 100%
   );
   box-shadow: 0 22px 44px -18px rgb(0 0 0 / 0.72);
+}
+
+@media (max-width: 720px) {
+  .pl-referral-card-fallback {
+    max-width: 420px;
+  }
 }
 
 .pl-referral-card-fallback-inner {

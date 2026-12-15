@@ -7,6 +7,12 @@
   }
 }
 
+@keyframes pl-precio-rise-visible {
+  from {
+    transform: translateY(14px);
+  }
+}
+
 @keyframes pl-precio-card-in {
   from {
     opacity: 0;
@@ -101,7 +107,7 @@ html[data-theme="light"] .pl-lp--precio {
   touch-action: pan-y;
 }
 .pl-lp--precio .pl-referral-card-fallback {
-  margin: 12px 0;
+  margin: 0;
   background: var(--pl-border-strong);
 }
 
@@ -209,7 +215,8 @@ html[data-theme="light"] .pl-lp-ultra-word {
   }
 
   .pl-lp--precio #precio .pl-lp-pricing-copy > :nth-child(2) {
-    animation-delay: 50ms;
+    animation: pl-precio-rise-visible 560ms var(--pl-precio-ease) backwards;
+    animation-delay: 0ms;
   }
 
   .pl-lp--precio #precio .pl-lp-pricing-copy > :nth-child(3) {
