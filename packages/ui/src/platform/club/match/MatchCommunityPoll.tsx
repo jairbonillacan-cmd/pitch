@@ -3,7 +3,7 @@
 import React, { useCallback, useId, useState } from "react";
 import { sportHasDraw } from "@pitchlab/contracts";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { useSafeEffect } from "../../hooks";
+import { requestJson, useJsonMutation, useSafeEffect } from "../../hooks";
 import { usePlatformCore } from "../../platform-provider";
 import type { PlatformGame } from "../../types";
 import { parseKickoffUtcMs } from "./pre-match-logic";
@@ -39,7 +39,31 @@ export function MatchCommunityPoll({
   const titleId = useId();
   const [tally, setTally] = useState<Tally>(EMPTY);
   const [error, setError] = useState<string>("");
-  const [busy, setBusy] = useState(false);
+  const { run: runVote, busy } = useJsonMutation<
+    { readonly question: "ganador" | "pick"; readonly choice: string; readonly prevTally: Tally },
+    { readonly tally?: Tally; readonly error?: string } | null
+  >(
+    ({ question, choice }) => ({
+      url: "/api/social/votes",
+      method: "POST",
+      body: { gameId: game.id, question, choice },
+      fallbackError: "No se pudo guardar tu voto.",
+      networkError: "No se pudo guardar tu voto. Revisa tu conexión.",
+    }),
+    {
+      onSuccess: (data, { prevTally }) => {
+        if (data?.tally) setTally(data.tally);
+        else {
+          setTally(prevTally);
+          setError(data?.error ?? "No se pudo guardar tu voto.");
+        }
+      },
+      onError: (failure, { prevTally }) => {
+        setTally(prevTally);
+        setError(failure.error);
+      },
+    },
+  );
   const hasDraw = sportHasDraw(game.sport);
   const rawMainPick = game.picks[0] && !game.picks[0].isRedacted ? game.picks[0] : null;
   const activeMainPick =
@@ -68,15 +92,12 @@ export function MatchCommunityPoll({
     if (!hasAccountSession) return;
     let alive = true;
     const controller = new AbortController();
-    fetch(`/api/social/votes?gameId=${encodeURIComponent(game.id)}`, {
-      credentials: "same-origin",
-      signal: controller.signal,
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { tally?: Tally } | null) => {
-        if (alive && data?.tally) setTally(data.tally);
-      })
-      .catch(() => undefined);
+    void requestJson<{ readonly tally?: Tally } | null>(
+      `/api/social/votes?gameId=${encodeURIComponent(game.id)}`,
+      { signal: controller.signal },
+    ).then((res) => {
+      if (alive && res.ok && res.data?.tally) setTally(res.data.tally);
+    });
     return () => {
       alive = false;
       controller.abort();
@@ -101,30 +122,9 @@ export function MatchCommunityPoll({
         return next;
       });
       if (!hasAccountSession) return;
-      setBusy(true);
-      try {
-        const res = await fetch("/api/social/votes", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ gameId: game.id, question, choice }),
-        });
-        const data = (await res.json().catch(() => null)) as { tally?: Tally; error?: string } | null;
-        if (res.ok && data?.tally) {
-          setTally(data.tally);
-        } else {
-          setTally(prevTally);
-          setError(data?.error ?? "No se pudo guardar tu voto.");
-        }
-      } catch (err) {
-        void err;
-        setTally(prevTally);
-        setError("No se pudo guardar tu voto. Revisa tu conexión.");
-      } finally {
-        setBusy(false);
-      }
+      await runVote({ question, choice, prevTally });
     },
-    [busy, closed, game.id, hasAccountSession, tally],
+    [busy, closed, hasAccountSession, runVote, tally],
   );
   const winnerOptions = [
     { key: "home", label: game.home.shortName, model: game.x12 ? game.x12[0] : null },
