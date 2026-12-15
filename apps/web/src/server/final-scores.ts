@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { fixtureIdentity, LeagueSnapshotSchema, SeasonFinalSchema } from "@pitchlab/contracts";
+import { fixtureIdentity, GameResultSchema, LeagueSnapshotSchema, SeasonFinalSchema } from "@pitchlab/contracts";
 import { z } from "zod";
 import { reviewAfricaFinal, supersededObservation, type SeasonEvidence } from "./reviewed-finals";
 import { resolveSnapshotsRoot } from "./snapshots";
@@ -21,6 +21,12 @@ const historical = z.object({
 const legacy = z.object({
   id, status: z.literal("final"), result: z.object({ home: count, away: count, observedAt: z.string().nullish() }),
 });
+export const FINALS_ARCHIVE_FILE = "finals-archive.json";
+export const ArchivedFinalSchema = z.object({
+  id, league: id, season: id, homeId: id, awayId: id, startTime: id, snapshotLeague: id, result: GameResultSchema,
+});
+export const FinalsArchiveSchema = z.object({ schemaVersion: z.literal(1), finals: z.array(ArchivedFinalSchema) });
+type ArchivedFinal = z.infer<typeof ArchivedFinalSchema>;
 const seasonFile = z.object({
   schemaVersion: z.literal(1), league: id, season: id, updatedAt: z.iso.datetime({ offset: true }), matches: z.array(z.unknown()),
 });
@@ -45,6 +51,22 @@ export function readFinalScores(
     const old = scores.get(gameId);
     if (old && (old.home !== home || old.away !== away)) conflicts.add(gameId);
     if (!old) scores.set(gameId, { gameId, home, away, observedAt });
+  }
+
+  function observeFinal(dirName: string, game: ArchivedFinal) {
+    const { home, away, observedAt } = game.result;
+    if (![home, away].every((n) => Number.isSafeInteger(n) && n >= 0)) {
+      issues.rows++;
+      return;
+    }
+    const key = fixtureIdentity(game.league, game.season, game.homeId, game.awayId, game.startTime);
+    const season = evidence.get(game.id);
+    if (season && supersededObservation(season, { key, id: game.id, home, away, observedAt: observedAt ?? null })) {
+      superseded++;
+      return;
+    }
+    if (dirName === "copa-africana" && game.snapshotLeague === dirName && africaFinal.defer(game.id, key, game.result)) return;
+    register(game.id, home, away, observedAt ?? null, key);
   }
 
   for (const dir of existsSync(snapshotsRoot) ? readdirSync(snapshotsRoot, { withFileTypes: true }) : []) {
@@ -93,20 +115,20 @@ export function readFinalScores(
         if (snapshot.isDemo) continue;
         for (const game of snapshot.games) {
           if (game.status !== "final" || !game.result) continue;
-          const { home, away, observedAt } = game.result;
-          if (![home, away].every((n) => Number.isSafeInteger(n) && n >= 0)) {
-            issues.rows++;
-            continue;
-          }
-          const key = fixtureIdentity(game.league, game.season, game.home.id, game.away.id, game.startTime);
-          const season = evidence.get(game.id);
-          if (season && supersededObservation(season, { key, id: game.id, home, away, observedAt: observedAt ?? null })) {
-            superseded++;
-            continue;
-          }
-          if (dir.name === "copa-africana" && snapshot.league === dir.name && africaFinal.defer(game.id, key, game.result)) continue;
-          register(game.id, home, away, observedAt ?? null, key);
+          observeFinal(dir.name, {
+            id: game.id, league: game.league, season: game.season, homeId: game.home.id, awayId: game.away.id,
+            startTime: game.startTime, snapshotLeague: snapshot.league, result: game.result,
+          });
         }
+      } catch {
+        issues.files++;
+      }
+    }
+    const archive = path.join(folder, FINALS_ARCHIVE_FILE);
+    if (existsSync(archive)) {
+      try {
+        const { finals } = FinalsArchiveSchema.parse(JSON.parse(readFileSync(archive, "utf8")));
+        for (const row of finals) observeFinal(dir.name, row);
       } catch {
         issues.files++;
       }

@@ -9,7 +9,8 @@
     "start": "next start --port 3000",
     "test": "vitest run tests --no-file-parallelism --hookTimeout=60000 --testTimeout=60000",
     "typecheck": "tsc --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "snapshots:archive": "tsx scripts/archive-old-snapshots.ts"
   },
   "dependencies": {
     "@heroui/styles": "3.2.7",

@@ -34,7 +34,9 @@ const MIN_LEAGUE_REFS_FOR_EMPIRICAL_PRIOR = 3;
 const DEFAULT_PRIOR_YELLOW = 4.15;
 const DEFAULT_PRIOR_RED = 0.21;
 const DEFAULT_PRIOR_PENALTIES = 0.28;
-const MAX_DATED_SNAPSHOTS_PER_LEAGUE = 16;
+export const MAX_DATED_SNAPSHOTS_PER_LEAGUE = 16;
+export const REFEREE_WINDOW_DIR = "referee-window";
+const DATED_SNAPSHOT_NAME = /^\d{4}-\d{2}-\d{2}\.json$/;
 const DIRECTORY_TTL_MS = 5 * 60 * 1000;
 
 export type RefereeProfileTier = "estricto" | "promedio" | "permisivo";
@@ -641,13 +643,21 @@ function listLeagueSnapshotFiles(root: string, league: ProductLeague): string[] 
   if (!fs.existsSync(dir)) return [];
   const files: string[] = [];
   try {
-    const entries = fs.readdirSync(dir);
-    const dated = entries
-      .filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name))
-      .sort()
+    const byName = new Map<string, string>();
+    const windowDir = path.join(dir, REFEREE_WINDOW_DIR);
+    if (fs.existsSync(windowDir)) {
+      for (const name of fs.readdirSync(windowDir)) {
+        if (DATED_SNAPSHOT_NAME.test(name)) byName.set(name, path.join(windowDir, name));
+      }
+    }
+    for (const name of fs.readdirSync(dir)) {
+      if (DATED_SNAPSHOT_NAME.test(name)) byName.set(name, path.join(dir, name));
+    }
+    const dated = [...byName.entries()]
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
       .slice(-MAX_DATED_SNAPSHOTS_PER_LEAGUE);
-    for (const name of dated) {
-      files.push(path.join(dir, name));
+    for (const [, filePath] of dated) {
+      files.push(filePath);
     }
     const latestPath = path.join(dir, "latest.json");
     if (fs.existsSync(latestPath)) {
