@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import { useJsonMutation } from "../hooks";
 import { MaestroIcon } from "./MaestroPrimitives";
 
 export type AccountSupportModalKind = "feedback" | "support" | "delete" | "telegram" | null;
@@ -20,6 +21,13 @@ export interface FeedbackSupportDialogProps {
   onErrorToast?: (message: string) => void;
 }
 
+type SupportCall = {
+  readonly url: string;
+  readonly body: Record<string, unknown>;
+  readonly fallbackError: string;
+  readonly okText: string;
+};
+
 export function FeedbackSupportDialog({
   kind,
   onClose,
@@ -36,28 +44,46 @@ export function FeedbackSupportDialog({
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [confirmWord, setConfirmWord] = useState("");
-  const [busy, setBusy] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [doneMessage, setDoneMessage] = useState<string | null>(null);
 
+  const finishSuccess = (msg: string) => {
+    setDoneMessage(msg);
+    onSuccessToast?.(msg);
+  };
+
+  const mutation = useJsonMutation<SupportCall, { readonly message?: string } | null>(
+    ({ url, body, fallbackError }) => ({ url, method: "POST", body, fallbackError }),
+    {
+      onSuccess: (data, { okText }) => finishSuccess(data?.message ?? okText),
+      onError: (failure) => {
+        if (failure.status > 0) onErrorToast?.(failure.error);
+      },
+    },
+  );
+  const { reset: resetMutation, abort: abortMutation } = mutation;
+  const visibleError = errorText ?? mutation.error;
+
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (kind && !dialog.open) {
-      setErrorText(null);
-      setDoneMessage(null);
-      setSubject("");
-      setMessage("");
-      setConfirmWord("");
-      try {
-        dialog.showModal();
-      } catch (err) {
-        void err;
-      }
-    } else if (!kind && dialog.open) {
-      dialog.close();
+    if (!kind) {
+      abortMutation();
+      if (dialog?.open) dialog.close();
+      return;
     }
-  }, [kind]);
+    if (!dialog || dialog.open) return;
+    setErrorText(null);
+    resetMutation();
+    setDoneMessage(null);
+    setSubject("");
+    setMessage("");
+    setConfirmWord("");
+    try {
+      dialog.showModal();
+    } catch (err) {
+      void err;
+    }
+  }, [kind, abortMutation, resetMutation]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -112,7 +138,9 @@ export function FeedbackSupportDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mutation.busy) return;
     setErrorText(null);
+    resetMutation();
 
     if (isDelete) {
       if (confirmWord.trim().toUpperCase() !== "ELIMINAR") {
@@ -120,37 +148,15 @@ export function FeedbackSupportDialog({
         return;
       }
       if (!accountsEnabled) {
-        const msg = "En modo de prueba con PIN no hay cuenta guardada en el servidor.";
-        setDoneMessage(msg);
-        onSuccessToast?.(msg);
+        finishSuccess("En modo de prueba con PIN no hay cuenta guardada en el servidor.");
         return;
       }
-      setBusy(true);
-      try {
-        const res = await fetch("/api/me/deletion-request", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ reason: message.trim() }),
-        });
-        const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
-        if (!res.ok) {
-          const err = data?.error ?? "No se pudo registrar la solicitud.";
-          setErrorText(err);
-          onErrorToast?.(err);
-          return;
-        }
-        const okMsg =
-          data?.message ??
-          "Solicitud registrada. Procesamos la baja y borrado en un máximo de 72 horas hábiles.";
-        setDoneMessage(okMsg);
-        onSuccessToast?.(okMsg);
-      } catch (err) {
-        void err;
-        setErrorText("Error de conexión. Intenta de nuevo.");
-      } finally {
-        setBusy(false);
-      }
+      await mutation.run({
+        url: "/api/me/deletion-request",
+        body: { reason: message.trim() },
+        fallbackError: "No se pudo registrar la solicitud.",
+        okText: "Solicitud registrada. Procesamos la baja y borrado en un máximo de 72 horas hábiles.",
+      });
       return;
     }
 
@@ -160,43 +166,25 @@ export function FeedbackSupportDialog({
     }
 
     if (!accountsEnabled) {
-      const msg = isFeedback
-        ? "Tu sugerencia quedó guardada en este navegador."
-        : "En modo prueba escribe directo a soporte@pitchlab.mx.";
-      setDoneMessage(msg);
-      onSuccessToast?.(msg);
+      finishSuccess(
+        isFeedback
+          ? "Tu sugerencia quedó guardada en este navegador."
+          : "En modo prueba escribe directo a soporte@pitchlab.mx.",
+      );
       return;
     }
 
-    setBusy(true);
-    try {
-      const res = await fetch("/api/me/feedback", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          kind: isSupport ? "support" : "feedback",
-          category: isFeedback ? category : "Soporte",
-          subject: subject.trim() || undefined,
-          message: message.trim(),
-        }),
-      });
-      const data = (await res.json().catch(() => null)) as { message?: string; error?: string } | null;
-      if (!res.ok) {
-        const err = data?.error ?? "No se pudo enviar tu mensaje.";
-        setErrorText(err);
-        onErrorToast?.(err);
-        return;
-      }
-      const okMsg = data?.message ?? "Mensaje enviado al equipo de PitchLab.";
-      setDoneMessage(okMsg);
-      onSuccessToast?.(okMsg);
-    } catch (err) {
-      void err;
-      setErrorText("Error de conexión. Intenta de nuevo.");
-    } finally {
-      setBusy(false);
-    }
+    await mutation.run({
+      url: "/api/me/feedback",
+      body: {
+        kind: isSupport ? "support" : "feedback",
+        category: isFeedback ? category : "Soporte",
+        subject: subject.trim() || undefined,
+        message: message.trim(),
+      },
+      fallbackError: "No se pudo enviar tu mensaje.",
+      okText: "Mensaje enviado al equipo de PitchLab.",
+    });
   };
 
   return (
@@ -341,9 +329,9 @@ export function FeedbackSupportDialog({
               </label>
             ) : null}
 
-            {errorText ? (
+            {visibleError ? (
               <p className="m-0 text-xs font-semibold" role="alert" style={{ color: "var(--pl-danger)" }}>
-                {errorText}
+                {visibleError}
               </p>
             ) : null}
           </div>
@@ -359,14 +347,14 @@ export function FeedbackSupportDialog({
             </button>
             <button
               type="submit"
-              disabled={busy}
+              disabled={mutation.busy}
               className={
                 isDelete
                   ? "pl-btn-danger min-h-11 px-5 text-sm"
                   : "pl-btn-primary min-h-11 px-5 text-sm"
               }
             >
-              {busy
+              {mutation.busy
                 ? "Enviando…"
                 : isDelete
                   ? "Solicitar eliminación"
