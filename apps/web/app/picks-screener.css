@@ -1,20 +1,13 @@
 @layer components {
 .pl-scr-mobile-filter-btn {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 6px;
   min-inline-size: 44px;
-  min-block-size: 44px;
-  padding: 0 12px;
   border-radius: 10px;
   border: 1px solid var(--pl-border-strong);
   background: var(--pl-surface);
   color: var(--pl-text);
-  font: inherit;
   font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
   white-space: nowrap;
   transition:
     background-color var(--time-fast, 120ms) ease,
@@ -374,30 +367,19 @@
 }
 
 .pl-scr-potd-toggle {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 5px;
   min-inline-size: 44px;
-  min-block-size: 44px;
   padding: 0 10px;
   border-radius: 9px;
   border: 1px solid var(--pl-border-strong);
   background: var(--pl-surface);
-  color: var(--pl-text-secondary);
-  font: inherit;
   font-size: 0.75rem;
   font-weight: 750;
-  cursor: pointer;
   white-space: nowrap;
   transition:
     background-color var(--time-fast, 120ms) ease,
     color var(--time-fast, 120ms) ease;
-}
-
-.pl-scr-potd-toggle:hover {
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
 }
 
 .pl-scr-potd-more {
@@ -515,37 +497,16 @@
 
 .pl-scr-preset-pill {
   flex: none;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 6px;
   min-inline-size: 44px;
-  min-block-size: 44px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 0;
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text-secondary);
-  font: inherit;
   font-size: 0.75rem;
   font-weight: 650;
-  cursor: pointer;
   white-space: nowrap;
   scroll-snap-align: start;
   transition:
     background-color var(--time-fast, 120ms) ease,
     color var(--time-fast, 120ms) ease;
-}
-
-.pl-scr-preset-pill:hover {
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
-}
-
-.pl-scr-preset-pill.is-active {
-  background: var(--pl-surface-active);
-  color: var(--pl-brand);
-  font-weight: 750;
 }
 
 .pl-scr-preset-count {
@@ -1561,27 +1522,29 @@
   gap: 4px;
 }
 
-.pl-scr-row-action {
-  display: inline-flex;
-  align-items: center;
+.pl-scr-row-action,
+.pl-scr-save-trigger,
+.pl-scr-seg-btn,
+.pl-scr-book-chip,
+.pl-scr-band-btn,
+.pl-nlos-preset-btn {
   justify-content: center;
-  gap: 4px;
   min-inline-size: 44px;
-  min-block-size: 44px;
-  padding: 0 9px;
-  border-radius: 7px;
-  border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text-secondary);
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 750;
-  cursor: pointer;
-  white-space: nowrap;
+  font-size: 0.74rem;
   transition:
     background-color var(--time-fast, 120ms) ease,
     border-color var(--time-fast, 120ms) ease,
     color var(--time-fast, 120ms) ease;
+}
+
+.pl-scr-row-action {
+  gap: 4px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--pl-border);
+  font-size: 0.72rem;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
 .pl-scr-row-action:hover {
@@ -1863,26 +1826,13 @@
 
 .pl-scr-save-trigger {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 6px;
-  min-inline-size: 44px;
-  min-block-size: 44px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px dashed var(--pl-border-strong);
   background: var(--pl-surface);
-  color: var(--pl-text-secondary);
-  font: inherit;
   font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
   scroll-snap-align: start;
-  transition:
-    border-color var(--time-fast, 120ms) ease,
-    background-color var(--time-fast, 120ms) ease,
-    color var(--time-fast, 120ms) ease;
 }
 
 .pl-scr-save-trigger:hover:not(:disabled) {
@@ -1935,36 +1885,12 @@
 }
 
 .pl-scr-seg-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   min-inline-size: 0;
-  min-block-size: 44px;
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
-  color: var(--pl-text-secondary);
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
   text-align: center;
-  transition:
-    background-color var(--time-fast, 120ms) ease,
-    border-color var(--time-fast, 120ms) ease,
-    color var(--time-fast, 120ms) ease;
-}
-
-.pl-scr-seg-btn:hover {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
-}
-
-.pl-scr-seg-btn.is-on {
-  background: var(--pl-surface);
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
 }
 
 .pl-scr-books-pills {
@@ -1975,27 +1901,12 @@
 }
 
 .pl-scr-book-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 44px;
-  min-block-size: 44px;
   padding: 0 10px;
-  border-radius: 8px;
   border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text-secondary);
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background-color var(--time-fast, 120ms) ease,
-    border-color var(--time-fast, 120ms) ease,
-    color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-book-chip:hover {
+.pl-scr-book-chip:hover,
+.pl-nlos-preset-btn:hover {
   border-color: var(--pl-border-strong);
   color: var(--pl-text);
 }
@@ -2018,36 +1929,11 @@
 }
 
 .pl-scr-band-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 5px;
-  min-inline-size: 44px;
-  min-block-size: 44px;
   padding: 0 8px;
   border-radius: 7px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--pl-text-secondary);
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background-color var(--time-fast, 120ms) ease,
-    border-color var(--time-fast, 120ms) ease,
-    color var(--time-fast, 120ms) ease;
-}
-
-.pl-scr-band-btn:hover {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
-}
-
-.pl-scr-band-btn.is-on {
-  background: var(--pl-surface);
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
 }
 
 .pl-scr-band-count {
@@ -2208,29 +2094,9 @@
 }
 
 .pl-nlos-preset-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 44px;
-  min-block-size: 44px;
   padding: 0 9px;
-  border-radius: 8px;
   border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text-secondary);
-  font: inherit;
   font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background-color var(--time-fast, 120ms) ease,
-    border-color var(--time-fast, 120ms) ease,
-    color var(--time-fast, 120ms) ease;
-}
-
-.pl-nlos-preset-btn:hover {
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
 }
 
 .pl-nlos-preset-btn.is-on {

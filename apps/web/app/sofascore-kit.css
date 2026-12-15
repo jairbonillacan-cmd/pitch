@@ -1058,6 +1058,177 @@
     outline-offset: 1px;
     border-color: var(--pl-brand);
   }
+
+  :where(
+    .pl-sf-chip,
+    .pl-rf-toggle-chip,
+    .pl-sb-conf-btn,
+    .pl-al-example-chip,
+    .pl-al-preset-btn,
+    .pl-pb-league-chip,
+    .pl-pb-chip,
+    .pl-pb-win-btn,
+    .pl-scr-mobile-filter-btn,
+    .pl-scr-potd-toggle,
+    .pl-scr-preset-pill,
+    .pl-scr-row-action,
+    .pl-scr-save-trigger,
+    .pl-scr-seg-btn,
+    .pl-scr-book-chip,
+    .pl-scr-band-btn,
+    .pl-nlos-preset-btn,
+    .pl-com-seg button,
+    .pl-com-act,
+    .pl-com-comment-act,
+    .pl-support-chip,
+    .pl-acct-league-pill,
+    .pl-acct-chip-btn,
+    .pl-rec-seg-btn,
+    .pl-rec-chip,
+    .pl-mc-chip-btn,
+    .pl-ed-league-btn,
+    .pl-rp-pause-btn,
+    .pl-rp-switch
+  ) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--pl-surface-elevated);
+    color: var(--pl-text-secondary);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :where(
+    .pl-sf-chip,
+    .pl-rf-toggle-chip,
+    .pl-sb-conf-btn,
+    .pl-al-example-chip,
+    .pl-al-preset-btn,
+    .pl-pb-league-chip,
+    .pl-pb-chip,
+    .pl-pb-win-btn,
+    .pl-rec-seg-btn
+  ) {
+    border: 1px solid var(--pl-border);
+    touch-action: manipulation;
+    transition:
+      background-color var(--time-fast, 120ms) var(--ease-out, ease),
+      border-color var(--time-fast, 120ms) var(--ease-out, ease),
+      color var(--time-fast, 120ms) var(--ease-out, ease);
+  }
+
+  :where(
+    .pl-rec-chip,
+    .pl-mc-chip-btn,
+    .pl-ed-league-btn,
+    .pl-rp-pause-btn,
+    .pl-rp-switch
+  ) {
+    touch-action: manipulation;
+    transition:
+      background-color var(--time-fast, 120ms) var(--ease-out, ease),
+      color var(--time-fast, 120ms) var(--ease-out, ease);
+  }
+
+  :where(.pl-rf-toggle-chip, .pl-sb-conf-btn) {
+    justify-content: center;
+    min-block-size: 38px;
+    border-radius: var(--radius-control, 8px);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  :where(.pl-sf-chip) {
+    justify-content: center;
+    gap: 6px;
+    min-inline-size: 44px;
+    border-radius: var(--radius-control, 8px);
+    font-size: 0.78rem;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .pl-sf-chip:focus-visible {
+    outline: 2px solid var(--pl-brand);
+    outline-offset: 2px;
+  }
+
+  .pl-sf-chip:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(.pl-sf-chip) {
+      min-inline-size: 34px;
+      min-block-size: 34px;
+    }
+
+    .pl-sf-chip:hover:not(:disabled):not(.is-active):not([aria-pressed="true"]) {
+      background: var(--pl-surface-hover);
+      color: var(--pl-text);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pl-sf-chip:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+  }
+
+  .pl-pb-league-chip:hover,
+  .pl-pb-chip:hover:not(:disabled),
+  .pl-pb-win-btn:hover:not(:disabled),
+  .pl-scr-potd-toggle:hover,
+  .pl-scr-preset-pill:hover,
+  .pl-scr-seg-btn:hover,
+  .pl-scr-band-btn:hover,
+  .pl-acct-league-pill:hover,
+  .pl-acct-chip-btn:hover,
+  .pl-rec-chip:hover,
+  .pl-mc-chip-btn:hover,
+  .pl-ed-league-btn:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
+
+  .pl-pb-win-btn.is-on,
+  .pl-scr-seg-btn.is-on,
+  .pl-scr-band-btn.is-on {
+    background: var(--pl-surface);
+    border-color: var(--pl-border-strong);
+    color: var(--pl-text);
+  }
+
+  .pl-sf-chip.is-active,
+  .pl-sf-chip[aria-pressed="true"],
+  .pl-pb-league-chip[aria-pressed="true"],
+  .pl-pb-chip[aria-pressed="true"] {
+    background: var(--pl-surface-active);
+    border-color: var(--pl-brand);
+    color: var(--pl-text);
+  }
+
+  .pl-acct-league-pill[aria-pressed="true"],
+  .pl-acct-chip-btn[aria-pressed="true"],
+  .pl-rec-chip[aria-pressed="true"] {
+    background: var(--pl-surface-active);
+    color: var(--pl-brand);
+    font-weight: 700;
+  }
+
+  .pl-scr-preset-pill.is-active,
+  .pl-mc-chip-btn.is-active {
+    background: var(--pl-surface-active);
+    color: var(--pl-brand);
+    font-weight: 750;
+  }
 }
 
 @layer components {

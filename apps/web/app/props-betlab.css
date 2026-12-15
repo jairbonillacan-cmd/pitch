@@ -858,37 +858,15 @@
   }
 
   .pl-pb-win-btn {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     min-inline-size: 44px;
-    min-block-size: 44px;
     padding: 0 10px;
     border: 1px solid transparent;
     border-radius: 7px;
     background: transparent;
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.75rem;
     font-weight: 750;
     line-height: 1;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-pb-win-btn:hover:not(:disabled) {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-pb-win-btn.is-on {
-    background: var(--pl-surface);
-    color: var(--pl-text);
-    border-color: var(--pl-border-strong);
   }
 
   .pl-pb-win-btn:disabled {

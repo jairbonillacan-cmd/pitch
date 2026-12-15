@@ -239,36 +239,13 @@
   }
 
   .pl-ed-league-btn {
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
     flex: 0 0 auto;
     min-block-size: 38px;
     min-inline-size: 44px;
-    padding: 0 12px;
-    border-radius: 8px;
-    border: 0;
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.8125rem;
     font-weight: 650;
     white-space: nowrap;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-ed-league-btn:hover {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-ed-league-btn[aria-pressed="true"] {
-    background: var(--pl-surface-active);
-    color: var(--pl-brand);
   }
 
   .pl-ed-match-cell {
@@ -886,32 +863,22 @@
   }
 
   .pl-rp-pause-btn {
-    display: inline-flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     gap: 2px;
     min-block-size: 48px;
     min-inline-size: 44px;
     padding: 8px 12px;
     border-radius: var(--radius-control, 8px);
-    border: 0;
-    background: var(--pl-surface-elevated);
     color: var(--pl-text);
-    font: inherit;
     font-size: 0.875rem;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-rp-pause-btn:hover {
     background: var(--pl-surface-hover);
   }
 
+  .pl-ed-league-btn[aria-pressed="true"],
   .pl-rp-pause-btn[aria-pressed="true"] {
     background: var(--pl-surface-active);
     color: var(--pl-brand);
@@ -944,25 +911,12 @@
   }
 
   .pl-rp-switch {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     gap: 8px;
-    min-block-size: 44px;
     min-inline-size: 96px;
     padding: 0 14px;
-    border-radius: 8px;
-    border: 0;
-    background: var(--pl-surface-elevated);
     color: var(--pl-text);
-    font: inherit;
     font-size: 0.8125rem;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-rp-switch[aria-checked="true"] {
