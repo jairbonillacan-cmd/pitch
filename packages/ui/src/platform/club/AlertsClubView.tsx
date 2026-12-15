@@ -22,7 +22,7 @@ import {
   type SofascoreTabItem,
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
-import { useAbortableJson } from "../hooks";
+import { requestJson, useAbortableJson, useJsonMutation } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
 import { useOptionalPlatformActions, useOptionalPlatformCore } from "../platform-provider";
 import { BOOKMAKER_OPTIONS, formatCanonicalBookLabel } from "../bookmakers";
@@ -728,7 +728,6 @@ export function AlertsClubView({
 
   const [mutatedAlerts, setMutatedAlerts] = useState<readonly MarketAlertItem[] | null>(null);
   const [refreshedMaxActive, setRefreshedMaxActive] = useState<number | null>(null);
-  const [refreshing, setRefreshing] = useState<boolean>(false);
   const [statusTab, setStatusTab] = useState<StatusTabKey>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [triggerFilter, setTriggerFilter] = useState<string>("all");
@@ -736,7 +735,6 @@ export function AlertsClubView({
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   const [copilotPrompt, setCopilotPrompt] = useState<string>("");
-  const [copilotBusy, setCopilotBusy] = useState<boolean>(false);
   const [copilotError, setCopilotError] = useState<string | null>(null);
   const [copilotSource, setCopilotSource] = useState<CopilotResolutionSource | null>(null);
   const [lastRawCopilotDraft, setLastRawCopilotDraft] = useState<AlertDraftForm | null>(null);
@@ -747,11 +745,45 @@ export function AlertsClubView({
     () => new Set(),
   );
   const [draftError, setDraftError] = useState<string | null>(null);
-  const [savingDraft, setSavingDraft] = useState<boolean>(false);
 
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [rowBusyId, setRowBusyId] = useState<string | null>(null);
-  const [batchBusy, setBatchBusy] = useState<boolean>(false);
+  const { run: runCopilot, busy: copilotBusy } = useJsonMutation<string, CopilotResponsePayload | null>(
+    (promptEs) => ({
+      url: "/api/alerts/copilot",
+      method: "POST",
+      body: { promptEs, save: false },
+      networkError: "Error de conexión al consultar el Copiloto de alertas.",
+    }),
+  );
+  const { run: runRefreshAlerts, busy: refreshing } = useJsonMutation<void, AlertsListResponse | null>(
+    () => ({
+      url: "/api/alerts",
+      method: "GET",
+      fallbackError: "No se pudo actualizar la lista de alertas.",
+      networkError: "Error de red al actualizar las alertas.",
+    }),
+  );
+  const { run: runSaveDraft, busy: savingDraft } = useJsonMutation<
+    { readonly method: "PATCH" | "POST"; readonly body: object },
+    SingleAlertMutationResponse | null
+  >(({ method, body }) => ({
+    url: "/api/alerts",
+    method,
+    body,
+    fallbackError: "No se pudo guardar la alerta.",
+    networkError: "Error de red al guardar la alerta.",
+  }));
+  const { run: runBatch, busy: batchBusy } = useJsonMutation<
+    ReadonlyArray<{ readonly op: "pause" | "resume" | "delete"; readonly id: string }>,
+    BatchMutationResponse | null
+  >((operations) => ({
+    url: "/api/alerts/batch",
+    method: "POST",
+    body: { operations },
+    fallbackError: "No se pudo aplicar el lote de alertas.",
+    networkError: "Error de red al aplicar la acción en lote.",
+  }));
   const [feedbackMessage, setFeedbackMessage] = useState<{
     readonly tone: "success" | "danger" | "info";
     readonly text: string;
@@ -986,70 +1018,52 @@ export function AlertsClubView({
       return;
     }
 
-    setCopilotBusy(true);
-    try {
-      const response = await fetch("/api/alerts/copilot", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "content-type": "application/json",
-          accept: "application/json",
-        },
-        body: JSON.stringify({ promptEs: clean, save: false }),
-      });
-      const payload = (await response.json().catch(() => null)) as CopilotResponsePayload | null;
-      if (response.status === 401 || response.status === 403) {
-        const previewDraft = parseLocalPreviewPrompt(clean, defaultLeague);
-        applyCopilotDraft(previewDraft, "local_preview");
-        setCopilotError(
-          "Inicia sesión con tu Pase Ultra activo para usar el Copiloto con guardado en cuenta.",
-        );
-        return;
-      }
-      if (!response.ok || !payload || !payload.ok || !payload.draft) {
-        setCopilotError(
-          payload?.message ??
-            payload?.error ??
-            "No pudimos interpretar la instrucción. Ajusta la liga o el mercado e intenta de nuevo.",
-        );
-        return;
-      }
-      const nextDraft = serverDraftToForm(payload.draft);
-      applyCopilotDraft(nextDraft, payload.source ?? "deterministic");
-    } catch (err) {
-      void err;
-      setCopilotError("Error de conexión al consultar el Copiloto de alertas.");
-    } finally {
-      setCopilotBusy(false);
+    const res = await runCopilot(clean);
+    if (!res) return;
+    if (res.status === 401 || res.status === 403) {
+      applyCopilotDraft(parseLocalPreviewPrompt(clean, defaultLeague), "local_preview");
+      setCopilotError(
+        "Inicia sesión con tu Pase Ultra activo para usar el Copiloto con guardado en cuenta.",
+      );
+      return;
     }
-  }, [copilotPrompt, canMutateServer, defaultLeague, editingAlertId, manualEditedFields]);
+    const copilotFallback =
+      "No pudimos interpretar la instrucción. Ajusta la liga o el mercado e intenta de nuevo.";
+    if (!res.ok) {
+      if (res.aborted) return;
+      const errPayload = res.data as CopilotResponsePayload | null;
+      setCopilotError(
+        res.status === 0 ? res.error : (errPayload?.message ?? errPayload?.error ?? copilotFallback),
+      );
+      return;
+    }
+    const payload = res.data;
+    if (!payload || !payload.ok || !payload.draft) {
+      setCopilotError(payload?.message ?? payload?.error ?? copilotFallback);
+      return;
+    }
+    applyCopilotDraft(serverDraftToForm(payload.draft), payload.source ?? "deterministic");
+  }, [copilotPrompt, canMutateServer, defaultLeague, editingAlertId, manualEditedFields, runCopilot]);
 
   const handleRefreshAlerts = useCallback(async () => {
     if (!resolvedAccountReady) return;
-    setRefreshing(true);
-    try {
-      const response = await fetch("/api/alerts", {
-        method: "GET",
-        credentials: "same-origin",
-        headers: { accept: "application/json" },
-      });
-      const payload = (await response.json().catch(() => null)) as AlertsListResponse | null;
-      if (!response.ok || !payload?.ok || !Array.isArray(payload.alerts)) {
-        notify(payload?.error ?? "No se pudo actualizar la lista de alertas.", "danger");
-        return;
-      }
-      setMutatedAlerts(payload.alerts);
-      if (typeof payload.maxActiveAlerts === "number") {
-        setRefreshedMaxActive(payload.maxActiveAlerts);
-      }
-      notify("Lista de alertas actualizada.", "info");
-    } catch (err) {
-      void err;
-      notify("Error de red al actualizar las alertas.", "danger");
-    } finally {
-      setRefreshing(false);
+    const res = await runRefreshAlerts();
+    if (!res) return;
+    if (!res.ok) {
+      if (!res.aborted) notify(res.error, "danger");
+      return;
     }
-  }, [resolvedAccountReady, notify]);
+    const payload = res.data;
+    if (!payload?.ok || !Array.isArray(payload.alerts)) {
+      notify(payload?.error ?? "No se pudo actualizar la lista de alertas.", "danger");
+      return;
+    }
+    setMutatedAlerts(payload.alerts);
+    if (typeof payload.maxActiveAlerts === "number") {
+      setRefreshedMaxActive(payload.maxActiveAlerts);
+    }
+    notify("Lista de alertas actualizada.", "info");
+  }, [resolvedAccountReady, notify, runRefreshAlerts]);
 
   const handleCopilotFormSubmit = useCallback(
     (event: React.FormEvent<HTMLFormElement>) => {
@@ -1087,49 +1101,31 @@ export function AlertsClubView({
         return;
       }
 
-      setSavingDraft(true);
       setDraftError(null);
-      try {
-        const isUpdate = editingAlertId !== null;
-        const response = await fetch("/api/alerts", {
-          method: isUpdate ? "PATCH" : "POST",
-          credentials: "same-origin",
-          headers: {
-            "content-type": "application/json",
-            accept: "application/json",
-          },
-          body: JSON.stringify(
-            isUpdate ? { id: editingAlertId, ...validated.body } : validated.body,
-          ),
-        });
-        const payload = (await response.json().catch(() => null)) as
-          | SingleAlertMutationResponse
-          | null;
-        if (!response.ok || !payload?.ok || !payload.alert) {
-          setDraftError(payload?.error ?? "No se pudo guardar la alerta.");
-          return;
-        }
-        const saved = payload.alert;
-        setMutatedAlerts((prev) => {
-          const base = prev ?? alerts;
-          if (isUpdate) {
-            return base.map((row) => (row.id === saved.id ? saved : row));
-          }
-          return [saved, ...base];
-        });
-        notify(
-          isUpdate ? "Alerta actualizada." : "Alerta creada y activa.",
-          "success",
-        );
-        handleCloseDraft();
-      } catch (err) {
-        void err;
-        setDraftError("Error de red al guardar la alerta.");
-      } finally {
-        setSavingDraft(false);
+      const isUpdate = editingAlertId !== null;
+      const res = await runSaveDraft({
+        method: isUpdate ? "PATCH" : "POST",
+        body: isUpdate ? { id: editingAlertId, ...validated.body } : validated.body,
+      });
+      if (!res) return;
+      if (!res.ok) {
+        if (!res.aborted) setDraftError(res.error);
+        return;
       }
+      const payload = res.data;
+      if (!payload?.ok || !payload.alert) {
+        setDraftError(payload?.error ?? "No se pudo guardar la alerta.");
+        return;
+      }
+      const saved = payload.alert;
+      setMutatedAlerts((prev) => {
+        const base = prev ?? alerts;
+        return isUpdate ? base.map((row) => (row.id === saved.id ? saved : row)) : [saved, ...base];
+      });
+      notify(isUpdate ? "Alerta actualizada." : "Alerta creada y activa.", "success");
+      handleCloseDraft();
     },
-    [draft, canMutateServer, editingAlertId, alerts, notify, handleCloseDraft],
+    [draft, canMutateServer, editingAlertId, alerts, notify, handleCloseDraft, runSaveDraft],
   );
 
   const handleToggleAlertActive = useCallback(
@@ -1139,32 +1135,25 @@ export function AlertsClubView({
         return;
       }
       setRowBusyId(row.id);
-      try {
-        const response = await fetch("/api/alerts", {
-          method: "PATCH",
-          credentials: "same-origin",
-          headers: {
-            "content-type": "application/json",
-            accept: "application/json",
-          },
-          body: JSON.stringify({ id: row.id, active: !row.active }),
-        });
-        const payload = (await response.json().catch(() => null)) as
-          | SingleAlertMutationResponse
-          | null;
-        if (!response.ok || !payload?.ok || !payload.alert) {
-          notify(payload?.error ?? "No se pudo cambiar el estado de la alerta.", "danger");
-          return;
-        }
-        const updated = payload.alert;
-        setMutatedAlerts((prev) => (prev ?? alerts).map((item) => (item.id === updated.id ? updated : item)));
-        notify(updated.active ? "Alerta activada." : "Alerta pausada.", "success");
-      } catch (err) {
-        void err;
-        notify("Error de red al actualizar la alerta.", "danger");
-      } finally {
-        setRowBusyId(null);
+      const res = await requestJson<SingleAlertMutationResponse | null>("/api/alerts", {
+        method: "PATCH",
+        body: { id: row.id, active: !row.active },
+        fallbackError: "No se pudo cambiar el estado de la alerta.",
+        networkError: "Error de red al actualizar la alerta.",
+      });
+      setRowBusyId(null);
+      if (!res.ok) {
+        notify(res.error, "danger");
+        return;
       }
+      const payload = res.data;
+      if (!payload?.ok || !payload.alert) {
+        notify(payload?.error ?? "No se pudo cambiar el estado de la alerta.", "danger");
+        return;
+      }
+      const updated = payload.alert;
+      setMutatedAlerts((prev) => (prev ?? alerts).map((item) => (item.id === updated.id ? updated : item)));
+      notify(updated.active ? "Alerta activada." : "Alerta pausada.", "success");
     },
     [canMutateServer, alerts, notify],
   );
@@ -1173,58 +1162,45 @@ export function AlertsClubView({
     async (op: "pause" | "resume" | "delete", ids: readonly string[]) => {
       if (!canMutateServer || ids.length === 0) return;
       const boundedIds = ids.slice(0, MAX_BATCH_OPS);
-      setBatchBusy(true);
-      try {
-        const response = await fetch("/api/alerts/batch", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: {
-            "content-type": "application/json",
-            accept: "application/json",
-          },
-          body: JSON.stringify({
-            operations: boundedIds.map((id) => ({ op, id })),
-          }),
-        });
-        const payload = (await response.json().catch(() => null)) as BatchMutationResponse | null;
-        if (!response.ok || !payload?.ok || !payload.results) {
-          notify(payload?.error ?? "No se pudo aplicar el lote de alertas.", "danger");
-          return;
-        }
-        const updatedMap = new Map<string, MarketAlertItem>();
-        const deletedSet = new Set<string>();
-        for (const item of payload.results) {
-          if (item.op === "delete" && item.deletedId) {
-            deletedSet.add(item.deletedId);
-          } else if (item.alert) {
-            updatedMap.set(item.alert.id, item.alert);
-          }
-        }
-        setMutatedAlerts((prev) =>
-          (prev ?? alerts)
-            .filter((row) => !deletedSet.has(row.id))
-            .map((row) => updatedMap.get(row.id) ?? row),
-        );
-        setSelectedIds((prev) => {
-          const next = new Set(prev);
-          for (const id of boundedIds) next.delete(id);
-          return next;
-        });
-        const label =
-          op === "delete"
-            ? `${deletedSet.size} alerta(s) eliminadas.`
-            : op === "pause"
-              ? `${updatedMap.size} alerta(s) pausadas.`
-              : `${updatedMap.size} alerta(s) activadas.`;
-        notify(label, "success");
-      } catch (err) {
-        void err;
-        notify("Error de red al aplicar la acción en lote.", "danger");
-      } finally {
-        setBatchBusy(false);
+      const res = await runBatch(boundedIds.map((id) => ({ op, id })));
+      if (!res) return;
+      if (!res.ok) {
+        if (!res.aborted) notify(res.error, "danger");
+        return;
       }
+      const payload = res.data;
+      if (!payload?.ok || !payload.results) {
+        notify(payload?.error ?? "No se pudo aplicar el lote de alertas.", "danger");
+        return;
+      }
+      const updatedMap = new Map<string, MarketAlertItem>();
+      const deletedSet = new Set<string>();
+      for (const item of payload.results) {
+        if (item.op === "delete" && item.deletedId) {
+          deletedSet.add(item.deletedId);
+        } else if (item.alert) {
+          updatedMap.set(item.alert.id, item.alert);
+        }
+      }
+      setMutatedAlerts((prev) =>
+        (prev ?? alerts)
+          .filter((row) => !deletedSet.has(row.id))
+          .map((row) => updatedMap.get(row.id) ?? row),
+      );
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        for (const id of boundedIds) next.delete(id);
+        return next;
+      });
+      const label =
+        op === "delete"
+          ? `${deletedSet.size} alerta(s) eliminadas.`
+          : op === "pause"
+            ? `${updatedMap.size} alerta(s) pausadas.`
+            : `${updatedMap.size} alerta(s) activadas.`;
+      notify(label, "success");
     },
-    [canMutateServer, alerts, notify],
+    [canMutateServer, alerts, notify, runBatch],
   );
 
   const handleConfirmDelete = useCallback(async () => {
@@ -1236,35 +1212,33 @@ export function AlertsClubView({
     const target = pendingDelete.alert;
     if (!canMutateServer) return;
     setRowBusyId(target.id);
-    try {
-      const response = await fetch(`/api/alerts?id=${encodeURIComponent(target.id)}`, {
+    const res = await requestJson<SingleAlertMutationResponse | null>(
+      `/api/alerts?id=${encodeURIComponent(target.id)}`,
+      {
         method: "DELETE",
-        credentials: "same-origin",
-        headers: { accept: "application/json" },
-      });
-      const payload = (await response.json().catch(() => null)) as
-        | SingleAlertMutationResponse
-        | null;
-      if (!response.ok || !payload?.ok) {
-        notify(payload?.error ?? "No se pudo eliminar la alerta.", "danger");
-        return;
-      }
-      setMutatedAlerts((prev) => (prev ?? alerts).filter((item) => item.id !== target.id));
-      setSelectedIds((prev) => {
-        const next = new Set(prev);
-        next.delete(target.id);
-        return next;
-      });
-      if (editingAlertId === target.id) {
-        handleCloseDraft();
-      }
-      notify("Alerta eliminada.", "success");
-    } catch (err) {
-      void err;
-      notify("Error de red al eliminar la alerta.", "danger");
-    } finally {
-      setRowBusyId(null);
+        fallbackError: "No se pudo eliminar la alerta.",
+        networkError: "Error de red al eliminar la alerta.",
+      },
+    );
+    setRowBusyId(null);
+    if (!res.ok) {
+      notify(res.error, "danger");
+      return;
     }
+    if (!res.data?.ok) {
+      notify(res.data?.error ?? "No se pudo eliminar la alerta.", "danger");
+      return;
+    }
+    setMutatedAlerts((prev) => (prev ?? alerts).filter((item) => item.id !== target.id));
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      next.delete(target.id);
+      return next;
+    });
+    if (editingAlertId === target.id) {
+      handleCloseDraft();
+    }
+    notify("Alerta eliminada.", "success");
   }, [pendingDelete, executeBatch, canMutateServer, alerts, editingAlertId, handleCloseDraft, notify]);
 
   const toggleSelectRow = useCallback((id: string) => {
