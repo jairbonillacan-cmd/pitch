@@ -18,7 +18,12 @@ interface BlockedEnvelope {
   readonly blocked?: readonly BlockedSocialUserView[];
 }
 
-const BLOCKED_DATE = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric" });
+const BLOCKED_DATE = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "America/Mexico_City",
+});
 
 function formatBlockedAt(iso: string): string {
   const ms = Date.parse(iso);

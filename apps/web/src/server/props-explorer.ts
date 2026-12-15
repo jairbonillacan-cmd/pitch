@@ -195,7 +195,7 @@ function defaultLineFromValues(values: readonly number[]): {
 const MX_KICKOFF_TIME_FMT = new Intl.DateTimeFormat("es-MX", {
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
   timeZone: "America/Mexico_City",
 });
 

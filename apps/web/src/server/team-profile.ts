@@ -200,7 +200,7 @@ const KICKOFF_TIME_MX = new Intl.DateTimeFormat("es-MX", {
   timeZone: "America/Mexico_City",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
 });
 
 const ENGINE_BY_SPORT: Readonly<Record<PlatformSport, string>> = {

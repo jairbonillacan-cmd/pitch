@@ -307,6 +307,8 @@ function formatIsoShort(iso: string | null): string {
       month: "short",
       hour: "2-digit",
       minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: "America/Mexico_City",
     }).format(new Date(ms));
   } catch (err) {
     void err;

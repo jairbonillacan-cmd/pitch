@@ -345,13 +345,25 @@ export function formatBadgeCount(n: number): string {
 
 export type NotificationGroup = "Ahora" | "Hoy" | "Antes";
 
+const MX_DAY_KEY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Mexico_City",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 export function notificationGroup(atIso: string, now: Date): NotificationGroup {
   const at = new Date(atIso);
+  if (Number.isNaN(at.getTime()) || Number.isNaN(now.getTime())) return "Antes";
   if (now.getTime() - at.getTime() < HOUR) return "Ahora";
-  return at.toDateString() === now.toDateString() ? "Hoy" : "Antes";
+  return MX_DAY_KEY.format(at) === MX_DAY_KEY.format(now) ? "Hoy" : "Antes";
 }
 
-const SHORT_DATE = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" });
+const SHORT_DATE = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "short",
+  timeZone: "America/Mexico_City",
+});
 
 export function formatNotificationTime(atIso: string, now: Date): string {
   const diff = Math.max(0, now.getTime() - Date.parse(atIso));

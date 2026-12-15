@@ -47,7 +47,7 @@ export function formatShortIsoDay(day: string | null | undefined): string {
   if (!day) return "";
   const d = new Date(`${day.slice(0, 10)}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return day;
-  return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" })
+  return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", timeZone: "UTC" })
     .format(d)
     .replace(".", "");
 }

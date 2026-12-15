@@ -66,6 +66,7 @@ export function fromServerRow(row: ServerJournalRow): JournalEntry {
     sealedAt: new Date(row.sealedAt).toLocaleString("es-MX", {
       dateStyle: "short",
       timeStyle: "short",
+      timeZone: "America/Mexico_City",
     }),
     sealedAtIso: new Date(row.sealedAt).toISOString(),
     settledAtIso: row.settledAt ? new Date(row.settledAt).toISOString() : null,

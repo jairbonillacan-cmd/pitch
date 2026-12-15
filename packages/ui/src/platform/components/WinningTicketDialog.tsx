@@ -49,7 +49,12 @@ export function winningContentFromEntry(
     units: entry.units,
     profitUnits: entry.units * (entry.userDecimal - 1),
     sealedLabel: entry.sealedAtIso
-      ? new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric" }).format(new Date(entry.sealedAtIso))
+      ? new Intl.DateTimeFormat("es-MX", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "America/Mexico_City",
+        }).format(new Date(entry.sealedAtIso))
       : entry.sealedAt,
     handle: `@${handle}`,
     link: referralCode ? `pitchlab.mx/i/${referralCode}` : "pitchlab.mx",

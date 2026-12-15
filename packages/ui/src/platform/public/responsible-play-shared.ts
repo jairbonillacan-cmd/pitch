@@ -21,7 +21,7 @@ export const SHORT_DATE_TIME_MX = new Intl.DateTimeFormat("es-MX", {
   month: "short",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
   timeZone: "America/Mexico_City",
 });
 
