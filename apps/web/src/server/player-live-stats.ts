@@ -197,6 +197,7 @@ interface CachedOverviewResult {
 }
 
 const TTL_MS = 6 * 60 * 60 * 1000;
+const OVERVIEW_CACHE_MAX_ENTRIES = 512;
 const overviewCache = new Map<string, CachedOverviewResult>();
 
 const LEAGUE_ESPN_SPORT_PATH: Readonly<Record<string, string>> = {
@@ -562,7 +563,7 @@ export async function hydratePlayerLivePerformance(
   const cacheKey = `${profile.league}:${profile.player.id}`;
   const now = Date.now();
   const cached = overviewCache.get(cacheKey);
-  if (cached && now - cached.fetchedAtMs < TTL_MS) {
+  if (cached && now >= cached.fetchedAtMs && now - cached.fetchedAtMs < TTL_MS) {
     if (cached.seasonMetrics.length === 0 && cached.recentGames.length === 0) return profile;
     return {
       ...profile,
@@ -586,6 +587,14 @@ export async function hydratePlayerLivePerformance(
     if (!res.ok) return profile;
     const raw = (await res.json()) as RawEspnOverview;
     const parsed = parseOverview(String(profile.league), raw);
+    if (overviewCache.has(cacheKey)) {
+      overviewCache.delete(cacheKey);
+    } else if (overviewCache.size >= OVERVIEW_CACHE_MAX_ENTRIES) {
+      const oldestKey = overviewCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        overviewCache.delete(oldestKey);
+      }
+    }
     overviewCache.set(cacheKey, { fetchedAtMs: now, ...parsed });
     if (parsed.seasonMetrics.length === 0 && parsed.recentGames.length === 0) return profile;
     return {

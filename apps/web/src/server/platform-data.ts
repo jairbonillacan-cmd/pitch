@@ -354,9 +354,25 @@ function encodeUtf8Bytes(text: string): Uint8Array<ArrayBuffer> {
 export function getPlatformDataFilesStamp(
   leagues: readonly ProductLeague[] = PRODUCT_LEAGUES,
 ): string {
+  const nowMs = Date.now();
+  const root = resolveSnapshotsRoot();
   const snapStamp = getSnapshotsRootStamp(leagues);
-  const quotesMtime = getCachedQuotesMtimeMs();
-  return `${snapStamp}|q:${quotesMtime}`;
+  const quotesMtime = getCachedQuotesMtimeMs(nowMs);
+  const outlooksMtime = getCachedLiveOutlooksMtimeMs(nowMs);
+  const includeNbaProps = leagues === PRODUCT_LEAGUES || leagues.includes("nba");
+  const nbaPropsMtime = includeNbaProps ? getCachedNbaPlayerPropsMtimeMs(nowMs) : 0;
+  const sidecarParts: string[] = [];
+  for (const leagueKey of leagues) {
+    const dir = path.join(root, leagueKey);
+    if (getCachedFileMtimeMs(dir, nowMs) <= 0) {
+      continue;
+    }
+    const linesM = getCachedFileMtimeMs(path.join(dir, "market-lines.json"), nowMs);
+    const squadsM = getCachedFileMtimeMs(path.join(dir, "squads.json"), nowMs);
+    const srM = getCachedFileMtimeMs(path.join(dir, "season-results.json"), nowMs);
+    sidecarParts.push(`${leagueKey}:${linesM}:${squadsM}:${srM}`);
+  }
+  return `${snapStamp}|q:${quotesMtime}|o:${outlooksMtime}|np:${nbaPropsMtime}|sc:${sidecarParts.join(",")}`;
 }
 
 export function invalidatePlatformDataStampCache(): void {
@@ -399,14 +415,22 @@ function buildSingleLeagueInput(envData: NonNullable<SnapshotEnvelope["data"]>, 
   };
 }
 
-function getCachedQuotesMtimeMs(): number {
+function getCachedQuotesMtimeMs(nowMs: number = Date.now()): number {
   return getCachedFileMtimeMs(
     path.resolve(resolveSnapshotsRoot(), "..", "odds_timeseries", "quotes_latest.json"),
+    nowMs,
   );
 }
 
-function getCachedLiveOutlooksMtimeMs(): number {
-  return getCachedFileMtimeMs(resolveLiveOutlooksFilePath());
+function getCachedLiveOutlooksMtimeMs(nowMs: number = Date.now()): number {
+  return getCachedFileMtimeMs(resolveLiveOutlooksFilePath(), nowMs);
+}
+
+function getCachedNbaPlayerPropsMtimeMs(nowMs: number = Date.now()): number {
+  return getCachedFileMtimeMs(
+    path.join(resolveSnapshotsRoot(), "nba", "player-props.json"),
+    nowMs,
+  );
 }
 
 interface PerLeagueBuiltEntry {
@@ -700,7 +724,7 @@ function diskStampWithoutSealVersions(fullStamp: string): string {
   const parts = fullStamp.split("|");
   for (let i = 2; i < parts.length; i += 1) {
     const seg = parts[i]!;
-    if (seg.startsWith("q:")) continue;
+    if (seg.startsWith("q:")) break;
     const lastColon = seg.lastIndexOf(":");
     if (lastColon > 0) {
       parts[i] = seg.slice(0, lastColon);
@@ -2382,6 +2406,7 @@ function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame)
   const linesM = getCachedFileMtimeMs(path.join(dir, "market-lines.json"));
   const squadsM = getCachedFileMtimeMs(path.join(dir, "squads.json"));
   const srM = getCachedFileMtimeMs(path.join(dir, "season-results.json"));
+  const nbaPropsM = leagueKey === "nba" ? getCachedNbaPlayerPropsMtimeMs() : 0;
   const quotesM = getCachedQuotesMtimeMs();
   const outlooksM = getCachedLiveOutlooksMtimeMs();
   let promoKey = "";
@@ -2399,7 +2424,7 @@ function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame)
     }
     promoKey = Array.from(matched).sort().join(",");
   }
-  return `${leagueStamp}|${linesM}|${squadsM}|${srM}|${quotesM}|${outlooksM}|${game.status}|${promoKey}|${bundle.mxDay}`;
+  return `${leagueStamp}|${linesM}|${squadsM}|${srM}|${nbaPropsM}|${quotesM}|${outlooksM}|${game.status}|${promoKey}|${bundle.mxDay}`;
 }
 
 function getOrBuildEnrichedCatalogForGame(
@@ -3800,16 +3825,16 @@ function loadSafeLeagueSnapshotData(league: string, bundle?: DatasetMemoBundle) 
 async function loadGameDetailInternal(
   bundle: DatasetMemoBundle,
   gameId: string,
-  hasSession: boolean,
+  fullAccess: boolean,
   preResolvedFrozenPromise?: Promise<PlatformGameDetail["frozenMainPick"] | null>,
 ): Promise<PlatformGameDetail | null> {
   const rawGame = bundle.gamesById.get(gameId);
   if (!rawGame) return null;
   ensureGameFormsForGames(bundle, [rawGame]);
-  const game = hasSession ? rawGame : getRedactedMemo(bundle).gamesById.get(gameId);
+  const game = fullAccess ? rawGame : getRedactedMemo(bundle).gamesById.get(gameId);
   if (!game) return null;
 
-  const allowFull = hasSession || rawGame.status === "FT";
+  const allowFull = fullAccess || rawGame.status === "FT";
   const frozenPromise =
     allowFull && game.status !== "FT"
       ? (preResolvedFrozenPromise ?? resolveServerFrozenMainPick(game))
@@ -3858,7 +3883,7 @@ async function loadGameDetailInternal(
       ? { maxPicksPerFamily: 3, maxTotalPicks: 32, compact: true }
       : { compact: true };
 
-  if (!hasSession && game.status !== "FT") {
+  if (!fullAccess && game.status !== "FT") {
     const picksCatalog = buildServerMatchPicksCatalog(rawGame, {
       fullAccess: false,
       markets: rawGame.markets,
@@ -3877,7 +3902,7 @@ async function loadGameDetailInternal(
       playerPicks: [],
       injuries,
     };
-    gameDetailStaticCache.set(`${gameId}:${hasSession}`, bundle.stamp, visitorDetail);
+    gameDetailStaticCache.set(`${gameId}:${fullAccess}`, bundle.stamp, visitorDetail);
     return visitorDetail;
   }
 
@@ -3887,7 +3912,7 @@ async function loadGameDetailInternal(
   const nbaPlayers = extractNbaCandidatesForGame(rawGame);
 
   const picksCatalog = buildServerMatchPicksCatalog(rawGame, {
-    fullAccess: hasSession,
+    fullAccess,
     markets: enriched.markets,
     v5: enriched.v5,
     homeHistory,
@@ -3919,7 +3944,7 @@ async function loadGameDetailInternal(
     playerPicks,
     injuries,
   };
-  gameDetailStaticCache.set(`${gameId}:${hasSession}`, bundle.stamp, staticFullDetail);
+  gameDetailStaticCache.set(`${gameId}:${fullAccess}`, bundle.stamp, staticFullDetail);
   return {
     ...staticFullDetail,
     frozenMainPick,
@@ -4162,7 +4187,10 @@ export async function loadGamePreviewSerializedJson(
       ? await resolveServerFrozenMainPick(rawGame)
       : null;
 
-  const wireKey = `${rawGame.id}:${fullAccess}:${frozen?.pickId ?? "none"}:${frozen?.freezeAtUtc ?? "none"}`;
+  const hasFrozen = frozen !== null;
+  const frozenPickId = frozen?.pickId ?? "";
+  const frozenAt = frozen?.freezeAtUtc ?? "";
+  const wireKey = `${rawGame.id.length}:${rawGame.id}|${fullAccess ? "1" : "0"}|${hasFrozen ? "1" : "0"}|${frozenPickId.length}:${frozenPickId}|${frozenAt.length}:${frozenAt}`;
   const cached = previewWireCache.get(wireKey, bundle.stamp);
   if (cached) {
     return cached;

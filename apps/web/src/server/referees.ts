@@ -304,6 +304,7 @@ interface CachedRefereeRecord {
 
 interface RefereeDirectoryCache {
   readonly root: string;
+  readonly stamp: string;
   readonly builtAtMs: number;
   readonly rankingsByLeague: Map<ProductLeague, LeagueRefereeRankingResponse>;
   readonly profilesBySlug: Map<string, CachedRefereeRecord>;
@@ -341,6 +342,7 @@ const DATE_FMT_MX = new Intl.DateTimeFormat("es-MX", {
 
 interface CachedLeagueRefereeData {
   readonly root: string;
+  readonly stamp: string;
   readonly builtAtMs: number;
   readonly data: {
     readonly ranking: LeagueRefereeRankingResponse;
@@ -1073,21 +1075,31 @@ function getLeagueRefereeData(
   readonly ranking: LeagueRefereeRankingResponse;
   readonly matchesBySlug: Map<string, ObservedRefereeMatch[]>;
 } | null {
+  const stamp = getSnapshotsRootStamp([league]);
   const cached = leagueDataCache.get(league);
-  if (cached && cached.root === root && nowMs - cached.builtAtMs < DIRECTORY_TTL_MS) {
+  if (
+    cached &&
+    cached.root === root &&
+    cached.stamp === stamp &&
+    nowMs >= cached.builtAtMs &&
+    nowMs - cached.builtAtMs < DIRECTORY_TTL_MS
+  ) {
     return cached.data;
   }
   const built = buildLeagueRefereeData(root, league);
-  leagueDataCache.set(league, { root, builtAtMs: nowMs, data: built });
+  leagueDataCache.set(league, { root, stamp, builtAtMs: nowMs, data: built });
   return built;
 }
 
 function getRefereeDirectory(): RefereeDirectoryCache {
   const root = resolveSnapshotsRoot();
+  const stamp = getSnapshotsRootStamp();
   const nowMs = Date.now();
   if (
     directoryCache &&
     directoryCache.root === root &&
+    directoryCache.stamp === stamp &&
+    nowMs >= directoryCache.builtAtMs &&
     nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS
   ) {
     return directoryCache;
@@ -1174,6 +1186,7 @@ function getRefereeDirectory(): RefereeDirectoryCache {
 
   directoryCache = {
     root,
+    stamp,
     builtAtMs: nowMs,
     rankingsByLeague,
     profilesBySlug,
@@ -1241,11 +1254,23 @@ function hasRefereeDataForLeagueFast(
   nowMs: number,
   shellIndex: ReturnType<typeof readShellIndexEntryFast>,
 ): boolean {
-  if (directoryCache && directoryCache.root === root && nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS) {
+  if (
+    directoryCache &&
+    directoryCache.root === root &&
+    nowMs >= directoryCache.builtAtMs &&
+    nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS &&
+    directoryCache.stamp === getSnapshotsRootStamp()
+  ) {
     return (directoryCache.rankingsByLeague.get(league)?.referees.length ?? 0) > 0;
   }
   const cachedLeague = leagueDataCache.get(league);
-  if (cachedLeague && cachedLeague.root === root && nowMs - cachedLeague.builtAtMs < DIRECTORY_TTL_MS) {
+  if (
+    cachedLeague &&
+    cachedLeague.root === root &&
+    nowMs >= cachedLeague.builtAtMs &&
+    nowMs - cachedLeague.builtAtMs < DIRECTORY_TTL_MS &&
+    cachedLeague.stamp === getSnapshotsRootStamp([league])
+  ) {
     return (cachedLeague.data?.ranking.referees.length ?? 0) > 0;
   }
   const latestPath = path.join(root, league, "latest.json");
@@ -1339,6 +1364,7 @@ export function listAvailableRefereeLeaguesCached(): readonly AvailableRefereeLe
   if (
     availableRefereeLeaguesCache &&
     availableRefereeLeaguesCache.key === key &&
+    nowMs >= availableRefereeLeaguesCache.builtAtMs &&
     nowMs - availableRefereeLeaguesCache.builtAtMs < DIRECTORY_TTL_MS
   ) {
     return availableRefereeLeaguesCache.options;

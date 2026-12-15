@@ -1822,6 +1822,7 @@ export function buildMarketRowComparison(
 }
 
 const LIVE_ODDS_CACHE_TTL_MS = 90_000;
+const LIVE_ODDS_CACHE_MAX_ENTRIES = 512;
 const liveOddsCache = new Map<string, { fetchedAtMs: number; payload: unknown }>();
 
 async function fetchBzzoiroOddsEndpointCached(
@@ -1835,7 +1836,7 @@ async function fetchBzzoiroOddsEndpointCached(
 
   const now = Date.now();
   const cached = liveOddsCache.get(pathWithQuery);
-  if (cached && now - cached.fetchedAtMs < LIVE_ODDS_CACHE_TTL_MS) {
+  if (cached && now >= cached.fetchedAtMs && now - cached.fetchedAtMs < LIVE_ODDS_CACHE_TTL_MS) {
     return { payload: cached.payload, fetchedAtIso: new Date(cached.fetchedAtMs).toISOString() };
   }
 
@@ -1849,6 +1850,14 @@ async function fetchBzzoiroOddsEndpointCached(
     });
     if (!res.ok) return null;
     const payload = (await res.json()) as unknown;
+    if (liveOddsCache.has(pathWithQuery)) {
+      liveOddsCache.delete(pathWithQuery);
+    } else if (liveOddsCache.size >= LIVE_ODDS_CACHE_MAX_ENTRIES) {
+      const oldestKey = liveOddsCache.keys().next().value;
+      if (oldestKey !== undefined) {
+        liveOddsCache.delete(oldestKey);
+      }
+    }
     liveOddsCache.set(pathWithQuery, { fetchedAtMs: now, payload });
     return { payload, fetchedAtIso: new Date(now).toISOString() };
   } catch (err) {

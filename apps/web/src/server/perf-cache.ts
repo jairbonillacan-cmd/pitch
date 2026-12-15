@@ -10,12 +10,16 @@ export class BoundedStampCache<T> {
   private readonly maxEntries: number;
 
   constructor(maxEntries = 256) {
-    this.maxEntries = maxEntries > 0 ? Math.trunc(maxEntries) : 64;
+    this.maxEntries = Math.max(1, Number.isFinite(maxEntries) ? Math.trunc(maxEntries) : 64);
   }
 
   get(key: string, stamp: string): T | undefined {
     const existing = this.entries.get(key);
-    if (!existing || existing.stamp !== stamp) {
+    if (!existing) {
+      return undefined;
+    }
+    if (existing.stamp !== stamp) {
+      this.entries.delete(key);
       return undefined;
     }
     this.entries.delete(key);
