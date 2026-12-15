@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-15T08:27:20.980Z",
+  "updatedAtUtc": "2026-12-15T08:59:12Z",
   "openIncidents": {
     "stale::momios::ligue-1": {
       "incidentKey": "stale::momios::ligue-1",
@@ -9,11 +9,11 @@
       "targetLabel": "Ligue 1 · Momios",
       "league": "ligue-1",
       "dataType": "momios",
-      "message": "Última cuota de Ligue 1 capturada hace 42.7 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Ligue 1 capturada hace 43.3 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-15T08:27:20.980Z",
-      "lastSeenAtUtc": "2026-12-15T08:27:20.980Z",
+      "lastSeenAtUtc": "2026-12-15T08:59:12Z",
       "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 2
     }
   }
 }
