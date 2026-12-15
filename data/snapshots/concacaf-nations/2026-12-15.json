@@ -1,0 +1,2396 @@
+{
+  "schemaVersion": 1,
+  "league": "concacaf-nations",
+  "logoUrl": "/brand/official/competitions/concacaf-nations.png",
+  "season": "concacaf-nations-2026-27",
+  "seasonLabel": "2026/27",
+  "periodLabel": "Fase de grupos y cuartos",
+  "updatedAt": "2026-12-15T08:28:17.920Z",
+  "source": "espn+bzzoiro",
+  "provenance": "derived",
+  "isDemo": false,
+  "teamRates": {
+    "concacaf-nations.anguila": {
+      "teamId": "concacaf-nations.anguila",
+      "name": "Anguila",
+      "shortName": "Anguila",
+      "code": "AIA",
+      "logoUrl": "/brand/official/countries/anguila.png",
+      "forPerGame": 0.5263157894736842,
+      "againstPerGame": 2.8421052631578947,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.1611105584493036,
+      "adjustedAgainst": 1.9755730474650315
+    },
+    "concacaf-nations.antigua-y-barbuda": {
+      "teamId": "concacaf-nations.antigua-y-barbuda",
+      "name": "Antigua y Barbuda",
+      "shortName": "Antigua y B.",
+      "code": "ATG",
+      "logoUrl": "/brand/official/countries/antigua-y-barbuda.png",
+      "forPerGame": 1.25,
+      "againstPerGame": 2.125,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.5527263236192665,
+      "adjustedAgainst": 1.567594853838602
+    },
+    "concacaf-nations.aruba": {
+      "teamId": "concacaf-nations.aruba",
+      "name": "Aruba",
+      "shortName": "Aruba",
+      "code": "ARU",
+      "logoUrl": "/brand/official/countries/aruba.png",
+      "forPerGame": 1.65,
+      "againstPerGame": 1.6,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.4166133506575975,
+      "adjustedAgainst": 1.4712019197868753
+    },
+    "concacaf-nations.bahamas": {
+      "teamId": "concacaf-nations.bahamas",
+      "name": "Bahamas",
+      "shortName": "Bahamas",
+      "code": "BAH",
+      "logoUrl": "/brand/official/countries/bahamas.png",
+      "forPerGame": 1.1578947368421053,
+      "againstPerGame": 3.4210526315789473,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.3286809482905968,
+      "adjustedAgainst": 2.400817030665075
+    },
+    "concacaf-nations.barbados": {
+      "teamId": "concacaf-nations.barbados",
+      "name": "Barbados",
+      "shortName": "Barbados",
+      "code": "BRB",
+      "logoUrl": "/brand/official/countries/barbados.png",
+      "forPerGame": 1.7083333333333333,
+      "againstPerGame": 2.375,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.603973677786095,
+      "adjustedAgainst": 1.6099278138768949
+    },
+    "concacaf-nations.belice": {
+      "teamId": "concacaf-nations.belice",
+      "name": "Belice",
+      "shortName": "Belice",
+      "code": "BLZ",
+      "logoUrl": "/brand/official/countries/belice.png",
+      "forPerGame": 0.9166666666666666,
+      "againstPerGame": 1.125,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.1328481641336121,
+      "adjustedAgainst": 1.3071126533926056
+    },
+    "concacaf-nations.bermudas": {
+      "teamId": "concacaf-nations.bermudas",
+      "name": "Bermudas",
+      "shortName": "Bermudas",
+      "code": "BER",
+      "logoUrl": "/brand/official/countries/bermudas.png",
+      "forPerGame": 1.4615384615384615,
+      "againstPerGame": 2.8846153846153846,
+      "gamesPlayed": 26,
+      "adjustedFor": 1.4638371761000881,
+      "adjustedAgainst": 1.988995718743879
+    },
+    "concacaf-nations.bonaire": {
+      "teamId": "concacaf-nations.bonaire",
+      "name": "Bonaire",
+      "shortName": "Bonaire",
+      "code": "BOE",
+      "logoUrl": "/brand/official/countries/bonaire.png",
+      "forPerGame": 1.4545454545454546,
+      "againstPerGame": 1.9545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.4347092087232725,
+      "adjustedAgainst": 1.8592083429138009
+    },
+    "concacaf-nations.islas-virgenes-britanicas": {
+      "teamId": "concacaf-nations.islas-virgenes-britanicas",
+      "name": "Islas Vírgenes Británicas",
+      "shortName": "I. V. Brit.",
+      "code": "BVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-britanicas.png",
+      "forPerGame": 0.7894736842105263,
+      "againstPerGame": 1.8421052631578947,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0564339316387048,
+      "adjustedAgainst": 1.8498905601752151
+    },
+    "concacaf-nations.canada": {
+      "teamId": "concacaf-nations.canada",
+      "name": "Canadá",
+      "shortName": "Canadá",
+      "code": "CAN",
+      "logoUrl": "/brand/official/countries/canada.png",
+      "forPerGame": 1.53125,
+      "againstPerGame": 0.78125,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.829104290037345,
+      "adjustedAgainst": 1.3720434095597578
+    },
+    "concacaf-nations.islas-caiman": {
+      "teamId": "concacaf-nations.islas-caiman",
+      "name": "Islas Caimán",
+      "shortName": "I. Caimán",
+      "code": "CAY",
+      "logoUrl": "/brand/official/countries/islas-caiman.png",
+      "forPerGame": 0.65,
+      "againstPerGame": 2.45,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9340577446215925,
+      "adjustedAgainst": 1.8831651532835196
+    },
+    "concacaf-nations.costa-rica": {
+      "teamId": "concacaf-nations.costa-rica",
+      "name": "Costa Rica",
+      "shortName": "Costa Rica",
+      "code": "CRC",
+      "logoUrl": "/brand/official/countries/costa-rica.png",
+      "forPerGame": 1.9722222222222223,
+      "againstPerGame": 1.4166666666666667,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.6157629604471846,
+      "adjustedAgainst": 1.3677685250759712
+    },
+    "concacaf-nations.cuba": {
+      "teamId": "concacaf-nations.cuba",
+      "name": "Cuba",
+      "shortName": "Cuba",
+      "code": "CUB",
+      "logoUrl": "/brand/official/countries/cuba.png",
+      "forPerGame": 2.1363636363636362,
+      "againstPerGame": 0.9545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 2.193939433064602,
+      "adjustedAgainst": 1.2876905370280285
+    },
+    "concacaf-nations.curazao": {
+      "teamId": "concacaf-nations.curazao",
+      "name": "Curazao",
+      "shortName": "Curazao",
+      "code": "CUW",
+      "logoUrl": "/brand/official/countries/curazao.png",
+      "forPerGame": 2,
+      "againstPerGame": 1.1875,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.726740726075997,
+      "adjustedAgainst": 1.3118207819702141
+    },
+    "concacaf-nations.dominica": {
+      "teamId": "concacaf-nations.dominica",
+      "name": "Dominica",
+      "shortName": "Dominica",
+      "code": "DMA",
+      "logoUrl": "/brand/official/countries/dominica.png",
+      "forPerGame": 1.25,
+      "againstPerGame": 2.2,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.430666792331634,
+      "adjustedAgainst": 2.014078476685567
+    },
+    "concacaf-nations.republica-dominicana": {
+      "teamId": "concacaf-nations.republica-dominicana",
+      "name": "República Dominicana",
+      "shortName": "R. Dominicana",
+      "code": "DOM",
+      "logoUrl": "/brand/official/countries/republica-dominicana.png",
+      "forPerGame": 2.590909090909091,
+      "againstPerGame": 1.1363636363636365,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.8315144822601517,
+      "adjustedAgainst": 1.4834864508747247
+    },
+    "concacaf-nations.el-salvador": {
+      "teamId": "concacaf-nations.el-salvador",
+      "name": "El Salvador",
+      "shortName": "El Salvador",
+      "code": "SLV",
+      "logoUrl": "/brand/official/countries/el-salvador.png",
+      "forPerGame": 1.1379310344827587,
+      "againstPerGame": 1.2758620689655173,
+      "gamesPlayed": 29,
+      "adjustedFor": 1.5214983934317896,
+      "adjustedAgainst": 1.4901468330216388
+    },
+    "concacaf-nations.guayana-francesa": {
+      "teamId": "concacaf-nations.guayana-francesa",
+      "name": "Guayana Francesa",
+      "shortName": "Guayana Fr.",
+      "code": "GUF",
+      "logoUrl": "/brand/official/countries/guayana-francesa.png",
+      "forPerGame": 1.5,
+      "againstPerGame": 1.1666666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.5656914710114413,
+      "adjustedAgainst": 1.2363550970257213
+    },
+    "concacaf-nations.granada": {
+      "teamId": "concacaf-nations.granada",
+      "name": "Granada",
+      "shortName": "Granada",
+      "code": "GRN",
+      "logoUrl": "/brand/official/countries/granada.png",
+      "forPerGame": 1.380952380952381,
+      "againstPerGame": 2.380952380952381,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.332944451377257,
+      "adjustedAgainst": 2.102255259096711
+    },
+    "concacaf-nations.guadalupe": {
+      "teamId": "concacaf-nations.guadalupe",
+      "name": "Guadalupe",
+      "shortName": "Guadalupe",
+      "code": "GDL",
+      "logoUrl": "/brand/official/countries/guadalupe.png",
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 0.8333333333333334,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.565428075918158,
+      "adjustedAgainst": 1.3131793806270349
+    },
+    "concacaf-nations.guatemala": {
+      "teamId": "concacaf-nations.guatemala",
+      "name": "Guatemala",
+      "shortName": "Guatemala",
+      "code": "GUA",
+      "logoUrl": "/brand/official/countries/guatemala.png",
+      "forPerGame": 1.6129032258064515,
+      "againstPerGame": 1.6129032258064515,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.7091981001172372,
+      "adjustedAgainst": 1.49216064389326
+    },
+    "concacaf-nations.guyana": {
+      "teamId": "concacaf-nations.guyana",
+      "name": "Guyana",
+      "shortName": "Guyana",
+      "code": "GUY",
+      "logoUrl": "/brand/official/countries/guyana.png",
+      "forPerGame": 2.9565217391304346,
+      "againstPerGame": 1.7391304347826086,
+      "gamesPlayed": 23,
+      "adjustedFor": 2.344355174750747,
+      "adjustedAgainst": 1.373503288928783
+    },
+    "concacaf-nations.haiti": {
+      "teamId": "concacaf-nations.haiti",
+      "name": "Haití",
+      "shortName": "Haití",
+      "code": "HAI",
+      "logoUrl": "/brand/official/countries/haiti.png",
+      "forPerGame": 2.125,
+      "againstPerGame": 1.46875,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.8128227476637815,
+      "adjustedAgainst": 1.5600534908388093
+    },
+    "concacaf-nations.honduras": {
+      "teamId": "concacaf-nations.honduras",
+      "name": "Honduras",
+      "shortName": "Honduras",
+      "code": "HON",
+      "logoUrl": "/brand/official/countries/honduras.png",
+      "forPerGame": 1.5625,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.491403845082593,
+      "adjustedAgainst": 1.4594812094222331
+    },
+    "concacaf-nations.jamaica": {
+      "teamId": "concacaf-nations.jamaica",
+      "name": "Jamaica",
+      "shortName": "Jamaica",
+      "code": "JAM",
+      "logoUrl": "/brand/official/countries/jamaica.png",
+      "forPerGame": 1.2702702702702702,
+      "againstPerGame": 1.1081081081081081,
+      "gamesPlayed": 37,
+      "adjustedFor": 1.5037908246620775,
+      "adjustedAgainst": 1.3041084795249795
+    },
+    "concacaf-nations.martinica": {
+      "teamId": "concacaf-nations.martinica",
+      "name": "Martinica",
+      "shortName": "Martinica",
+      "code": "MTQ",
+      "logoUrl": "/brand/official/countries/martinica.png",
+      "forPerGame": 0.7222222222222222,
+      "againstPerGame": 1.3888888888888888,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.28866562920226,
+      "adjustedAgainst": 1.39861378822566
+    },
+    "concacaf-nations.mexico": {
+      "teamId": "concacaf-nations.mexico",
+      "name": "México",
+      "shortName": "México",
+      "code": "MEX",
+      "logoUrl": "/brand/official/countries/mexico.png",
+      "forPerGame": 1.4722222222222223,
+      "againstPerGame": 0.7222222222222222,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.5809442596778007,
+      "adjustedAgainst": 1.3751325831927899
+    },
+    "concacaf-nations.montserrat": {
+      "teamId": "concacaf-nations.montserrat",
+      "name": "Montserrat",
+      "shortName": "Montserrat",
+      "code": "MSR",
+      "logoUrl": "/brand/official/countries/montserrat.png",
+      "forPerGame": 1.3043478260869565,
+      "againstPerGame": 1.7391304347826086,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.4649512386510681,
+      "adjustedAgainst": 1.3779870606986953
+    },
+    "concacaf-nations.nicaragua": {
+      "teamId": "concacaf-nations.nicaragua",
+      "name": "Nicaragua",
+      "shortName": "Nicaragua",
+      "code": "NCA",
+      "logoUrl": "/brand/official/countries/nicaragua.png",
+      "forPerGame": 1.08,
+      "againstPerGame": 1.8,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.540721882868766,
+      "adjustedAgainst": 1.630406669986072
+    },
+    "concacaf-nations.panama": {
+      "teamId": "concacaf-nations.panama",
+      "name": "Panamá",
+      "shortName": "Panamá",
+      "code": "PAN",
+      "logoUrl": "/brand/official/countries/panama.png",
+      "forPerGame": 1.425,
+      "againstPerGame": 1.275,
+      "gamesPlayed": 40,
+      "adjustedFor": 1.4637447892429707,
+      "adjustedAgainst": 1.170309011398441
+    },
+    "concacaf-nations.puerto-rico": {
+      "teamId": "concacaf-nations.puerto-rico",
+      "name": "Puerto Rico",
+      "shortName": "Puerto Rico",
+      "code": "PUR",
+      "logoUrl": "/brand/official/countries/puerto-rico.png",
+      "forPerGame": 2.8181818181818183,
+      "againstPerGame": 1.4090909090909092,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.666370483578062,
+      "adjustedAgainst": 1.40867397247322
+    },
+    "concacaf-nations.sint-maarten": {
+      "teamId": "concacaf-nations.sint-maarten",
+      "name": "Sint Maarten",
+      "shortName": "Sint Maarten",
+      "code": "SMA",
+      "logoUrl": "/brand/official/countries/sint-maarten.png",
+      "forPerGame": 1.5416666666666667,
+      "againstPerGame": 2.4166666666666665,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.3446497698122697,
+      "adjustedAgainst": 1.9862293810274267
+    },
+    "concacaf-nations.san-cristobal-y-nieves": {
+      "teamId": "concacaf-nations.san-cristobal-y-nieves",
+      "name": "San Cristóbal y Nieves",
+      "shortName": "S. Cristóbal",
+      "code": "SKN",
+      "logoUrl": "/brand/official/countries/san-cristobal-y-nieves.png",
+      "forPerGame": 1.8181818181818181,
+      "againstPerGame": 1.5909090909090908,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.6935002774557606,
+      "adjustedAgainst": 1.550649361761144
+    },
+    "concacaf-nations.santa-lucia": {
+      "teamId": "concacaf-nations.santa-lucia",
+      "name": "Santa Lucía",
+      "shortName": "Sta. Lucía",
+      "code": "LCA",
+      "logoUrl": "/brand/official/countries/santa-lucia.png",
+      "forPerGame": 1.7272727272727273,
+      "againstPerGame": 1.2727272727272727,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.600146619172578,
+      "adjustedAgainst": 1.3114123623915082
+    },
+    "concacaf-nations.san-martin": {
+      "teamId": "concacaf-nations.san-martin",
+      "name": "San Martín",
+      "shortName": "San Martín",
+      "code": "SMN",
+      "logoUrl": "/brand/official/countries/san-martin.png",
+      "forPerGame": 2.5,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.9137077215492564,
+      "adjustedAgainst": 1.4444458820634958
+    },
+    "concacaf-nations.san-vicente-y-las-granadinas": {
+      "teamId": "concacaf-nations.san-vicente-y-las-granadinas",
+      "name": "San Vicente y las Granadinas",
+      "shortName": "S. Vicente",
+      "code": "VIN",
+      "logoUrl": "/brand/official/countries/san-vicente-y-las-granadinas.png",
+      "forPerGame": 1.75,
+      "againstPerGame": 1.625,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.6580478945472445,
+      "adjustedAgainst": 1.3065541528190527
+    },
+    "concacaf-nations.surinam": {
+      "teamId": "concacaf-nations.surinam",
+      "name": "Surinam",
+      "shortName": "Surinam",
+      "code": "SUR",
+      "logoUrl": "/brand/official/countries/surinam.png",
+      "forPerGame": 1.5555555555555556,
+      "againstPerGame": 0.9629629629629629,
+      "gamesPlayed": 27,
+      "adjustedFor": 1.435990189955473,
+      "adjustedAgainst": 1.311830080705353
+    },
+    "concacaf-nations.trinidad-y-tobago": {
+      "teamId": "concacaf-nations.trinidad-y-tobago",
+      "name": "Trinidad y Tobago",
+      "shortName": "Trinidad y T.",
+      "code": "TRI",
+      "logoUrl": "/brand/official/countries/trinidad-y-tobago.png",
+      "forPerGame": 1.5161290322580645,
+      "againstPerGame": 1.8387096774193548,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.468005160826482,
+      "adjustedAgainst": 1.468784441260439
+    },
+    "concacaf-nations.islas-turcas-y-caicos": {
+      "teamId": "concacaf-nations.islas-turcas-y-caicos",
+      "name": "Islas Turcas y Caicos",
+      "shortName": "I. Turcas",
+      "code": "TCA",
+      "logoUrl": "/brand/official/countries/islas-turcas-y-caicos.png",
+      "forPerGame": 1.2222222222222223,
+      "againstPerGame": 2.3333333333333335,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.4265935841383184,
+      "adjustedAgainst": 1.694359227331565
+    },
+    "concacaf-nations.islas-virgenes-ee-uu": {
+      "teamId": "concacaf-nations.islas-virgenes-ee-uu",
+      "name": "Islas Vírgenes EE. UU.",
+      "shortName": "I. V. EE. UU.",
+      "code": "USVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-ee-uu.png",
+      "forPerGame": 1.2222222222222223,
+      "againstPerGame": 2.388888888888889,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.421355659088068,
+      "adjustedAgainst": 1.7466321494491253
+    },
+    "concacaf-nations.estados-unidos": {
+      "teamId": "concacaf-nations.estados-unidos",
+      "name": "Estados Unidos",
+      "shortName": "EE. UU.",
+      "code": "USA",
+      "logoUrl": "/brand/official/countries/estados-unidos.png",
+      "forPerGame": 2.212121212121212,
+      "againstPerGame": 1.1818181818181819,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.8904529358006565,
+      "adjustedAgainst": 1.1708287248374034
+    }
+  },
+  "games": [
+    {
+      "id": "concacaf-nations-2027-03-25-canada-panama-bz655463",
+      "league": "concacaf-nations",
+      "season": "concacaf-nations-2026-27",
+      "round": "Semifinales",
+      "startTime": "2027-03-25T23:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "concacaf-nations.canada",
+        "league": "concacaf-nations",
+        "name": "Canadá",
+        "shortName": "Canadá",
+        "code": "CAN",
+        "logoUrl": "/brand/official/countries/canada.png"
+      },
+      "away": {
+        "id": "concacaf-nations.panama",
+        "league": "concacaf-nations",
+        "name": "Panamá",
+        "shortName": "Panamá",
+        "code": "PAN",
+        "logoUrl": "/brand/official/countries/panama.png"
+      },
+      "venue": "Sede oficial",
+      "neutralSite": false
+    },
+    {
+      "id": "concacaf-nations-2027-03-26-estados-unidos-mexico-bz655462",
+      "league": "concacaf-nations",
+      "season": "concacaf-nations-2026-27",
+      "round": "Semifinales",
+      "startTime": "2027-03-26T02:15:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "concacaf-nations.estados-unidos",
+        "league": "concacaf-nations",
+        "name": "Estados Unidos",
+        "shortName": "EE. UU.",
+        "code": "USA",
+        "logoUrl": "/brand/official/countries/estados-unidos.png"
+      },
+      "away": {
+        "id": "concacaf-nations.mexico",
+        "league": "concacaf-nations",
+        "name": "México",
+        "shortName": "México",
+        "code": "MEX",
+        "logoUrl": "/brand/official/countries/mexico.png"
+      },
+      "venue": "Sede oficial",
+      "neutralSite": false
+    }
+  ],
+  "analyses": {
+    "concacaf-nations-2027-03-25-canada-panama-bz655463": {
+      "game": "concacaf-nations-2027-03-25-canada-panama-bz655463",
+      "model": {
+        "id": "pitchlab-statistical-concacaf-nations",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.5979417920522352,
+        "away": 1.317551226471915,
+        "total": 2.91549301852415,
+        "margin": 0.2803905655803203
+      },
+      "x12": [
+        0.47433705529303943,
+        0.24338709060331634,
+        0.2822758541036444
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Canadá gana",
+          "p": 0.47433705529303943,
+          "fairOdds": 2.108205523564278
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.24338709060331634,
+          "fairOdds": 4.10868135003038
+        },
+        {
+          "market": "h2h",
+          "selection": "Panamá gana",
+          "p": 0.2822758541036444,
+          "fairOdds": 3.5426338649313793
+        },
+        {
+          "market": "double_chance",
+          "selection": "Canadá o empate",
+          "p": 0.7177241458963558,
+          "fairOdds": 1.3932929604188162
+        },
+        {
+          "market": "double_chance",
+          "selection": "Panamá o empate",
+          "p": 0.5256629447069607,
+          "fairOdds": 1.9023596965874512
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7566129093966838,
+          "fairOdds": 1.3216798016272162
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7834387418176774,
+          "fairOdds": 1.276423983935072
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5552997681913816,
+          "fairOdds": 1.800829132806975
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4447002318086184,
+          "fairOdds": 2.2487058212966278
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3349644132594517,
+          "fairOdds": 2.985391762274863
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6650355867405483,
+          "fairOdds": 1.503678930778981
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.580827809482361,
+          "fairOdds": 1.721680649022658
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.419172190517639,
+          "fairOdds": 2.3856544461241387
+        },
+        {
+          "market": "team_totals",
+          "selection": "Canadá más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.49501732689617395,
+          "fairOdds": 2.02013130786782
+        },
+        {
+          "market": "team_totals",
+          "selection": "Canadá menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.504982673103826,
+          "fairOdds": 1.9802659640846663
+        },
+        {
+          "market": "team_totals",
+          "selection": "Panamá más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.35693896150587934,
+          "fairOdds": 2.801599454935178
+        },
+        {
+          "market": "team_totals",
+          "selection": "Panamá menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6430610384941207,
+          "fairOdds": 1.555062334893957
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11322573375510062,
+          "fairOdds": 8.831914502430433
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.09818354309581519,
+          "fairOdds": 10.185006249205346
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09696831517908377,
+          "fairOdds": 10.312646952287169
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Canadá gana",
+              "p": 0.47433705529303943,
+              "fairOdds": 2.108205523564278
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.24338709060331634,
+              "fairOdds": 4.10868135003038
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Panamá gana",
+              "p": 0.2822758541036444,
+              "fairOdds": 3.5426338649313793
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Canadá o empate",
+              "p": 0.7177241458963558,
+              "fairOdds": 1.3932929604188162
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Panamá o empate",
+              "p": 0.5256629447069607,
+              "fairOdds": 1.9023596965874512
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7566129093966838,
+              "fairOdds": 1.3216798016272162
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7834387418176774,
+              "fairOdds": 1.276423983935072
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5552997681913816,
+              "fairOdds": 1.800829132806975
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4447002318086184,
+              "fairOdds": 2.2487058212966278
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3349644132594517,
+              "fairOdds": 2.985391762274863
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6650355867405483,
+              "fairOdds": 1.503678930778981
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.580827809482361,
+              "fairOdds": 1.721680649022658
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.419172190517639,
+              "fairOdds": 2.3856544461241387
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Canadá más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.49501732689617395,
+              "fairOdds": 2.02013130786782
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Canadá menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.504982673103826,
+              "fairOdds": 1.9802659640846663
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Panamá más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.35693896150587934,
+              "fairOdds": 2.801599454935178
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Panamá menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6430610384941207,
+              "fairOdds": 1.555062334893957
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11322573375510062,
+              "fairOdds": 8.831914502430433
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.09818354309581519,
+              "fairOdds": 10.185006249205346
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09696831517908377,
+              "fairOdds": 10.312646952287169
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11322573375510062
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.40 goles/partido",
+          "detail": "20 % más que la media · 32 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.17 concedidos/partido",
+          "detail": "23 % menos que la media · 40 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.32 goles/partido",
+          "detail": "4 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.37 concedidos/partido",
+          "detail": "10 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.14",
+          "detail": "estimada de 572 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 1.9–4.3",
+          "detail": "local 23%–72% · 572 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "16.º · 33 pts",
+          "detail": "de 41 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "13.º · 37 pts",
+          "detail": "de 41 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-G-G-G · 12 pts",
+          "detail": "12 goles a favor · 6 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "E-G-P-E-G · 8 pts",
+          "detail": "6 goles a favor · 4 en contra"
+        },
+        {
+          "key": "long_memory",
+          "label": "Memoria larga",
+          "value": "+3 pts al local",
+          "detail": "historia 50% / 25% / 24% · temporada 45% / 23% / 32%"
+        }
+      ],
+      "steps": [
+        "Sincronizando Concacaf Nations League · corte 13 dic 2026, 02:42",
+        "Fuerza ajustada por rival · CAN 1.20 / 0.90 · PAN 0.96 / 0.77",
+        "Ponderando 142.2 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.60 – 1.32 · total 2.92",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-13T02:42:53.867Z",
+      "publishedAt": "2026-12-13T02:42:53.867Z",
+      "source": "espn+bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7834387418176774,
+          "fairOdds": 1.276423983935072
+        },
+        {
+          "profile": "intermedia",
+          "market": "totals",
+          "selection": "under_3.5",
+          "label": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6650355867405483,
+          "fairOdds": 1.503678930778981
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "Canadá menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.504982673103826,
+          "fairOdds": 1.9802659640846663
+        }
+      ],
+      "confidence": {
+        "score": 46,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09696831517908377
+      },
+      "insights": {
+        "why": [
+          "Se esperan 2.9 goles: 1.6 de Canadá y 1.3 de Panamá.",
+          "Panamá concede 23 % menos que la media.",
+          "Canadá anota 20 % más que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2023-06-15",
+            "homeTeamId": "concacaf-nations.panama",
+            "awayTeamId": "concacaf-nations.canada",
+            "homeGoals": 0,
+            "awayGoals": 2
+          },
+          {
+            "date": "2022-03-31",
+            "homeTeamId": "concacaf-nations.panama",
+            "awayTeamId": "concacaf-nations.canada",
+            "homeGoals": 1,
+            "awayGoals": 0
+          }
+        ]
+      },
+      "picksAt": "2026-12-13T02:42:53.867Z"
+    },
+    "concacaf-nations-2027-03-26-estados-unidos-mexico-bz655462": {
+      "game": "concacaf-nations-2027-03-26-estados-unidos-mexico-bz655462",
+      "model": {
+        "id": "pitchlab-statistical-concacaf-nations",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.9417217486530998,
+        "away": 1.2140015129577961,
+        "total": 3.1557232616108957,
+        "margin": 0.7277202356953036
+      },
+      "x12": [
+        0.5374372694202696,
+        0.22826074605711374,
+        0.23430198452261683
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "EE. UU. gana",
+          "p": 0.5374372694202696,
+          "fairOdds": 1.860682272888693
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.22826074605711374,
+          "fairOdds": 4.38095475141305
+        },
+        {
+          "market": "h2h",
+          "selection": "México gana",
+          "p": 0.23430198452261683,
+          "fairOdds": 4.2679962870885175
+        },
+        {
+          "market": "double_chance",
+          "selection": "EE. UU. o empate",
+          "p": 0.7656980154773834,
+          "fairOdds": 1.3059978996765955
+        },
+        {
+          "market": "double_chance",
+          "selection": "México o empate",
+          "p": 0.4625627305797306,
+          "fairOdds": 2.161868939909401
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7717392539428864,
+          "fairOdds": 1.2957744405133063
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8181155775204164,
+          "fairOdds": 1.2223211823332438
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6053111512642516,
+          "fairOdds": 1.6520429169550273
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3946888487357484,
+          "fairOdds": 2.5336413815671768
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.38729838995521537,
+          "fairOdds": 2.581988528575173
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6127016100447846,
+          "fairOdds": 1.6321158351891818
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6021838342264544,
+          "fairOdds": 1.660622459725388
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3978161657735456,
+          "fairOdds": 2.5137238906707573
+        },
+        {
+          "market": "team_totals",
+          "selection": "EE. UU. más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5743291426073095,
+          "fairOdds": 1.741161863143932
+        },
+        {
+          "market": "team_totals",
+          "selection": "EE. UU. menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4256708573926905,
+          "fairOdds": 2.3492329405052
+        },
+        {
+          "market": "team_totals",
+          "selection": "México más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.34193178079674436,
+          "fairOdds": 2.924559974126632
+        },
+        {
+          "market": "team_totals",
+          "selection": "México menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6580682192032556,
+          "fairOdds": 1.519599292016764
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.10361018061779885,
+          "fairOdds": 9.651561207955401
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09558784126378518,
+          "fairOdds": 10.461581585887998
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.08602387983953866,
+          "fairOdds": 11.624679122417072
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "EE. UU. gana",
+              "p": 0.5374372694202696,
+              "fairOdds": 1.860682272888693
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.22826074605711374,
+              "fairOdds": 4.38095475141305
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "México gana",
+              "p": 0.23430198452261683,
+              "fairOdds": 4.2679962870885175
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "EE. UU. o empate",
+              "p": 0.7656980154773834,
+              "fairOdds": 1.3059978996765955
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "México o empate",
+              "p": 0.4625627305797306,
+              "fairOdds": 2.161868939909401
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7717392539428864,
+              "fairOdds": 1.2957744405133063
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8181155775204164,
+              "fairOdds": 1.2223211823332438
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6053111512642516,
+              "fairOdds": 1.6520429169550273
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3946888487357484,
+              "fairOdds": 2.5336413815671768
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.38729838995521537,
+              "fairOdds": 2.581988528575173
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6127016100447846,
+              "fairOdds": 1.6321158351891818
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6021838342264544,
+              "fairOdds": 1.660622459725388
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3978161657735456,
+              "fairOdds": 2.5137238906707573
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "EE. UU. más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5743291426073095,
+              "fairOdds": 1.741161863143932
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "EE. UU. menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4256708573926905,
+              "fairOdds": 2.3492329405052
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "México más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.34193178079674436,
+              "fairOdds": 2.924559974126632
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "México menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6580682192032556,
+              "fairOdds": 1.519599292016764
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.10361018061779885,
+              "fairOdds": 9.651561207955401
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09558784126378518,
+              "fairOdds": 10.461581585887998
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.08602387983953866,
+              "fairOdds": 11.624679122417072
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.10361018061779885
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.71 goles/partido",
+          "detail": "24 % más que la media · 32 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.37 concedidos/partido",
+          "detail": "10 % menos que la media · 36 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.21 goles/partido",
+          "detail": "4 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.17 concedidos/partido",
+          "detail": "23 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.14",
+          "detail": "estimada de 572 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–4.4",
+          "detail": "local 29%–75% · 572 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "14.º · 35 pts",
+          "detail": "de 41 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "22.º · 29 pts",
+          "detail": "de 41 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-P-P-G-G · 9 pts",
+          "detail": "13 goles a favor · 5 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-G-P-G · 12 pts",
+          "detail": "11 goles a favor · 4 en contra"
+        },
+        {
+          "key": "long_memory",
+          "label": "Memoria larga",
+          "value": "coincide con la temporada",
+          "detail": "historia 53% / 25% / 23% · temporada 55% / 21% / 24%"
+        }
+      ],
+      "steps": [
+        "Sincronizando Concacaf Nations League · corte 13 dic 2026, 02:42",
+        "Fuerza ajustada por rival · USA 1.24 / 0.77 · MEX 1.04 / 0.90",
+        "Ponderando 142.2 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.94 – 1.21 · total 3.16",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-13T02:42:53.867Z",
+      "publishedAt": "2026-12-13T02:42:53.867Z",
+      "source": "espn+bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8181155775204164,
+          "fairOdds": 1.2223211823332438
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "México menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6580682192032556,
+          "fairOdds": 1.519599292016764
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "México o empate",
+          "p": 0.4625627305797306,
+          "fairOdds": 2.161868939909401
+        }
+      ],
+      "confidence": {
+        "score": 58,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente",
+          "Temporada e historia coinciden",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09558784126378518
+      },
+      "insights": {
+        "why": [
+          "Se esperan 3.2 goles: 1.9 de EE. UU. y 1.2 de México.",
+          "EE. UU. concede 23 % menos que la media.",
+          "EE. UU. anota 24 % más que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2024-03-25",
+            "homeTeamId": "concacaf-nations.estados-unidos",
+            "awayTeamId": "concacaf-nations.mexico",
+            "homeGoals": 2,
+            "awayGoals": 0
+          },
+          {
+            "date": "2023-06-16",
+            "homeTeamId": "concacaf-nations.estados-unidos",
+            "awayTeamId": "concacaf-nations.mexico",
+            "homeGoals": 3,
+            "awayGoals": 0
+          },
+          {
+            "date": "2022-03-25",
+            "homeTeamId": "concacaf-nations.mexico",
+            "awayTeamId": "concacaf-nations.estados-unidos",
+            "homeGoals": 0,
+            "awayGoals": 0
+          }
+        ]
+      },
+      "picksAt": "2026-12-13T02:42:53.867Z"
+    }
+  },
+  "standings": [
+    {
+      "teamId": "concacaf-nations.guyana",
+      "name": "Guyana",
+      "shortName": "Guyana",
+      "code": "GUY",
+      "logoUrl": "/brand/official/countries/guyana.png",
+      "played": 23,
+      "won": 16,
+      "drawn": 2,
+      "lost": 5,
+      "goalsFor": 68,
+      "goalsAgainst": 40,
+      "points": 50,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.haiti",
+      "name": "Haití",
+      "shortName": "Haití",
+      "code": "HAI",
+      "logoUrl": "/brand/official/countries/haiti.png",
+      "played": 22,
+      "won": 14,
+      "drawn": 4,
+      "lost": 4,
+      "goalsFor": 65,
+      "goalsAgainst": 29,
+      "points": 46,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.santa-lucia",
+      "name": "Santa Lucía",
+      "shortName": "Sta. Lucía",
+      "code": "LCA",
+      "logoUrl": "/brand/official/countries/santa-lucia.png",
+      "played": 22,
+      "won": 15,
+      "drawn": 1,
+      "lost": 6,
+      "goalsFor": 38,
+      "goalsAgainst": 28,
+      "points": 46,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.republica-dominicana",
+      "name": "República Dominicana",
+      "shortName": "R. Dominicana",
+      "code": "DOM",
+      "logoUrl": "/brand/official/countries/republica-dominicana.png",
+      "played": 22,
+      "won": 14,
+      "drawn": 3,
+      "lost": 5,
+      "goalsFor": 57,
+      "goalsAgainst": 25,
+      "points": 45,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.puerto-rico",
+      "name": "Puerto Rico",
+      "shortName": "Puerto Rico",
+      "code": "PUR",
+      "logoUrl": "/brand/official/countries/puerto-rico.png",
+      "played": 22,
+      "won": 15,
+      "drawn": 0,
+      "lost": 7,
+      "goalsFor": 62,
+      "goalsAgainst": 31,
+      "points": 45,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.guadalupe",
+      "name": "Guadalupe",
+      "shortName": "Guadalupe",
+      "code": "GDL",
+      "logoUrl": "/brand/official/countries/guadalupe.png",
+      "played": 24,
+      "won": 14,
+      "drawn": 2,
+      "lost": 8,
+      "goalsFor": 40,
+      "goalsAgainst": 20,
+      "points": 44,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.nicaragua",
+      "name": "Nicaragua",
+      "shortName": "Nicaragua",
+      "code": "NCA",
+      "logoUrl": "/brand/official/countries/nicaragua.png",
+      "played": 22,
+      "won": 13,
+      "drawn": 4,
+      "lost": 5,
+      "goalsFor": 45,
+      "goalsAgainst": 26,
+      "points": 43,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.jamaica",
+      "name": "Jamaica",
+      "shortName": "Jamaica",
+      "code": "JAM",
+      "logoUrl": "/brand/official/countries/jamaica.png",
+      "played": 24,
+      "won": 11,
+      "drawn": 8,
+      "lost": 5,
+      "goalsFor": 38,
+      "goalsAgainst": 28,
+      "points": 41,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.cuba",
+      "name": "Cuba",
+      "shortName": "Cuba",
+      "code": "CUB",
+      "logoUrl": "/brand/official/countries/cuba.png",
+      "played": 22,
+      "won": 11,
+      "drawn": 7,
+      "lost": 4,
+      "goalsFor": 47,
+      "goalsAgainst": 21,
+      "points": 40,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.san-vicente-y-las-granadinas",
+      "name": "San Vicente y las Granadinas",
+      "shortName": "S. Vicente",
+      "code": "VIN",
+      "logoUrl": "/brand/official/countries/san-vicente-y-las-granadinas.png",
+      "played": 24,
+      "won": 12,
+      "drawn": 3,
+      "lost": 9,
+      "goalsFor": 42,
+      "goalsAgainst": 39,
+      "points": 39,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.guayana-francesa",
+      "name": "Guayana Francesa",
+      "shortName": "Guayana Fr.",
+      "code": "GUF",
+      "logoUrl": "/brand/official/countries/guayana-francesa.png",
+      "played": 24,
+      "won": 11,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 36,
+      "goalsAgainst": 28,
+      "points": 38,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.san-cristobal-y-nieves",
+      "name": "San Cristóbal y Nieves",
+      "shortName": "S. Cristóbal",
+      "code": "SKN",
+      "logoUrl": "/brand/official/countries/san-cristobal-y-nieves.png",
+      "played": 22,
+      "won": 11,
+      "drawn": 5,
+      "lost": 6,
+      "goalsFor": 40,
+      "goalsAgainst": 35,
+      "points": 38,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.panama",
+      "name": "Panamá",
+      "shortName": "Panamá",
+      "code": "PAN",
+      "logoUrl": "/brand/official/countries/panama.png",
+      "played": 20,
+      "won": 11,
+      "drawn": 4,
+      "lost": 5,
+      "goalsFor": 30,
+      "goalsAgainst": 14,
+      "points": 37,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.estados-unidos",
+      "name": "Estados Unidos",
+      "shortName": "EE. UU.",
+      "code": "USA",
+      "logoUrl": "/brand/official/countries/estados-unidos.png",
+      "played": 16,
+      "won": 11,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 40,
+      "goalsAgainst": 10,
+      "points": 35,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.trinidad-y-tobago",
+      "name": "Trinidad y Tobago",
+      "shortName": "Trinidad y T.",
+      "code": "TRI",
+      "logoUrl": "/brand/official/countries/trinidad-y-tobago.png",
+      "played": 23,
+      "won": 10,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 37,
+      "goalsAgainst": 36,
+      "points": 35,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.canada",
+      "name": "Canadá",
+      "shortName": "Canadá",
+      "code": "CAN",
+      "logoUrl": "/brand/official/countries/canada.png",
+      "played": 15,
+      "won": 11,
+      "drawn": 0,
+      "lost": 4,
+      "goalsFor": 32,
+      "goalsAgainst": 15,
+      "points": 33,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.guatemala",
+      "name": "Guatemala",
+      "shortName": "Guatemala",
+      "code": "GUA",
+      "logoUrl": "/brand/official/countries/guatemala.png",
+      "played": 20,
+      "won": 9,
+      "drawn": 4,
+      "lost": 7,
+      "goalsFor": 34,
+      "goalsAgainst": 26,
+      "points": 31,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.el-salvador",
+      "name": "El Salvador",
+      "shortName": "El Salvador",
+      "code": "SLV",
+      "logoUrl": "/brand/official/countries/el-salvador.png",
+      "played": 20,
+      "won": 9,
+      "drawn": 4,
+      "lost": 7,
+      "goalsFor": 29,
+      "goalsAgainst": 28,
+      "points": 31,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.curazao",
+      "name": "Curazao",
+      "shortName": "Curazao",
+      "code": "CUW",
+      "logoUrl": "/brand/official/countries/curazao.png",
+      "played": 20,
+      "won": 9,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 35,
+      "goalsAgainst": 25,
+      "points": 30,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.honduras",
+      "name": "Honduras",
+      "shortName": "Honduras",
+      "code": "HON",
+      "logoUrl": "/brand/official/countries/honduras.png",
+      "played": 21,
+      "won": 9,
+      "drawn": 3,
+      "lost": 9,
+      "goalsFor": 31,
+      "goalsAgainst": 27,
+      "points": 30,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.san-martin",
+      "name": "San Martín",
+      "shortName": "San Martín",
+      "code": "SMN",
+      "logoUrl": "/brand/official/countries/san-martin.png",
+      "played": 20,
+      "won": 9,
+      "drawn": 2,
+      "lost": 9,
+      "goalsFor": 50,
+      "goalsAgainst": 28,
+      "points": 29,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.mexico",
+      "name": "México",
+      "shortName": "México",
+      "code": "MEX",
+      "logoUrl": "/brand/official/countries/mexico.png",
+      "played": 16,
+      "won": 9,
+      "drawn": 2,
+      "lost": 5,
+      "goalsFor": 25,
+      "goalsAgainst": 16,
+      "points": 29,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.sint-maarten",
+      "name": "Sint Maarten",
+      "shortName": "Sint Maarten",
+      "code": "SMA",
+      "logoUrl": "/brand/official/countries/sint-maarten.png",
+      "played": 24,
+      "won": 9,
+      "drawn": 2,
+      "lost": 13,
+      "goalsFor": 37,
+      "goalsAgainst": 58,
+      "points": 29,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.montserrat",
+      "name": "Montserrat",
+      "shortName": "Montserrat",
+      "code": "MSR",
+      "logoUrl": "/brand/official/countries/montserrat.png",
+      "played": 23,
+      "won": 9,
+      "drawn": 1,
+      "lost": 13,
+      "goalsFor": 30,
+      "goalsAgainst": 40,
+      "points": 28,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.aruba",
+      "name": "Aruba",
+      "shortName": "Aruba",
+      "code": "ARU",
+      "logoUrl": "/brand/official/countries/aruba.png",
+      "played": 20,
+      "won": 8,
+      "drawn": 3,
+      "lost": 9,
+      "goalsFor": 33,
+      "goalsAgainst": 32,
+      "points": 27,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.belice",
+      "name": "Belice",
+      "shortName": "Belice",
+      "code": "BLZ",
+      "logoUrl": "/brand/official/countries/belice.png",
+      "played": 24,
+      "won": 8,
+      "drawn": 3,
+      "lost": 13,
+      "goalsFor": 22,
+      "goalsAgainst": 27,
+      "points": 27,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.barbados",
+      "name": "Barbados",
+      "shortName": "Barbados",
+      "code": "BRB",
+      "logoUrl": "/brand/official/countries/barbados.png",
+      "played": 24,
+      "won": 8,
+      "drawn": 1,
+      "lost": 15,
+      "goalsFor": 41,
+      "goalsAgainst": 57,
+      "points": 25,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.costa-rica",
+      "name": "Costa Rica",
+      "shortName": "Costa Rica",
+      "code": "CRC",
+      "logoUrl": "/brand/official/countries/costa-rica.png",
+      "played": 17,
+      "won": 7,
+      "drawn": 3,
+      "lost": 7,
+      "goalsFor": 25,
+      "goalsAgainst": 21,
+      "points": 24,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.antigua-y-barbuda",
+      "name": "Antigua y Barbuda",
+      "shortName": "Antigua y B.",
+      "code": "ATG",
+      "logoUrl": "/brand/official/countries/antigua-y-barbuda.png",
+      "played": 24,
+      "won": 7,
+      "drawn": 3,
+      "lost": 14,
+      "goalsFor": 30,
+      "goalsAgainst": 51,
+      "points": 24,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.bonaire",
+      "name": "Bonaire",
+      "shortName": "Bonaire",
+      "code": "BOE",
+      "logoUrl": "/brand/official/countries/bonaire.png",
+      "played": 22,
+      "won": 7,
+      "drawn": 2,
+      "lost": 13,
+      "goalsFor": 32,
+      "goalsAgainst": 43,
+      "points": 23,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.bermudas",
+      "name": "Bermudas",
+      "shortName": "Bermudas",
+      "code": "BER",
+      "logoUrl": "/brand/official/countries/bermudas.png",
+      "played": 23,
+      "won": 6,
+      "drawn": 3,
+      "lost": 14,
+      "goalsFor": 34,
+      "goalsAgainst": 51,
+      "points": 21,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.surinam",
+      "name": "Surinam",
+      "shortName": "Surinam",
+      "code": "SUR",
+      "logoUrl": "/brand/official/countries/surinam.png",
+      "played": 18,
+      "won": 5,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 22,
+      "goalsAgainst": 24,
+      "points": 20,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.dominica",
+      "name": "Dominica",
+      "shortName": "Dominica",
+      "code": "DMA",
+      "logoUrl": "/brand/official/countries/dominica.png",
+      "played": 20,
+      "won": 5,
+      "drawn": 5,
+      "lost": 10,
+      "goalsFor": 25,
+      "goalsAgainst": 44,
+      "points": 20,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.martinica",
+      "name": "Martinica",
+      "shortName": "Martinica",
+      "code": "MTQ",
+      "logoUrl": "/brand/official/countries/martinica.png",
+      "played": 18,
+      "won": 4,
+      "drawn": 7,
+      "lost": 7,
+      "goalsFor": 13,
+      "goalsAgainst": 25,
+      "points": 19,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.islas-turcas-y-caicos",
+      "name": "Islas Turcas y Caicos",
+      "shortName": "I. Turcas",
+      "code": "TCA",
+      "logoUrl": "/brand/official/countries/islas-turcas-y-caicos.png",
+      "played": 18,
+      "won": 6,
+      "drawn": 1,
+      "lost": 11,
+      "goalsFor": 22,
+      "goalsAgainst": 42,
+      "points": 19,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.islas-virgenes-ee-uu",
+      "name": "Islas Vírgenes EE. UU.",
+      "shortName": "I. V. EE. UU.",
+      "code": "USVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-ee-uu.png",
+      "played": 18,
+      "won": 4,
+      "drawn": 3,
+      "lost": 11,
+      "goalsFor": 22,
+      "goalsAgainst": 43,
+      "points": 15,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.granada",
+      "name": "Granada",
+      "shortName": "Granada",
+      "code": "GRN",
+      "logoUrl": "/brand/official/countries/granada.png",
+      "played": 20,
+      "won": 4,
+      "drawn": 3,
+      "lost": 13,
+      "goalsFor": 20,
+      "goalsAgainst": 59,
+      "points": 15,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.islas-caiman",
+      "name": "Islas Caimán",
+      "shortName": "I. Caimán",
+      "code": "CAY",
+      "logoUrl": "/brand/official/countries/islas-caiman.png",
+      "played": 20,
+      "won": 3,
+      "drawn": 5,
+      "lost": 12,
+      "goalsFor": 13,
+      "goalsAgainst": 49,
+      "points": 14,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.bahamas",
+      "name": "Bahamas",
+      "shortName": "Bahamas",
+      "code": "BAH",
+      "logoUrl": "/brand/official/countries/bahamas.png",
+      "played": 19,
+      "won": 2,
+      "drawn": 3,
+      "lost": 14,
+      "goalsFor": 22,
+      "goalsAgainst": 65,
+      "points": 9,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.islas-virgenes-britanicas",
+      "name": "Islas Vírgenes Británicas",
+      "shortName": "I. V. Brit.",
+      "code": "BVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-britanicas.png",
+      "played": 16,
+      "won": 1,
+      "drawn": 4,
+      "lost": 11,
+      "goalsFor": 11,
+      "goalsAgainst": 35,
+      "points": 7,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "concacaf-nations.anguila",
+      "name": "Anguila",
+      "shortName": "Anguila",
+      "code": "AIA",
+      "logoUrl": "/brand/official/countries/anguila.png",
+      "played": 16,
+      "won": 1,
+      "drawn": 2,
+      "lost": 13,
+      "goalsFor": 7,
+      "goalsAgainst": 41,
+      "points": 5,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-14T21:30:38.764Z",
+  "updatedAt": "2026-12-15T08:27:20.980Z",
   "matches": [
     {
       "id": "laliga-2026-27-md1-alaves-getafe",
@@ -2019,6 +2019,17 @@
       "awayTeam": "laliga.osasuna",
       "homeScore": 5,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md16-espanyol-celta-vigo",
+      "date": "2026-12-14",
+      "startTime": "2026-12-14T20:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "laliga.espanyol",
+      "awayTeam": "laliga.celta-vigo",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

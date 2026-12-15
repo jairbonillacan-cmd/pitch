@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-14T23:25:20.463Z",
+  "observedAt": "2026-12-15T08:18:43.472Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -257,6 +257,16 @@
     },
     {
       "teamId": "nhl.edmonton-oilers",
+      "player": "Trent Frederic",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-15T03:57:00.000Z"
+    },
+    {
+      "teamId": "nhl.edmonton-oilers",
       "player": "Mattias Janmark",
       "position": "C",
       "status": "Baja",
@@ -339,11 +349,11 @@
       "teamId": "nhl.montreal-canadiens",
       "player": "Ivan Demidov",
       "position": "RW",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-14",
-      "reportedAt": "2026-12-13T14:25:00.000Z"
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-15T00:17:00.000Z"
     },
     {
       "teamId": "nhl.montreal-canadiens",

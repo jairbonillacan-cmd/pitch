@@ -5,55 +5,11 @@
   "season": "liga-1-peru-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase · Matchday 16",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-15T08:19:57.739Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "liga-1-peru.cajamarca": {
-      "teamId": "liga-1-peru.cajamarca",
-      "name": "FC Cajamarca",
-      "shortName": "Cajamarca",
-      "code": "CAJ",
-      "forPerGame": 1.3529411764705883,
-      "againstPerGame": 2.4705882352941178,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.111901239721049,
-      "adjustedAgainst": 1.7390161282708423
-    },
-    "liga-1-peru.acd-juan-pablo-ii": {
-      "teamId": "liga-1-peru.acd-juan-pablo-ii",
-      "name": "ACD Juan Pablo II",
-      "shortName": "ACD Juan Pablo II",
-      "code": "ACD",
-      "forPerGame": 1.6470588235294117,
-      "againstPerGame": 1.2352941176470589,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.2972115478919128,
-      "adjustedAgainst": 1.0488640237054987
-    },
-    "liga-1-peru.sporting-cristal": {
-      "teamId": "liga-1-peru.sporting-cristal",
-      "name": "Club Sporting Cristal",
-      "shortName": "Sporting Cristal",
-      "code": "SPO",
-      "forPerGame": 2.2941176470588234,
-      "againstPerGame": 1.1176470588235294,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.6223896707988907,
-      "adjustedAgainst": 1.0321722339897814
-    },
-    "liga-1-peru.deportivo-garcilaso": {
-      "teamId": "liga-1-peru.deportivo-garcilaso",
-      "name": "Deportivo Garcilaso",
-      "shortName": "Garcilaso",
-      "code": "DEP",
-      "forPerGame": 1.8235294117647058,
-      "againstPerGame": 1.1176470588235294,
-      "gamesPlayed": 17,
-      "adjustedFor": 1.3782380649059442,
-      "adjustedAgainst": 1.0136779253755122
-    },
     "liga-1-peru.cienciano": {
       "teamId": "liga-1-peru.cienciano",
       "name": "Cienciano",
@@ -62,8 +18,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 1.6470588235294117,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0765089760270499,
-      "adjustedAgainst": 1.270916915511651
+      "adjustedFor": 1.0806746130919966,
+      "adjustedAgainst": 1.2740146503223977
     },
     "liga-1-peru.melgar": {
       "teamId": "liga-1-peru.melgar",
@@ -73,8 +29,8 @@
       "forPerGame": 1.6470588235294117,
       "againstPerGame": 1.1176470588235294,
       "gamesPlayed": 17,
-      "adjustedFor": 1.2858224964000196,
-      "adjustedAgainst": 1.0012858370274442
+      "adjustedFor": 1.289898417754048,
+      "adjustedAgainst": 1.004889149335529
     },
     "liga-1-peru.moquegua": {
       "teamId": "liga-1-peru.moquegua",
@@ -84,8 +40,8 @@
       "forPerGame": 0.7058823529411765,
       "againstPerGame": 1.4705882352941178,
       "gamesPlayed": 17,
-      "adjustedFor": 0.7745561661833074,
-      "adjustedAgainst": 1.1837380687134258
+      "adjustedFor": 0.779035913726721,
+      "adjustedAgainst": 1.1871015927379358
     },
     "liga-1-peru.comerciantes-unidos": {
       "teamId": "liga-1-peru.comerciantes-unidos",
@@ -95,8 +51,8 @@
       "forPerGame": 1.7058823529411764,
       "againstPerGame": 1.7647058823529411,
       "gamesPlayed": 17,
-      "adjustedFor": 1.3293082086899726,
-      "adjustedAgainst": 1.3327019455006832
+      "adjustedFor": 1.3340828596935248,
+      "adjustedAgainst": 1.334738357361236
     },
     "liga-1-peru.asociacion-deportiva-tarma": {
       "teamId": "liga-1-peru.asociacion-deportiva-tarma",
@@ -106,8 +62,8 @@
       "forPerGame": 0.9411764705882353,
       "againstPerGame": 1.7058823529411764,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9245061438230677,
-      "adjustedAgainst": 1.2874453123220289
+      "adjustedFor": 0.9284516752362211,
+      "adjustedAgainst": 1.2909120520777326
     },
     "liga-1-peru.universitario-deportes": {
       "teamId": "liga-1-peru.universitario-deportes",
@@ -117,8 +73,8 @@
       "forPerGame": 1.9047619047619047,
       "againstPerGame": 1.4285714285714286,
       "gamesPlayed": 21,
-      "adjustedFor": 1.4987659465055228,
-      "adjustedAgainst": 1.1560324241572397
+      "adjustedFor": 1.5034409637033905,
+      "adjustedAgainst": 1.1593444763700311
     },
     "liga-1-peru.atletico-grau": {
       "teamId": "liga-1-peru.atletico-grau",
@@ -128,8 +84,8 @@
       "forPerGame": 1.2352941176470589,
       "againstPerGame": 1.4705882352941178,
       "gamesPlayed": 17,
-      "adjustedFor": 1.0465047542463324,
-      "adjustedAgainst": 1.2084372169333861
+      "adjustedFor": 1.0513807948520917,
+      "adjustedAgainst": 1.2110565871509682
     },
     "liga-1-peru.universidad-tecnica-cajamarca": {
       "teamId": "liga-1-peru.universidad-tecnica-cajamarca",
@@ -139,8 +95,8 @@
       "forPerGame": 1.2941176470588236,
       "againstPerGame": 2.0588235294117645,
       "gamesPlayed": 17,
-      "adjustedFor": 1.1151436545969837,
-      "adjustedAgainst": 1.5052802759299095
+      "adjustedFor": 1.119058316823405,
+      "adjustedAgainst": 1.5084012943458105
     },
     "liga-1-peru.cusco": {
       "teamId": "liga-1-peru.cusco",
@@ -150,8 +106,8 @@
       "forPerGame": 1.588235294117647,
       "againstPerGame": 1.4705882352941178,
       "gamesPlayed": 17,
-      "adjustedFor": 1.2319957109619553,
-      "adjustedAgainst": 1.2025217950277398
+      "adjustedFor": 1.2362828091537135,
+      "adjustedAgainst": 1.20550307579312
     },
     "liga-1-peru.alianza-atletico-sullana": {
       "teamId": "liga-1-peru.alianza-atletico-sullana",
@@ -161,8 +117,8 @@
       "forPerGame": 1.7647058823529411,
       "againstPerGame": 1.8235294117647058,
       "gamesPlayed": 17,
-      "adjustedFor": 1.3331797689511682,
-      "adjustedAgainst": 1.4067274921132378
+      "adjustedFor": 1.337309513205305,
+      "adjustedAgainst": 1.409924825313679
     },
     "liga-1-peru.los-chankas-cyc": {
       "teamId": "liga-1-peru.los-chankas-cyc",
@@ -172,8 +128,8 @@
       "forPerGame": 1.0588235294117647,
       "againstPerGame": 2.1176470588235294,
       "gamesPlayed": 17,
-      "adjustedFor": 0.9837591401098735,
-      "adjustedAgainst": 1.5139038960138531
+      "adjustedFor": 0.9885632286590015,
+      "adjustedAgainst": 1.5158377620706527
     },
     "liga-1-peru.sport-boys": {
       "teamId": "liga-1-peru.sport-boys",
@@ -183,8 +139,8 @@
       "forPerGame": 1.4705882352941178,
       "againstPerGame": 1.1176470588235294,
       "gamesPlayed": 17,
-      "adjustedFor": 1.1866309961197121,
-      "adjustedAgainst": 1.005554543370651
+      "adjustedFor": 1.190662162607069,
+      "adjustedAgainst": 1.0093454887668298
     },
     "liga-1-peru.alianza-lima": {
       "teamId": "liga-1-peru.alianza-lima",
@@ -194,8 +150,8 @@
       "forPerGame": 1.5789473684210527,
       "againstPerGame": 0.8947368421052632,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2208265560278018,
-      "adjustedAgainst": 0.8478076612390895
+      "adjustedFor": 1.2255730859579066,
+      "adjustedAgainst": 0.8512416789428402
     },
     "liga-1-peru.sport-huancayo": {
       "teamId": "liga-1-peru.sport-huancayo",
@@ -205,8 +161,52 @@
       "forPerGame": 1.6842105263157894,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2967056819369853,
-      "adjustedAgainst": 0.9962395927371264
+      "adjustedFor": 1.3018205303675525,
+      "adjustedAgainst": 0.9993569065900264
+    },
+    "liga-1-peru.acd-juan-pablo-ii": {
+      "teamId": "liga-1-peru.acd-juan-pablo-ii",
+      "name": "ACD Juan Pablo II",
+      "shortName": "ACD Juan Pablo II",
+      "code": "ACD",
+      "forPerGame": 1.625,
+      "againstPerGame": 1.1875,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.2969374341691933,
+      "adjustedAgainst": 1.034953612589004
+    },
+    "liga-1-peru.sporting-cristal": {
+      "teamId": "liga-1-peru.sporting-cristal",
+      "name": "Club Sporting Cristal",
+      "shortName": "Sporting Cristal",
+      "code": "SPO",
+      "forPerGame": 2.375,
+      "againstPerGame": 1.1875,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.6593935996556373,
+      "adjustedAgainst": 1.0731122155146589
+    },
+    "liga-1-peru.deportivo-garcilaso": {
+      "teamId": "liga-1-peru.deportivo-garcilaso",
+      "name": "Deportivo Garcilaso",
+      "shortName": "Garcilaso",
+      "code": "DEP",
+      "forPerGame": 1.9375,
+      "againstPerGame": 1.125,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.4198871149691783,
+      "adjustedAgainst": 1.0488210325746956
+    },
+    "liga-1-peru.cajamarca": {
+      "teamId": "liga-1-peru.cajamarca",
+      "name": "FC Cajamarca",
+      "shortName": "Cajamarca",
+      "code": "CAJ",
+      "forPerGame": 1.3125,
+      "againstPerGame": 2.5,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.0991229617790057,
+      "adjustedAgainst": 1.7361449050784998
     }
   },
   "games": [
@@ -240,7 +240,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -274,7 +274,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -308,7 +308,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -342,7 +342,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -376,7 +376,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -410,7 +410,7 @@
       "result": {
         "home": 5,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -478,7 +478,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -546,7 +546,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -580,7 +580,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -614,7 +614,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -648,7 +648,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -682,7 +682,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -716,7 +716,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -750,7 +750,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     }
@@ -6224,11 +6224,11 @@
         "referee": "Kevin Ortega",
         "refereeStats": {
           "country": "Peru",
-          "matches": 53,
-          "avgYellow": 4.58,
-          "avgRed": 0.25,
-          "avgFouls": 22.9,
-          "avgGoals": 2.77
+          "matches": 54,
+          "avgYellow": 4.59,
+          "avgRed": 0.24,
+          "avgFouls": 23,
+          "avgGoals": 2.78
         },
         "weather": {
           "description": "clear",
@@ -7716,11 +7716,11 @@
         "referee": "Kevin Ortega",
         "refereeStats": {
           "country": "Peru",
-          "matches": 53,
-          "avgYellow": 4.58,
-          "avgRed": 0.25,
-          "avgFouls": 22.9,
-          "avgGoals": 2.77
+          "matches": 54,
+          "avgYellow": 4.59,
+          "avgRed": 0.24,
+          "avgFouls": 23,
+          "avgGoals": 2.78
         },
         "weather": {
           "description": "cloudy",
@@ -8225,6 +8225,10 @@
           "home": 0,
           "away": 0
         },
+        "penaltyShootout": {
+          "home": 6,
+          "away": 5
+        },
         "stageName": "Final"
       }
     }
@@ -8271,26 +8275,6 @@
       ]
     },
     {
-      "teamId": "liga-1-peru.sporting-cristal",
-      "name": "Club Sporting Cristal",
-      "shortName": "Sporting Cristal",
-      "code": "SPO",
-      "played": 17,
-      "won": 11,
-      "drawn": 2,
-      "lost": 4,
-      "goalsFor": 39,
-      "goalsAgainst": 19,
-      "points": 35,
-      "form": [
-        "L",
-        "W",
-        "W",
-        "D",
-        "W"
-      ]
-    },
-    {
       "teamId": "liga-1-peru.alianza-lima",
       "name": "Alianza Lima",
       "shortName": "Alianza Lima",
@@ -8311,16 +8295,36 @@
       ]
     },
     {
+      "teamId": "liga-1-peru.sporting-cristal",
+      "name": "Club Sporting Cristal",
+      "shortName": "Sporting Cristal",
+      "code": "SPO",
+      "played": 16,
+      "won": 10,
+      "drawn": 2,
+      "lost": 4,
+      "goalsFor": 38,
+      "goalsAgainst": 19,
+      "points": 32,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "liga-1-peru.deportivo-garcilaso",
       "name": "Deportivo Garcilaso",
       "shortName": "Garcilaso",
       "code": "DEP",
-      "played": 17,
+      "played": 16,
       "won": 9,
       "drawn": 3,
-      "lost": 5,
+      "lost": 4,
       "goalsFor": 31,
-      "goalsAgainst": 19,
+      "goalsAgainst": 18,
       "points": 30,
       "form": [
         "W",
@@ -8395,13 +8399,13 @@
       "name": "ACD Juan Pablo II",
       "shortName": "ACD Juan Pablo II",
       "code": "ACD",
-      "played": 17,
+      "played": 16,
       "won": 7,
-      "drawn": 5,
+      "drawn": 4,
       "lost": 5,
-      "goalsFor": 28,
-      "goalsAgainst": 21,
-      "points": 26,
+      "goalsFor": 26,
+      "goalsAgainst": 19,
+      "points": 25,
       "form": [
         "L",
         "W",
@@ -8531,26 +8535,6 @@
       ]
     },
     {
-      "teamId": "liga-1-peru.cajamarca",
-      "name": "FC Cajamarca",
-      "shortName": "Cajamarca",
-      "code": "CAJ",
-      "played": 17,
-      "won": 4,
-      "drawn": 2,
-      "lost": 11,
-      "goalsFor": 23,
-      "goalsAgainst": 42,
-      "points": 14,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "W",
-        "L"
-      ]
-    },
-    {
       "teamId": "liga-1-peru.asociacion-deportiva-tarma",
       "name": "Asociación Deportiva Tarma",
       "shortName": "Asociación Deportiva T",
@@ -8568,6 +8552,26 @@
         "D",
         "D",
         "D"
+      ]
+    },
+    {
+      "teamId": "liga-1-peru.cajamarca",
+      "name": "FC Cajamarca",
+      "shortName": "Cajamarca",
+      "code": "CAJ",
+      "played": 16,
+      "won": 4,
+      "drawn": 1,
+      "lost": 11,
+      "goalsFor": 21,
+      "goalsAgainst": 40,
+      "points": 13,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "L"
       ]
     },
     {

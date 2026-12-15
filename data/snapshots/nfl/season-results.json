@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-14T23:25:54.471Z",
+  "updatedAt": "2026-12-15T08:27:20.980Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2279,6 +2279,17 @@
       "awayTeam": "nfl.buffalo-bills",
       "homeScore": 37,
       "awayScore": 40,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w14-pittsburgh-steelers-jacksonville-jaguars",
+      "date": "2026-12-15",
+      "startTime": "2026-12-15T01:15:00.000Z",
+      "round": "Semana 14",
+      "homeTeam": "nfl.jacksonville-jaguars",
+      "awayTeam": "nfl.pittsburgh-steelers",
+      "homeScore": 27,
+      "awayScore": 9,
       "neutralSite": false
     }
   ]

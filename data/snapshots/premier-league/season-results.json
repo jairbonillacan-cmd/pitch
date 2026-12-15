@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "premier-league",
   "season": "premier-league-2026-27",
-  "updatedAt": "2026-12-14T21:30:38.764Z",
+  "updatedAt": "2026-12-15T08:27:20.980Z",
   "matches": [
     {
       "id": "pl-2026-27-md1-arsenal-coventry-city",
@@ -1641,6 +1641,17 @@
       "awayTeam": "premier-league.manchester-united",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951",
+      "date": "2026-12-14",
+      "startTime": "2026-12-14T20:00:00.000Z",
+      "round": "Jornada 15",
+      "homeTeam": "premier-league.hull-city",
+      "awayTeam": "premier-league.tottenham-hotspur",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

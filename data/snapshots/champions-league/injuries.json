@@ -1,279 +1,90 @@
 {
   "schemaVersion": 1,
   "league": "champions-league",
-  "observedAt": "2026-12-09T13:58:12.891Z",
+  "observedAt": "2026-12-15T08:19:57.739Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "champions-league.shakhtar-donetsk",
-      "player": "Eguinaldo",
+      "teamId": "champions-league.napoli",
+      "player": "Alex Meret",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.napoli",
+      "player": "Antonio Vergara",
       "position": "Delantero",
       "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
-      "teamId": "champions-league.shakhtar-donetsk",
-      "player": "Gleiker Mendoza",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.shakhtar-donetsk",
-      "player": "Kauã Elias",
+      "teamId": "champions-league.napoli",
+      "player": "David Neres",
       "position": "Delantero",
       "status": "Baja",
-      "detail": "Foot Injury",
-      "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
-      "teamId": "champions-league.shakhtar-donetsk",
-      "player": "Pedrinho",
+      "teamId": "champions-league.napoli",
+      "player": "Kevin De Bruyne",
       "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.napoli",
+      "player": "Sam Beukema",
+      "position": "Defensa",
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
-      "teamId": "champions-league.fenerbahce",
-      "player": "Jayden Oosterwolde",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.fenerbahce",
-      "player": "Marco Asensio",
-      "position": "Mediocampista",
-      "status": "Baja",
+      "teamId": "champions-league.aek-athens",
+      "player": "Barnabás Varga",
+      "position": "Delantero",
+      "status": "Duda",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
-      "teamId": "champions-league.lille",
-      "player": "Hamza Igamane",
+      "teamId": "champions-league.aek-athens",
+      "player": "Kervin Arriaga",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Broken Collarbone",
+      "injuryType": "Broken Collarbone",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.aek-athens",
+      "player": "Oleksandr Zubkov",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Broken Leg",
+      "injuryType": "Broken Leg",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.galatasaray",
+      "player": "Rafael Leão",
       "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.lille",
-      "player": "Tiago Santos",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Harry Kane",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Ismael Saibari",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Jamal Musiala",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Jonas Urbig",
-      "position": "Portero",
-      "status": "Duda",
-      "detail": "Concussion",
-      "injuryType": "Concussion",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Joshua Kimmich",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Konrad Laimer",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Manuel Neuer",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Foot Injury",
-      "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.bayern-munchen",
-      "player": "Serge Gnabry",
-      "position": "Mediocampista",
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.sporting-cp",
-      "player": "Eduardo Quaresma",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "fa_charge_of_improper_conduct",
-      "injuryType": "fa_charge_of_improper_conduct",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.sporting-cp",
-      "player": "Fotis Ioannidis",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Benjamin Šeško",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Carlos Baleba",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Karl Darlow",
-      "position": "Portero",
-      "status": "Duda",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Kobbie Mainoo",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Leny Yoro",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Lisandro Martínez",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knock Injury",
-      "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Manuel Ugarte",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.manchester-united",
-      "player": "Marcus Rashford",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hip Injury",
-      "injuryType": "Hip Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.paris-saint-germain",
-      "player": "Désiré Doué",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.paris-saint-germain",
-      "player": "Fabián Ruiz",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.paris-saint-germain",
-      "player": "Khvicha Kvaratskhelia",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
-    },
-    {
-      "teamId": "champions-league.paris-saint-germain",
-      "player": "Senny Mayulu",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
       "teamId": "champions-league.roma",
@@ -282,7 +93,16 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.roma",
+      "player": "Gianluca Mancini",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
       "teamId": "champions-league.roma",
@@ -291,7 +111,16 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.roma",
+      "player": "Nahuel Molina",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
       "teamId": "champions-league.roma",
@@ -300,7 +129,7 @@
       "status": "Duda",
       "detail": "Virus",
       "injuryType": "Virus",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     },
     {
       "teamId": "champions-league.roma",
@@ -309,7 +138,124 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-09T13:58:12.891Z"
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.sporting-cp",
+      "player": "Fotis Ioannidis",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Harry Kane",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Ismael Saibari",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Jamal Musiala",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Jonas Urbig",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Concussion",
+      "injuryType": "Concussion",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Joshua Kimmich",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Konrad Laimer",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Manuel Neuer",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.bayern-munchen",
+      "player": "Michael Olise",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.slavia-praha",
+      "player": "Danijel Šturm",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.slavia-praha",
+      "player": "Igoh Ogbu",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.slavia-praha",
+      "player": "Lukáš Provod",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
+    },
+    {
+      "teamId": "champions-league.slavia-praha",
+      "player": "Štěpán Chaloupek",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-15T08:19:57.739Z"
     }
   ]
 }

@@ -1,0 +1,7514 @@
+{
+  "schemaVersion": 1,
+  "league": "amistosos",
+  "logoUrl": "/brand/official/competitions/amistosos.png",
+  "season": "amistosos-2026",
+  "seasonLabel": "2026",
+  "periodLabel": "Fecha FIFA",
+  "updatedAt": "2026-12-15T08:28:17.920Z",
+  "source": "espn+bzzoiro",
+  "provenance": "derived",
+  "isDemo": false,
+  "teamRates": {
+    "amistosos.afganistan": {
+      "teamId": "amistosos.afganistan",
+      "name": "Afganistán",
+      "shortName": "Afganistán",
+      "code": "AFG",
+      "logoUrl": "/brand/official/countries/afganistan.png",
+      "forPerGame": 0.42857142857142855,
+      "againstPerGame": 0.8571428571428571,
+      "gamesPlayed": 7,
+      "adjustedFor": 0.9229129124248467,
+      "adjustedAgainst": 1.2219383606139236
+    },
+    "amistosos.albania": {
+      "teamId": "amistosos.albania",
+      "name": "Albania",
+      "shortName": "Albania",
+      "code": "ALB",
+      "logoUrl": "/brand/official/countries/albania.png",
+      "forPerGame": 1,
+      "againstPerGame": 0.8888888888888888,
+      "gamesPlayed": 27,
+      "adjustedFor": 0.8888756420855596,
+      "adjustedAgainst": 1.0024538449526175
+    },
+    "amistosos.argelia": {
+      "teamId": "amistosos.argelia",
+      "name": "Argelia",
+      "shortName": "Argelia",
+      "code": "ALG",
+      "logoUrl": "/brand/official/countries/argelia.png",
+      "forPerGame": 1.962962962962963,
+      "againstPerGame": 0.9259259259259259,
+      "gamesPlayed": 27,
+      "adjustedFor": 1.6386589904244206,
+      "adjustedAgainst": 0.8456835305125955
+    },
+    "amistosos.samoa-americana": {
+      "teamId": "amistosos.samoa-americana",
+      "name": "Samoa Americana",
+      "shortName": "Samoa Am.",
+      "code": "ASA",
+      "logoUrl": "/brand/official/countries/samoa-americana.png",
+      "forPerGame": 0.6666666666666666,
+      "againstPerGame": 4.333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.0691396232276769,
+      "adjustedAgainst": 1.6363350713529747
+    },
+    "amistosos.andorra": {
+      "teamId": "amistosos.andorra",
+      "name": "Andorra",
+      "shortName": "Andorra",
+      "code": "AND",
+      "logoUrl": "/brand/official/countries/andorra.png",
+      "forPerGame": 0.36,
+      "againstPerGame": 1.6,
+      "gamesPlayed": 25,
+      "adjustedFor": 0.7138412784668288,
+      "adjustedAgainst": 1.4854396135976835
+    },
+    "amistosos.angola": {
+      "teamId": "amistosos.angola",
+      "name": "Angola",
+      "shortName": "Angola",
+      "code": "ANG",
+      "logoUrl": "/brand/official/countries/angola.png",
+      "forPerGame": 1.4761904761904763,
+      "againstPerGame": 1,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.2543379808057722,
+      "adjustedAgainst": 1.071751318773632
+    },
+    "amistosos.anguila": {
+      "teamId": "amistosos.anguila",
+      "name": "Anguila",
+      "shortName": "Anguila",
+      "code": "AIA",
+      "logoUrl": "/brand/official/countries/anguila.png",
+      "forPerGame": 0.5263157894736842,
+      "againstPerGame": 2.8421052631578947,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.8661509919597175,
+      "adjustedAgainst": 1.76668825790059
+    },
+    "amistosos.argentina": {
+      "teamId": "amistosos.argentina",
+      "name": "Argentina",
+      "shortName": "Argentina",
+      "code": "ARG",
+      "logoUrl": "/brand/official/countries/argentina.png",
+      "forPerGame": 2.4166666666666665,
+      "againstPerGame": 0.5555555555555556,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.9418071029112633,
+      "adjustedAgainst": 0.6875456830615428
+    },
+    "amistosos.armenia": {
+      "teamId": "amistosos.armenia",
+      "name": "Armenia",
+      "shortName": "Armenia",
+      "code": "ARM",
+      "logoUrl": "/brand/official/countries/armenia.png",
+      "forPerGame": 0.8695652173913043,
+      "againstPerGame": 2.0434782608695654,
+      "gamesPlayed": 23,
+      "adjustedFor": 0.9726193755274064,
+      "adjustedAgainst": 1.4537725114737774
+    },
+    "amistosos.aruba": {
+      "teamId": "amistosos.aruba",
+      "name": "Aruba",
+      "shortName": "Aruba",
+      "code": "ARU",
+      "logoUrl": "/brand/official/countries/aruba.png",
+      "forPerGame": 1.4,
+      "againstPerGame": 1.95,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.2383907604733873,
+      "adjustedAgainst": 1.4095564493407
+    },
+    "amistosos.australia": {
+      "teamId": "amistosos.australia",
+      "name": "Australia",
+      "shortName": "Australia",
+      "code": "AUS",
+      "logoUrl": "/brand/official/countries/australia.png",
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 0.7878787878787878,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.4146759182873263,
+      "adjustedAgainst": 0.9609059170627494
+    },
+    "amistosos.austria": {
+      "teamId": "amistosos.austria",
+      "name": "Austria",
+      "shortName": "Austria",
+      "code": "AUT",
+      "logoUrl": "/brand/official/countries/austria.png",
+      "forPerGame": 2.0606060606060606,
+      "againstPerGame": 1.0303030303030303,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.5510483675143758,
+      "adjustedAgainst": 0.9310267581294277
+    },
+    "amistosos.azerbaiyan": {
+      "teamId": "amistosos.azerbaiyan",
+      "name": "Azerbaiyán",
+      "shortName": "Azerbaiyán",
+      "code": "AZE",
+      "logoUrl": "/brand/official/countries/azerbaiyan.png",
+      "forPerGame": 1.0434782608695652,
+      "againstPerGame": 1.7826086956521738,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.1486599101119752,
+      "adjustedAgainst": 1.3635265545542221
+    },
+    "amistosos.bahamas": {
+      "teamId": "amistosos.bahamas",
+      "name": "Bahamas",
+      "shortName": "Bahamas",
+      "code": "BAH",
+      "logoUrl": "/brand/official/countries/bahamas.png",
+      "forPerGame": 1,
+      "againstPerGame": 4.333333333333333,
+      "gamesPlayed": 15,
+      "adjustedFor": 0.9379412621067227,
+      "adjustedAgainst": 1.964243368596558
+    },
+    "amistosos.barein": {
+      "teamId": "amistosos.barein",
+      "name": "Baréin",
+      "shortName": "Baréin",
+      "code": "BHR",
+      "logoUrl": "/brand/official/countries/barein.png",
+      "forPerGame": 1.0909090909090908,
+      "againstPerGame": 1.3636363636363635,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.116322940027459,
+      "adjustedAgainst": 1.215110439517332
+    },
+    "amistosos.banglades": {
+      "teamId": "amistosos.banglades",
+      "name": "Bangladés",
+      "shortName": "Bangladés",
+      "code": "BAN",
+      "logoUrl": "/brand/official/countries/banglades.png",
+      "forPerGame": 0.3333333333333333,
+      "againstPerGame": 2.6666666666666665,
+      "gamesPlayed": 6,
+      "adjustedFor": 1.0624162344571941,
+      "adjustedAgainst": 1.3609586712783892
+    },
+    "amistosos.barbados": {
+      "teamId": "amistosos.barbados",
+      "name": "Barbados",
+      "shortName": "Barbados",
+      "code": "BRB",
+      "logoUrl": "/brand/official/countries/barbados.png",
+      "forPerGame": 1.95,
+      "againstPerGame": 2.2,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.1768739222779399,
+      "adjustedAgainst": 1.6154599231348856
+    },
+    "amistosos.bielorrusia": {
+      "teamId": "amistosos.bielorrusia",
+      "name": "Bielorrusia",
+      "shortName": "Bielorrusia",
+      "code": "BLR",
+      "logoUrl": "/brand/official/countries/bielorrusia.png",
+      "forPerGame": 1.0454545454545454,
+      "againstPerGame": 1.3181818181818181,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.1300192430148657,
+      "adjustedAgainst": 1.3154892428701195
+    },
+    "amistosos.belgica": {
+      "teamId": "amistosos.belgica",
+      "name": "Bélgica",
+      "shortName": "Bélgica",
+      "code": "BEL",
+      "logoUrl": "/brand/official/countries/belgica.png",
+      "forPerGame": 2.2222222222222223,
+      "againstPerGame": 1.0555555555555556,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.7561780310794528,
+      "adjustedAgainst": 0.9549031316677559
+    },
+    "amistosos.belice": {
+      "teamId": "amistosos.belice",
+      "name": "Belice",
+      "shortName": "Belice",
+      "code": "BLZ",
+      "logoUrl": "/brand/official/countries/belice.png",
+      "forPerGame": 1.2272727272727273,
+      "againstPerGame": 1.8636363636363635,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.162650303915715,
+      "adjustedAgainst": 1.4004184265873996
+    },
+    "amistosos.benin": {
+      "teamId": "amistosos.benin",
+      "name": "Benín",
+      "shortName": "Benín",
+      "code": "BEN",
+      "logoUrl": "/brand/official/countries/benin.png",
+      "forPerGame": 0.9444444444444444,
+      "againstPerGame": 1.4444444444444444,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.0715052885766199,
+      "adjustedAgainst": 1.242714579136819
+    },
+    "amistosos.bermudas": {
+      "teamId": "amistosos.bermudas",
+      "name": "Bermudas",
+      "shortName": "Bermudas",
+      "code": "BER",
+      "logoUrl": "/brand/official/countries/bermudas.png",
+      "forPerGame": 1.4615384615384615,
+      "againstPerGame": 2.8846153846153846,
+      "gamesPlayed": 26,
+      "adjustedFor": 1.1418448169840372,
+      "adjustedAgainst": 1.5989316191218732
+    },
+    "amistosos.butan": {
+      "teamId": "amistosos.butan",
+      "name": "Bután",
+      "shortName": "Bután",
+      "code": "BHU",
+      "logoUrl": "/brand/official/countries/butan.png",
+      "forPerGame": 0.5,
+      "againstPerGame": 4,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.1019945488298517,
+      "adjustedAgainst": 1.4521228770387262
+    },
+    "amistosos.bolivia": {
+      "teamId": "amistosos.bolivia",
+      "name": "Bolivia",
+      "shortName": "Bolivia",
+      "code": "BOL",
+      "logoUrl": "/brand/official/countries/bolivia.png",
+      "forPerGame": 0.6666666666666666,
+      "againstPerGame": 2.1481481481481484,
+      "gamesPlayed": 27,
+      "adjustedFor": 0.8315175183225688,
+      "adjustedAgainst": 1.4534533534891731
+    },
+    "amistosos.bonaire": {
+      "teamId": "amistosos.bonaire",
+      "name": "Bonaire",
+      "shortName": "Bonaire",
+      "code": "BOE",
+      "logoUrl": "/brand/official/countries/bonaire.png",
+      "forPerGame": 1.125,
+      "againstPerGame": 2.125,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.032011158457619,
+      "adjustedAgainst": 1.297000780511945
+    },
+    "amistosos.bosnia-y-herzegovina": {
+      "teamId": "amistosos.bosnia-y-herzegovina",
+      "name": "Bosnia y Herzegovina",
+      "shortName": "Bosnia",
+      "code": "BIH",
+      "logoUrl": "/brand/official/countries/bosnia-y-herzegovina.png",
+      "forPerGame": 1.3928571428571428,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 28,
+      "adjustedFor": 1.1721915942928698,
+      "adjustedAgainst": 1.1441422713729856
+    },
+    "amistosos.botsuana": {
+      "teamId": "amistosos.botsuana",
+      "name": "Botsuana",
+      "shortName": "Botsuana",
+      "code": "BOT",
+      "logoUrl": "/brand/official/countries/botsuana.png",
+      "forPerGame": 0.7333333333333333,
+      "againstPerGame": 1.8,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.0004339311947281,
+      "adjustedAgainst": 1.3081545438118931
+    },
+    "amistosos.brasil": {
+      "teamId": "amistosos.brasil",
+      "name": "Brasil",
+      "shortName": "Brasil",
+      "code": "BRA",
+      "logoUrl": "/brand/official/countries/brasil.png",
+      "forPerGame": 2.0303030303030303,
+      "againstPerGame": 0.9090909090909091,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.9360740125317375,
+      "adjustedAgainst": 0.9257545221728256
+    },
+    "amistosos.islas-virgenes-britanicas": {
+      "teamId": "amistosos.islas-virgenes-britanicas",
+      "name": "Islas Vírgenes Británicas",
+      "shortName": "I. V. Brit.",
+      "code": "BVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-britanicas.png",
+      "forPerGame": 0.7894736842105263,
+      "againstPerGame": 1.8421052631578947,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.105477447612426,
+      "adjustedAgainst": 1.2845661185324013
+    },
+    "amistosos.bulgaria": {
+      "teamId": "amistosos.bulgaria",
+      "name": "Bulgaria",
+      "shortName": "Bulgaria",
+      "code": "BUL",
+      "logoUrl": "/brand/official/countries/bulgaria.png",
+      "forPerGame": 1.0416666666666667,
+      "againstPerGame": 1.9166666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.2543650285328385,
+      "adjustedAgainst": 1.3590795770956936
+    },
+    "amistosos.burkina-faso": {
+      "teamId": "amistosos.burkina-faso",
+      "name": "Burkina Faso",
+      "shortName": "Burkina F.",
+      "code": "BKA",
+      "logoUrl": "/brand/official/countries/burkina-faso.png",
+      "forPerGame": 1.7826086956521738,
+      "againstPerGame": 1.434782608695652,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.4539814531566861,
+      "adjustedAgainst": 1.297876745213514
+    },
+    "amistosos.burundi": {
+      "teamId": "amistosos.burundi",
+      "name": "Burundi",
+      "shortName": "Burundi",
+      "code": "BDI",
+      "logoUrl": "/brand/official/countries/burundi.png",
+      "forPerGame": 1,
+      "againstPerGame": 1.5555555555555556,
+      "gamesPlayed": 9,
+      "adjustedFor": 1.04008202175569,
+      "adjustedAgainst": 1.272454522246445
+    },
+    "amistosos.camboya": {
+      "teamId": "amistosos.camboya",
+      "name": "Camboya",
+      "shortName": "Camboya",
+      "code": "CAM",
+      "logoUrl": "/brand/official/countries/camboya.png",
+      "forPerGame": 3,
+      "againstPerGame": 0,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.2916028220248,
+      "adjustedAgainst": 1.0360334702647904
+    },
+    "amistosos.camerun": {
+      "teamId": "amistosos.camerun",
+      "name": "Camerún",
+      "shortName": "Camerún",
+      "code": "CMR",
+      "logoUrl": "/brand/official/countries/camerun.png",
+      "forPerGame": 1.2857142857142858,
+      "againstPerGame": 0.9047619047619048,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.20687726343189,
+      "adjustedAgainst": 0.8602139481812278
+    },
+    "amistosos.canada": {
+      "teamId": "amistosos.canada",
+      "name": "Canadá",
+      "shortName": "Canadá",
+      "code": "CAN",
+      "logoUrl": "/brand/official/countries/canada.png",
+      "forPerGame": 1.53125,
+      "againstPerGame": 0.78125,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.1989517874292857,
+      "adjustedAgainst": 0.7900832817437755
+    },
+    "amistosos.cabo-verde": {
+      "teamId": "amistosos.cabo-verde",
+      "name": "Cabo Verde",
+      "shortName": "Cabo Verde",
+      "code": "CPV",
+      "logoUrl": "/brand/official/countries/cabo-verde.png",
+      "forPerGame": 1.565217391304348,
+      "againstPerGame": 0.9565217391304348,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.3659429202119886,
+      "adjustedAgainst": 1.0408357073323737
+    },
+    "amistosos.islas-caiman": {
+      "teamId": "amistosos.islas-caiman",
+      "name": "Islas Caimán",
+      "shortName": "I. Caimán",
+      "code": "CAY",
+      "logoUrl": "/brand/official/countries/islas-caiman.png",
+      "forPerGame": 0.6,
+      "againstPerGame": 2.15,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9697048614819682,
+      "adjustedAgainst": 1.414162127792461
+    },
+    "amistosos.republica-centroafricana": {
+      "teamId": "amistosos.republica-centroafricana",
+      "name": "República Centroafricana",
+      "shortName": "R. Centroaf.",
+      "code": "CTA",
+      "logoUrl": "/brand/official/countries/republica-centroafricana.png",
+      "forPerGame": 0.9,
+      "againstPerGame": 2.3,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.0214424968167886,
+      "adjustedAgainst": 1.4529414327183041
+    },
+    "amistosos.chile": {
+      "teamId": "amistosos.chile",
+      "name": "Chile",
+      "shortName": "Chile",
+      "code": "CHI",
+      "logoUrl": "/brand/official/countries/chile.png",
+      "forPerGame": 0.8461538461538461,
+      "againstPerGame": 1.4230769230769231,
+      "gamesPlayed": 26,
+      "adjustedFor": 1.1383152085300907,
+      "adjustedAgainst": 1.0471405930295485
+    },
+    "amistosos.china": {
+      "teamId": "amistosos.china",
+      "name": "China",
+      "shortName": "China",
+      "code": "CHN",
+      "logoUrl": "/brand/official/countries/china.png",
+      "forPerGame": 0.9642857142857143,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 28,
+      "adjustedFor": 0.9648450540147053,
+      "adjustedAgainst": 1.2707807318694433
+    },
+    "amistosos.china-taipei": {
+      "teamId": "amistosos.china-taipei",
+      "name": "China Taipéi",
+      "shortName": "Ch. Taipéi",
+      "code": "TPE",
+      "logoUrl": "/brand/official/countries/china-taipei.png",
+      "forPerGame": 0.3333333333333333,
+      "againstPerGame": 3,
+      "gamesPlayed": 6,
+      "adjustedFor": 0.9667177669760402,
+      "adjustedAgainst": 1.3936262137471487
+    },
+    "amistosos.colombia": {
+      "teamId": "amistosos.colombia",
+      "name": "Colombia",
+      "shortName": "Colombia",
+      "code": "COL",
+      "logoUrl": "/brand/official/countries/colombia.png",
+      "forPerGame": 1.6176470588235294,
+      "againstPerGame": 0.8235294117647058,
+      "gamesPlayed": 34,
+      "adjustedFor": 1.3468933624366306,
+      "adjustedAgainst": 0.8544484533570605
+    },
+    "amistosos.comoras": {
+      "teamId": "amistosos.comoras",
+      "name": "Comoras",
+      "shortName": "Comoras",
+      "code": "COM",
+      "logoUrl": "/brand/official/countries/comoras.png",
+      "forPerGame": 0.7647058823529411,
+      "againstPerGame": 0.8823529411764706,
+      "gamesPlayed": 17,
+      "adjustedFor": 0.9900951290374063,
+      "adjustedAgainst": 0.9916990207137643
+    },
+    "amistosos.rd-congo": {
+      "teamId": "amistosos.rd-congo",
+      "name": "RD del Congo",
+      "shortName": "RD Congo",
+      "code": "COD",
+      "logoUrl": "/brand/official/countries/rd-congo.png",
+      "forPerGame": 1.15625,
+      "againstPerGame": 0.65625,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.081855009926683,
+      "adjustedAgainst": 0.9031035311360024
+    },
+    "amistosos.islas-cook": {
+      "teamId": "amistosos.islas-cook",
+      "name": "Islas Cook",
+      "shortName": "Islas Cook",
+      "code": "COK",
+      "logoUrl": "/brand/official/countries/islas-cook.png",
+      "forPerGame": 1,
+      "againstPerGame": 2.6,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.096040338818492,
+      "adjustedAgainst": 1.4378478033436741
+    },
+    "amistosos.costa-rica": {
+      "teamId": "amistosos.costa-rica",
+      "name": "Costa Rica",
+      "shortName": "Costa Rica",
+      "code": "CRC",
+      "logoUrl": "/brand/official/countries/costa-rica.png",
+      "forPerGame": 1.9722222222222223,
+      "againstPerGame": 1.4166666666666667,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.4604061461680964,
+      "adjustedAgainst": 1.3813975214174339
+    },
+    "amistosos.croacia": {
+      "teamId": "amistosos.croacia",
+      "name": "Croacia",
+      "shortName": "Croacia",
+      "code": "CRO",
+      "logoUrl": "/brand/official/countries/croacia.png",
+      "forPerGame": 1.7058823529411764,
+      "againstPerGame": 1.588235294117647,
+      "gamesPlayed": 34,
+      "adjustedFor": 1.4091085214725863,
+      "adjustedAgainst": 1.0184192597827606
+    },
+    "amistosos.cuba": {
+      "teamId": "amistosos.cuba",
+      "name": "Cuba",
+      "shortName": "Cuba",
+      "code": "CUB",
+      "logoUrl": "/brand/official/countries/cuba.png",
+      "forPerGame": 2.238095238095238,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.119848552809952,
+      "adjustedAgainst": 1.1834474391604435
+    },
+    "amistosos.curazao": {
+      "teamId": "amistosos.curazao",
+      "name": "Curazao",
+      "shortName": "Curazao",
+      "code": "CUW",
+      "logoUrl": "/brand/official/countries/curazao.png",
+      "forPerGame": 2,
+      "againstPerGame": 1.1875,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.3372143922113457,
+      "adjustedAgainst": 1.1785875116260585
+    },
+    "amistosos.chipre": {
+      "teamId": "amistosos.chipre",
+      "name": "Chipre",
+      "shortName": "Chipre",
+      "code": "CYP",
+      "logoUrl": "/brand/official/countries/chipre.png",
+      "forPerGame": 1.2,
+      "againstPerGame": 1.68,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.1492522672885641,
+      "adjustedAgainst": 1.314769154720907
+    },
+    "amistosos.republica-checa": {
+      "teamId": "amistosos.republica-checa",
+      "name": "República Checa",
+      "shortName": "R. Checa",
+      "code": "CZE",
+      "logoUrl": "/brand/official/countries/republica-checa.png",
+      "forPerGame": 1.4516129032258065,
+      "againstPerGame": 1.5161290322580645,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.2624126304257162,
+      "adjustedAgainst": 1.0962752108934404
+    },
+    "amistosos.dinamarca": {
+      "teamId": "amistosos.dinamarca",
+      "name": "Dinamarca",
+      "shortName": "Dinamarca",
+      "code": "DEN",
+      "logoUrl": "/brand/official/countries/dinamarca.png",
+      "forPerGame": 1.6896551724137931,
+      "againstPerGame": 1.1379310344827587,
+      "gamesPlayed": 29,
+      "adjustedFor": 1.2664592161451855,
+      "adjustedAgainst": 0.866691124833136
+    },
+    "amistosos.yibuti": {
+      "teamId": "amistosos.yibuti",
+      "name": "Yibuti",
+      "shortName": "Yibuti",
+      "code": "DJI",
+      "logoUrl": "/brand/official/countries/yibuti.png",
+      "forPerGame": 0.625,
+      "againstPerGame": 3.25,
+      "gamesPlayed": 8,
+      "adjustedFor": 0.9947271231142526,
+      "adjustedAgainst": 1.634059821424996
+    },
+    "amistosos.dominica": {
+      "teamId": "amistosos.dominica",
+      "name": "Dominica",
+      "shortName": "Dominica",
+      "code": "DMA",
+      "logoUrl": "/brand/official/countries/dominica.png",
+      "forPerGame": 1.15,
+      "againstPerGame": 2.8,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9495088903901776,
+      "adjustedAgainst": 1.3684796829091699
+    },
+    "amistosos.republica-dominicana": {
+      "teamId": "amistosos.republica-dominicana",
+      "name": "República Dominicana",
+      "shortName": "R. Dominicana",
+      "code": "DOM",
+      "logoUrl": "/brand/official/countries/republica-dominicana.png",
+      "forPerGame": 2.4545454545454546,
+      "againstPerGame": 1.5454545454545454,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.428311916881601,
+      "adjustedAgainst": 1.3705893028743592
+    },
+    "amistosos.ecuador": {
+      "teamId": "amistosos.ecuador",
+      "name": "Ecuador",
+      "shortName": "Ecuador",
+      "code": "ECU",
+      "logoUrl": "/brand/official/countries/ecuador.png",
+      "forPerGame": 1,
+      "againstPerGame": 0.5625,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.1217860488821922,
+      "adjustedAgainst": 0.6924789778711178
+    },
+    "amistosos.egipto": {
+      "teamId": "amistosos.egipto",
+      "name": "Egipto",
+      "shortName": "Egipto",
+      "code": "EGY",
+      "logoUrl": "/brand/official/countries/egipto.png",
+      "forPerGame": 1.34375,
+      "againstPerGame": 0.875,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.2029432342918698,
+      "adjustedAgainst": 0.8066141749548313
+    },
+    "amistosos.el-salvador": {
+      "teamId": "amistosos.el-salvador",
+      "name": "El Salvador",
+      "shortName": "El Salvador",
+      "code": "SLV",
+      "logoUrl": "/brand/official/countries/el-salvador.png",
+      "forPerGame": 1.1379310344827587,
+      "againstPerGame": 1.2758620689655173,
+      "gamesPlayed": 29,
+      "adjustedFor": 0.9901116810776955,
+      "adjustedAgainst": 0.9577782249504015
+    },
+    "amistosos.inglaterra": {
+      "teamId": "amistosos.inglaterra",
+      "name": "Inglaterra",
+      "shortName": "Inglaterra",
+      "code": "ENG",
+      "logoUrl": "/brand/official/countries/inglaterra.png",
+      "forPerGame": 2.3076923076923075,
+      "againstPerGame": 0.7435897435897436,
+      "gamesPlayed": 39,
+      "adjustedFor": 1.4637969309545806,
+      "adjustedAgainst": 0.7918572233732302
+    },
+    "amistosos.guinea-ecuatorial": {
+      "teamId": "amistosos.guinea-ecuatorial",
+      "name": "Guinea Ecuatorial",
+      "shortName": "Guinea Ec.",
+      "code": "EQG",
+      "logoUrl": "/brand/official/countries/guinea-ecuatorial.png",
+      "forPerGame": 1.1578947368421053,
+      "againstPerGame": 1.0526315789473684,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.041879783710215,
+      "adjustedAgainst": 1.0167118722383413
+    },
+    "amistosos.estonia": {
+      "teamId": "amistosos.estonia",
+      "name": "Estonia",
+      "shortName": "Estonia",
+      "code": "EST",
+      "logoUrl": "/brand/official/countries/estonia.png",
+      "forPerGame": 0.9130434782608695,
+      "againstPerGame": 1.608695652173913,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.0637187980845395,
+      "adjustedAgainst": 1.34478469744486
+    },
+    "amistosos.esuatini": {
+      "teamId": "amistosos.esuatini",
+      "name": "Esuatini",
+      "shortName": "Esuatini",
+      "code": "SWZ",
+      "logoUrl": "/brand/official/countries/esuatini.png",
+      "forPerGame": 0.7,
+      "againstPerGame": 2.1,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.0033624657687121,
+      "adjustedAgainst": 1.4269639270766359
+    },
+    "amistosos.etiopia": {
+      "teamId": "amistosos.etiopia",
+      "name": "Etiopía",
+      "shortName": "Etiopía",
+      "code": "ETH",
+      "logoUrl": "/brand/official/countries/etiopia.png",
+      "forPerGame": 1.1,
+      "againstPerGame": 1.2,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.0701658159095349,
+      "adjustedAgainst": 1.1779128777236187
+    },
+    "amistosos.islas-feroe": {
+      "teamId": "amistosos.islas-feroe",
+      "name": "Islas Feroe",
+      "shortName": "I. Feroe",
+      "code": "FRO",
+      "logoUrl": "/brand/official/countries/islas-feroe.png",
+      "forPerGame": 1.2272727272727273,
+      "againstPerGame": 1.0454545454545454,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.1344368529390734,
+      "adjustedAgainst": 1.046593517624816
+    },
+    "amistosos.fiyi": {
+      "teamId": "amistosos.fiyi",
+      "name": "Fiyi",
+      "shortName": "Fiyi",
+      "code": "FIJ",
+      "logoUrl": "/brand/official/countries/fiyi.png",
+      "forPerGame": 1.2666666666666666,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.0862672901501662,
+      "adjustedAgainst": 1.2095093751845303
+    },
+    "amistosos.finlandia": {
+      "teamId": "amistosos.finlandia",
+      "name": "Finlandia",
+      "shortName": "Finlandia",
+      "code": "FIN",
+      "logoUrl": "/brand/official/countries/finlandia.png",
+      "forPerGame": 1.36,
+      "againstPerGame": 1.6,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.135202296593096,
+      "adjustedAgainst": 1.2508638845220945
+    },
+    "amistosos.francia": {
+      "teamId": "amistosos.francia",
+      "name": "Francia",
+      "shortName": "Francia",
+      "code": "FRA",
+      "logoUrl": "/brand/official/countries/francia.png",
+      "forPerGame": 1.975,
+      "againstPerGame": 1.025,
+      "gamesPlayed": 40,
+      "adjustedFor": 1.5270858676803705,
+      "adjustedAgainst": 0.9336261175201699
+    },
+    "amistosos.gabon": {
+      "teamId": "amistosos.gabon",
+      "name": "Gabón",
+      "shortName": "Gabón",
+      "code": "GAB",
+      "logoUrl": "/brand/official/countries/gabon.png",
+      "forPerGame": 1.8571428571428572,
+      "againstPerGame": 1.6428571428571428,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.3580433296850678,
+      "adjustedAgainst": 1.1404473510821178
+    },
+    "amistosos.gambia": {
+      "teamId": "amistosos.gambia",
+      "name": "Gambia",
+      "shortName": "Gambia",
+      "code": "GAM",
+      "logoUrl": "/brand/official/countries/gambia.png",
+      "forPerGame": 2.142857142857143,
+      "againstPerGame": 1.7857142857142858,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.4402535366554858,
+      "adjustedAgainst": 1.2133407401045995
+    },
+    "amistosos.georgia": {
+      "teamId": "amistosos.georgia",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "code": "GEO",
+      "logoUrl": "/brand/official/countries/georgia.png",
+      "forPerGame": 1.25,
+      "againstPerGame": 1.3571428571428572,
+      "gamesPlayed": 28,
+      "adjustedFor": 1.32970913729888,
+      "adjustedAgainst": 1.1024154738551752
+    },
+    "amistosos.alemania": {
+      "teamId": "amistosos.alemania",
+      "name": "Alemania",
+      "shortName": "Alemania",
+      "code": "GER",
+      "logoUrl": "/brand/official/countries/alemania.png",
+      "forPerGame": 2.4285714285714284,
+      "againstPerGame": 0.9142857142857143,
+      "gamesPlayed": 35,
+      "adjustedFor": 1.680694680414145,
+      "adjustedAgainst": 1.0058585461180936
+    },
+    "amistosos.ghana": {
+      "teamId": "amistosos.ghana",
+      "name": "Ghana",
+      "shortName": "Ghana",
+      "code": "GHA",
+      "logoUrl": "/brand/official/countries/ghana.png",
+      "forPerGame": 1.5238095238095237,
+      "againstPerGame": 1.2857142857142858,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.2882247746369269,
+      "adjustedAgainst": 1.1095884729448489
+    },
+    "amistosos.gibraltar": {
+      "teamId": "amistosos.gibraltar",
+      "name": "Gibraltar",
+      "shortName": "Gibraltar",
+      "code": "GIB",
+      "logoUrl": "/brand/official/countries/gibraltar.png",
+      "forPerGame": 0.7916666666666666,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.0835905707488862,
+      "adjustedAgainst": 1.2838600193112466
+    },
+    "amistosos.grecia": {
+      "teamId": "amistosos.grecia",
+      "name": "Grecia",
+      "shortName": "Grecia",
+      "code": "GRE",
+      "logoUrl": "/brand/official/countries/grecia.png",
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.2916666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.19518006481412,
+      "adjustedAgainst": 1.1084503199527107
+    },
+    "amistosos.granada": {
+      "teamId": "amistosos.granada",
+      "name": "Granada",
+      "shortName": "Granada",
+      "code": "GRN",
+      "logoUrl": "/brand/official/countries/granada.png",
+      "forPerGame": 1.380952380952381,
+      "againstPerGame": 2.380952380952381,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.0931241157469163,
+      "adjustedAgainst": 1.5300558367840953
+    },
+    "amistosos.guam": {
+      "teamId": "amistosos.guam",
+      "name": "Guam",
+      "shortName": "Guam",
+      "code": "GUM",
+      "logoUrl": "/brand/official/countries/guam.png",
+      "forPerGame": 2,
+      "againstPerGame": 3.75,
+      "gamesPlayed": 4,
+      "adjustedFor": 1.2547230776085285,
+      "adjustedAgainst": 1.588966812513081
+    },
+    "amistosos.guatemala": {
+      "teamId": "amistosos.guatemala",
+      "name": "Guatemala",
+      "shortName": "Guatemala",
+      "code": "GUA",
+      "logoUrl": "/brand/official/countries/guatemala.png",
+      "forPerGame": 1.6129032258064515,
+      "againstPerGame": 1.6129032258064515,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.1721556803113953,
+      "adjustedAgainst": 1.2747658502199286
+    },
+    "amistosos.guinea": {
+      "teamId": "amistosos.guinea",
+      "name": "Guinea",
+      "shortName": "Guinea",
+      "code": "GUI",
+      "logoUrl": "/brand/official/countries/guinea.png",
+      "forPerGame": 1.0526315789473684,
+      "againstPerGame": 1,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0991394071035347,
+      "adjustedAgainst": 1.0414942014363957
+    },
+    "amistosos.guyana": {
+      "teamId": "amistosos.guyana",
+      "name": "Guyana",
+      "shortName": "Guyana",
+      "code": "GUY",
+      "logoUrl": "/brand/official/countries/guyana.png",
+      "forPerGame": 2.727272727272727,
+      "againstPerGame": 1.4545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.4093630553732366,
+      "adjustedAgainst": 1.2517071677262885
+    },
+    "amistosos.haiti": {
+      "teamId": "amistosos.haiti",
+      "name": "Haití",
+      "shortName": "Haití",
+      "code": "HAI",
+      "logoUrl": "/brand/official/countries/haiti.png",
+      "forPerGame": 2.125,
+      "againstPerGame": 1.46875,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.487263528307397,
+      "adjustedAgainst": 1.1015068843805405
+    },
+    "amistosos.honduras": {
+      "teamId": "amistosos.honduras",
+      "name": "Honduras",
+      "shortName": "Honduras",
+      "code": "HON",
+      "logoUrl": "/brand/official/countries/honduras.png",
+      "forPerGame": 1.5625,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.2841155224556071,
+      "adjustedAgainst": 1.0415481493632137
+    },
+    "amistosos.hong-kong": {
+      "teamId": "amistosos.hong-kong",
+      "name": "Hong Kong",
+      "shortName": "Hong Kong",
+      "code": "HKG",
+      "logoUrl": "/brand/official/countries/hong-kong.png",
+      "forPerGame": 0.5555555555555556,
+      "againstPerGame": 2,
+      "gamesPlayed": 9,
+      "adjustedFor": 1.076664953283707,
+      "adjustedAgainst": 1.228586206209149
+    },
+    "amistosos.hungria": {
+      "teamId": "amistosos.hungria",
+      "name": "Hungría",
+      "shortName": "Hungría",
+      "code": "HUN",
+      "logoUrl": "/brand/official/countries/hungria.png",
+      "forPerGame": 1.1111111111111112,
+      "againstPerGame": 1.3703703703703705,
+      "gamesPlayed": 27,
+      "adjustedFor": 1.1671016004638466,
+      "adjustedAgainst": 1.1495840444356187
+    },
+    "amistosos.islandia": {
+      "teamId": "amistosos.islandia",
+      "name": "Islandia",
+      "shortName": "Islandia",
+      "code": "ISL",
+      "logoUrl": "/brand/official/countries/islandia.png",
+      "forPerGame": 1.72,
+      "againstPerGame": 1.64,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.2856770468722027,
+      "adjustedAgainst": 1.3474288961822938
+    },
+    "amistosos.india": {
+      "teamId": "amistosos.india",
+      "name": "India",
+      "shortName": "India",
+      "code": "IND",
+      "logoUrl": "/brand/official/countries/india.png",
+      "forPerGame": 0.375,
+      "againstPerGame": 2.25,
+      "gamesPlayed": 16,
+      "adjustedFor": 0.8210622703118436,
+      "adjustedAgainst": 1.6150274285210307
+    },
+    "amistosos.indonesia": {
+      "teamId": "amistosos.indonesia",
+      "name": "Indonesia",
+      "shortName": "Indonesia",
+      "code": "IDN",
+      "logoUrl": "/brand/official/countries/indonesia.png",
+      "forPerGame": 1.1666666666666667,
+      "againstPerGame": 1.5416666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.1974150129586998,
+      "adjustedAgainst": 1.1754005161464347
+    },
+    "amistosos.iran": {
+      "teamId": "amistosos.iran",
+      "name": "Irán",
+      "shortName": "Irán",
+      "code": "IRN",
+      "logoUrl": "/brand/official/countries/iran.png",
+      "forPerGame": 1.696969696969697,
+      "againstPerGame": 0.8484848484848485,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.356806049881894,
+      "adjustedAgainst": 0.902128767376246
+    },
+    "amistosos.irak": {
+      "teamId": "amistosos.irak",
+      "name": "Irak",
+      "shortName": "Irak",
+      "code": "IRQ",
+      "logoUrl": "/brand/official/countries/irak.png",
+      "forPerGame": 1.2580645161290323,
+      "againstPerGame": 1.1290322580645162,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.0256405875249714,
+      "adjustedAgainst": 0.8804165577619852
+    },
+    "amistosos.israel": {
+      "teamId": "amistosos.israel",
+      "name": "Israel",
+      "shortName": "Israel",
+      "code": "ISR",
+      "logoUrl": "/brand/official/countries/israel.png",
+      "forPerGame": 1.3043478260869565,
+      "againstPerGame": 1.8695652173913044,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.2933059653510552,
+      "adjustedAgainst": 1.299284599349819
+    },
+    "amistosos.italia": {
+      "teamId": "amistosos.italia",
+      "name": "Italia",
+      "shortName": "Italia",
+      "code": "ITA",
+      "logoUrl": "/brand/official/countries/italia.png",
+      "forPerGame": 1.9333333333333333,
+      "againstPerGame": 1.3666666666666667,
+      "gamesPlayed": 30,
+      "adjustedFor": 1.4765489452479803,
+      "adjustedAgainst": 1.0177621009680682
+    },
+    "amistosos.costa-marfil": {
+      "teamId": "amistosos.costa-marfil",
+      "name": "Costa de Marfil",
+      "shortName": "C. Marfil",
+      "code": "CIV",
+      "logoUrl": "/brand/official/countries/costa-marfil.png",
+      "forPerGame": 1.4838709677419355,
+      "againstPerGame": 0.6774193548387096,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.3686616502621687,
+      "adjustedAgainst": 0.7319987197103337
+    },
+    "amistosos.jamaica": {
+      "teamId": "amistosos.jamaica",
+      "name": "Jamaica",
+      "shortName": "Jamaica",
+      "code": "JAM",
+      "logoUrl": "/brand/official/countries/jamaica.png",
+      "forPerGame": 1.2702702702702702,
+      "againstPerGame": 1.1081081081081081,
+      "gamesPlayed": 37,
+      "adjustedFor": 1.1260168536199944,
+      "adjustedAgainst": 1.0957721294035399
+    },
+    "amistosos.japon": {
+      "teamId": "amistosos.japon",
+      "name": "Japón",
+      "shortName": "Japón",
+      "code": "JPN",
+      "logoUrl": "/brand/official/countries/japon.png",
+      "forPerGame": 2.4242424242424243,
+      "againstPerGame": 0.696969696969697,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.6154357041313152,
+      "adjustedAgainst": 0.799633503314947
+    },
+    "amistosos.jordania": {
+      "teamId": "amistosos.jordania",
+      "name": "Jordania",
+      "shortName": "Jordania",
+      "code": "JOR",
+      "logoUrl": "/brand/official/countries/jordania.png",
+      "forPerGame": 1.7272727272727273,
+      "againstPerGame": 1.1818181818181819,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.2349531483907856,
+      "adjustedAgainst": 1.0663292212824296
+    },
+    "amistosos.kazajistan": {
+      "teamId": "amistosos.kazajistan",
+      "name": "Kazajistán",
+      "shortName": "Kazajistán",
+      "code": "KAZ",
+      "logoUrl": "/brand/official/countries/kazajistan.png",
+      "forPerGame": 0.88,
+      "againstPerGame": 1.76,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.0035910946655202,
+      "adjustedAgainst": 1.2626875189845341
+    },
+    "amistosos.kenia": {
+      "teamId": "amistosos.kenia",
+      "name": "Kenia",
+      "shortName": "Kenia",
+      "code": "KEN",
+      "logoUrl": "/brand/official/countries/kenia.png",
+      "forPerGame": 1.4,
+      "againstPerGame": 1.5333333333333334,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.1994215922170013,
+      "adjustedAgainst": 1.2125154234584847
+    },
+    "amistosos.kosovo": {
+      "teamId": "amistosos.kosovo",
+      "name": "Kosovo",
+      "shortName": "Kosovo",
+      "code": "KOS",
+      "logoUrl": "/brand/official/countries/kosovo.png",
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.125,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.2222903401591791,
+      "adjustedAgainst": 1.0825896065033447
+    },
+    "amistosos.kuwait": {
+      "teamId": "amistosos.kuwait",
+      "name": "Kuwait",
+      "shortName": "Kuwait",
+      "code": "KUW",
+      "logoUrl": "/brand/official/countries/kuwait.png",
+      "forPerGame": 1.0526315789473684,
+      "againstPerGame": 1.7894736842105263,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.1541990364854944,
+      "adjustedAgainst": 1.3372289090582068
+    },
+    "amistosos.kirguistan": {
+      "teamId": "amistosos.kirguistan",
+      "name": "Kirguistán",
+      "shortName": "Kirguistán",
+      "code": "KGZ",
+      "logoUrl": "/brand/official/countries/kirguistan.png",
+      "forPerGame": 1.48,
+      "againstPerGame": 1.36,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.3186339496156225,
+      "adjustedAgainst": 1.1193941570685708
+    },
+    "amistosos.libano": {
+      "teamId": "amistosos.libano",
+      "name": "Líbano",
+      "shortName": "Líbano",
+      "code": "LIB",
+      "logoUrl": "/brand/official/countries/libano.png",
+      "forPerGame": 1.0909090909090908,
+      "againstPerGame": 1.3636363636363635,
+      "gamesPlayed": 11,
+      "adjustedFor": 1.2140461920713137,
+      "adjustedAgainst": 1.0386221324059843
+    },
+    "amistosos.lesoto": {
+      "teamId": "amistosos.lesoto",
+      "name": "Lesoto",
+      "shortName": "Lesoto",
+      "code": "LES",
+      "logoUrl": "/brand/official/countries/lesoto.png",
+      "forPerGame": 0.5,
+      "againstPerGame": 1.5833333333333333,
+      "gamesPlayed": 12,
+      "adjustedFor": 0.8990087999920209,
+      "adjustedAgainst": 1.3284581591938385
+    },
+    "amistosos.liberia": {
+      "teamId": "amistosos.liberia",
+      "name": "Liberia",
+      "shortName": "Liberia",
+      "code": "LBR",
+      "logoUrl": "/brand/official/countries/liberia.png",
+      "forPerGame": 1.1538461538461537,
+      "againstPerGame": 1.3076923076923077,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1288468531995624,
+      "adjustedAgainst": 1.2159122868702716
+    },
+    "amistosos.libia": {
+      "teamId": "amistosos.libia",
+      "name": "Libia",
+      "shortName": "Libia",
+      "code": "LBY",
+      "logoUrl": "/brand/official/countries/libia.png",
+      "forPerGame": 1.0833333333333333,
+      "againstPerGame": 0.9166666666666666,
+      "gamesPlayed": 12,
+      "adjustedFor": 1.0924771015984718,
+      "adjustedAgainst": 1.0118482312991188
+    },
+    "amistosos.liechtenstein": {
+      "teamId": "amistosos.liechtenstein",
+      "name": "Liechtenstein",
+      "shortName": "Liechtenst.",
+      "code": "LIE",
+      "logoUrl": "/brand/official/countries/liechtenstein.png",
+      "forPerGame": 0.2727272727272727,
+      "againstPerGame": 2.4545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.7035260439772029,
+      "adjustedAgainst": 1.70836838081181
+    },
+    "amistosos.lituania": {
+      "teamId": "amistosos.lituania",
+      "name": "Lituania",
+      "shortName": "Lituania",
+      "code": "LTU",
+      "logoUrl": "/brand/official/countries/lituania.png",
+      "forPerGame": 0.88,
+      "againstPerGame": 1.24,
+      "gamesPlayed": 25,
+      "adjustedFor": 0.9485237371033253,
+      "adjustedAgainst": 1.0953213580841392
+    },
+    "amistosos.luxemburgo": {
+      "teamId": "amistosos.luxemburgo",
+      "name": "Luxemburgo",
+      "shortName": "Luxemburgo",
+      "code": "LUX",
+      "logoUrl": "/brand/official/countries/luxemburgo.png",
+      "forPerGame": 0.5454545454545454,
+      "againstPerGame": 1.4545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.9323534465761578,
+      "adjustedAgainst": 1.188453471734438
+    },
+    "amistosos.macao": {
+      "teamId": "amistosos.macao",
+      "name": "Macao",
+      "shortName": "Macao",
+      "code": "MAC",
+      "logoUrl": "/brand/official/countries/macao.png",
+      "forPerGame": 0.5,
+      "againstPerGame": 5,
+      "gamesPlayed": 2,
+      "adjustedFor": 1.0540243718355162,
+      "adjustedAgainst": 1.5794485788566162
+    },
+    "amistosos.madagascar": {
+      "teamId": "amistosos.madagascar",
+      "name": "Madagascar",
+      "shortName": "Madagascar",
+      "code": "MAD",
+      "logoUrl": "/brand/official/countries/madagascar.png",
+      "forPerGame": 1.8333333333333333,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 12,
+      "adjustedFor": 1.3976926703549881,
+      "adjustedAgainst": 1.2535095811086618
+    },
+    "amistosos.malaui": {
+      "teamId": "amistosos.malaui",
+      "name": "Malaui",
+      "shortName": "Malaui",
+      "code": "MWI",
+      "logoUrl": "/brand/official/countries/malaui.png",
+      "forPerGame": 0.6923076923076923,
+      "againstPerGame": 0.9230769230769231,
+      "gamesPlayed": 13,
+      "adjustedFor": 0.8963717143863426,
+      "adjustedAgainst": 1.022535652406994
+    },
+    "amistosos.malasia": {
+      "teamId": "amistosos.malasia",
+      "name": "Malasia",
+      "shortName": "Malasia",
+      "code": "MAS",
+      "logoUrl": "/brand/official/countries/malasia.png",
+      "forPerGame": 1.1,
+      "againstPerGame": 1.8,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.150927754195744,
+      "adjustedAgainst": 1.2331925768066103
+    },
+    "amistosos.maldivas": {
+      "teamId": "amistosos.maldivas",
+      "name": "Maldivas",
+      "shortName": "Maldivas",
+      "code": "MDV",
+      "logoUrl": "/brand/official/countries/maldivas.png",
+      "forPerGame": 0,
+      "againstPerGame": 3.6,
+      "gamesPlayed": 5,
+      "adjustedFor": 0.803538453775954,
+      "adjustedAgainst": 1.8562263814825686
+    },
+    "amistosos.mali": {
+      "teamId": "amistosos.mali",
+      "name": "Malí",
+      "shortName": "Malí",
+      "code": "MLI",
+      "logoUrl": "/brand/official/countries/mali.png",
+      "forPerGame": 1.0454545454545454,
+      "againstPerGame": 0.6363636363636364,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.1617241216845529,
+      "adjustedAgainst": 0.8486185962724456
+    },
+    "amistosos.malta": {
+      "teamId": "amistosos.malta",
+      "name": "Malta",
+      "shortName": "Malta",
+      "code": "MLT",
+      "logoUrl": "/brand/official/countries/malta.png",
+      "forPerGame": 0.7727272727272727,
+      "againstPerGame": 1.4545454545454546,
+      "gamesPlayed": 22,
+      "adjustedFor": 0.9483098666320897,
+      "adjustedAgainst": 1.2355877214756057
+    },
+    "amistosos.martinica": {
+      "teamId": "amistosos.martinica",
+      "name": "Martinica",
+      "shortName": "Martinica",
+      "code": "MTQ",
+      "logoUrl": "/brand/official/countries/martinica.png",
+      "forPerGame": 0.75,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 16,
+      "adjustedFor": 0.9790352826810079,
+      "adjustedAgainst": 1.165705300055646
+    },
+    "amistosos.mauritania": {
+      "teamId": "amistosos.mauritania",
+      "name": "Mauritania",
+      "shortName": "Mauritania",
+      "code": "MTN",
+      "logoUrl": "/brand/official/countries/mauritania.png",
+      "forPerGame": 0.625,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 16,
+      "adjustedFor": 0.9951361343047217,
+      "adjustedAgainst": 1.0469833204609937
+    },
+    "amistosos.mauricio": {
+      "teamId": "amistosos.mauricio",
+      "name": "Mauricio",
+      "shortName": "Mauricio",
+      "code": "MRI",
+      "logoUrl": "/brand/official/countries/mauricio.png",
+      "forPerGame": 1.2,
+      "againstPerGame": 1.7,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.1664693788674534,
+      "adjustedAgainst": 1.2720976793226562
+    },
+    "amistosos.mexico": {
+      "teamId": "amistosos.mexico",
+      "name": "México",
+      "shortName": "México",
+      "code": "MEX",
+      "logoUrl": "/brand/official/countries/mexico.png",
+      "forPerGame": 1.4722222222222223,
+      "againstPerGame": 0.7222222222222222,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.2003309094472712,
+      "adjustedAgainst": 0.8207979653420012
+    },
+    "amistosos.moldavia": {
+      "teamId": "amistosos.moldavia",
+      "name": "Moldavia",
+      "shortName": "Moldavia",
+      "code": "MDA",
+      "logoUrl": "/brand/official/countries/moldavia.png",
+      "forPerGame": 0.9090909090909091,
+      "againstPerGame": 2.3181818181818183,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.0349789134086322,
+      "adjustedAgainst": 1.6206271313865823
+    },
+    "amistosos.mongolia": {
+      "teamId": "amistosos.mongolia",
+      "name": "Mongolia",
+      "shortName": "Mongolia",
+      "code": "MGL",
+      "logoUrl": "/brand/official/countries/mongolia.png",
+      "forPerGame": 0,
+      "againstPerGame": 3,
+      "gamesPlayed": 2,
+      "adjustedFor": 0.9815287555452856,
+      "adjustedAgainst": 1.3592634114664761
+    },
+    "amistosos.montenegro": {
+      "teamId": "amistosos.montenegro",
+      "name": "Montenegro",
+      "shortName": "Montenegro",
+      "code": "MNE",
+      "logoUrl": "/brand/official/countries/montenegro.png",
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.5416666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.0722712302899318,
+      "adjustedAgainst": 1.2756113807167164
+    },
+    "amistosos.marruecos": {
+      "teamId": "amistosos.marruecos",
+      "name": "Marruecos",
+      "shortName": "Marruecos",
+      "code": "MAR",
+      "logoUrl": "/brand/official/countries/marruecos.png",
+      "forPerGame": 1.96875,
+      "againstPerGame": 0.5,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.5724756324526898,
+      "adjustedAgainst": 0.8263337229715865
+    },
+    "amistosos.mozambique": {
+      "teamId": "amistosos.mozambique",
+      "name": "Mozambique",
+      "shortName": "Mozambique",
+      "code": "MOZ",
+      "logoUrl": "/brand/official/countries/mozambique.png",
+      "forPerGame": 1.1904761904761905,
+      "againstPerGame": 1.9523809523809523,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.1596698116923907,
+      "adjustedAgainst": 1.3082695560182067
+    },
+    "amistosos.birmania": {
+      "teamId": "amistosos.birmania",
+      "name": "Birmania",
+      "shortName": "Birmania",
+      "code": "MYA",
+      "logoUrl": "/brand/official/countries/birmania.png",
+      "forPerGame": 1.2857142857142858,
+      "againstPerGame": 3.857142857142857,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.256940289704674,
+      "adjustedAgainst": 1.622293504863093
+    },
+    "amistosos.namibia": {
+      "teamId": "amistosos.namibia",
+      "name": "Namibia",
+      "shortName": "Namibia",
+      "code": "NAM",
+      "logoUrl": "/brand/official/countries/namibia.png",
+      "forPerGame": 0.5294117647058824,
+      "againstPerGame": 1.7647058823529411,
+      "gamesPlayed": 17,
+      "adjustedFor": 0.9340642815358609,
+      "adjustedAgainst": 1.451178927590104
+    },
+    "amistosos.paises-bajos": {
+      "teamId": "amistosos.paises-bajos",
+      "name": "Países Bajos",
+      "shortName": "Países Bajos",
+      "code": "NED",
+      "logoUrl": "/brand/official/countries/paises-bajos.png",
+      "forPerGame": 2.3333333333333335,
+      "againstPerGame": 1.1388888888888888,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.6033205366460137,
+      "adjustedAgainst": 0.9818843980569173
+    },
+    "amistosos.nueva-caledonia": {
+      "teamId": "amistosos.nueva-caledonia",
+      "name": "Nueva Caledonia",
+      "shortName": "N. Caledonia",
+      "code": "NCD",
+      "logoUrl": "/brand/official/countries/nueva-caledonia.png",
+      "forPerGame": 1.5555555555555556,
+      "againstPerGame": 1.7777777777777777,
+      "gamesPlayed": 9,
+      "adjustedFor": 1.1077867680182558,
+      "adjustedAgainst": 1.3593797089778552
+    },
+    "amistosos.nueva-zelanda": {
+      "teamId": "amistosos.nueva-zelanda",
+      "name": "Nueva Zelanda",
+      "shortName": "N. Zelanda",
+      "code": "NZL",
+      "logoUrl": "/brand/official/countries/nueva-zelanda.png",
+      "forPerGame": 2.65,
+      "againstPerGame": 1.4,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.6746162726490073,
+      "adjustedAgainst": 1.0308124299507286
+    },
+    "amistosos.nicaragua": {
+      "teamId": "amistosos.nicaragua",
+      "name": "Nicaragua",
+      "shortName": "Nicaragua",
+      "code": "NCA",
+      "logoUrl": "/brand/official/countries/nicaragua.png",
+      "forPerGame": 1.08,
+      "againstPerGame": 1.8,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.0443832166268467,
+      "adjustedAgainst": 1.2182240089492824
+    },
+    "amistosos.niger": {
+      "teamId": "amistosos.niger",
+      "name": "Níger",
+      "shortName": "Níger",
+      "code": "NIG",
+      "logoUrl": "/brand/official/countries/niger.png",
+      "forPerGame": 1,
+      "againstPerGame": 1.2142857142857142,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.0059075393204817,
+      "adjustedAgainst": 1.0811092833152767
+    },
+    "amistosos.nigeria": {
+      "teamId": "amistosos.nigeria",
+      "name": "Nigeria",
+      "shortName": "Nigeria",
+      "code": "NGA",
+      "logoUrl": "/brand/official/countries/nigeria.png",
+      "forPerGame": 1.75,
+      "againstPerGame": 0.875,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.5350027073443524,
+      "adjustedAgainst": 1.0302063247637778
+    },
+    "amistosos.macedonia-norte": {
+      "teamId": "amistosos.macedonia-norte",
+      "name": "Macedonia del Norte",
+      "shortName": "Macedonia N.",
+      "code": "MKD",
+      "logoUrl": "/brand/official/countries/macedonia-norte.png",
+      "forPerGame": 0.96,
+      "againstPerGame": 1.36,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.039489264700806,
+      "adjustedAgainst": 0.8961629808141007
+    },
+    "amistosos.irlanda-norte": {
+      "teamId": "amistosos.irlanda-norte",
+      "name": "Irlanda del Norte",
+      "shortName": "Irlanda N.",
+      "code": "NIR",
+      "logoUrl": "/brand/official/countries/irlanda-norte.png",
+      "forPerGame": 1.2272727272727273,
+      "againstPerGame": 0.7272727272727273,
+      "gamesPlayed": 22,
+      "adjustedFor": 1.2202830756635925,
+      "adjustedAgainst": 1.0597623969029484
+    },
+    "amistosos.noruega": {
+      "teamId": "amistosos.noruega",
+      "name": "Noruega",
+      "shortName": "Noruega",
+      "code": "NOR",
+      "logoUrl": "/brand/official/countries/noruega.png",
+      "forPerGame": 2.7333333333333334,
+      "againstPerGame": 1.2666666666666666,
+      "gamesPlayed": 30,
+      "adjustedFor": 1.7142060461372248,
+      "adjustedAgainst": 0.9564228426244062
+    },
+    "amistosos.oman": {
+      "teamId": "amistosos.oman",
+      "name": "Omán",
+      "shortName": "Omán",
+      "code": "OMA",
+      "logoUrl": "/brand/official/countries/oman.png",
+      "forPerGame": 1.1304347826086956,
+      "againstPerGame": 1.1304347826086956,
+      "gamesPlayed": 23,
+      "adjustedFor": 1.1254217736126613,
+      "adjustedAgainst": 1.1230652080958914
+    },
+    "amistosos.pakistan": {
+      "teamId": "amistosos.pakistan",
+      "name": "Pakistán",
+      "shortName": "Pakistán",
+      "code": "PAK",
+      "logoUrl": "/brand/official/countries/pakistan.png",
+      "forPerGame": 1,
+      "againstPerGame": 2.2857142857142856,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.2121636474729847,
+      "adjustedAgainst": 1.1799135273537267
+    },
+    "amistosos.palestina": {
+      "teamId": "amistosos.palestina",
+      "name": "Palestina",
+      "shortName": "Palestina",
+      "code": "PLE",
+      "logoUrl": "/brand/official/countries/palestina.png",
+      "forPerGame": 1.32,
+      "againstPerGame": 1.24,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.2742139105957089,
+      "adjustedAgainst": 0.989992678943105
+    },
+    "amistosos.panama": {
+      "teamId": "amistosos.panama",
+      "name": "Panamá",
+      "shortName": "Panamá",
+      "code": "PAN",
+      "logoUrl": "/brand/official/countries/panama.png",
+      "forPerGame": 1.425,
+      "againstPerGame": 1.275,
+      "gamesPlayed": 40,
+      "adjustedFor": 1.2890954263809726,
+      "adjustedAgainst": 1.1334396274688479
+    },
+    "amistosos.papua-nueva-guinea": {
+      "teamId": "amistosos.papua-nueva-guinea",
+      "name": "Papúa Nueva Guinea",
+      "shortName": "Papúa N. G.",
+      "code": "PNG",
+      "logoUrl": "/brand/official/countries/papua-nueva-guinea.png",
+      "forPerGame": 1.2222222222222223,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 9,
+      "adjustedFor": 0.9932772021098777,
+      "adjustedAgainst": 1.2505194924129626
+    },
+    "amistosos.paraguay": {
+      "teamId": "amistosos.paraguay",
+      "name": "Paraguay",
+      "shortName": "Paraguay",
+      "code": "PAR",
+      "logoUrl": "/brand/official/countries/paraguay.png",
+      "forPerGame": 1.2758620689655173,
+      "againstPerGame": 0.9655172413793104,
+      "gamesPlayed": 29,
+      "adjustedFor": 1.4263988222651856,
+      "adjustedAgainst": 0.7825301109630216
+    },
+    "amistosos.peru": {
+      "teamId": "amistosos.peru",
+      "name": "Perú",
+      "shortName": "Perú",
+      "code": "PER",
+      "logoUrl": "/brand/official/countries/peru.png",
+      "forPerGame": 0.7857142857142857,
+      "againstPerGame": 1.3571428571428572,
+      "gamesPlayed": 28,
+      "adjustedFor": 1.1006013790936506,
+      "adjustedAgainst": 1.1033182354681115
+    },
+    "amistosos.filipinas": {
+      "teamId": "amistosos.filipinas",
+      "name": "Filipinas",
+      "shortName": "Filipinas",
+      "code": "PHI",
+      "logoUrl": "/brand/official/countries/filipinas.png",
+      "forPerGame": 2,
+      "againstPerGame": 2.1666666666666665,
+      "gamesPlayed": 6,
+      "adjustedFor": 1.431404298074536,
+      "adjustedAgainst": 1.2288427228617964
+    },
+    "amistosos.polonia": {
+      "teamId": "amistosos.polonia",
+      "name": "Polonia",
+      "shortName": "Polonia",
+      "code": "POL",
+      "logoUrl": "/brand/official/countries/polonia.png",
+      "forPerGame": 1.5185185185185186,
+      "againstPerGame": 1.6296296296296295,
+      "gamesPlayed": 27,
+      "adjustedFor": 1.2096587813375608,
+      "adjustedAgainst": 1.2300826137454226
+    },
+    "amistosos.portugal": {
+      "teamId": "amistosos.portugal",
+      "name": "Portugal",
+      "shortName": "Portugal",
+      "code": "POR",
+      "logoUrl": "/brand/official/countries/portugal.png",
+      "forPerGame": 2,
+      "againstPerGame": 1,
+      "gamesPlayed": 36,
+      "adjustedFor": 1.48299170486359,
+      "adjustedAgainst": 0.8983674386768032
+    },
+    "amistosos.puerto-rico": {
+      "teamId": "amistosos.puerto-rico",
+      "name": "Puerto Rico",
+      "shortName": "Puerto Rico",
+      "code": "PUR",
+      "logoUrl": "/brand/official/countries/puerto-rico.png",
+      "forPerGame": 1.95,
+      "againstPerGame": 1.35,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.3014435042495176,
+      "adjustedAgainst": 1.226699395105672
+    },
+    "amistosos.catar": {
+      "teamId": "amistosos.catar",
+      "name": "Catar",
+      "shortName": "Catar",
+      "code": "QAT",
+      "logoUrl": "/brand/official/countries/catar.png",
+      "forPerGame": 1.3870967741935485,
+      "againstPerGame": 1.5806451612903225,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.0802074441754337,
+      "adjustedAgainst": 1.2102560139843004
+    },
+    "amistosos.irlanda": {
+      "teamId": "amistosos.irlanda",
+      "name": "Irlanda",
+      "shortName": "Irlanda",
+      "code": "IRL",
+      "logoUrl": "/brand/official/countries/irlanda.png",
+      "forPerGame": 1.36,
+      "againstPerGame": 1.16,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.146870696993288,
+      "adjustedAgainst": 1.0463742608369435
+    },
+    "amistosos.rumania": {
+      "teamId": "amistosos.rumania",
+      "name": "Rumanía",
+      "shortName": "Rumanía",
+      "code": "ROU",
+      "logoUrl": "/brand/official/countries/rumania.png",
+      "forPerGame": 1.7857142857142858,
+      "againstPerGame": 1.4285714285714286,
+      "gamesPlayed": 28,
+      "adjustedFor": 1.3213290152872044,
+      "adjustedAgainst": 1.035911367108709
+    },
+    "amistosos.rusia": {
+      "teamId": "amistosos.rusia",
+      "name": "Rusia",
+      "shortName": "Rusia",
+      "code": "RUS",
+      "logoUrl": "/brand/official/countries/rusia.png",
+      "forPerGame": 2.272727272727273,
+      "againstPerGame": 0.8181818181818182,
+      "gamesPlayed": 11,
+      "adjustedFor": 1.6146216042797903,
+      "adjustedAgainst": 0.9660714511742303
+    },
+    "amistosos.ruanda": {
+      "teamId": "amistosos.ruanda",
+      "name": "Ruanda",
+      "shortName": "Ruanda",
+      "code": "RWA",
+      "logoUrl": "/brand/official/countries/ruanda.png",
+      "forPerGame": 0.8181818181818182,
+      "againstPerGame": 0.8181818181818182,
+      "gamesPlayed": 11,
+      "adjustedFor": 1.0164580148359765,
+      "adjustedAgainst": 0.9792028917679825
+    },
+    "amistosos.san-marino": {
+      "teamId": "amistosos.san-marino",
+      "name": "San Marino",
+      "shortName": "San Marino",
+      "code": "SMR",
+      "logoUrl": "/brand/official/countries/san-marino.png",
+      "forPerGame": 0.5833333333333334,
+      "againstPerGame": 3.1666666666666665,
+      "gamesPlayed": 24,
+      "adjustedFor": 0.8116551569211793,
+      "adjustedAgainst": 1.7363818591662064
+    },
+    "amistosos.santo-tome-y-principe": {
+      "teamId": "amistosos.santo-tome-y-principe",
+      "name": "Santo Tomé y Príncipe",
+      "shortName": "Santo Tomé",
+      "code": "STP",
+      "logoUrl": "/brand/official/countries/santo-tome-y-principe.png",
+      "forPerGame": 0.5555555555555556,
+      "againstPerGame": 2.2222222222222223,
+      "gamesPlayed": 9,
+      "adjustedFor": 0.9589057875172291,
+      "adjustedAgainst": 1.399206409355765
+    },
+    "amistosos.arabia-saudita": {
+      "teamId": "amistosos.arabia-saudita",
+      "name": "Arabia Saudita",
+      "shortName": "Arabia S.",
+      "code": "KSA",
+      "logoUrl": "/brand/official/countries/arabia-saudita.png",
+      "forPerGame": 0.9743589743589743,
+      "againstPerGame": 1.0256410256410255,
+      "gamesPlayed": 39,
+      "adjustedFor": 1.1505253125626935,
+      "adjustedAgainst": 0.9849088954732461
+    },
+    "amistosos.escocia": {
+      "teamId": "amistosos.escocia",
+      "name": "Escocia",
+      "shortName": "Escocia",
+      "code": "SCO",
+      "logoUrl": "/brand/official/countries/escocia.png",
+      "forPerGame": 1.1935483870967742,
+      "againstPerGame": 1.3870967741935485,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.2685221138068081,
+      "adjustedAgainst": 0.9955890838178373
+    },
+    "amistosos.senegal": {
+      "teamId": "amistosos.senegal",
+      "name": "Senegal",
+      "shortName": "Senegal",
+      "code": "SEN",
+      "logoUrl": "/brand/official/countries/senegal.png",
+      "forPerGame": 2.096774193548387,
+      "againstPerGame": 0.7096774193548387,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.5619801824645154,
+      "adjustedAgainst": 0.8116881383542532
+    },
+    "amistosos.serbia": {
+      "teamId": "amistosos.serbia",
+      "name": "Serbia",
+      "shortName": "Serbia",
+      "code": "SRB",
+      "logoUrl": "/brand/official/countries/serbia.png",
+      "forPerGame": 0.7931034482758621,
+      "againstPerGame": 1.4827586206896552,
+      "gamesPlayed": 29,
+      "adjustedFor": 1.0864219045453387,
+      "adjustedAgainst": 1.2604026485253512
+    },
+    "amistosos.seychelles": {
+      "teamId": "amistosos.seychelles",
+      "name": "Seychelles",
+      "shortName": "Seychelles",
+      "code": "SEY",
+      "logoUrl": "/brand/official/countries/seychelles.png",
+      "forPerGame": 0.2,
+      "againstPerGame": 4.4,
+      "gamesPlayed": 10,
+      "adjustedFor": 0.7806948222370779,
+      "adjustedAgainst": 2.0295968787853904
+    },
+    "amistosos.sierra-leona": {
+      "teamId": "amistosos.sierra-leona",
+      "name": "Sierra Leona",
+      "shortName": "Sierra Leona",
+      "code": "SLE",
+      "logoUrl": "/brand/official/countries/sierra-leona.png",
+      "forPerGame": 1.3636363636363635,
+      "againstPerGame": 1.0909090909090908,
+      "gamesPlayed": 11,
+      "adjustedFor": 1.0947503819070494,
+      "adjustedAgainst": 1.0994428599812922
+    },
+    "amistosos.singapur": {
+      "teamId": "amistosos.singapur",
+      "name": "Singapur",
+      "shortName": "Singapur",
+      "code": "SIN",
+      "logoUrl": "/brand/official/countries/singapur.png",
+      "forPerGame": 1.25,
+      "againstPerGame": 3.625,
+      "gamesPlayed": 8,
+      "adjustedFor": 1.132275766019448,
+      "adjustedAgainst": 1.8149459045249734
+    },
+    "amistosos.sint-maarten": {
+      "teamId": "amistosos.sint-maarten",
+      "name": "Sint Maarten",
+      "shortName": "Sint Maarten",
+      "code": "SMA",
+      "logoUrl": "/brand/official/countries/sint-maarten.png",
+      "forPerGame": 1.5294117647058822,
+      "againstPerGame": 2.3529411764705883,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.377443873644245,
+      "adjustedAgainst": 1.3536863637460814
+    },
+    "amistosos.eslovaquia": {
+      "teamId": "amistosos.eslovaquia",
+      "name": "Eslovaquia",
+      "shortName": "Eslovaquia",
+      "code": "SVK",
+      "logoUrl": "/brand/official/countries/eslovaquia.png",
+      "forPerGame": 1.5,
+      "againstPerGame": 1.1071428571428572,
+      "gamesPlayed": 28,
+      "adjustedFor": 1.1690143359898668,
+      "adjustedAgainst": 0.9876099712387223
+    },
+    "amistosos.eslovenia": {
+      "teamId": "amistosos.eslovenia",
+      "name": "Eslovenia",
+      "shortName": "Eslovenia",
+      "code": "SVN",
+      "logoUrl": "/brand/official/countries/eslovenia.png",
+      "forPerGame": 0.8928571428571429,
+      "againstPerGame": 1,
+      "gamesPlayed": 28,
+      "adjustedFor": 1.0189532291355015,
+      "adjustedAgainst": 1.057666516329209
+    },
+    "amistosos.islas-salomon": {
+      "teamId": "amistosos.islas-salomon",
+      "name": "Islas Salomón",
+      "shortName": "I. Salomón",
+      "code": "SOL",
+      "logoUrl": "/brand/official/countries/islas-salomon.png",
+      "forPerGame": 1.8,
+      "againstPerGame": 2.8,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.35997253073495,
+      "adjustedAgainst": 1.68856536203291
+    },
+    "amistosos.sudafrica": {
+      "teamId": "amistosos.sudafrica",
+      "name": "Sudáfrica",
+      "shortName": "Sudáfrica",
+      "code": "RSA",
+      "logoUrl": "/brand/official/countries/sudafrica.png",
+      "forPerGame": 1.2758620689655173,
+      "againstPerGame": 0.6896551724137931,
+      "gamesPlayed": 29,
+      "adjustedFor": 1.1856718906228392,
+      "adjustedAgainst": 0.8322046063915196
+    },
+    "amistosos.corea-sur": {
+      "teamId": "amistosos.corea-sur",
+      "name": "Corea del Sur",
+      "shortName": "Corea Sur",
+      "code": "KOR",
+      "logoUrl": "/brand/official/countries/corea-sur.png",
+      "forPerGame": 1.7714285714285714,
+      "againstPerGame": 0.9428571428571428,
+      "gamesPlayed": 35,
+      "adjustedFor": 1.4299155986526793,
+      "adjustedAgainst": 0.9690619855454221
+    },
+    "amistosos.espana": {
+      "teamId": "amistosos.espana",
+      "name": "España",
+      "shortName": "España",
+      "code": "ESP",
+      "logoUrl": "/brand/official/countries/espana.png",
+      "forPerGame": 2.380952380952381,
+      "againstPerGame": 0.7619047619047619,
+      "gamesPlayed": 42,
+      "adjustedFor": 1.723337625261968,
+      "adjustedAgainst": 0.8864206784003942
+    },
+    "amistosos.sri-lanka": {
+      "teamId": "amistosos.sri-lanka",
+      "name": "Sri Lanka",
+      "shortName": "Sri Lanka",
+      "code": "SRI",
+      "logoUrl": "/brand/official/countries/sri-lanka.png",
+      "forPerGame": 2.4,
+      "againstPerGame": 1.2,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.3309389463411028,
+      "adjustedAgainst": 1.1765645242454215
+    },
+    "amistosos.san-cristobal-y-nieves": {
+      "teamId": "amistosos.san-cristobal-y-nieves",
+      "name": "San Cristóbal y Nieves",
+      "shortName": "S. Cristóbal",
+      "code": "SKN",
+      "logoUrl": "/brand/official/countries/san-cristobal-y-nieves.png",
+      "forPerGame": 2,
+      "againstPerGame": 2.3157894736842106,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.167819492931929,
+      "adjustedAgainst": 1.6559426044383494
+    },
+    "amistosos.santa-lucia": {
+      "teamId": "amistosos.santa-lucia",
+      "name": "Santa Lucía",
+      "shortName": "Sta. Lucía",
+      "code": "LCA",
+      "logoUrl": "/brand/official/countries/santa-lucia.png",
+      "forPerGame": 1.5,
+      "againstPerGame": 2.111111111111111,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.0967138003109411,
+      "adjustedAgainst": 1.526655906588729
+    },
+    "amistosos.san-martin": {
+      "teamId": "amistosos.san-martin",
+      "name": "San Martín",
+      "shortName": "San Martín",
+      "code": "SMN",
+      "logoUrl": "/brand/official/countries/san-martin.png",
+      "forPerGame": 2.2666666666666666,
+      "againstPerGame": 1.4666666666666666,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.273890594629831,
+      "adjustedAgainst": 1.1657696884911377
+    },
+    "amistosos.san-vicente-y-las-granadinas": {
+      "teamId": "amistosos.san-vicente-y-las-granadinas",
+      "name": "San Vicente y las Granadinas",
+      "shortName": "S. Vicente",
+      "code": "VIN",
+      "logoUrl": "/brand/official/countries/san-vicente-y-las-granadinas.png",
+      "forPerGame": 1.9523809523809523,
+      "againstPerGame": 1.4285714285714286,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.3330176574492802,
+      "adjustedAgainst": 1.3792304439658487
+    },
+    "amistosos.sudan": {
+      "teamId": "amistosos.sudan",
+      "name": "Sudán",
+      "shortName": "Sudán",
+      "code": "SUD",
+      "logoUrl": "/brand/official/countries/sudan.png",
+      "forPerGame": 0.6153846153846154,
+      "againstPerGame": 1.1538461538461537,
+      "gamesPlayed": 13,
+      "adjustedFor": 0.9863468203633199,
+      "adjustedAgainst": 1.0560456608387971
+    },
+    "amistosos.surinam": {
+      "teamId": "amistosos.surinam",
+      "name": "Surinam",
+      "shortName": "Surinam",
+      "code": "SUR",
+      "logoUrl": "/brand/official/countries/surinam.png",
+      "forPerGame": 1.5555555555555556,
+      "againstPerGame": 0.9629629629629629,
+      "gamesPlayed": 27,
+      "adjustedFor": 1.1964749020336956,
+      "adjustedAgainst": 0.9344276278993553
+    },
+    "amistosos.suecia": {
+      "teamId": "amistosos.suecia",
+      "name": "Suecia",
+      "shortName": "Suecia",
+      "code": "SWE",
+      "logoUrl": "/brand/official/countries/suecia.png",
+      "forPerGame": 1.9230769230769231,
+      "againstPerGame": 1.5384615384615385,
+      "gamesPlayed": 26,
+      "adjustedFor": 1.2605851336271,
+      "adjustedAgainst": 1.2395671307002483
+    },
+    "amistosos.suiza": {
+      "teamId": "amistosos.suiza",
+      "name": "Suiza",
+      "shortName": "Suiza",
+      "code": "SUI",
+      "logoUrl": "/brand/official/countries/suiza.png",
+      "forPerGame": 1.8484848484848484,
+      "againstPerGame": 1,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.4003953956585646,
+      "adjustedAgainst": 1.0510008531358406
+    },
+    "amistosos.siria": {
+      "teamId": "amistosos.siria",
+      "name": "Siria",
+      "shortName": "Siria",
+      "code": "SYR",
+      "logoUrl": "/brand/official/countries/siria.png",
+      "forPerGame": 1.1538461538461537,
+      "againstPerGame": 1.9230769230769231,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.114983351258831,
+      "adjustedAgainst": 1.521292115206277
+    },
+    "amistosos.tahiti": {
+      "teamId": "amistosos.tahiti",
+      "name": "Tahití",
+      "shortName": "Tahití",
+      "code": "TAH",
+      "logoUrl": "/brand/official/countries/tahiti.png",
+      "forPerGame": 1.875,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 8,
+      "adjustedFor": 1.3535858899983917,
+      "adjustedAgainst": 1.1212530700056458
+    },
+    "amistosos.tayikistan": {
+      "teamId": "amistosos.tayikistan",
+      "name": "Tayikistán",
+      "shortName": "Tayikistán",
+      "code": "TJK",
+      "logoUrl": "/brand/official/countries/tayikistan.png",
+      "forPerGame": 1,
+      "againstPerGame": 1.1428571428571428,
+      "gamesPlayed": 14,
+      "adjustedFor": 1.1085797800806358,
+      "adjustedAgainst": 1.2170165675880698
+    },
+    "amistosos.tanzania": {
+      "teamId": "amistosos.tanzania",
+      "name": "Tanzania",
+      "shortName": "Tanzania",
+      "code": "TAN",
+      "logoUrl": "/brand/official/countries/tanzania.png",
+      "forPerGame": 1,
+      "againstPerGame": 1.2666666666666666,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.171287554922385,
+      "adjustedAgainst": 1.1734310162430477
+    },
+    "amistosos.tailandia": {
+      "teamId": "amistosos.tailandia",
+      "name": "Tailandia",
+      "shortName": "Tailandia",
+      "code": "THA",
+      "logoUrl": "/brand/official/countries/tailandia.png",
+      "forPerGame": 1,
+      "againstPerGame": 1,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.1040093009180616,
+      "adjustedAgainst": 1.1237770727843501
+    },
+    "amistosos.togo": {
+      "teamId": "amistosos.togo",
+      "name": "Togo",
+      "shortName": "Togo",
+      "code": "TOG",
+      "logoUrl": "/brand/official/countries/togo.png",
+      "forPerGame": 1.1538461538461537,
+      "againstPerGame": 1.1538461538461537,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.2228773864660512,
+      "adjustedAgainst": 1.1207599421910632
+    },
+    "amistosos.trinidad-y-tobago": {
+      "teamId": "amistosos.trinidad-y-tobago",
+      "name": "Trinidad y Tobago",
+      "shortName": "Trinidad y T.",
+      "code": "TRI",
+      "logoUrl": "/brand/official/countries/trinidad-y-tobago.png",
+      "forPerGame": 1.5161290322580645,
+      "againstPerGame": 1.8387096774193548,
+      "gamesPlayed": 31,
+      "adjustedFor": 1.1940743296725043,
+      "adjustedAgainst": 1.4347108867719032
+    },
+    "amistosos.tunez": {
+      "teamId": "amistosos.tunez",
+      "name": "Túnez",
+      "shortName": "Túnez",
+      "code": "TUN",
+      "logoUrl": "/brand/official/countries/tunez.png",
+      "forPerGame": 1.36,
+      "againstPerGame": 1.2,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.266418762117672,
+      "adjustedAgainst": 0.9027135881833694
+    },
+    "amistosos.turkmenistan": {
+      "teamId": "amistosos.turkmenistan",
+      "name": "Turkmenistán",
+      "shortName": "Turkmenistán",
+      "code": "TKM",
+      "logoUrl": "/brand/official/countries/turkmenistan.png",
+      "forPerGame": 0.25,
+      "againstPerGame": 2.25,
+      "gamesPlayed": 4,
+      "adjustedFor": 1.131353406330036,
+      "adjustedAgainst": 1.248752337222595
+    },
+    "amistosos.turquia": {
+      "teamId": "amistosos.turquia",
+      "name": "Turquía",
+      "shortName": "Turquía",
+      "code": "TUR",
+      "logoUrl": "/brand/official/countries/turquia.png",
+      "forPerGame": 1.71875,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 32,
+      "adjustedFor": 1.6595663134066383,
+      "adjustedAgainst": 1.1369425169881222
+    },
+    "amistosos.islas-virgenes-ee-uu": {
+      "teamId": "amistosos.islas-virgenes-ee-uu",
+      "name": "Islas Vírgenes EE. UU.",
+      "shortName": "I. V. EE. UU.",
+      "code": "USVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-ee-uu.png",
+      "forPerGame": 1.4615384615384615,
+      "againstPerGame": 2.3846153846153846,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.1154961095004063,
+      "adjustedAgainst": 1.495790446237985
+    },
+    "amistosos.uganda": {
+      "teamId": "amistosos.uganda",
+      "name": "Uganda",
+      "shortName": "Uganda",
+      "code": "UGA",
+      "logoUrl": "/brand/official/countries/uganda.png",
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 15,
+      "adjustedFor": 1.2419797153946701,
+      "adjustedAgainst": 1.054670052508946
+    },
+    "amistosos.ucrania": {
+      "teamId": "amistosos.ucrania",
+      "name": "Ucrania",
+      "shortName": "Ucrania",
+      "code": "UKR",
+      "logoUrl": "/brand/official/countries/ucrania.png",
+      "forPerGame": 1.1481481481481481,
+      "againstPerGame": 1.4074074074074074,
+      "gamesPlayed": 27,
+      "adjustedFor": 1.280096263509213,
+      "adjustedAgainst": 1.0982318787950132
+    },
+    "amistosos.emiratos-arabes-unidos": {
+      "teamId": "amistosos.emiratos-arabes-unidos",
+      "name": "Emiratos Árabes Unidos",
+      "shortName": "Emiratos Á.",
+      "code": "UAE",
+      "logoUrl": "/brand/official/countries/emiratos-arabes-unidos.png",
+      "forPerGame": 1.7916666666666667,
+      "againstPerGame": 1,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.4438688933574146,
+      "adjustedAgainst": 1.066050381833788
+    },
+    "amistosos.estados-unidos": {
+      "teamId": "amistosos.estados-unidos",
+      "name": "Estados Unidos",
+      "shortName": "EE. UU.",
+      "code": "USA",
+      "logoUrl": "/brand/official/countries/estados-unidos.png",
+      "forPerGame": 2.212121212121212,
+      "againstPerGame": 1.1818181818181819,
+      "gamesPlayed": 33,
+      "adjustedFor": 1.7510005873164838,
+      "adjustedAgainst": 1.0769780450967126
+    },
+    "amistosos.uruguay": {
+      "teamId": "amistosos.uruguay",
+      "name": "Uruguay",
+      "shortName": "Uruguay",
+      "code": "URU",
+      "logoUrl": "/brand/official/countries/uruguay.png",
+      "forPerGame": 1.4333333333333333,
+      "againstPerGame": 0.9,
+      "gamesPlayed": 30,
+      "adjustedFor": 1.6635460458315876,
+      "adjustedAgainst": 0.8355907887938397
+    },
+    "amistosos.uzbekistan": {
+      "teamId": "amistosos.uzbekistan",
+      "name": "Uzbekistán",
+      "shortName": "Uzbekistán",
+      "code": "UZB",
+      "logoUrl": "/brand/official/countries/uzbekistan.png",
+      "forPerGame": 1.4705882352941178,
+      "againstPerGame": 1.088235294117647,
+      "gamesPlayed": 34,
+      "adjustedFor": 1.3679492919156322,
+      "adjustedAgainst": 1.0145311988764962
+    },
+    "amistosos.vanuatu": {
+      "teamId": "amistosos.vanuatu",
+      "name": "Vanuatu",
+      "shortName": "Vanuatu",
+      "code": "VAN",
+      "logoUrl": "/brand/official/countries/vanuatu.png",
+      "forPerGame": 1.7692307692307692,
+      "againstPerGame": 1.8461538461538463,
+      "gamesPlayed": 13,
+      "adjustedFor": 1.2892031016206367,
+      "adjustedAgainst": 1.2591370365784633
+    },
+    "amistosos.venezuela": {
+      "teamId": "amistosos.venezuela",
+      "name": "Venezuela",
+      "shortName": "Venezuela",
+      "code": "VEN",
+      "logoUrl": "/brand/official/countries/venezuela.png",
+      "forPerGame": 1.0769230769230769,
+      "againstPerGame": 1.3846153846153846,
+      "gamesPlayed": 26,
+      "adjustedFor": 1.0996956438558665,
+      "adjustedAgainst": 0.9971049793175115
+    },
+    "amistosos.vietnam": {
+      "teamId": "amistosos.vietnam",
+      "name": "Vietnam",
+      "shortName": "Vietnam",
+      "code": "VIE",
+      "logoUrl": "/brand/official/countries/vietnam.png",
+      "forPerGame": 1.6363636363636365,
+      "againstPerGame": 1.7272727272727273,
+      "gamesPlayed": 11,
+      "adjustedFor": 1.3002412837144786,
+      "adjustedAgainst": 1.0866874729036382
+    },
+    "amistosos.gales": {
+      "teamId": "amistosos.gales",
+      "name": "Gales",
+      "shortName": "Gales",
+      "code": "WAL",
+      "logoUrl": "/brand/official/countries/gales.png",
+      "forPerGame": 1.625,
+      "againstPerGame": 1.2916666666666667,
+      "gamesPlayed": 24,
+      "adjustedFor": 1.230321825208259,
+      "adjustedAgainst": 1.1396455126697957
+    },
+    "amistosos.yemen": {
+      "teamId": "amistosos.yemen",
+      "name": "Yemen",
+      "shortName": "Yemen",
+      "code": "YEM",
+      "logoUrl": "/brand/official/countries/yemen.png",
+      "forPerGame": 0.8571428571428571,
+      "againstPerGame": 2,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.084329263664547,
+      "adjustedAgainst": 1.3538268348064957
+    },
+    "amistosos.zambia": {
+      "teamId": "amistosos.zambia",
+      "name": "Zambia",
+      "shortName": "Zambia",
+      "code": "ZAM",
+      "logoUrl": "/brand/official/countries/zambia.png",
+      "forPerGame": 0.47058823529411764,
+      "againstPerGame": 1.588235294117647,
+      "gamesPlayed": 17,
+      "adjustedFor": 0.96921805984254,
+      "adjustedAgainst": 1.2835181550266856
+    },
+    "amistosos.zimbabue": {
+      "teamId": "amistosos.zimbabue",
+      "name": "Zimbabue",
+      "shortName": "Zimbabue",
+      "code": "ZIM",
+      "logoUrl": "/brand/official/countries/zimbabue.png",
+      "forPerGame": 0.9411764705882353,
+      "againstPerGame": 1.3529411764705883,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.0102193115290754,
+      "adjustedAgainst": 1.0406129983336994
+    },
+    "amistosos.antigua-y-barbuda": {
+      "teamId": "amistosos.antigua-y-barbuda",
+      "name": "Antigua y Barbuda",
+      "shortName": "Antigua y B.",
+      "code": "ATG",
+      "logoUrl": "/brand/official/countries/antigua-y-barbuda.png",
+      "forPerGame": 1.0588235294117647,
+      "againstPerGame": 1.8235294117647058,
+      "gamesPlayed": 17,
+      "adjustedFor": 0.919358133019991,
+      "adjustedAgainst": 1.4901277190323337
+    },
+    "amistosos.brunei": {
+      "teamId": "amistosos.brunei",
+      "name": "Brunéi",
+      "shortName": "Brunéi",
+      "code": "BRU",
+      "logoUrl": "/brand/official/countries/brunei.png",
+      "forPerGame": 1.1734020123508786,
+      "againstPerGame": 1.1734020123508786,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.1534795088951404,
+      "adjustedAgainst": 1.2866959403141174
+    },
+    "amistosos.chad": {
+      "teamId": "amistosos.chad",
+      "name": "Chad",
+      "shortName": "Chad",
+      "code": "CHA",
+      "logoUrl": "/brand/official/countries/chad.png",
+      "forPerGame": 0.7,
+      "againstPerGame": 2.2,
+      "gamesPlayed": 10,
+      "adjustedFor": 1.042484348766613,
+      "adjustedAgainst": 1.4278230414645212
+    },
+    "amistosos.congo": {
+      "teamId": "amistosos.congo",
+      "name": "Congo",
+      "shortName": "Congo",
+      "code": "CGO",
+      "logoUrl": "/brand/official/countries/congo.png",
+      "forPerGame": 0.4,
+      "againstPerGame": 2.8,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.097009014087583,
+      "adjustedAgainst": 1.3170843261047986
+    },
+    "amistosos.timor-oriental": {
+      "teamId": "amistosos.timor-oriental",
+      "name": "Timor Oriental",
+      "shortName": "Timor Or.",
+      "code": "TLS",
+      "logoUrl": "/brand/official/countries/timor-oriental.png",
+      "forPerGame": 1.1734020123508786,
+      "againstPerGame": 1.1734020123508786,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.1480378573379455,
+      "adjustedAgainst": 1.238232312819137
+    },
+    "amistosos.eritrea": {
+      "teamId": "amistosos.eritrea",
+      "name": "Eritrea",
+      "shortName": "Eritrea",
+      "code": "ERI",
+      "logoUrl": "/brand/official/countries/eritrea.png",
+      "forPerGame": 1.1734020123508786,
+      "againstPerGame": 1.1734020123508786,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.1734020123508786,
+      "adjustedAgainst": 1.1734020123508786
+    },
+    "amistosos.guadalupe": {
+      "teamId": "amistosos.guadalupe",
+      "name": "Guadalupe",
+      "shortName": "Guadalupe",
+      "code": "GDL",
+      "logoUrl": "/brand/official/countries/guadalupe.png",
+      "forPerGame": 1.5294117647058822,
+      "againstPerGame": 1.2941176470588236,
+      "gamesPlayed": 17,
+      "adjustedFor": 1.2496150915298143,
+      "adjustedAgainst": 1.1547203035566955
+    },
+    "amistosos.guinea-bisau": {
+      "teamId": "amistosos.guinea-bisau",
+      "name": "Guinea-Bisáu",
+      "shortName": "Guinea-B.",
+      "code": "GNB",
+      "logoUrl": "/brand/official/countries/guinea-bisau.png",
+      "forPerGame": 0.6923076923076923,
+      "againstPerGame": 1.6923076923076923,
+      "gamesPlayed": 13,
+      "adjustedFor": 0.9809768692406692,
+      "adjustedAgainst": 1.230104948237976
+    },
+    "amistosos.laos": {
+      "teamId": "amistosos.laos",
+      "name": "Laos",
+      "shortName": "Laos",
+      "code": "LAO",
+      "logoUrl": "/brand/official/countries/laos.png",
+      "forPerGame": 1.1734020123508786,
+      "againstPerGame": 1.1734020123508786,
+      "gamesPlayed": 0,
+      "adjustedFor": 1.160678905496208,
+      "adjustedAgainst": 1.1801126127001278
+    },
+    "amistosos.letonia": {
+      "teamId": "amistosos.letonia",
+      "name": "Letonia",
+      "shortName": "Letonia",
+      "code": "LVA",
+      "logoUrl": "/brand/official/countries/letonia.png",
+      "forPerGame": 0.6086956521739131,
+      "againstPerGame": 1.4782608695652173,
+      "gamesPlayed": 23,
+      "adjustedFor": 0.9595956840748521,
+      "adjustedAgainst": 1.3336405013180301
+    },
+    "amistosos.somalia": {
+      "teamId": "amistosos.somalia",
+      "name": "Somalia",
+      "shortName": "Somalia",
+      "code": "SOM",
+      "logoUrl": "/brand/official/countries/somalia.png",
+      "forPerGame": 0.4444444444444444,
+      "againstPerGame": 1.8888888888888888,
+      "gamesPlayed": 9,
+      "adjustedFor": 0.9643273229722665,
+      "adjustedAgainst": 1.289075482528934
+    }
+  },
+  "games": [
+    {
+      "id": "amistosos-2026-12-09-peru-panama-401936213",
+      "league": "amistosos",
+      "season": "amistosos-2026",
+      "round": "Fecha FIFA",
+      "startTime": "2026-12-09T23:00Z",
+      "status": "final",
+      "home": {
+        "id": "amistosos.peru",
+        "league": "amistosos",
+        "name": "Perú",
+        "shortName": "Perú",
+        "code": "PER",
+        "logoUrl": "/brand/official/countries/peru.png"
+      },
+      "away": {
+        "id": "amistosos.panama",
+        "league": "amistosos",
+        "name": "Panamá",
+        "shortName": "Panamá",
+        "code": "PAN",
+        "logoUrl": "/brand/official/countries/panama.png"
+      },
+      "venue": "Estadio Inca Garcilaso de la Vega · Cusco",
+      "neutralSite": false,
+      "result": {
+        "home": 4,
+        "away": 0,
+        "observedAt": "2026-12-15T12:00:00.000Z",
+        "source": "espn"
+      }
+    },
+    {
+      "id": "amistosos-2026-12-13-estados-unidos-jamaica-401930977",
+      "league": "amistosos",
+      "season": "amistosos-2026",
+      "round": "Fecha FIFA",
+      "startTime": "2026-12-13T20:30Z",
+      "status": "final",
+      "home": {
+        "id": "amistosos.estados-unidos",
+        "league": "amistosos",
+        "name": "Estados Unidos",
+        "shortName": "EE. UU.",
+        "code": "USA",
+        "logoUrl": "/brand/official/countries/estados-unidos.png"
+      },
+      "away": {
+        "id": "amistosos.jamaica",
+        "league": "amistosos",
+        "name": "Jamaica",
+        "shortName": "Jamaica",
+        "code": "JAM",
+        "logoUrl": "/brand/official/countries/jamaica.png"
+      },
+      "venue": "Inter Miami CF Stadium · Fort Lauderdale, Florida",
+      "neutralSite": false,
+      "result": {
+        "home": 4,
+        "away": 0,
+        "observedAt": "2026-12-15T12:00:00.000Z",
+        "source": "espn"
+      }
+    }
+  ],
+  "analyses": {
+    "amistosos-2026-12-09-peru-panama-401936213": {
+      "game": "amistosos-2026-12-09-peru-panama-401936213",
+      "model": {
+        "id": "pitchlab-statistical-amistosos",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.4397136583812327,
+        "away": 1.2174672265457582,
+        "total": 2.6571808849269907,
+        "margin": 0.22224643183547443
+      },
+      "x12": [
+        0.3952567038165443,
+        0.2818642073313199,
+        0.3228790888521355
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Perú gana",
+          "p": 0.3952567038165443,
+          "fairOdds": 2.5300013645414174
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2818642073313199,
+          "fairOdds": 3.5478076818194255
+        },
+        {
+          "market": "h2h",
+          "selection": "Panamá gana",
+          "p": 0.3228790888521355,
+          "fairOdds": 3.097134607122099
+        },
+        {
+          "market": "double_chance",
+          "selection": "Perú o empate",
+          "p": 0.6771209111478642,
+          "fairOdds": 1.4768411129184993
+        },
+        {
+          "market": "double_chance",
+          "selection": "Panamá o empate",
+          "p": 0.6047432961834553,
+          "fairOdds": 1.6535941883291903
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7181357926686798,
+          "fairOdds": 1.3924943029004009
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.7487824806178923,
+          "fairOdds": 1.3355013316748596
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.4918070708848703,
+          "fairOdds": 2.0333176548291134
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5081929291151297,
+          "fairOdds": 1.9677566190092597
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.2755960456717095,
+          "fairOdds": 3.6284990866349434
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.7244039543282905,
+          "fairOdds": 1.3804452529904507
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5461438049525302,
+          "fairOdds": 1.8310195793339048
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.45385619504746977,
+          "fairOdds": 2.2033410822901907
+        },
+        {
+          "market": "team_totals",
+          "selection": "Perú más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.40954180068167423,
+          "fairOdds": 2.4417531942661768
+        },
+        {
+          "market": "team_totals",
+          "selection": "Perú menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5904581993183258,
+          "fairOdds": 1.6935999892193612
+        },
+        {
+          "market": "team_totals",
+          "selection": "Panamá más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.3514549785836899,
+          "fairOdds": 2.8453146517652073
+        },
+        {
+          "market": "team_totals",
+          "selection": "Panamá menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6485450214163101,
+          "fairOdds": 1.5419130006058377
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.1342761268633786,
+          "fairOdds": 7.4473402186932764
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–0",
+          "p": 0.0901195949625838,
+          "fairOdds": 11.096365894844332
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08410048100508677,
+          "fairOdds": 11.890538413680602
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Perú gana",
+              "p": 0.3952567038165443,
+              "fairOdds": 2.5300013645414174
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2818642073313199,
+              "fairOdds": 3.5478076818194255
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Panamá gana",
+              "p": 0.3228790888521355,
+              "fairOdds": 3.097134607122099
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Perú o empate",
+              "p": 0.6771209111478642,
+              "fairOdds": 1.4768411129184993
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Panamá o empate",
+              "p": 0.6047432961834553,
+              "fairOdds": 1.6535941883291903
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7181357926686798,
+              "fairOdds": 1.3924943029004009
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.7487824806178923,
+              "fairOdds": 1.3355013316748596
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.4918070708848703,
+              "fairOdds": 2.0333176548291134
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5081929291151297,
+              "fairOdds": 1.9677566190092597
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.2755960456717095,
+              "fairOdds": 3.6284990866349434
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.7244039543282905,
+              "fairOdds": 1.3804452529904507
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5461438049525302,
+              "fairOdds": 1.8310195793339048
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.45385619504746977,
+              "fairOdds": 2.2033410822901907
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Perú más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.40954180068167423,
+              "fairOdds": 2.4417531942661768
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Perú menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5904581993183258,
+              "fairOdds": 1.6935999892193612
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Panamá más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.3514549785836899,
+              "fairOdds": 2.8453146517652073
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Panamá menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6485450214163101,
+              "fairOdds": 1.5419130006058377
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.1342761268633786,
+              "fairOdds": 7.4473402186932764
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-0",
+              "label": "1–0",
+              "p": 0.0901195949625838,
+              "fairOdds": 11.096365894844332
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08410048100508677,
+              "fairOdds": 11.890538413680602
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1342761268633786
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.06 goles/partido",
+          "detail": "6 % menos que la media · 28 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.14 concedidos/partido",
+          "detail": "3 % menos que la media · 40 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.22 goles/partido",
+          "detail": "10 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.11 concedidos/partido",
+          "detail": "6 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.35",
+          "detail": "estimada de 2454 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.0–3.6",
+          "detail": "local 22%–61% · 2454 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "26.º · 14 pts",
+          "detail": "de 201 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "35.º · 12 pts",
+          "detail": "de 201 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-E-P-P-G · 4 pts",
+          "detail": "4 goles a favor · 9 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-E-E-E-E · 7 pts",
+          "detail": "8 goles a favor · 6 en contra"
+        },
+        {
+          "key": "long_memory",
+          "label": "Memoria larga",
+          "value": "−2 pts al local",
+          "detail": "historia 37% / 29% / 33% · temporada 42% / 27% / 31%"
+        }
+      ],
+      "steps": [
+        "Sincronizando Amistosos FIFA · corte 9 dic 2026, 22:00",
+        "Fuerza ajustada por rival · PER 0.94 / 0.94 · PAN 1.10 / 0.97",
+        "Ponderando 718.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.44 – 1.22 · total 2.66",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 1–0"
+      ],
+      "inputsAsOf": "2026-12-09T22:00:00.000Z",
+      "publishedAt": "2026-12-09T22:00:00.000Z",
+      "source": "espn+bzzoiro",
+      "projectedScore": {
+        "home": 1,
+        "away": 0,
+        "p": 0.0901195949625838
+      },
+      "insights": {
+        "why": [
+          "Perú gana en 40% de los escenarios; el empate, en 28%.",
+          "Panamá anota 10 % más que la media."
+        ],
+        "restDays": {
+          "home": 25
+        }
+      }
+    },
+    "amistosos-2026-12-13-estados-unidos-jamaica-401930977": {
+      "game": "amistosos-2026-12-13-estados-unidos-jamaica-401930977",
+      "model": {
+        "id": "pitchlab-statistical-amistosos",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.9755855326695775,
+        "away": 1.1138499325259847,
+        "total": 3.089435465195562,
+        "margin": 0.8617356001435927
+      },
+      "x12": [
+        0.5348154361355213,
+        0.2403927358204802,
+        0.2247918280439987
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "EE. UU. gana",
+          "p": 0.5348154361355213,
+          "fairOdds": 1.869803921939534
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2403927358204802,
+          "fairOdds": 4.15985947573215
+        },
+        {
+          "market": "h2h",
+          "selection": "Jamaica gana",
+          "p": 0.2247918280439987,
+          "fairOdds": 4.448560291098612
+        },
+        {
+          "market": "double_chance",
+          "selection": "EE. UU. o empate",
+          "p": 0.7752081719560016,
+          "fairOdds": 1.2899760814915107
+        },
+        {
+          "market": "double_chance",
+          "selection": "Jamaica o empate",
+          "p": 0.46518456386447893,
+          "fairOdds": 2.14968439987043
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.75960726417952,
+          "fairOdds": 1.3164697695198284
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8163326938324011,
+          "fairOdds": 1.2249907513875795
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.5900826537882549,
+          "fairOdds": 1.6946778448411055
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.40991734621174514,
+          "fairOdds": 2.4395161835465347
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.3693040952935115,
+          "fairOdds": 2.7077955883625684
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.6306959047064885,
+          "fairOdds": 1.5855501717033935
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5884453563804826,
+          "fairOdds": 1.6993931367748114
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.41155464361951744,
+          "fairOdds": 2.4298109995923185
+        },
+        {
+          "market": "team_totals",
+          "selection": "EE. UU. más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.566139385628541,
+          "fairOdds": 1.766349463374248
+        },
+        {
+          "market": "team_totals",
+          "selection": "EE. UU. menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.43386061437145895,
+          "fairOdds": 2.3048877147991793
+        },
+        {
+          "market": "team_totals",
+          "selection": "Jamaica más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.32126208453954574,
+          "fairOdds": 3.1127233748522385
+        },
+        {
+          "market": "team_totals",
+          "selection": "Jamaica menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6787379154604543,
+          "fairOdds": 1.473322732120545
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.11172124762486572,
+          "fairOdds": 8.95084884262813
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.09307539099729607,
+          "fairOdds": 10.74397850264256
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–0",
+          "p": 0.08356187694532606,
+          "fairOdds": 11.967179730229047
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "EE. UU. gana",
+              "p": 0.5348154361355213,
+              "fairOdds": 1.869803921939534
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2403927358204802,
+              "fairOdds": 4.15985947573215
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Jamaica gana",
+              "p": 0.2247918280439987,
+              "fairOdds": 4.448560291098612
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "EE. UU. o empate",
+              "p": 0.7752081719560016,
+              "fairOdds": 1.2899760814915107
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Jamaica o empate",
+              "p": 0.46518456386447893,
+              "fairOdds": 2.14968439987043
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.75960726417952,
+              "fairOdds": 1.3164697695198284
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8163326938324011,
+              "fairOdds": 1.2249907513875795
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.5900826537882549,
+              "fairOdds": 1.6946778448411055
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.40991734621174514,
+              "fairOdds": 2.4395161835465347
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.3693040952935115,
+              "fairOdds": 2.7077955883625684
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.6306959047064885,
+              "fairOdds": 1.5855501717033935
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5884453563804826,
+              "fairOdds": 1.6993931367748114
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.41155464361951744,
+              "fairOdds": 2.4298109995923185
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "EE. UU. más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.566139385628541,
+              "fairOdds": 1.766349463374248
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "EE. UU. menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.43386061437145895,
+              "fairOdds": 2.3048877147991793
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Jamaica más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.32126208453954574,
+              "fairOdds": 3.1127233748522385
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Jamaica menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.6787379154604543,
+              "fairOdds": 1.473322732120545
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.11172124762486572,
+              "fairOdds": 8.95084884262813
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.09307539099729607,
+              "fairOdds": 10.74397850264256
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-0",
+              "label": "2–0",
+              "p": 0.08356187694532606,
+              "fairOdds": 11.967179730229047
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11172124762486572
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.46 goles/partido",
+          "detail": "43 % más que la media · 32 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.02 concedidos/partido",
+          "detail": "13 % menos que la media · 36 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.11 goles/partido",
+          "detail": "en la media de la liga · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.12 concedidos/partido",
+          "detail": "5 % menos que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.35",
+          "detail": "estimada de 2454 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.3–4.3",
+          "detail": "local 32%–75% · 2454 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "9.º · 21 pts",
+          "detail": "de 201 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "103.º · 6 pts",
+          "detail": "de 201 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "P-G-G-G-G · 12 pts",
+          "detail": "13 goles a favor · 5 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "G-G-P-P · 6 pts",
+          "detail": "3 goles a favor · 4 en contra"
+        },
+        {
+          "key": "long_memory",
+          "label": "Memoria larga",
+          "value": "−3 pts al local",
+          "detail": "historia 50% / 25% / 24% · temporada 57% / 23% / 21%"
+        }
+      ],
+      "steps": [
+        "Sincronizando Amistosos FIFA · corte 13 dic 2026, 02:42",
+        "Fuerza ajustada por rival · USA 1.43 / 0.95 · JAM 1.00 / 0.87",
+        "Ponderando 718.3 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.98 – 1.11 · total 3.09",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-13T02:42:53.867Z",
+      "publishedAt": "2026-12-13T02:42:53.867Z",
+      "source": "espn+bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "totals",
+          "selection": "over_1.5",
+          "label": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8163326938324011,
+          "fairOdds": 1.2249907513875795
+        },
+        {
+          "profile": "intermedia",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "Jamaica menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.6787379154604543,
+          "fairOdds": 1.473322732120545
+        },
+        {
+          "profile": "arriesgada",
+          "market": "double_chance",
+          "selection": "x2",
+          "label": "Jamaica o empate",
+          "p": 0.46518456386447893,
+          "fairOdds": 2.14968439987043
+        }
+      ],
+      "confidence": {
+        "score": 57,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente",
+          "Rango de incertidumbre amplio"
+        ]
+      },
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.09307539099729607
+      },
+      "insights": {
+        "why": [
+          "Se esperan 3.1 goles: 2.0 de EE. UU. y 1.1 de Jamaica.",
+          "EE. UU. anota 43 % más que la media.",
+          "Jamaica concede 13 % menos que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2024-11-19",
+            "homeTeamId": "amistosos.estados-unidos",
+            "awayTeamId": "amistosos.jamaica",
+            "homeGoals": 4,
+            "awayGoals": 2
+          },
+          {
+            "date": "2024-11-15",
+            "homeTeamId": "amistosos.jamaica",
+            "awayTeamId": "amistosos.estados-unidos",
+            "homeGoals": 0,
+            "awayGoals": 1
+          },
+          {
+            "date": "2024-03-21",
+            "homeTeamId": "amistosos.estados-unidos",
+            "awayTeamId": "amistosos.jamaica",
+            "homeGoals": 1,
+            "awayGoals": 1
+          },
+          {
+            "date": "2023-06-25",
+            "homeTeamId": "amistosos.estados-unidos",
+            "awayTeamId": "amistosos.jamaica",
+            "homeGoals": 1,
+            "awayGoals": 1
+          }
+        ]
+      },
+      "picksAt": "2026-12-13T02:42:53.867Z"
+    }
+  },
+  "standings": [
+    {
+      "teamId": "amistosos.japon",
+      "name": "Japón",
+      "shortName": "Japón",
+      "code": "JPN",
+      "logoUrl": "/brand/official/countries/japon.png",
+      "played": 11,
+      "won": 9,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 19,
+      "goalsAgainst": 7,
+      "points": 28,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.argentina",
+      "name": "Argentina",
+      "shortName": "Argentina",
+      "code": "ARG",
+      "logoUrl": "/brand/official/countries/argentina.png",
+      "played": 10,
+      "won": 9,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 36,
+      "goalsAgainst": 3,
+      "points": 27,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.brasil",
+      "name": "Brasil",
+      "shortName": "Brasil",
+      "code": "BRA",
+      "logoUrl": "/brand/official/countries/brasil.png",
+      "played": 12,
+      "won": 8,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 36,
+      "goalsAgainst": 14,
+      "points": 26,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.estados-unidos",
+      "name": "Estados Unidos",
+      "shortName": "EE. UU.",
+      "code": "USA",
+      "logoUrl": "/brand/official/countries/estados-unidos.png",
+      "played": 11,
+      "won": 8,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 29,
+      "goalsAgainst": 16,
+      "points": 24,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.rusia",
+      "name": "Rusia",
+      "shortName": "Rusia",
+      "code": "RUS",
+      "logoUrl": "/brand/official/countries/rusia.png",
+      "played": 11,
+      "won": 7,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 25,
+      "goalsAgainst": 9,
+      "points": 23,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.ecuador",
+      "name": "Ecuador",
+      "shortName": "Ecuador",
+      "code": "ECU",
+      "logoUrl": "/brand/official/countries/ecuador.png",
+      "played": 12,
+      "won": 6,
+      "drawn": 5,
+      "lost": 1,
+      "goalsFor": 16,
+      "goalsAgainst": 8,
+      "points": 23,
+      "form": [
+        "L",
+        "D",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.mexico",
+      "name": "México",
+      "shortName": "México",
+      "code": "MEX",
+      "logoUrl": "/brand/official/countries/mexico.png",
+      "played": 14,
+      "won": 6,
+      "drawn": 5,
+      "lost": 3,
+      "goalsFor": 18,
+      "goalsAgainst": 11,
+      "points": 23,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.corea-sur",
+      "name": "Corea del Sur",
+      "shortName": "Corea Sur",
+      "code": "KOR",
+      "logoUrl": "/brand/official/countries/corea-sur.png",
+      "played": 12,
+      "won": 7,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 18,
+      "goalsAgainst": 12,
+      "points": 22,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.paraguay",
+      "name": "Paraguay",
+      "shortName": "Paraguay",
+      "code": "PAR",
+      "logoUrl": "/brand/official/countries/paraguay.png",
+      "played": 9,
+      "won": 7,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 18,
+      "goalsAgainst": 7,
+      "points": 21,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.colombia",
+      "name": "Colombia",
+      "shortName": "Colombia",
+      "code": "COL",
+      "logoUrl": "/brand/official/countries/colombia.png",
+      "played": 11,
+      "won": 6,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 16,
+      "goalsAgainst": 9,
+      "points": 20,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.argelia",
+      "name": "Argelia",
+      "shortName": "Argelia",
+      "code": "ALG",
+      "logoUrl": "/brand/official/countries/argelia.png",
+      "played": 7,
+      "won": 6,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 19,
+      "goalsAgainst": 2,
+      "points": 19,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.canada",
+      "name": "Canadá",
+      "shortName": "Canadá",
+      "code": "CAN",
+      "logoUrl": "/brand/official/countries/canada.png",
+      "played": 10,
+      "won": 5,
+      "drawn": 4,
+      "lost": 1,
+      "goalsFor": 11,
+      "goalsAgainst": 4,
+      "points": 19,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.marruecos",
+      "name": "Marruecos",
+      "shortName": "Marruecos",
+      "code": "MAR",
+      "logoUrl": "/brand/official/countries/marruecos.png",
+      "played": 8,
+      "won": 5,
+      "drawn": 3,
+      "lost": 0,
+      "goalsFor": 19,
+      "goalsAgainst": 4,
+      "points": 18,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.uzbekistan",
+      "name": "Uzbekistán",
+      "shortName": "Uzbekistán",
+      "code": "UZB",
+      "logoUrl": "/brand/official/countries/uzbekistan.png",
+      "played": 12,
+      "won": 5,
+      "drawn": 3,
+      "lost": 4,
+      "goalsFor": 19,
+      "goalsAgainst": 15,
+      "points": 18,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.vanuatu",
+      "name": "Vanuatu",
+      "shortName": "Vanuatu",
+      "code": "VAN",
+      "logoUrl": "/brand/official/countries/vanuatu.png",
+      "played": 10,
+      "won": 5,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 18,
+      "goalsAgainst": 13,
+      "points": 17,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.fiyi",
+      "name": "Fiyi",
+      "shortName": "Fiyi",
+      "code": "FIJ",
+      "logoUrl": "/brand/official/countries/fiyi.png",
+      "played": 11,
+      "won": 5,
+      "drawn": 2,
+      "lost": 4,
+      "goalsFor": 14,
+      "goalsAgainst": 14,
+      "points": 17,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.azerbaiyan",
+      "name": "Azerbaiyán",
+      "shortName": "Azerbaiyán",
+      "code": "AZE",
+      "logoUrl": "/brand/official/countries/azerbaiyan.png",
+      "played": 7,
+      "won": 5,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 15,
+      "goalsAgainst": 7,
+      "points": 16,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.chile",
+      "name": "Chile",
+      "shortName": "Chile",
+      "code": "CHI",
+      "logoUrl": "/brand/official/countries/chile.png",
+      "played": 11,
+      "won": 5,
+      "drawn": 1,
+      "lost": 5,
+      "goalsFor": 16,
+      "goalsAgainst": 16,
+      "points": 16,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.uruguay",
+      "name": "Uruguay",
+      "shortName": "Uruguay",
+      "code": "URU",
+      "logoUrl": "/brand/official/countries/uruguay.png",
+      "played": 9,
+      "won": 4,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 20,
+      "goalsAgainst": 12,
+      "points": 15,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.costa-marfil",
+      "name": "Costa de Marfil",
+      "shortName": "C. Marfil",
+      "code": "CIV",
+      "logoUrl": "/brand/official/countries/costa-marfil.png",
+      "played": 7,
+      "won": 5,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 10,
+      "goalsAgainst": 3,
+      "points": 15,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.china",
+      "name": "China",
+      "shortName": "China",
+      "code": "CHN",
+      "logoUrl": "/brand/official/countries/china.png",
+      "played": 11,
+      "won": 4,
+      "drawn": 3,
+      "lost": 4,
+      "goalsFor": 13,
+      "goalsAgainst": 16,
+      "points": 15,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.senegal",
+      "name": "Senegal",
+      "shortName": "Senegal",
+      "code": "SEN",
+      "logoUrl": "/brand/official/countries/senegal.png",
+      "played": 8,
+      "won": 4,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 16,
+      "goalsAgainst": 6,
+      "points": 14,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.kirguistan",
+      "name": "Kirguistán",
+      "shortName": "Kirguistán",
+      "code": "KGZ",
+      "logoUrl": "/brand/official/countries/kirguistan.png",
+      "played": 8,
+      "won": 4,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 15,
+      "goalsAgainst": 8,
+      "points": 14,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.nueva-zelanda",
+      "name": "Nueva Zelanda",
+      "shortName": "N. Zelanda",
+      "code": "NZL",
+      "logoUrl": "/brand/official/countries/nueva-zelanda.png",
+      "played": 12,
+      "won": 4,
+      "drawn": 2,
+      "lost": 6,
+      "goalsFor": 20,
+      "goalsAgainst": 17,
+      "points": 14,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.arabia-saudita",
+      "name": "Arabia Saudita",
+      "shortName": "Arabia S.",
+      "code": "KSA",
+      "logoUrl": "/brand/official/countries/arabia-saudita.png",
+      "played": 12,
+      "won": 4,
+      "drawn": 2,
+      "lost": 6,
+      "goalsFor": 14,
+      "goalsAgainst": 16,
+      "points": 14,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.peru",
+      "name": "Perú",
+      "shortName": "Perú",
+      "code": "PER",
+      "logoUrl": "/brand/official/countries/peru.png",
+      "played": 13,
+      "won": 4,
+      "drawn": 2,
+      "lost": 7,
+      "goalsFor": 17,
+      "goalsAgainst": 22,
+      "points": 14,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.sint-maarten",
+      "name": "Sint Maarten",
+      "shortName": "Sint Maarten",
+      "code": "SMA",
+      "logoUrl": "/brand/official/countries/sint-maarten.png",
+      "played": 5,
+      "won": 4,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 14,
+      "goalsAgainst": 6,
+      "points": 13,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.guyana",
+      "name": "Guyana",
+      "shortName": "Guyana",
+      "code": "GUY",
+      "logoUrl": "/brand/official/countries/guyana.png",
+      "played": 4,
+      "won": 4,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 11,
+      "goalsAgainst": 3,
+      "points": 12,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.alemania",
+      "name": "Alemania",
+      "shortName": "Alemania",
+      "code": "GER",
+      "logoUrl": "/brand/official/countries/alemania.png",
+      "played": 4,
+      "won": 4,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 12,
+      "goalsAgainst": 5,
+      "points": 12,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.sri-lanka",
+      "name": "Sri Lanka",
+      "shortName": "Sri Lanka",
+      "code": "SRI",
+      "logoUrl": "/brand/official/countries/sri-lanka.png",
+      "played": 5,
+      "won": 4,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 12,
+      "goalsAgainst": 6,
+      "points": 12,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.nigeria",
+      "name": "Nigeria",
+      "shortName": "Nigeria",
+      "code": "NGA",
+      "logoUrl": "/brand/official/countries/nigeria.png",
+      "played": 8,
+      "won": 3,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 16,
+      "goalsAgainst": 12,
+      "points": 12,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.iran",
+      "name": "Irán",
+      "shortName": "Irán",
+      "code": "IRN",
+      "logoUrl": "/brand/official/countries/iran.png",
+      "played": 9,
+      "won": 3,
+      "drawn": 3,
+      "lost": 3,
+      "goalsFor": 12,
+      "goalsAgainst": 8,
+      "points": 12,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.zimbabue",
+      "name": "Zimbabue",
+      "shortName": "Zimbabue",
+      "code": "ZIM",
+      "logoUrl": "/brand/official/countries/zimbabue.png",
+      "played": 6,
+      "won": 4,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 8,
+      "goalsAgainst": 6,
+      "points": 12,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.venezuela",
+      "name": "Venezuela",
+      "shortName": "Venezuela",
+      "code": "VEN",
+      "logoUrl": "/brand/official/countries/venezuela.png",
+      "played": 10,
+      "won": 3,
+      "drawn": 3,
+      "lost": 4,
+      "goalsFor": 9,
+      "goalsAgainst": 9,
+      "points": 12,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.panama",
+      "name": "Panamá",
+      "shortName": "Panamá",
+      "code": "PAN",
+      "logoUrl": "/brand/official/countries/panama.png",
+      "played": 11,
+      "won": 2,
+      "drawn": 6,
+      "lost": 3,
+      "goalsFor": 14,
+      "goalsAgainst": 20,
+      "points": 12,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.espana",
+      "name": "España",
+      "shortName": "España",
+      "code": "ESP",
+      "logoUrl": "/brand/official/countries/espana.png",
+      "played": 5,
+      "won": 3,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 10,
+      "goalsAgainst": 3,
+      "points": 11,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.sudafrica",
+      "name": "Sudáfrica",
+      "shortName": "Sudáfrica",
+      "code": "RSA",
+      "logoUrl": "/brand/official/countries/sudafrica.png",
+      "played": 6,
+      "won": 3,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 4,
+      "points": 11,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.egipto",
+      "name": "Egipto",
+      "shortName": "Egipto",
+      "code": "EGY",
+      "logoUrl": "/brand/official/countries/egipto.png",
+      "played": 8,
+      "won": 3,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 9,
+      "goalsAgainst": 7,
+      "points": 11,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.burkina-faso",
+      "name": "Burkina Faso",
+      "shortName": "Burkina F.",
+      "code": "BKA",
+      "logoUrl": "/brand/official/countries/burkina-faso.png",
+      "played": 7,
+      "won": 3,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 14,
+      "goalsAgainst": 15,
+      "points": 11,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.australia",
+      "name": "Australia",
+      "shortName": "Australia",
+      "code": "AUS",
+      "logoUrl": "/brand/official/countries/australia.png",
+      "played": 10,
+      "won": 3,
+      "drawn": 2,
+      "lost": 5,
+      "goalsFor": 13,
+      "goalsAgainst": 14,
+      "points": 11,
+      "form": [
+        "D",
+        "D",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.tunez",
+      "name": "Túnez",
+      "shortName": "Túnez",
+      "code": "TUN",
+      "logoUrl": "/brand/official/countries/tunez.png",
+      "played": 7,
+      "won": 3,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 7,
+      "goalsAgainst": 10,
+      "points": 11,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.belgica",
+      "name": "Bélgica",
+      "shortName": "Bélgica",
+      "code": "BEL",
+      "logoUrl": "/brand/official/countries/belgica.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 13,
+      "goalsAgainst": 3,
+      "points": 10,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.gibraltar",
+      "name": "Gibraltar",
+      "shortName": "Gibraltar",
+      "code": "GIB",
+      "logoUrl": "/brand/official/countries/gibraltar.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 10,
+      "goalsAgainst": 1,
+      "points": 10,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.islas-virgenes-britanicas",
+      "name": "Islas Vírgenes Británicas",
+      "shortName": "I. V. Brit.",
+      "code": "BVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-britanicas.png",
+      "played": 5,
+      "won": 3,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 13,
+      "goalsAgainst": 5,
+      "points": 10,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.angola",
+      "name": "Angola",
+      "shortName": "Angola",
+      "code": "ANG",
+      "logoUrl": "/brand/official/countries/angola.png",
+      "played": 5,
+      "won": 3,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 11,
+      "goalsAgainst": 6,
+      "points": 10,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.palestina",
+      "name": "Palestina",
+      "shortName": "Palestina",
+      "code": "PLE",
+      "logoUrl": "/brand/official/countries/palestina.png",
+      "played": 7,
+      "won": 2,
+      "drawn": 4,
+      "lost": 1,
+      "goalsFor": 11,
+      "goalsAgainst": 6,
+      "points": 10,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.bielorrusia",
+      "name": "Bielorrusia",
+      "shortName": "Bielorrusia",
+      "code": "BLR",
+      "logoUrl": "/brand/official/countries/bielorrusia.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 9,
+      "goalsAgainst": 4,
+      "points": 10,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.comoras",
+      "name": "Comoras",
+      "shortName": "Comoras",
+      "code": "COM",
+      "logoUrl": "/brand/official/countries/comoras.png",
+      "played": 6,
+      "won": 3,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 2,
+      "points": 10,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.hungria",
+      "name": "Hungría",
+      "shortName": "Hungría",
+      "code": "HUN",
+      "logoUrl": "/brand/official/countries/hungria.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 2,
+      "points": 10,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.portugal",
+      "name": "Portugal",
+      "shortName": "Portugal",
+      "code": "POR",
+      "logoUrl": "/brand/official/countries/portugal.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 2,
+      "points": 10,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.vietnam",
+      "name": "Vietnam",
+      "shortName": "Vietnam",
+      "code": "VIE",
+      "logoUrl": "/brand/official/countries/vietnam.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 10,
+      "goalsAgainst": 2,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.indonesia",
+      "name": "Indonesia",
+      "shortName": "Indonesia",
+      "code": "IDN",
+      "logoUrl": "/brand/official/countries/indonesia.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 8,
+      "goalsAgainst": 1,
+      "points": 9,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.pakistan",
+      "name": "Pakistán",
+      "shortName": "Pakistán",
+      "code": "PAK",
+      "logoUrl": "/brand/official/countries/pakistan.png",
+      "played": 3,
+      "won": 3,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 0,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.austria",
+      "name": "Austria",
+      "shortName": "Austria",
+      "code": "AUT",
+      "logoUrl": "/brand/official/countries/austria.png",
+      "played": 3,
+      "won": 3,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 1,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.aruba",
+      "name": "Aruba",
+      "shortName": "Aruba",
+      "code": "ARU",
+      "logoUrl": "/brand/official/countries/aruba.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 11,
+      "goalsAgainst": 6,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.togo",
+      "name": "Togo",
+      "shortName": "Togo",
+      "code": "TOG",
+      "logoUrl": "/brand/official/countries/togo.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 3,
+      "lost": 0,
+      "goalsFor": 11,
+      "goalsAgainst": 6,
+      "points": 9,
+      "form": [
+        "D",
+        "D",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.francia",
+      "name": "Francia",
+      "shortName": "Francia",
+      "code": "FRA",
+      "logoUrl": "/brand/official/countries/francia.png",
+      "played": 4,
+      "won": 3,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 9,
+      "goalsAgainst": 5,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.republica-checa",
+      "name": "República Checa",
+      "shortName": "R. Checa",
+      "code": "CZE",
+      "logoUrl": "/brand/official/countries/republica-checa.png",
+      "played": 3,
+      "won": 3,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 2,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.rd-congo",
+      "name": "RD del Congo",
+      "shortName": "RD Congo",
+      "code": "COD",
+      "logoUrl": "/brand/official/countries/rd-congo.png",
+      "played": 7,
+      "won": 2,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 5,
+      "points": 9,
+      "form": [
+        "D",
+        "D",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.irak",
+      "name": "Irak",
+      "shortName": "Irak",
+      "code": "IRQ",
+      "logoUrl": "/brand/official/countries/irak.png",
+      "played": 6,
+      "won": 2,
+      "drawn": 3,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 4,
+      "points": 9,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.kenia",
+      "name": "Kenia",
+      "shortName": "Kenia",
+      "code": "KEN",
+      "logoUrl": "/brand/official/countries/kenia.png",
+      "played": 7,
+      "won": 2,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 9,
+      "goalsAgainst": 11,
+      "points": 9,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.tahiti",
+      "name": "Tahití",
+      "shortName": "Tahití",
+      "code": "TAH",
+      "logoUrl": "/brand/official/countries/tahiti.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 10,
+      "goalsAgainst": 4,
+      "points": 8,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.irlanda",
+      "name": "Irlanda",
+      "shortName": "Irlanda",
+      "code": "IRL",
+      "logoUrl": "/brand/official/countries/irlanda.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 1,
+      "points": 8,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.cabo-verde",
+      "name": "Cabo Verde",
+      "shortName": "Cabo Verde",
+      "code": "CPV",
+      "logoUrl": "/brand/official/countries/cabo-verde.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 10,
+      "goalsAgainst": 6,
+      "points": 8,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.georgia",
+      "name": "Georgia",
+      "shortName": "Georgia",
+      "code": "GEO",
+      "logoUrl": "/brand/official/countries/georgia.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 3,
+      "points": 8,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.lituania",
+      "name": "Lituania",
+      "shortName": "Lituania",
+      "code": "LTU",
+      "logoUrl": "/brand/official/countries/lituania.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "points": 8,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.kuwait",
+      "name": "Kuwait",
+      "shortName": "Kuwait",
+      "code": "KUW",
+      "logoUrl": "/brand/official/countries/kuwait.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 11,
+      "goalsAgainst": 9,
+      "points": 8,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.jordania",
+      "name": "Jordania",
+      "shortName": "Jordania",
+      "code": "JOR",
+      "logoUrl": "/brand/official/countries/jordania.png",
+      "played": 9,
+      "won": 1,
+      "drawn": 5,
+      "lost": 3,
+      "goalsFor": 10,
+      "goalsAgainst": 14,
+      "points": 8,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.bulgaria",
+      "name": "Bulgaria",
+      "shortName": "Bulgaria",
+      "code": "BUL",
+      "logoUrl": "/brand/official/countries/bulgaria.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 13,
+      "goalsAgainst": 5,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.ruanda",
+      "name": "Ruanda",
+      "shortName": "Ruanda",
+      "code": "RWA",
+      "logoUrl": "/brand/official/countries/ruanda.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 0,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.eslovaquia",
+      "name": "Eslovaquia",
+      "shortName": "Eslovaquia",
+      "code": "SVK",
+      "logoUrl": "/brand/official/countries/eslovaquia.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 3,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.malta",
+      "name": "Malta",
+      "shortName": "Malta",
+      "code": "MLT",
+      "logoUrl": "/brand/official/countries/malta.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 6,
+      "goalsAgainst": 3,
+      "points": 7,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.inglaterra",
+      "name": "Inglaterra",
+      "shortName": "Inglaterra",
+      "code": "ENG",
+      "logoUrl": "/brand/official/countries/inglaterra.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "points": 7,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.islas-caiman",
+      "name": "Islas Caimán",
+      "shortName": "I. Caimán",
+      "code": "CAY",
+      "logoUrl": "/brand/official/countries/islas-caiman.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 5,
+      "points": 7,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.montenegro",
+      "name": "Montenegro",
+      "shortName": "Montenegro",
+      "code": "MNE",
+      "logoUrl": "/brand/official/countries/montenegro.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 5,
+      "points": 7,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.finlandia",
+      "name": "Finlandia",
+      "shortName": "Finlandia",
+      "code": "FIN",
+      "logoUrl": "/brand/official/countries/finlandia.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 8,
+      "goalsAgainst": 7,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.madagascar",
+      "name": "Madagascar",
+      "shortName": "Madagascar",
+      "code": "MAD",
+      "logoUrl": "/brand/official/countries/madagascar.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 8,
+      "goalsAgainst": 7,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.paises-bajos",
+      "name": "Países Bajos",
+      "shortName": "Países Bajos",
+      "code": "NED",
+      "logoUrl": "/brand/official/countries/paises-bajos.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 4,
+      "points": 7,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.chipre",
+      "name": "Chipre",
+      "shortName": "Chipre",
+      "code": "CYP",
+      "logoUrl": "/brand/official/countries/chipre.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 8,
+      "goalsAgainst": 8,
+      "points": 7,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.tayikistan",
+      "name": "Tayikistán",
+      "shortName": "Tayikistán",
+      "code": "TJK",
+      "logoUrl": "/brand/official/countries/tayikistan.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 7,
+      "goalsAgainst": 7,
+      "points": 7,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.kazajistan",
+      "name": "Kazajistán",
+      "shortName": "Kazajistán",
+      "code": "KAZ",
+      "logoUrl": "/brand/official/countries/kazajistan.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 5,
+      "points": 7,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.papua-nueva-guinea",
+      "name": "Papúa Nueva Guinea",
+      "shortName": "Papúa N. G.",
+      "code": "PNG",
+      "logoUrl": "/brand/official/countries/papua-nueva-guinea.png",
+      "played": 6,
+      "won": 2,
+      "drawn": 1,
+      "lost": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 7,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.uganda",
+      "name": "Uganda",
+      "shortName": "Uganda",
+      "code": "UGA",
+      "logoUrl": "/brand/official/countries/uganda.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 6,
+      "points": 7,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.guinea-ecuatorial",
+      "name": "Guinea Ecuatorial",
+      "shortName": "Guinea Ec.",
+      "code": "EQG",
+      "logoUrl": "/brand/official/countries/guinea-ecuatorial.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 7,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.benin",
+      "name": "Benín",
+      "shortName": "Benín",
+      "code": "BEN",
+      "logoUrl": "/brand/official/countries/benin.png",
+      "played": 6,
+      "won": 2,
+      "drawn": 1,
+      "lost": 3,
+      "goalsFor": 4,
+      "goalsAgainst": 12,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.filipinas",
+      "name": "Filipinas",
+      "shortName": "Filipinas",
+      "code": "PHI",
+      "logoUrl": "/brand/official/countries/filipinas.png",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 10,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.camboya",
+      "name": "Camboya",
+      "shortName": "Camboya",
+      "code": "CAM",
+      "logoUrl": "/brand/official/countries/camboya.png",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 0,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.turquia",
+      "name": "Turquía",
+      "shortName": "Turquía",
+      "code": "TUR",
+      "logoUrl": "/brand/official/countries/turquia.png",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 1,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.escocia",
+      "name": "Escocia",
+      "shortName": "Escocia",
+      "code": "SCO",
+      "logoUrl": "/brand/official/countries/escocia.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 8,
+      "goalsAgainst": 4,
+      "points": 6,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.emiratos-arabes-unidos",
+      "name": "Emiratos Árabes Unidos",
+      "shortName": "Emiratos Á.",
+      "code": "UAE",
+      "logoUrl": "/brand/official/countries/emiratos-arabes-unidos.png",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 3,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.san-martin",
+      "name": "San Martín",
+      "shortName": "San Martín",
+      "code": "SMN",
+      "logoUrl": "/brand/official/countries/san-martin.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 6,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.belice",
+      "name": "Belice",
+      "shortName": "Belice",
+      "code": "BLZ",
+      "logoUrl": "/brand/official/countries/belice.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 10,
+      "goalsAgainst": 8,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.ucrania",
+      "name": "Ucrania",
+      "shortName": "Ucrania",
+      "code": "UKR",
+      "logoUrl": "/brand/official/countries/ucrania.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.camerun",
+      "name": "Camerún",
+      "shortName": "Camerún",
+      "code": "CMR",
+      "logoUrl": "/brand/official/countries/camerun.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "points": 6,
+      "form": [
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.islas-feroe",
+      "name": "Islas Feroe",
+      "shortName": "I. Feroe",
+      "code": "FRO",
+      "logoUrl": "/brand/official/countries/islas-feroe.png",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.italia",
+      "name": "Italia",
+      "shortName": "Italia",
+      "code": "ITA",
+      "logoUrl": "/brand/official/countries/italia.png",
+      "played": 2,
+      "won": 2,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 0,
+      "points": 6,
+      "form": [
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.san-vicente-y-las-granadinas",
+      "name": "San Vicente y las Granadinas",
+      "shortName": "S. Vicente",
+      "code": "VIN",
+      "logoUrl": "/brand/official/countries/san-vicente-y-las-granadinas.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 6,
+      "points": 6,
+      "form": [
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.libia",
+      "name": "Libia",
+      "shortName": "Libia",
+      "code": "LBY",
+      "logoUrl": "/brand/official/countries/libia.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 3,
+      "lost": 0,
+      "goalsFor": 3,
+      "goalsAgainst": 2,
+      "points": 6,
+      "form": [
+        "W",
+        "D",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.guinea",
+      "name": "Guinea",
+      "shortName": "Guinea",
+      "code": "GUI",
+      "logoUrl": "/brand/official/countries/guinea.png",
+      "played": 6,
+      "won": 1,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 7,
+      "goalsAgainst": 7,
+      "points": 6,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.oman",
+      "name": "Omán",
+      "shortName": "Omán",
+      "code": "OMA",
+      "logoUrl": "/brand/official/countries/oman.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 6,
+      "points": 6,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.puerto-rico",
+      "name": "Puerto Rico",
+      "shortName": "Puerto Rico",
+      "code": "PUR",
+      "logoUrl": "/brand/official/countries/puerto-rico.png",
+      "played": 4,
+      "won": 2,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 6,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.malasia",
+      "name": "Malasia",
+      "shortName": "Malasia",
+      "code": "MAS",
+      "logoUrl": "/brand/official/countries/malasia.png",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 4,
+      "points": 6,
+      "form": [
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.malaui",
+      "name": "Malaui",
+      "shortName": "Malaui",
+      "code": "MWI",
+      "logoUrl": "/brand/official/countries/malaui.png",
+      "played": 6,
+      "won": 1,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 2,
+      "goalsAgainst": 3,
+      "points": 6,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.croacia",
+      "name": "Croacia",
+      "shortName": "Croacia",
+      "code": "CRO",
+      "logoUrl": "/brand/official/countries/croacia.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 10,
+      "points": 6,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.jamaica",
+      "name": "Jamaica",
+      "shortName": "Jamaica",
+      "code": "JAM",
+      "logoUrl": "/brand/official/countries/jamaica.png",
+      "played": 5,
+      "won": 2,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 3,
+      "goalsAgainst": 8,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.islas-salomon",
+      "name": "Islas Salomón",
+      "shortName": "I. Salomón",
+      "code": "SOL",
+      "logoUrl": "/brand/official/countries/islas-salomon.png",
+      "played": 7,
+      "won": 1,
+      "drawn": 3,
+      "lost": 3,
+      "goalsFor": 14,
+      "goalsAgainst": 23,
+      "points": 6,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.libano",
+      "name": "Líbano",
+      "shortName": "Líbano",
+      "code": "LIB",
+      "logoUrl": "/brand/official/countries/libano.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 3,
+      "points": 5,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.suiza",
+      "name": "Suiza",
+      "shortName": "Suiza",
+      "code": "SUI",
+      "logoUrl": "/brand/official/countries/suiza.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 8,
+      "goalsAgainst": 6,
+      "points": 5,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.cuba",
+      "name": "Cuba",
+      "shortName": "Cuba",
+      "code": "CUB",
+      "logoUrl": "/brand/official/countries/cuba.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 3,
+      "points": 5,
+      "form": [
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.noruega",
+      "name": "Noruega",
+      "shortName": "Noruega",
+      "code": "NOR",
+      "logoUrl": "/brand/official/countries/noruega.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 4,
+      "points": 5,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.israel",
+      "name": "Israel",
+      "shortName": "Israel",
+      "code": "ISR",
+      "logoUrl": "/brand/official/countries/israel.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 3,
+      "goalsAgainst": 2,
+      "points": 5,
+      "form": [
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.dinamarca",
+      "name": "Dinamarca",
+      "shortName": "Dinamarca",
+      "code": "DEN",
+      "logoUrl": "/brand/official/countries/dinamarca.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
+      "points": 5,
+      "form": [
+        "D",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.el-salvador",
+      "name": "El Salvador",
+      "shortName": "El Salvador",
+      "code": "SLV",
+      "logoUrl": "/brand/official/countries/el-salvador.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 3,
+      "points": 5,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.surinam",
+      "name": "Surinam",
+      "shortName": "Surinam",
+      "code": "SUR",
+      "logoUrl": "/brand/official/countries/surinam.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 4,
+      "goalsAgainst": 0,
+      "points": 4,
+      "form": [
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.haiti",
+      "name": "Haití",
+      "shortName": "Haití",
+      "code": "HAI",
+      "logoUrl": "/brand/official/countries/haiti.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 4,
+      "points": 4,
+      "form": [
+        "L",
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.etiopia",
+      "name": "Etiopía",
+      "shortName": "Etiopía",
+      "code": "ETH",
+      "logoUrl": "/brand/official/countries/etiopia.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
+      "points": 4,
+      "form": [
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.estonia",
+      "name": "Estonia",
+      "shortName": "Estonia",
+      "code": "EST",
+      "logoUrl": "/brand/official/countries/estonia.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 5,
+      "points": 4,
+      "form": [
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.barein",
+      "name": "Baréin",
+      "shortName": "Baréin",
+      "code": "BHR",
+      "logoUrl": "/brand/official/countries/barein.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 7,
+      "points": 4,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.eslovenia",
+      "name": "Eslovenia",
+      "shortName": "Eslovenia",
+      "code": "SVN",
+      "logoUrl": "/brand/official/countries/eslovenia.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 6,
+      "points": 4,
+      "form": [
+        "L",
+        "W",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.irlanda-norte",
+      "name": "Irlanda del Norte",
+      "shortName": "Irlanda N.",
+      "code": "NIR",
+      "logoUrl": "/brand/official/countries/irlanda-norte.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 4,
+      "form": [
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.mauritania",
+      "name": "Mauritania",
+      "shortName": "Mauritania",
+      "code": "MTN",
+      "logoUrl": "/brand/official/countries/mauritania.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 4,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.rumania",
+      "name": "Rumanía",
+      "shortName": "Rumanía",
+      "code": "ROU",
+      "logoUrl": "/brand/official/countries/rumania.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 4,
+      "form": [
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.sierra-leona",
+      "name": "Sierra Leona",
+      "shortName": "Sierra Leona",
+      "code": "SLE",
+      "logoUrl": "/brand/official/countries/sierra-leona.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 4,
+      "form": [
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.honduras",
+      "name": "Honduras",
+      "shortName": "Honduras",
+      "code": "HON",
+      "logoUrl": "/brand/official/countries/honduras.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 7,
+      "points": 4,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.liberia",
+      "name": "Liberia",
+      "shortName": "Liberia",
+      "code": "LBR",
+      "logoUrl": "/brand/official/countries/liberia.png",
+      "played": 5,
+      "won": 1,
+      "drawn": 1,
+      "lost": 3,
+      "goalsFor": 5,
+      "goalsAgainst": 7,
+      "points": 4,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.dominica",
+      "name": "Dominica",
+      "shortName": "Dominica",
+      "code": "DMA",
+      "logoUrl": "/brand/official/countries/dominica.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 3,
+      "goalsAgainst": 5,
+      "points": 4,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.niger",
+      "name": "Níger",
+      "shortName": "Níger",
+      "code": "NIG",
+      "logoUrl": "/brand/official/countries/niger.png",
+      "played": 8,
+      "won": 0,
+      "drawn": 4,
+      "lost": 4,
+      "goalsFor": 5,
+      "goalsAgainst": 9,
+      "points": 4,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.mozambique",
+      "name": "Mozambique",
+      "shortName": "Mozambique",
+      "code": "MOZ",
+      "logoUrl": "/brand/official/countries/mozambique.png",
+      "played": 6,
+      "won": 1,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 6,
+      "goalsAgainst": 12,
+      "points": 4,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.andorra",
+      "name": "Andorra",
+      "shortName": "Andorra",
+      "code": "AND",
+      "logoUrl": "/brand/official/countries/andorra.png",
+      "played": 9,
+      "won": 1,
+      "drawn": 1,
+      "lost": 7,
+      "goalsFor": 3,
+      "goalsAgainst": 17,
+      "points": 4,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.bolivia",
+      "name": "Bolivia",
+      "shortName": "Bolivia",
+      "code": "BOL",
+      "logoUrl": "/brand/official/countries/bolivia.png",
+      "played": 12,
+      "won": 1,
+      "drawn": 1,
+      "lost": 10,
+      "goalsFor": 4,
+      "goalsAgainst": 27,
+      "points": 4,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.tanzania",
+      "name": "Tanzania",
+      "shortName": "Tanzania",
+      "code": "TAN",
+      "logoUrl": "/brand/official/countries/tanzania.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 9,
+      "goalsAgainst": 5,
+      "points": 3,
+      "form": [
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.mauricio",
+      "name": "Mauricio",
+      "shortName": "Mauricio",
+      "code": "MRI",
+      "logoUrl": "/brand/official/countries/mauricio.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.kosovo",
+      "name": "Kosovo",
+      "shortName": "Kosovo",
+      "code": "KOS",
+      "logoUrl": "/brand/official/countries/kosovo.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 2,
+      "points": 3,
+      "form": [
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.somalia",
+      "name": "Somalia",
+      "shortName": "Somalia",
+      "code": "SOM",
+      "logoUrl": "/brand/official/countries/somalia.png",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
+      "points": 3,
+      "form": [
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.hong-kong",
+      "name": "Hong Kong",
+      "shortName": "Hong Kong",
+      "code": "HKG",
+      "logoUrl": "/brand/official/countries/hong-kong.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 2,
+      "points": 3,
+      "form": [
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.luxemburgo",
+      "name": "Luxemburgo",
+      "shortName": "Luxemburgo",
+      "code": "LUX",
+      "logoUrl": "/brand/official/countries/luxemburgo.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "points": 3,
+      "form": [
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.islas-virgenes-ee-uu",
+      "name": "Islas Vírgenes EE. UU.",
+      "shortName": "I. V. EE. UU.",
+      "code": "USVI",
+      "logoUrl": "/brand/official/countries/islas-virgenes-ee-uu.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 8,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.banglades",
+      "name": "Bangladés",
+      "shortName": "Bangladés",
+      "code": "BAN",
+      "logoUrl": "/brand/official/countries/banglades.png",
+      "played": 2,
+      "won": 1,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 4,
+      "points": 3,
+      "form": [
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.mali",
+      "name": "Malí",
+      "shortName": "Malí",
+      "code": "MLI",
+      "logoUrl": "/brand/official/countries/mali.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 3,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "points": 3,
+      "form": [
+        "D",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.birmania",
+      "name": "Birmania",
+      "shortName": "Birmania",
+      "code": "MYA",
+      "logoUrl": "/brand/official/countries/birmania.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 7,
+      "goalsAgainst": 10,
+      "points": 3,
+      "form": [
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.afganistan",
+      "name": "Afganistán",
+      "shortName": "Afganistán",
+      "code": "AFG",
+      "logoUrl": "/brand/official/countries/afganistan.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 1,
+      "goalsAgainst": 4,
+      "points": 3,
+      "form": [
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.bonaire",
+      "name": "Bonaire",
+      "shortName": "Bonaire",
+      "code": "BOE",
+      "logoUrl": "/brand/official/countries/bonaire.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 4,
+      "goalsAgainst": 8,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.macedonia-norte",
+      "name": "Macedonia del Norte",
+      "shortName": "Macedonia N.",
+      "code": "MKD",
+      "logoUrl": "/brand/official/countries/macedonia-norte.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 3,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 4,
+      "points": 3,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.curazao",
+      "name": "Curazao",
+      "shortName": "Curazao",
+      "code": "CUW",
+      "logoUrl": "/brand/official/countries/curazao.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 11,
+      "points": 3,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.nueva-caledonia",
+      "name": "Nueva Caledonia",
+      "shortName": "N. Caledonia",
+      "code": "NCD",
+      "logoUrl": "/brand/official/countries/nueva-caledonia.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 4,
+      "goalsAgainst": 9,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.botsuana",
+      "name": "Botsuana",
+      "shortName": "Botsuana",
+      "code": "BOT",
+      "logoUrl": "/brand/official/countries/botsuana.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 2,
+      "goalsAgainst": 7,
+      "points": 3,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.san-cristobal-y-nieves",
+      "name": "San Cristóbal y Nieves",
+      "shortName": "S. Cristóbal",
+      "code": "SKN",
+      "logoUrl": "/brand/official/countries/san-cristobal-y-nieves.png",
+      "played": 3,
+      "won": 1,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 6,
+      "goalsAgainst": 12,
+      "points": 3,
+      "form": [
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "teamId": "amistosos.guam",
+      "name": "Guam",
+      "shortName": "Guam",
+      "code": "GUM",
+      "logoUrl": "/brand/official/countries/guam.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 8,
+      "goalsAgainst": 15,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.singapur",
+      "name": "Singapur",
+      "shortName": "Singapur",
+      "code": "SIN",
+      "logoUrl": "/brand/official/countries/singapur.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 6,
+      "goalsAgainst": 13,
+      "points": 3,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.republica-dominicana",
+      "name": "República Dominicana",
+      "shortName": "R. Dominicana",
+      "code": "DOM",
+      "logoUrl": "/brand/official/countries/republica-dominicana.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 3,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 12,
+      "points": 3,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.serbia",
+      "name": "Serbia",
+      "shortName": "Serbia",
+      "code": "SRB",
+      "logoUrl": "/brand/official/countries/serbia.png",
+      "played": 4,
+      "won": 1,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 3,
+      "goalsAgainst": 12,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.granada",
+      "name": "Granada",
+      "shortName": "Granada",
+      "code": "GRN",
+      "logoUrl": "/brand/official/countries/granada.png",
+      "played": 5,
+      "won": 1,
+      "drawn": 0,
+      "lost": 4,
+      "goalsFor": 4,
+      "goalsAgainst": 14,
+      "points": 3,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.liechtenstein",
+      "name": "Liechtenstein",
+      "shortName": "Liechtenst.",
+      "code": "LIE",
+      "logoUrl": "/brand/official/countries/liechtenstein.png",
+      "played": 6,
+      "won": 1,
+      "drawn": 0,
+      "lost": 5,
+      "goalsFor": 2,
+      "goalsAgainst": 12,
+      "points": 3,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.anguila",
+      "name": "Anguila",
+      "shortName": "Anguila",
+      "code": "AIA",
+      "logoUrl": "/brand/official/countries/anguila.png",
+      "played": 5,
+      "won": 1,
+      "drawn": 0,
+      "lost": 4,
+      "goalsFor": 4,
+      "goalsAgainst": 15,
+      "points": 3,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.tailandia",
+      "name": "Tailandia",
+      "shortName": "Tailandia",
+      "code": "THA",
+      "logoUrl": "/brand/official/countries/tailandia.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 2,
+      "points": 2,
+      "form": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.bosnia-y-herzegovina",
+      "name": "Bosnia y Herzegovina",
+      "shortName": "Bosnia",
+      "code": "BIH",
+      "logoUrl": "/brand/official/countries/bosnia-y-herzegovina.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "points": 2,
+      "form": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.armenia",
+      "name": "Armenia",
+      "shortName": "Armenia",
+      "code": "ARM",
+      "logoUrl": "/brand/official/countries/armenia.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 2,
+      "form": [
+        "L",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.gales",
+      "name": "Gales",
+      "shortName": "Gales",
+      "code": "WAL",
+      "logoUrl": "/brand/official/countries/gales.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 2,
+      "form": [
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.gambia",
+      "name": "Gambia",
+      "shortName": "Gambia",
+      "code": "GAM",
+      "logoUrl": "/brand/official/countries/gambia.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 5,
+      "points": 2,
+      "form": [
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.grecia",
+      "name": "Grecia",
+      "shortName": "Grecia",
+      "code": "GRE",
+      "logoUrl": "/brand/official/countries/grecia.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 2,
+      "goalsAgainst": 4,
+      "points": 2,
+      "form": [
+        "L",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.moldavia",
+      "name": "Moldavia",
+      "shortName": "Moldavia",
+      "code": "MDA",
+      "logoUrl": "/brand/official/countries/moldavia.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 5,
+      "goalsAgainst": 8,
+      "points": 2,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.martinica",
+      "name": "Martinica",
+      "shortName": "Martinica",
+      "code": "MTQ",
+      "logoUrl": "/brand/official/countries/martinica.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 2,
+      "goalsAgainst": 5,
+      "points": 2,
+      "form": [
+        "L",
+        "D",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.lesoto",
+      "name": "Lesoto",
+      "shortName": "Lesoto",
+      "code": "LES",
+      "logoUrl": "/brand/official/countries/lesoto.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 1,
+      "goalsAgainst": 6,
+      "points": 2,
+      "form": [
+        "D",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.islas-cook",
+      "name": "Islas Cook",
+      "shortName": "Islas Cook",
+      "code": "COK",
+      "logoUrl": "/brand/official/countries/islas-cook.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 4,
+      "goalsAgainst": 10,
+      "points": 2,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.islandia",
+      "name": "Islandia",
+      "shortName": "Islandia",
+      "code": "ISL",
+      "logoUrl": "/brand/official/countries/islandia.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 3,
+      "goalsAgainst": 11,
+      "points": 2,
+      "form": [
+        "L",
+        "D",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.india",
+      "name": "India",
+      "shortName": "India",
+      "code": "IND",
+      "logoUrl": "/brand/official/countries/india.png",
+      "played": 9,
+      "won": 0,
+      "drawn": 2,
+      "lost": 7,
+      "goalsFor": 4,
+      "goalsAgainst": 26,
+      "points": 2,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.letonia",
+      "name": "Letonia",
+      "shortName": "Letonia",
+      "code": "LVA",
+      "logoUrl": "/brand/official/countries/letonia.png",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.santo-tome-y-principe",
+      "name": "Santo Tomé y Príncipe",
+      "shortName": "Santo Tomé",
+      "code": "STP",
+      "logoUrl": "/brand/official/countries/santo-tome-y-principe.png",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 0,
+      "goalsAgainst": 0,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.chad",
+      "name": "Chad",
+      "shortName": "Chad",
+      "code": "CHA",
+      "logoUrl": "/brand/official/countries/chad.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 4,
+      "points": 1,
+      "form": [
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.gabon",
+      "name": "Gabón",
+      "shortName": "Gabón",
+      "code": "GAB",
+      "logoUrl": "/brand/official/countries/gabon.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 5,
+      "points": 1,
+      "form": [
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.suecia",
+      "name": "Suecia",
+      "shortName": "Suecia",
+      "code": "SWE",
+      "logoUrl": "/brand/official/countries/suecia.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 3,
+      "goalsAgainst": 5,
+      "points": 1,
+      "form": [
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.polonia",
+      "name": "Polonia",
+      "shortName": "Polonia",
+      "code": "POL",
+      "logoUrl": "/brand/official/countries/polonia.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 2,
+      "goalsAgainst": 4,
+      "points": 1,
+      "form": [
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.republica-centroafricana",
+      "name": "República Centroafricana",
+      "shortName": "R. Centroaf.",
+      "code": "CTA",
+      "logoUrl": "/brand/official/countries/republica-centroafricana.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 4,
+      "points": 1,
+      "form": [
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.esuatini",
+      "name": "Esuatini",
+      "shortName": "Esuatini",
+      "code": "SWZ",
+      "logoUrl": "/brand/official/countries/esuatini.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 5,
+      "points": 1,
+      "form": [
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.san-marino",
+      "name": "San Marino",
+      "shortName": "San Marino",
+      "code": "SMR",
+      "logoUrl": "/brand/official/countries/san-marino.png",
+      "played": 6,
+      "won": 0,
+      "drawn": 1,
+      "lost": 5,
+      "goalsFor": 4,
+      "goalsAgainst": 9,
+      "points": 1,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.guinea-bisau",
+      "name": "Guinea-Bisáu",
+      "shortName": "Guinea-B.",
+      "code": "GNB",
+      "logoUrl": "/brand/official/countries/guinea-bisau.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 6,
+      "points": 1,
+      "form": [
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.catar",
+      "name": "Catar",
+      "shortName": "Catar",
+      "code": "QAT",
+      "logoUrl": "/brand/official/countries/catar.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 1,
+      "goalsAgainst": 7,
+      "points": 1,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.nicaragua",
+      "name": "Nicaragua",
+      "shortName": "Nicaragua",
+      "code": "NCA",
+      "logoUrl": "/brand/official/countries/nicaragua.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 1,
+      "goalsAgainst": 7,
+      "points": 1,
+      "form": [
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.ghana",
+      "name": "Ghana",
+      "shortName": "Ghana",
+      "code": "GHA",
+      "logoUrl": "/brand/official/countries/ghana.png",
+      "played": 6,
+      "won": 0,
+      "drawn": 1,
+      "lost": 5,
+      "goalsFor": 3,
+      "goalsAgainst": 13,
+      "points": 1,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "teamId": "amistosos.siria",
+      "name": "Siria",
+      "shortName": "Siria",
+      "code": "SYR",
+      "logoUrl": "/brand/official/countries/siria.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 5,
+      "goalsAgainst": 16,
+      "points": 1,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.zambia",
+      "name": "Zambia",
+      "shortName": "Zambia",
+      "code": "ZAM",
+      "logoUrl": "/brand/official/countries/zambia.png",
+      "played": 6,
+      "won": 0,
+      "drawn": 1,
+      "lost": 5,
+      "goalsFor": 3,
+      "goalsAgainst": 14,
+      "points": 1,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.namibia",
+      "name": "Namibia",
+      "shortName": "Namibia",
+      "code": "NAM",
+      "logoUrl": "/brand/official/countries/namibia.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 0,
+      "goalsAgainst": 13,
+      "points": 1,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.trinidad-y-tobago",
+      "name": "Trinidad y Tobago",
+      "shortName": "Trinidad y T.",
+      "code": "TRI",
+      "logoUrl": "/brand/official/countries/trinidad-y-tobago.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 3,
+      "goalsAgainst": 17,
+      "points": 1,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.costa-rica",
+      "name": "Costa Rica",
+      "shortName": "Costa Rica",
+      "code": "CRC",
+      "logoUrl": "/brand/official/countries/costa-rica.png",
+      "played": 6,
+      "won": 0,
+      "drawn": 1,
+      "lost": 5,
+      "goalsFor": 3,
+      "goalsAgainst": 22,
+      "points": 1,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.sudan",
+      "name": "Sudán",
+      "shortName": "Sudán",
+      "code": "SUD",
+      "logoUrl": "/brand/official/countries/sudan.png",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 2,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.antigua-y-barbuda",
+      "name": "Antigua y Barbuda",
+      "shortName": "Antigua y B.",
+      "code": "ATG",
+      "logoUrl": "/brand/official/countries/antigua-y-barbuda.png",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 4,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.albania",
+      "name": "Albania",
+      "shortName": "Albania",
+      "code": "ALB",
+      "logoUrl": "/brand/official/countries/albania.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 0,
+      "goalsAgainst": 3,
+      "points": 0,
+      "form": [
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.yemen",
+      "name": "Yemen",
+      "shortName": "Yemen",
+      "code": "YEM",
+      "logoUrl": "/brand/official/countries/yemen.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 3,
+      "goalsAgainst": 7,
+      "points": 0,
+      "form": [
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.bermudas",
+      "name": "Bermudas",
+      "shortName": "Bermudas",
+      "code": "BER",
+      "logoUrl": "/brand/official/countries/bermudas.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 0,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.burundi",
+      "name": "Burundi",
+      "shortName": "Burundi",
+      "code": "BDI",
+      "logoUrl": "/brand/official/countries/burundi.png",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.china-taipei",
+      "name": "China Taipéi",
+      "shortName": "Ch. Taipéi",
+      "code": "TPE",
+      "logoUrl": "/brand/official/countries/china-taipei.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 0,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.seychelles",
+      "name": "Seychelles",
+      "shortName": "Seychelles",
+      "code": "SEY",
+      "logoUrl": "/brand/official/countries/seychelles.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 0,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.mongolia",
+      "name": "Mongolia",
+      "shortName": "Mongolia",
+      "code": "MGL",
+      "logoUrl": "/brand/official/countries/mongolia.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 0,
+      "goalsAgainst": 6,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.santa-lucia",
+      "name": "Santa Lucía",
+      "shortName": "Sta. Lucía",
+      "code": "LCA",
+      "logoUrl": "/brand/official/countries/santa-lucia.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 2,
+      "goalsAgainst": 9,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.butan",
+      "name": "Bután",
+      "shortName": "Bután",
+      "code": "BHU",
+      "logoUrl": "/brand/official/countries/butan.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 1,
+      "goalsAgainst": 8,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.barbados",
+      "name": "Barbados",
+      "shortName": "Barbados",
+      "code": "BRB",
+      "logoUrl": "/brand/official/countries/barbados.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 0,
+      "lost": 4,
+      "goalsFor": 4,
+      "goalsAgainst": 12,
+      "points": 0,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.samoa-americana",
+      "name": "Samoa Americana",
+      "shortName": "Samoa Am.",
+      "code": "ASA",
+      "logoUrl": "/brand/official/countries/samoa-americana.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 2,
+      "goalsAgainst": 11,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.bahamas",
+      "name": "Bahamas",
+      "shortName": "Bahamas",
+      "code": "BAH",
+      "logoUrl": "/brand/official/countries/bahamas.png",
+      "played": 3,
+      "won": 0,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 1,
+      "goalsAgainst": 10,
+      "points": 0,
+      "form": [
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.macao",
+      "name": "Macao",
+      "shortName": "Macao",
+      "code": "MAC",
+      "logoUrl": "/brand/official/countries/macao.png",
+      "played": 2,
+      "won": 0,
+      "drawn": 0,
+      "lost": 2,
+      "goalsFor": 1,
+      "goalsAgainst": 10,
+      "points": 0,
+      "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.guatemala",
+      "name": "Guatemala",
+      "shortName": "Guatemala",
+      "code": "GUA",
+      "logoUrl": "/brand/official/countries/guatemala.png",
+      "played": 4,
+      "won": 0,
+      "drawn": 0,
+      "lost": 4,
+      "goalsFor": 1,
+      "goalsAgainst": 14,
+      "points": 0,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "amistosos.maldivas",
+      "name": "Maldivas",
+      "shortName": "Maldivas",
+      "code": "MDV",
+      "logoUrl": "/brand/official/countries/maldivas.png",
+      "played": 5,
+      "won": 0,
+      "drawn": 0,
+      "lost": 5,
+      "goalsFor": 0,
+      "goalsAgainst": 18,
+      "points": 0,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    }
+  ]
+}

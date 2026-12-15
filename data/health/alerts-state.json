@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-14T23:25:54.471Z",
+  "updatedAtUtc": "2026-12-15T08:27:20.980Z",
   "openIncidents": {
-    "stale::calendario::nhl": {
-      "incidentKey": "stale::calendario::nhl",
+    "stale::momios::ligue-1": {
+      "incidentKey": "stale::momios::ligue-1",
       "kind": "stale_data",
-      "severity": "critical",
-      "targetLabel": "NHL · Calendario y resultados",
-      "league": "nhl",
-      "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 0 h (umbral jornada: 12 h).",
-      "failingSinceUtc": "2026-12-14T23:25:54.471Z",
-      "lastSeenAtUtc": "2026-12-14T23:25:54.471Z",
+      "severity": "warning",
+      "targetLabel": "Ligue 1 · Momios",
+      "league": "ligue-1",
+      "dataType": "momios",
+      "message": "Última cuota de Ligue 1 capturada hace 42.7 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "failingSinceUtc": "2026-12-15T08:27:20.980Z",
+      "lastSeenAtUtc": "2026-12-15T08:27:20.980Z",
       "emailedAtUtc": null,
       "occurrences": 1
     }

@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/league/111/?bg=transparent",
   "season": "primera-chile-2026",
   "seasonLabel": "2026",
-  "periodLabel": "Regular season · Matchday 29",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "periodLabel": "League phase · Matchday 29",
+  "updatedAt": "2026-12-15T08:19:57.739Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -18,19 +18,19 @@
       "forPerGame": 0.9333333333333333,
       "againstPerGame": 1.0666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9838485271982156,
-      "adjustedAgainst": 0.9967220630411172
+      "adjustedFor": 0.9915138213562757,
+      "adjustedAgainst": 1.004842054435376
     },
     "primera-chile.everton-vina-mar": {
       "teamId": "primera-chile.everton-vina-mar",
       "name": "Everton de Viña del Mar",
       "shortName": "Everton de Viña del Ma",
       "code": "EVE",
-      "forPerGame": 2,
-      "againstPerGame": 1.6,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.5511447075613867,
-      "adjustedAgainst": 1.3274616475566559
+      "forPerGame": 2.0625,
+      "againstPerGame": 1.5625,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.6152398133361663,
+      "adjustedAgainst": 1.3038148519092287
     },
     "primera-chile.colo-colo": {
       "teamId": "primera-chile.colo-colo",
@@ -40,8 +40,8 @@
       "forPerGame": 2.3333333333333335,
       "againstPerGame": 1.4,
       "gamesPlayed": 15,
-      "adjustedFor": 1.7190023291340166,
-      "adjustedAgainst": 1.2154387029977045
+      "adjustedFor": 1.7287537694235855,
+      "adjustedAgainst": 1.2242882035026585
     },
     "primera-chile.deportes-limache": {
       "teamId": "primera-chile.deportes-limache",
@@ -51,8 +51,8 @@
       "forPerGame": 1.4,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 1.2100270296119393,
-      "adjustedAgainst": 1.2537109004252087
+      "adjustedFor": 1.21942753118857,
+      "adjustedAgainst": 1.2625455731551394
     },
     "primera-chile.coquimbo-unido": {
       "teamId": "primera-chile.coquimbo-unido",
@@ -62,8 +62,8 @@
       "forPerGame": 1.5333333333333334,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 1.3010230554610451,
-      "adjustedAgainst": 1.2483067278232656
+      "adjustedFor": 1.3110775129368955,
+      "adjustedAgainst": 1.256318131429338
     },
     "primera-chile.universidad-concepcion": {
       "teamId": "primera-chile.universidad-concepcion",
@@ -73,8 +73,8 @@
       "forPerGame": 0.8,
       "againstPerGame": 2.066666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9188903565252231,
-      "adjustedAgainst": 1.579855031689768
+      "adjustedFor": 0.9262663807550559,
+      "adjustedAgainst": 1.5894326990320313
     },
     "primera-chile.huachipato": {
       "teamId": "primera-chile.huachipato",
@@ -84,8 +84,8 @@
       "forPerGame": 0.9333333333333333,
       "againstPerGame": 1.4666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9583956664857848,
-      "adjustedAgainst": 1.2114385212845111
+      "adjustedFor": 0.9666226240686494,
+      "adjustedAgainst": 1.2202511918926862
     },
     "primera-chile.cobresal": {
       "teamId": "primera-chile.cobresal",
@@ -95,19 +95,19 @@
       "forPerGame": 1.6,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.3129401067142334,
-      "adjustedAgainst": 1.346170721180917
+      "adjustedFor": 1.3235140395599594,
+      "adjustedAgainst": 1.355151184875001
     },
     "primera-chile.universidad-catolica": {
       "teamId": "primera-chile.universidad-catolica",
       "name": "Universidad Católica",
       "shortName": "Universidad Católica",
       "code": "UNI",
-      "forPerGame": 1.7333333333333334,
-      "againstPerGame": 1.4,
-      "gamesPlayed": 15,
-      "adjustedFor": 1.396775211803922,
-      "adjustedAgainst": 1.2078698462630648
+      "forPerGame": 1.6875,
+      "againstPerGame": 1.5,
+      "gamesPlayed": 16,
+      "adjustedFor": 1.3743351176591128,
+      "adjustedAgainst": 1.269490407950878
     },
     "primera-chile.deportes-la-serena": {
       "teamId": "primera-chile.deportes-la-serena",
@@ -117,8 +117,8 @@
       "forPerGame": 1.5333333333333334,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.29427994279378,
-      "adjustedAgainst": 1.1521054615393205
+      "adjustedFor": 1.303587758993651,
+      "adjustedAgainst": 1.160467452559508
     },
     "primera-chile.nublense": {
       "teamId": "primera-chile.nublense",
@@ -128,8 +128,8 @@
       "forPerGame": 1.2666666666666666,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.1637725289437866,
-      "adjustedAgainst": 1.34605266091919
+      "adjustedFor": 1.1727173969289855,
+      "adjustedAgainst": 1.355633089104923
     },
     "primera-chile.palestino": {
       "teamId": "primera-chile.palestino",
@@ -139,8 +139,8 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 1.5333333333333334,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0644880378074102,
-      "adjustedAgainst": 1.276736026299505
+      "adjustedFor": 1.0729187106998024,
+      "adjustedAgainst": 1.2855004328095614
     },
     "primera-chile.audax-italiano": {
       "teamId": "primera-chile.audax-italiano",
@@ -150,8 +150,8 @@
       "forPerGame": 0.9333333333333333,
       "againstPerGame": 1.2666666666666666,
       "gamesPlayed": 15,
-      "adjustedFor": 0.9747420577309007,
-      "adjustedAgainst": 1.1196911732784296
+      "adjustedFor": 0.9823522498982791,
+      "adjustedAgainst": 1.1285309048416974
     },
     "primera-chile.universidad-chile": {
       "teamId": "primera-chile.universidad-chile",
@@ -161,8 +161,8 @@
       "forPerGame": 2.4,
       "againstPerGame": 0.9333333333333333,
       "gamesPlayed": 15,
-      "adjustedFor": 1.742601287989376,
-      "adjustedAgainst": 0.981077794079407
+      "adjustedFor": 1.7549865748811417,
+      "adjustedAgainst": 0.9885617101296561
     },
     "primera-chile.deportes-concepcion": {
       "teamId": "primera-chile.deportes-concepcion",
@@ -172,8 +172,8 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 0.8666666666666667,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0547850498993236,
-      "adjustedAgainst": 0.9469235603696569
+      "adjustedFor": 1.0631519389083883,
+      "adjustedAgainst": 0.9538868566535754
     },
     "primera-chile.o-higgins": {
       "teamId": "primera-chile.o-higgins",
@@ -183,52 +183,18 @@
       "forPerGame": 1.1333333333333333,
       "againstPerGame": 1.6,
       "gamesPlayed": 15,
-      "adjustedFor": 1.0915008824814738,
-      "adjustedAgainst": 1.29649607577013
+      "adjustedFor": 1.1000913173247358,
+      "adjustedAgainst": 1.3050249625717998
     }
   },
   "games": [
-    {
-      "id": "primera-chile-2026-11-28-coquimbo-unido-deportes-limac-drrh3w",
-      "league": "primera-chile",
-      "season": "primera-chile-2026",
-      "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
-      "startTime": "2026-11-28T21:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "primera-chile.coquimbo-unido",
-        "league": "primera-chile",
-        "name": "Coquimbo Unido",
-        "shortName": "Coquimbo Unido",
-        "code": "COQ",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/783/?bg=transparent"
-      },
-      "away": {
-        "id": "primera-chile.deportes-limache",
-        "league": "primera-chile",
-        "name": "Deportes Limache",
-        "shortName": "Deportes Limache",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9436/?bg=transparent"
-      },
-      "referee": "Hector Jona",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "primera-chile-2026-11-28-colo-colo-deportes-la-se-t47hhe",
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-28T23:30:00.000Z",
       "status": "final",
       "home": {
@@ -252,7 +218,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -261,8 +227,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-29T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -286,7 +252,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -295,8 +261,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-29T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -320,7 +286,7 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -329,8 +295,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-29T23:30:00.000Z",
       "status": "final",
       "home": {
@@ -354,7 +320,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -363,8 +329,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-29T23:30:00.000Z",
       "status": "final",
       "home": {
@@ -388,7 +354,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -397,8 +363,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-29T23:30:00.000Z",
       "status": "final",
       "home": {
@@ -422,7 +388,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -431,8 +397,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 29,
-      "round": "Regular season · Matchday 29",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 29",
+      "phase": "League phase",
       "startTime": "2026-11-29T23:30:00.000Z",
       "status": "final",
       "home": {
@@ -456,7 +422,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -465,8 +431,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-05T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -490,7 +456,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -499,8 +465,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-05T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -524,7 +490,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -533,8 +499,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-05T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -558,7 +524,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -567,8 +533,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-05T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -592,7 +558,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -601,8 +567,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-06T15:00:00.000Z",
       "status": "final",
       "home": {
@@ -626,7 +592,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,8 +601,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-06T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -660,7 +626,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -669,8 +635,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-06T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -694,7 +660,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -703,8 +669,8 @@
       "league": "primera-chile",
       "season": "primera-chile-2026",
       "week": 30,
-      "round": "Regular season · Matchday 30",
-      "phase": "Regular season",
+      "round": "League phase · Matchday 30",
+      "phase": "League phase",
       "startTime": "2026-12-06T21:00:00.000Z",
       "status": "final",
       "home": {
@@ -728,497 +694,46 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
+        "source": "pitchlab-feed"
+      }
+    },
+    {
+      "id": "primera-chile-2026-12-14-universidad-ca-everton-vina-m-x2h8q4",
+      "league": "primera-chile",
+      "season": "primera-chile-2026",
+      "week": 29,
+      "round": "Final",
+      "phase": "Final",
+      "startTime": "2026-12-14T23:00:00.000Z",
+      "status": "final",
+      "home": {
+        "id": "primera-chile.universidad-catolica",
+        "league": "primera-chile",
+        "name": "Universidad Católica",
+        "shortName": "Universidad Católica",
+        "code": "UNI",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/779/?bg=transparent"
+      },
+      "away": {
+        "id": "primera-chile.everton-vina-mar",
+        "league": "primera-chile",
+        "name": "Everton de Viña del Mar",
+        "shortName": "Everton de Viña del Ma",
+        "code": "EVE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/5016/?bg=transparent"
+      },
+      "referee": "Franco Esteban Jimenez Lazo",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 3,
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     }
   ],
   "analyses": {
-    "primera-chile-2026-11-28-coquimbo-unido-deportes-limac-drrh3w": {
-      "game": "primera-chile-2026-11-28-coquimbo-unido-deportes-limac-drrh3w",
-      "model": {
-        "id": "pitchlab-statistical-primera-chile",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6818907699874506,
-        "away": 1.2126338571619633,
-        "total": 2.894524627149414,
-        "margin": 0.4692569128254873
-      },
-      "x12": [
-        0.4893137390430986,
-        0.22925553363251747,
-        0.2814307273243841
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Coquimbo Unido gana",
-          "p": 0.4893137390430986,
-          "fairOdds": 2.0436785649133804
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22925553363251747,
-          "fairOdds": 4.361944875027263
-        },
-        {
-          "market": "h2h",
-          "selection": "Deportes Limache gana",
-          "p": 0.2814307273243841,
-          "fairOdds": 3.553272272388988
-        },
-        {
-          "market": "double_chance",
-          "selection": "Coquimbo Unido o empate",
-          "p": 0.7185692726756161,
-          "fairOdds": 1.3916542747179648
-        },
-        {
-          "market": "double_chance",
-          "selection": "Deportes Limache o empate",
-          "p": 0.5106862609569016,
-          "fairOdds": 1.9581494088488764
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7707444663674827,
-          "fairOdds": 1.2974468758926005
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.7788919546887567,
-          "fairOdds": 1.2838751176979322
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5 goles",
-          "line": 2.5,
-          "p": 0.5527681066669196,
-          "fairOdds": 1.809076876793415
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5 goles",
-          "line": 2.5,
-          "p": 0.44723189333308044,
-          "fairOdds": 2.2359764920773215
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5 goles",
-          "line": 3.5,
-          "p": 0.32915092536694224,
-          "fairOdds": 3.0381199715151506
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5 goles",
-          "line": 3.5,
-          "p": 0.6708490746330578,
-          "fairOdds": 1.4906482513179016
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.566248406421037,
-          "fairOdds": 1.7660093850338268
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.433751593578963,
-          "fairOdds": 2.305467034135411
-        },
-        {
-          "market": "team_totals",
-          "selection": "Coquimbo Unido más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.501108711245425,
-          "fairOdds": 1.9955749671855854
-        },
-        {
-          "market": "team_totals",
-          "selection": "Coquimbo Unido menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.498891288754575,
-          "fairOdds": 2.004444700761133
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes Limache más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.3419340940418103,
-          "fairOdds": 2.9245401889573612
-        },
-        {
-          "market": "team_totals",
-          "selection": "Deportes Limache menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.6580659059581897,
-          "fairOdds": 1.5196046337394284
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10719530259768491,
-          "fairOdds": 9.328766986675747
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.0986931611620039,
-          "fairOdds": 10.132414325634066
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09488988948687264,
-          "fairOdds": 10.53853055797207
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Coquimbo Unido gana",
-              "p": 0.4893137390430986,
-              "fairOdds": 2.0436785649133804
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22925553363251747,
-              "fairOdds": 4.361944875027263
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Deportes Limache gana",
-              "p": 0.2814307273243841,
-              "fairOdds": 3.553272272388988
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Coquimbo Unido o empate",
-              "p": 0.7185692726756161,
-              "fairOdds": 1.3916542747179648
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Deportes Limache o empate",
-              "p": 0.5106862609569016,
-              "fairOdds": 1.9581494088488764
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7707444663674827,
-              "fairOdds": 1.2974468758926005
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.7788919546887567,
-              "fairOdds": 1.2838751176979322
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5 goles",
-              "line": 2.5,
-              "p": 0.5527681066669196,
-              "fairOdds": 1.809076876793415
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.44723189333308044,
-              "fairOdds": 2.2359764920773215
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5 goles",
-              "line": 3.5,
-              "p": 0.32915092536694224,
-              "fairOdds": 3.0381199715151506
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.6708490746330578,
-              "fairOdds": 1.4906482513179016
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.566248406421037,
-              "fairOdds": 1.7660093850338268
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.433751593578963,
-              "fairOdds": 2.305467034135411
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Coquimbo Unido más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.501108711245425,
-              "fairOdds": 1.9955749671855854
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Coquimbo Unido menos de 1.5 goles",
-              "line": 1.5,
-              "p": 0.498891288754575,
-              "fairOdds": 2.004444700761133
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Deportes Limache más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.3419340940418103,
-              "fairOdds": 2.9245401889573612
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Deportes Limache menos de 1.5 goles",
-              "line": 1.5,
-              "p": 0.6580659059581897,
-              "fairOdds": 1.5196046337394284
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10719530259768491,
-              "fairOdds": 9.328766986675747
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.0986931611620039,
-              "fairOdds": 10.132414325634066
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09488988948687264,
-              "fairOdds": 10.53853055797207
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10719530259768491
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.27 goles/partido",
-          "detail": "3 % más que la media · 13 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.23 concedidos/partido",
-          "detail": "3 % más que la media · 13 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.21 goles/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.21 concedidos/partido",
-          "detail": "en la media de la liga · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.33",
-          "detail": "estimada de 104 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–3.9",
-          "detail": "local 27%–71% · 104 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "9.º · 17 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "6.º · 19 pts",
-          "detail": "de 16 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-P-G-G-G · 12 pts",
-          "detail": "10 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "E-G-G-P-P · 7 pts",
-          "detail": "6 goles a favor · 7 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Liga de Primera · corte 24 nov 2026, 21:01",
-        "Fuerza ajustada por rival · COQ 1.03 / 1.02 · DEP 1.00 / 1.03",
-        "Ponderando 91.8 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.68 – 1.21 · total 2.89",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-11-24T21:01:09.804Z",
-      "publishedAt": "2026-11-24T21:01:09.804Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.7788919546887567,
-          "fairOdds": 1.2838751176979322
-        },
-        {
-          "profile": "intermedia",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5 goles",
-          "line": 3.5,
-          "p": 0.6708490746330578,
-          "fairOdds": 1.4906482513179016
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "x2",
-          "label": "Deportes Limache o empate",
-          "p": 0.5106862609569016,
-          "fairOdds": 1.9581494088488764
-        }
-      ],
-      "confidence": {
-        "score": 48,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Rango de incertidumbre amplio"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09488988948687264
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.9 goles: 1.7 de Coquimbo Unido y 1.2 de Deportes Limache."
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 6
-        }
-      },
-      "picksAt": "2026-11-24T21:01:09.804Z",
-      "matchContext": {
-        "referee": "Hector Jona",
-        "refereeStats": {
-          "country": "Chile",
-          "matches": 18,
-          "avgYellow": 5.22,
-          "avgRed": 0.56,
-          "avgFouls": 20.7,
-          "avgGoals": 2.67
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 20,
-          "windSpeedKmh": 43
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 1
-        },
-        "stageName": "Regular season",
-        "venueCity": "Coquimbo",
-        "venueCountry": "Chile",
-        "venueCapacity": 18750
-      }
-    },
     "primera-chile-2026-11-28-colo-colo-deportes-la-se-t47hhe": {
       "game": "primera-chile-2026-11-28-colo-colo-deportes-la-se-t47hhe",
       "model": {
@@ -1687,11 +1202,11 @@
         "referee": "Franco Esteban Jimenez Lazo",
         "refereeStats": {
           "country": "Chile",
-          "matches": 14,
-          "avgYellow": 4.5,
-          "avgRed": 0.36,
+          "matches": 15,
+          "avgYellow": 4.53,
+          "avgRed": 0.53,
           "avgFouls": 21,
-          "avgGoals": 3.21
+          "avgGoals": 3.27
         },
         "weather": {
           "description": "cloudy",
@@ -1703,7 +1218,7 @@
           "home": 0,
           "away": 1
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Santiago",
         "venueCountry": "Chile",
         "venueCapacity": 47000
@@ -2190,7 +1705,7 @@
           "home": 1,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Santiago",
         "venueCountry": "Chile",
         "venueCapacity": 20249
@@ -2679,7 +2194,7 @@
           "home": 0,
           "away": 4
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Concepción",
         "venueCountry": "Chile",
         "venueCapacity": 30448
@@ -3153,11 +2668,11 @@
         "referee": "Jose Cabero Rebolledo",
         "refereeStats": {
           "country": "Chile",
-          "matches": 32,
-          "avgYellow": 3.59,
-          "avgRed": 0.38,
-          "avgFouls": 20.7,
-          "avgGoals": 2.94
+          "matches": 33,
+          "avgYellow": 3.58,
+          "avgRed": 0.36,
+          "avgFouls": 20.9,
+          "avgGoals": 2.85
         },
         "weather": {
           "description": "cloudy",
@@ -3169,7 +2684,7 @@
           "home": 1,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Chillan",
         "venueCountry": "Chile",
         "venueCapacity": 12000
@@ -3642,11 +3157,11 @@
         "referee": "Cristian Garay",
         "refereeStats": {
           "country": "Chile",
-          "matches": 56,
-          "avgYellow": 4.25,
+          "matches": 57,
+          "avgYellow": 4.23,
           "avgRed": 0.23,
-          "avgFouls": 22,
-          "avgGoals": 2.61
+          "avgFouls": 22.1,
+          "avgGoals": 2.6
         },
         "weather": {
           "description": "clear",
@@ -3658,7 +3173,7 @@
           "home": 1,
           "away": 1
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "La Calera",
         "venueCountry": "Chile",
         "venueCapacity": 9200
@@ -4147,7 +3662,7 @@
           "home": 0,
           "away": 1
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Vina del Mar",
         "venueCountry": "Chile",
         "venueCapacity": 23423
@@ -4637,7 +4152,7 @@
           "home": 2,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Santiago",
         "venueCountry": "Chile",
         "venueCapacity": 12000
@@ -5125,7 +4640,7 @@
           "home": 0,
           "away": 1
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "La Cisterna",
         "venueCountry": "Chile",
         "venueCapacity": 8000
@@ -5612,7 +5127,7 @@
           "home": 0,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Talcahuano",
         "venueCountry": "Chile",
         "venueCapacity": 10500
@@ -6097,7 +5612,7 @@
           "home": 0,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Limache",
         "venueCountry": "Chile",
         "venueCapacity": 3000
@@ -6583,7 +6098,7 @@
           "home": 0,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "La Serena",
         "venueCountry": "Chile",
         "venueCapacity": 18243
@@ -7070,7 +6585,7 @@
           "home": 0,
           "away": 1
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Concepción",
         "venueCountry": "Chile",
         "venueCapacity": 30448
@@ -7557,7 +7072,7 @@
           "home": 0,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Santiago",
         "venueCountry": "Chile",
         "venueCapacity": 48665
@@ -8030,11 +7545,11 @@
         "referee": "Cristian Garay",
         "refereeStats": {
           "country": "Chile",
-          "matches": 56,
-          "avgYellow": 4.25,
+          "matches": 57,
+          "avgYellow": 4.23,
           "avgRed": 0.23,
-          "avgFouls": 22,
-          "avgGoals": 2.61
+          "avgFouls": 22.1,
+          "avgGoals": 2.6
         },
         "weather": {
           "description": "clear",
@@ -8046,7 +7561,7 @@
           "home": 1,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "Rancagua",
         "venueCountry": "Chile",
         "venueCapacity": 14450
@@ -8534,10 +8049,466 @@
           "home": 0,
           "away": 0
         },
-        "stageName": "Regular season",
+        "stageName": "League phase",
         "venueCity": "El Salvador",
         "venueCountry": "Chile",
         "venueCapacity": 12000
+      }
+    },
+    "primera-chile-2026-12-14-universidad-ca-everton-vina-m-x2h8q4": {
+      "game": "primera-chile-2026-12-14-universidad-ca-everton-vina-m-x2h8q4",
+      "model": {
+        "id": "pitchlab-statistical-primera-chile",
+        "version": "2.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.8532057626123077,
+        "away": 1.6818339972650531,
+        "total": 3.535039759877361,
+        "margin": 0.17137176534725462
+      },
+      "x12": [
+        0.429096427991362,
+        0.21171105786424388,
+        0.35919251414439435
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Universidad Católica gana",
+          "p": 0.429096427991362,
+          "fairOdds": 2.3304785003247117
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.21171105786424388,
+          "fairOdds": 4.72341884305936
+        },
+        {
+          "market": "h2h",
+          "selection": "Everton de Viña del Ma gana",
+          "p": 0.35919251414439435,
+          "fairOdds": 2.7840223852716566
+        },
+        {
+          "market": "double_chance",
+          "selection": "Universidad Católica o empate",
+          "p": 0.6408074858556059,
+          "fairOdds": 1.5605310831611157
+        },
+        {
+          "market": "double_chance",
+          "selection": "Everton de Viña del Ma o empate",
+          "p": 0.5709035720086382,
+          "fairOdds": 1.7516092892564163
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7882889421357564,
+          "fairOdds": 1.268570376352918
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.8632244516071919,
+          "fairOdds": 1.1584472591550818
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5 goles",
+          "line": 2.5,
+          "p": 0.6855832791096469,
+          "fairOdds": 1.4586120030504242
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5 goles",
+          "line": 2.5,
+          "p": 0.3144167208903531,
+          "fairOdds": 3.1804924279098095
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5 goles",
+          "line": 3.5,
+          "p": 0.470906093129166,
+          "fairOdds": 2.123565642047676
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5 goles",
+          "line": 3.5,
+          "p": 0.529093906870834,
+          "fairOdds": 1.8900236555627672
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6818465041723537,
+          "fairOdds": 1.4666057446665812
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3181534958276463,
+          "fairOdds": 3.1431369232596182
+        },
+        {
+          "market": "team_totals",
+          "selection": "Universidad Católica más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5528040751514408,
+          "fairOdds": 1.8089591682659896
+        },
+        {
+          "market": "team_totals",
+          "selection": "Universidad Católica menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4471959248485592,
+          "fairOdds": 2.236156334248004
+        },
+        {
+          "market": "team_totals",
+          "selection": "Everton de Viña del Ma más de 1.5 goles",
+          "line": 1.5,
+          "p": 0.5010909488754658,
+          "fairOdds": 1.995645705124333
+        },
+        {
+          "market": "team_totals",
+          "selection": "Everton de Viña del Ma menos de 1.5 goles",
+          "line": 1.5,
+          "p": 0.4989090511245342,
+          "fairOdds": 2.0043733376775057
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–1",
+          "p": 0.08633454614014505,
+          "fairOdds": 11.582848867667886
+        },
+        {
+          "market": "correct_score",
+          "selection": "2–1",
+          "p": 0.08420825179970261,
+          "fairOdds": 11.875320750971007
+        },
+        {
+          "market": "correct_score",
+          "selection": "1–2",
+          "p": 0.07642124991418121,
+          "fairOdds": 13.085365668880975
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Universidad Católica gana",
+              "p": 0.429096427991362,
+              "fairOdds": 2.3304785003247117
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.21171105786424388,
+              "fairOdds": 4.72341884305936
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Everton de Viña del Ma gana",
+              "p": 0.35919251414439435,
+              "fairOdds": 2.7840223852716566
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Universidad Católica o empate",
+              "p": 0.6408074858556059,
+              "fairOdds": 1.5605310831611157
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Everton de Viña del Ma o empate",
+              "p": 0.5709035720086382,
+              "fairOdds": 1.7516092892564163
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7882889421357564,
+              "fairOdds": 1.268570376352918
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.8632244516071919,
+              "fairOdds": 1.1584472591550818
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5 goles",
+              "line": 2.5,
+              "p": 0.6855832791096469,
+              "fairOdds": 1.4586120030504242
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5 goles",
+              "line": 2.5,
+              "p": 0.3144167208903531,
+              "fairOdds": 3.1804924279098095
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5 goles",
+              "line": 3.5,
+              "p": 0.470906093129166,
+              "fairOdds": 2.123565642047676
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5 goles",
+              "line": 3.5,
+              "p": 0.529093906870834,
+              "fairOdds": 1.8900236555627672
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6818465041723537,
+              "fairOdds": 1.4666057446665812
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3181534958276463,
+              "fairOdds": 3.1431369232596182
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo (1.5)",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "Universidad Católica más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5528040751514408,
+              "fairOdds": 1.8089591682659896
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "Universidad Católica menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4471959248485592,
+              "fairOdds": 2.236156334248004
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "Everton de Viña del Ma más de 1.5 goles",
+              "line": 1.5,
+              "p": 0.5010909488754658,
+              "fairOdds": 1.995645705124333
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "Everton de Viña del Ma menos de 1.5 goles",
+              "line": 1.5,
+              "p": 0.4989090511245342,
+              "fairOdds": 2.0043733376775057
+            }
+          ]
+        },
+        {
+          "group": "Marcador exacto (más probables)",
+          "rows": [
+            {
+              "market": "correct_score",
+              "selection": "1-1",
+              "label": "1–1",
+              "p": 0.08633454614014505,
+              "fairOdds": 11.582848867667886
+            },
+            {
+              "market": "correct_score",
+              "selection": "2-1",
+              "label": "2–1",
+              "p": 0.08420825179970261,
+              "fairOdds": 11.875320750971007
+            },
+            {
+              "market": "correct_score",
+              "selection": "1-2",
+              "label": "1–2",
+              "p": 0.07642124991418121,
+              "fairOdds": 13.085365668880975
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.08633454614014505
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.47 goles/partido",
+          "detail": "13 % más que la media · 16 partidos"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.30 concedidos/partido",
+          "detail": "7 % más que la media · 16 partidos"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.68 goles/partido",
+          "detail": "32 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.27 concedidos/partido",
+          "detail": "4 % más que la media · ajustado por rival"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "×1.26",
+          "detail": "estimada de 121 partidos"
+        },
+        {
+          "key": "uncertainty",
+          "label": "Intervalo 90%",
+          "value": "goles 2.7–5.0",
+          "detail": "local 23%–61% · 121 partidos"
+        },
+        {
+          "key": "home_position",
+          "label": "Posición local",
+          "value": "3.º · 29 pts",
+          "detail": "de 16 equipos"
+        },
+        {
+          "key": "away_position",
+          "label": "Posición visitante",
+          "value": "4.º · 25 pts",
+          "detail": "de 16 equipos"
+        },
+        {
+          "key": "home_form",
+          "label": "Forma local",
+          "value": "G-G-P-G-G · 12 pts",
+          "detail": "9 goles a favor · 4 en contra"
+        },
+        {
+          "key": "away_form",
+          "label": "Forma visitante",
+          "value": "E-P-P-E-G · 5 pts",
+          "detail": "8 goles a favor · 8 en contra"
+        }
+      ],
+      "steps": [
+        "Sincronizando Liga de Primera · corte 14 dic 2026, 22:00",
+        "Fuerza ajustada por rival · UNI 1.13 / 1.04 · EVE 1.32 / 1.07",
+        "Ponderando 104.8 partidos por antigüedad y calidad del rival",
+        "Proyección de goles 1.85 – 1.68 · total 3.54",
+        "Simulando 121 marcadores con incertidumbre del ajuste",
+        "20 mercados listos · marcador proyectado 2–1"
+      ],
+      "inputsAsOf": "2026-12-14T22:00:00.000Z",
+      "publishedAt": "2026-12-14T22:00:00.000Z",
+      "source": "pitchlab-football-v2",
+      "projectedScore": {
+        "home": 2,
+        "away": 1,
+        "p": 0.08420825179970261
+      },
+      "insights": {
+        "why": [
+          "Se esperan 3.5 goles: 1.9 de Universidad Católica y 1.7 de Everton de Viña del Ma.",
+          "Everton de Viña del Ma anota 32 % más que la media.",
+          "Universidad Católica anota 13 % más que la media."
+        ],
+        "headToHead": [
+          {
+            "date": "2026-09-05",
+            "homeTeamId": "primera-chile.everton-vina-mar",
+            "awayTeamId": "primera-chile.universidad-catolica",
+            "homeGoals": 0,
+            "awayGoals": 1
+          }
+        ],
+        "restDays": {
+          "home": 8,
+          "away": 9
+        }
+      },
+      "matchContext": {
+        "referee": "Franco Esteban Jimenez Lazo",
+        "refereeStats": {
+          "country": "Chile",
+          "matches": 15,
+          "avgYellow": 4.53,
+          "avgRed": 0.53,
+          "avgFouls": 21,
+          "avgGoals": 3.27
+        },
+        "weather": {
+          "description": "unknown",
+          "temperatureC": 20,
+          "windSpeedKmh": 13
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
+        "stageName": "Final"
       }
     }
   },
@@ -8587,17 +8558,37 @@
       "name": "Universidad Católica",
       "shortName": "Universidad Católica",
       "code": "UNI",
-      "played": 15,
+      "played": 16,
       "won": 9,
       "drawn": 2,
-      "lost": 4,
-      "goalsFor": 26,
-      "goalsAgainst": 21,
+      "lost": 5,
+      "goalsFor": 27,
+      "goalsAgainst": 24,
       "points": 29,
       "form": [
         "W",
-        "W",
         "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "primera-chile.everton-vina-mar",
+      "name": "Everton de Viña del Mar",
+      "shortName": "Everton de Viña del Ma",
+      "code": "EVE",
+      "played": 16,
+      "won": 7,
+      "drawn": 4,
+      "lost": 5,
+      "goalsFor": 33,
+      "goalsAgainst": 25,
+      "points": 25,
+      "form": [
+        "L",
+        "L",
+        "D",
         "W",
         "W"
       ]
@@ -8640,26 +8631,6 @@
         "W",
         "D",
         "D"
-      ]
-    },
-    {
-      "teamId": "primera-chile.everton-vina-mar",
-      "name": "Everton de Viña del Mar",
-      "shortName": "Everton de Viña del Ma",
-      "code": "EVE",
-      "played": 15,
-      "won": 6,
-      "drawn": 4,
-      "lost": 5,
-      "goalsFor": 30,
-      "goalsAgainst": 24,
-      "points": 22,
-      "form": [
-        "D",
-        "L",
-        "L",
-        "D",
-        "W"
       ]
     },
     {

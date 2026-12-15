@@ -1,98 +1,108 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "updatedAt": "2026-12-13T19:28:51.265Z",
+  "updatedAt": "2026-12-15T08:18:43.472Z",
   "minMinutesGuard": 18,
   "seeds": [
     {
-      "player": "Adam Flagler",
-      "teamSlug": "oklahoma-city-thunder",
-      "teamName": "Oklahoma City Thunder",
-      "position": "G",
+      "player": "Aaron Gordon",
+      "teamSlug": "denver-nuggets",
+      "teamName": "Denver Nuggets",
+      "position": "F",
       "statKey": "pts",
       "statLabel": "Puntos anotados",
-      "baseLine": 8.5,
-      "projectionMean": 8,
-      "projectionSd": 6.48,
+      "baseLine": 9.5,
+      "projectionMean": 9,
+      "projectionSd": 6,
       "last10": [
+        5,
         2,
-        17,
-        5
-      ],
-      "avgMinutes": 24.03,
-      "sampleGames": 3
-    },
-    {
-      "player": "Adam Flagler",
-      "teamSlug": "oklahoma-city-thunder",
-      "teamName": "Oklahoma City Thunder",
-      "position": "G",
-      "statKey": "reb",
-      "statLabel": "Rebotes totales",
-      "baseLine": 3.5,
-      "projectionMean": 3.67,
-      "projectionSd": 2.05,
-      "last10": [
-        1,
-        6,
-        4
-      ],
-      "avgMinutes": 24.03,
-      "sampleGames": 3
-    },
-    {
-      "player": "Adam Flagler",
-      "teamSlug": "oklahoma-city-thunder",
-      "teamName": "Oklahoma City Thunder",
-      "position": "G",
-      "statKey": "ast",
-      "statLabel": "Asistencias",
-      "baseLine": 2.5,
-      "projectionMean": 2.67,
-      "projectionSd": 1.89,
-      "last10": [
-        0,
-        4,
-        4
-      ],
-      "avgMinutes": 24.03,
-      "sampleGames": 3
-    },
-    {
-      "player": "Adam Flagler",
-      "teamSlug": "oklahoma-city-thunder",
-      "teamName": "Oklahoma City Thunder",
-      "position": "G",
-      "statKey": "tpm",
-      "statLabel": "Triples anotados",
-      "baseLine": 1.5,
-      "projectionMean": 1.67,
-      "projectionSd": 1.7,
-      "last10": [
-        0,
-        4,
-        1
-      ],
-      "avgMinutes": 24.03,
-      "sampleGames": 3
-    },
-    {
-      "player": "Adam Flagler",
-      "teamSlug": "oklahoma-city-thunder",
-      "teamName": "Oklahoma City Thunder",
-      "position": "G",
-      "statKey": "pra",
-      "statLabel": "Puntos + Rebotes + Asistencias",
-      "baseLine": 14.5,
-      "projectionMean": 14.33,
-      "projectionSd": 9.84,
-      "last10": [
+        9,
         3,
-        27,
+        13,
+        8,
+        1,
+        18,
+        18,
         13
       ],
-      "avgMinutes": 24.03,
-      "sampleGames": 3
+      "avgMinutes": 27.4,
+      "sampleGames": 10
+    },
+    {
+      "player": "Aaron Gordon",
+      "teamSlug": "denver-nuggets",
+      "teamName": "Denver Nuggets",
+      "position": "F",
+      "statKey": "reb",
+      "statLabel": "Rebotes totales",
+      "baseLine": 4.5,
+      "projectionMean": 4.9,
+      "projectionSd": 2.12,
+      "last10": [
+        4,
+        3,
+        7,
+        2,
+        5,
+        6,
+        3,
+        8,
+        3,
+        8
+      ],
+      "avgMinutes": 27.4,
+      "sampleGames": 10
+    },
+    {
+      "player": "Aaron Gordon",
+      "teamSlug": "denver-nuggets",
+      "teamName": "Denver Nuggets",
+      "position": "F",
+      "statKey": "ast",
+      "statLabel": "Asistencias",
+      "baseLine": 3.5,
+      "projectionMean": 3,
+      "projectionSd": 1.48,
+      "last10": [
+        3,
+        5,
+        4,
+        2,
+        0,
+        4,
+        3,
+        5,
+        2,
+        2
+      ],
+      "avgMinutes": 27.4,
+      "sampleGames": 10
+    },
+    {
+      "player": "Aaron Gordon",
+      "teamSlug": "denver-nuggets",
+      "teamName": "Denver Nuggets",
+      "position": "F",
+      "statKey": "pra",
+      "statLabel": "Puntos + Rebotes + Asistencias",
+      "baseLine": 16.5,
+      "projectionMean": 16.9,
+      "projectionSd": 7.44,
+      "last10": [
+        12,
+        10,
+        20,
+        7,
+        18,
+        18,
+        7,
+        31,
+        23,
+        23
+      ],
+      "avgMinutes": 27.4,
+      "sampleGames": 10
     },
     {
       "player": "Aaron Nesmith",
@@ -101,10 +111,11 @@
       "position": "GF",
       "statKey": "pts",
       "statLabel": "Puntos anotados",
-      "baseLine": 9.5,
-      "projectionMean": 9.9,
-      "projectionSd": 5.75,
+      "baseLine": 11.5,
+      "projectionMean": 11.9,
+      "projectionSd": 8.8,
       "last10": [
+        32,
         10,
         17,
         16,
@@ -113,10 +124,9 @@
         6,
         9,
         2,
-        2,
-        12
+        2
       ],
-      "avgMinutes": 31.41,
+      "avgMinutes": 31.23,
       "sampleGames": 10
     },
     {
@@ -127,9 +137,10 @@
       "statKey": "reb",
       "statLabel": "Rebotes totales",
       "baseLine": 4.5,
-      "projectionMean": 4.6,
-      "projectionSd": 2.24,
+      "projectionMean": 4.8,
+      "projectionSd": 2.27,
       "last10": [
+        6,
         6,
         2,
         4,
@@ -138,10 +149,9 @@
         4,
         2,
         10,
-        3,
-        4
+        3
       ],
-      "avgMinutes": 31.41,
+      "avgMinutes": 31.23,
       "sampleGames": 10
     },
     {
@@ -152,9 +162,10 @@
       "statKey": "ast",
       "statLabel": "Asistencias",
       "baseLine": 3.5,
-      "projectionMean": 3.2,
-      "projectionSd": 1.83,
+      "projectionMean": 3.1,
+      "projectionSd": 1.81,
       "last10": [
+        3,
         4,
         4,
         3,
@@ -163,10 +174,9 @@
         0,
         2,
         7,
-        3,
-        4
+        3
       ],
-      "avgMinutes": 31.41,
+      "avgMinutes": 31.23,
       "sampleGames": 10
     },
     {
@@ -177,9 +187,10 @@
       "statKey": "tpm",
       "statLabel": "Triples anotados",
       "baseLine": 1.5,
-      "projectionMean": 1,
-      "projectionSd": 1.1,
+      "projectionMean": 1.6,
+      "projectionSd": 1.8,
       "last10": [
+        6,
         2,
         2,
         2,
@@ -188,10 +199,9 @@
         0,
         0,
         0,
-        0,
         0
       ],
-      "avgMinutes": 31.41,
+      "avgMinutes": 31.23,
       "sampleGames": 10
     },
     {
@@ -201,10 +211,11 @@
       "position": "GF",
       "statKey": "pra",
       "statLabel": "Puntos + Rebotes + Asistencias",
-      "baseLine": 17.5,
-      "projectionMean": 17.7,
-      "projectionSd": 6.36,
+      "baseLine": 19.5,
+      "projectionMean": 19.8,
+      "projectionSd": 9.47,
       "last10": [
+        41,
         20,
         23,
         23,
@@ -213,10 +224,9 @@
         10,
         13,
         19,
-        8,
-        20
+        8
       ],
-      "avgMinutes": 31.41,
+      "avgMinutes": 31.23,
       "sampleGames": 10
     }
   ]

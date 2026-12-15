@@ -5,77 +5,11 @@
   "season": "brasileirao-2026",
   "seasonLabel": "2026",
   "periodLabel": "Regular season · Matchday 37",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-15T08:19:57.739Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "brasileirao.bahia": {
-      "teamId": "brasileirao.bahia",
-      "name": "Bahia",
-      "shortName": "Bahia",
-      "code": "BAH",
-      "forPerGame": 1.380952380952381,
-      "againstPerGame": 1.1904761904761905,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.1558713339355393,
-      "adjustedAgainst": 1.0534984206600018
-    },
-    "brasileirao.chapecoense": {
-      "teamId": "brasileirao.chapecoense",
-      "name": "Chapecoense",
-      "shortName": "Chapecoense",
-      "code": "CHA",
-      "forPerGame": 0.9523809523809523,
-      "againstPerGame": 1.9523809523809523,
-      "gamesPlayed": 21,
-      "adjustedFor": 0.9195096802043524,
-      "adjustedAgainst": 1.4579508473160452
-    },
-    "brasileirao.mirassol": {
-      "teamId": "brasileirao.mirassol",
-      "name": "Mirassol",
-      "shortName": "Mirassol",
-      "code": "MIR",
-      "forPerGame": 1.1428571428571428,
-      "againstPerGame": 1.2380952380952381,
-      "gamesPlayed": 21,
-      "adjustedFor": 1.0132404591520094,
-      "adjustedAgainst": 1.0281892750073929
-    },
-    "brasileirao.gremio": {
-      "teamId": "brasileirao.gremio",
-      "name": "Grêmio",
-      "shortName": "Grêmio",
-      "code": "GRE",
-      "forPerGame": 1.1,
-      "againstPerGame": 1.35,
-      "gamesPlayed": 20,
-      "adjustedFor": 0.9983969196717402,
-      "adjustedAgainst": 1.1269918470176372
-    },
-    "brasileirao.fluminense": {
-      "teamId": "brasileirao.fluminense",
-      "name": "Fluminense",
-      "shortName": "Fluminense",
-      "code": "FLU",
-      "forPerGame": 1.5,
-      "againstPerGame": 1.1,
-      "gamesPlayed": 20,
-      "adjustedFor": 1.2305244014426333,
-      "adjustedAgainst": 0.9897615804823378
-    },
-    "brasileirao.red-bull-bragantino": {
-      "teamId": "brasileirao.red-bull-bragantino",
-      "name": "Red Bull Bragantino",
-      "shortName": "Red Bull Bragantino",
-      "code": "RED",
-      "forPerGame": 1.15,
-      "againstPerGame": 1.2,
-      "gamesPlayed": 20,
-      "adjustedFor": 1.0348006097620333,
-      "adjustedAgainst": 1.0399836310350976
-    },
     "brasileirao.atletico-mineiro": {
       "teamId": "brasileirao.atletico-mineiro",
       "name": "Atlético Mineiro",
@@ -84,8 +18,19 @@
       "forPerGame": 1.2,
       "againstPerGame": 1.1,
       "gamesPlayed": 20,
-      "adjustedFor": 1.021164924086167,
-      "adjustedAgainst": 0.9995998016513644
+      "adjustedFor": 1.023158107552424,
+      "adjustedAgainst": 1.0023564374198288
+    },
+    "brasileirao.bahia": {
+      "teamId": "brasileirao.bahia",
+      "name": "Bahia",
+      "shortName": "Bahia",
+      "code": "BAH",
+      "forPerGame": 1.35,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 20,
+      "adjustedFor": 1.1590003527569186,
+      "adjustedAgainst": 1.078557401328661
     },
     "brasileirao.coritiba": {
       "teamId": "brasileirao.coritiba",
@@ -95,8 +40,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.55,
       "gamesPlayed": 20,
-      "adjustedFor": 0.927664926200499,
-      "adjustedAgainst": 1.2428447856194207
+      "adjustedFor": 0.9306670385467873,
+      "adjustedAgainst": 1.245116434205186
     },
     "brasileirao.palmeiras": {
       "teamId": "brasileirao.palmeiras",
@@ -106,8 +51,8 @@
       "forPerGame": 1.75,
       "againstPerGame": 0.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3584331901680946,
-      "adjustedAgainst": 0.8526079323607838
+      "adjustedFor": 1.360274496721445,
+      "adjustedAgainst": 0.8551828328894997
     },
     "brasileirao.sao-paulo": {
       "teamId": "brasileirao.sao-paulo",
@@ -117,8 +62,8 @@
       "forPerGame": 1.05,
       "againstPerGame": 1.15,
       "gamesPlayed": 20,
-      "adjustedFor": 0.9419674355962049,
-      "adjustedAgainst": 1.008642269356842
+      "adjustedFor": 0.9447154605379458,
+      "adjustedAgainst": 1.0112973883537808
     },
     "brasileirao.athletico": {
       "teamId": "brasileirao.athletico",
@@ -128,8 +73,8 @@
       "forPerGame": 1.65,
       "againstPerGame": 1.65,
       "gamesPlayed": 20,
-      "adjustedFor": 1.3419844247329986,
-      "adjustedAgainst": 1.3428593523064576
+      "adjustedFor": 1.3438075728213168,
+      "adjustedAgainst": 1.3453230057122687
     },
     "brasileirao.internacional": {
       "teamId": "brasileirao.internacional",
@@ -139,8 +84,8 @@
       "forPerGame": 1.15,
       "againstPerGame": 1.5,
       "gamesPlayed": 20,
-      "adjustedFor": 1.03824212175276,
-      "adjustedAgainst": 1.221030851154472
+      "adjustedFor": 1.040788776828166,
+      "adjustedAgainst": 1.2234775342553752
     },
     "brasileirao.cruzeiro": {
       "teamId": "brasileirao.cruzeiro",
@@ -150,8 +95,19 @@
       "forPerGame": 1.95,
       "againstPerGame": 1.2,
       "gamesPlayed": 20,
-      "adjustedFor": 1.5211947040979414,
-      "adjustedAgainst": 1.0569654514773112
+      "adjustedFor": 1.5228525467495373,
+      "adjustedAgainst": 1.0591177953345252
+    },
+    "brasileirao.chapecoense": {
+      "teamId": "brasileirao.chapecoense",
+      "name": "Chapecoense",
+      "shortName": "Chapecoense",
+      "code": "CHA",
+      "forPerGame": 1,
+      "againstPerGame": 1.95,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9450861745660353,
+      "adjustedAgainst": 1.4611182889794652
     },
     "brasileirao.flamengo": {
       "teamId": "brasileirao.flamengo",
@@ -161,8 +117,8 @@
       "forPerGame": 2.142857142857143,
       "againstPerGame": 0.8095238095238095,
       "gamesPlayed": 21,
-      "adjustedFor": 1.5824133511030123,
-      "adjustedAgainst": 0.8357024529419109
+      "adjustedFor": 1.5850074128621006,
+      "adjustedAgainst": 0.83827232630317
     },
     "brasileirao.botafogo": {
       "teamId": "brasileirao.botafogo",
@@ -172,8 +128,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 1.6,
       "gamesPlayed": 20,
-      "adjustedFor": 0.7713354238682874,
-      "adjustedAgainst": 1.3148634227386016
+      "adjustedFor": 0.774085575458691,
+      "adjustedAgainst": 1.3173539569095882
     },
     "brasileirao.vitoria": {
       "teamId": "brasileirao.vitoria",
@@ -183,8 +139,8 @@
       "forPerGame": 1.1,
       "againstPerGame": 1.75,
       "gamesPlayed": 20,
-      "adjustedFor": 1.0215950940263037,
-      "adjustedAgainst": 1.402321490725758
+      "adjustedFor": 1.0240789479466799,
+      "adjustedAgainst": 1.4046190035128079
     },
     "brasileirao.corinthians": {
       "teamId": "brasileirao.corinthians",
@@ -194,8 +150,8 @@
       "forPerGame": 1.45,
       "againstPerGame": 1.25,
       "gamesPlayed": 20,
-      "adjustedFor": 1.2023843946110138,
-      "adjustedAgainst": 1.0838221317798178
+      "adjustedFor": 1.205446947658348,
+      "adjustedAgainst": 1.0865111472037454
     },
     "brasileirao.remo": {
       "teamId": "brasileirao.remo",
@@ -205,8 +161,8 @@
       "forPerGame": 1.05,
       "againstPerGame": 1.9,
       "gamesPlayed": 20,
-      "adjustedFor": 0.966912253844634,
-      "adjustedAgainst": 1.4628039618838309
+      "adjustedFor": 0.9696620580211847,
+      "adjustedAgainst": 1.465110517390565
     },
     "brasileirao.santos": {
       "teamId": "brasileirao.santos",
@@ -216,8 +172,8 @@
       "forPerGame": 1.631578947368421,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 1.3171209126192738,
-      "adjustedAgainst": 1.0287635842200253
+      "adjustedFor": 1.3193405165419636,
+      "adjustedAgainst": 1.0312972776939549
     },
     "brasileirao.vasco-gama": {
       "teamId": "brasileirao.vasco-gama",
@@ -227,8 +183,52 @@
       "forPerGame": 1.5789473684210527,
       "againstPerGame": 1.1578947368421053,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2894858872557973,
-      "adjustedAgainst": 1.015828371394098
+      "adjustedFor": 1.2918504951486371,
+      "adjustedAgainst": 1.0180821459107077
+    },
+    "brasileirao.mirassol": {
+      "teamId": "brasileirao.mirassol",
+      "name": "Mirassol",
+      "shortName": "Mirassol",
+      "code": "MIR",
+      "forPerGame": 1.1,
+      "againstPerGame": 1.25,
+      "gamesPlayed": 20,
+      "adjustedFor": 0.9987622207162823,
+      "adjustedAgainst": 1.0281155747663564
+    },
+    "brasileirao.red-bull-bragantino": {
+      "teamId": "brasileirao.red-bull-bragantino",
+      "name": "Red Bull Bragantino",
+      "shortName": "Red Bull Bragantino",
+      "code": "RED",
+      "forPerGame": 1.1578947368421053,
+      "againstPerGame": 1.2105263157894737,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.0355948989750343,
+      "adjustedAgainst": 1.0563459290016004
+    },
+    "brasileirao.gremio": {
+      "teamId": "brasileirao.gremio",
+      "name": "Grêmio",
+      "shortName": "Grêmio",
+      "code": "GRE",
+      "forPerGame": 1.105263157894737,
+      "againstPerGame": 1.3157894736842106,
+      "gamesPlayed": 19,
+      "adjustedFor": 0.9981924913832397,
+      "adjustedAgainst": 1.112274979014621
+    },
+    "brasileirao.fluminense": {
+      "teamId": "brasileirao.fluminense",
+      "name": "Fluminense",
+      "shortName": "Fluminense",
+      "code": "FLU",
+      "forPerGame": 1.5263157894736843,
+      "againstPerGame": 1.105263157894737,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.246585264943787,
+      "adjustedAgainst": 0.9904069501974792
     }
   },
   "games": [
@@ -262,7 +262,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -296,7 +296,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -330,7 +330,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -364,7 +364,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -398,7 +398,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -432,7 +432,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -466,7 +466,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -500,7 +500,7 @@
       "result": {
         "home": 4,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -534,7 +534,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -568,7 +568,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +602,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -636,7 +636,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -670,7 +670,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -704,7 +704,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -738,7 +738,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     },
@@ -772,7 +772,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-15T08:19:57.739Z",
         "source": "pitchlab-feed"
       }
     }
@@ -8734,26 +8734,6 @@
       ]
     },
     {
-      "teamId": "brasileirao.bahia",
-      "name": "Bahia",
-      "shortName": "Bahia",
-      "code": "BAH",
-      "played": 21,
-      "won": 9,
-      "drawn": 7,
-      "lost": 5,
-      "goalsFor": 29,
-      "goalsAgainst": 25,
-      "points": 34,
-      "form": [
-        "L",
-        "D",
-        "L",
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "brasileirao.vasco-gama",
       "name": "Vasco da Gama",
       "shortName": "Vasco da Gama",
@@ -8778,19 +8758,39 @@
       "name": "Fluminense",
       "shortName": "Fluminense",
       "code": "FLU",
-      "played": 20,
+      "played": 19,
       "won": 9,
-      "drawn": 5,
+      "drawn": 4,
       "lost": 6,
-      "goalsFor": 30,
-      "goalsAgainst": 22,
-      "points": 32,
+      "goalsFor": 29,
+      "goalsAgainst": 21,
+      "points": 31,
       "form": [
         "W",
         "W",
         "W",
         "L",
         "L"
+      ]
+    },
+    {
+      "teamId": "brasileirao.bahia",
+      "name": "Bahia",
+      "shortName": "Bahia",
+      "code": "BAH",
+      "played": 20,
+      "won": 8,
+      "drawn": 7,
+      "lost": 5,
+      "goalsFor": 27,
+      "goalsAgainst": 25,
+      "points": 31,
+      "form": [
+        "L",
+        "D",
+        "L",
+        "W",
+        "W"
       ]
     },
     {
@@ -8838,39 +8838,19 @@
       "name": "Mirassol",
       "shortName": "Mirassol",
       "code": "MIR",
-      "played": 21,
-      "won": 7,
+      "played": 20,
+      "won": 6,
       "drawn": 7,
       "lost": 7,
-      "goalsFor": 24,
-      "goalsAgainst": 26,
-      "points": 28,
+      "goalsFor": 22,
+      "goalsAgainst": 25,
+      "points": 25,
       "form": [
         "W",
         "D",
         "L",
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "brasileirao.red-bull-bragantino",
-      "name": "Red Bull Bragantino",
-      "shortName": "Red Bull Bragantino",
-      "code": "RED",
-      "played": 20,
-      "won": 6,
-      "drawn": 6,
-      "lost": 8,
-      "goalsFor": 23,
-      "goalsAgainst": 24,
-      "points": 24,
-      "form": [
-        "W",
-        "L",
-        "W",
-        "L",
-        "W"
       ]
     },
     {
@@ -8914,16 +8894,36 @@
       ]
     },
     {
+      "teamId": "brasileirao.red-bull-bragantino",
+      "name": "Red Bull Bragantino",
+      "shortName": "Red Bull Bragantino",
+      "code": "RED",
+      "played": 19,
+      "won": 6,
+      "drawn": 5,
+      "lost": 8,
+      "goalsFor": 22,
+      "goalsAgainst": 23,
+      "points": 23,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "brasileirao.gremio",
       "name": "Grêmio",
       "shortName": "Grêmio",
       "code": "GRE",
-      "played": 20,
+      "played": 19,
       "won": 6,
       "drawn": 5,
-      "lost": 9,
-      "goalsFor": 22,
-      "goalsAgainst": 27,
+      "lost": 8,
+      "goalsFor": 21,
+      "goalsAgainst": 25,
       "points": 23,
       "form": [
         "L",
@@ -9018,12 +9018,12 @@
       "name": "Chapecoense",
       "shortName": "Chapecoense",
       "code": "CHA",
-      "played": 21,
+      "played": 20,
       "won": 4,
       "drawn": 4,
-      "lost": 13,
+      "lost": 12,
       "goalsFor": 20,
-      "goalsAgainst": 41,
+      "goalsAgainst": 39,
       "points": 16,
       "form": [
         "L",
