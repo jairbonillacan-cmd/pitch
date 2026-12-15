@@ -98,9 +98,11 @@ import {
   loadLeagueSnapshotEnvelope,
   loadSelectedLeagueSnapshots,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
+  readShellCalendarIndexFast,
   resolveSnapshotsRoot,
   type ProductLeague,
+  type ShellCalendarGame,
+  type ShellCalendarLeagueEntry,
   type SnapshotEnvelope,
 } from "./snapshots";
 import {
@@ -379,7 +381,16 @@ export function invalidatePlatformDataStampCache(): void {
   invalidateSnapshotsStampCache();
 }
 
-function eligibleCalendarGames(data: NonNullable<SnapshotEnvelope["data"]>, nowMs: number) {
+function eligibleCalendarGames<
+  TGame extends { readonly status: "NS" | "FT" | "LIVE"; readonly kickoffUtc: string },
+>(
+  data: {
+    readonly league: NonNullable<SnapshotEnvelope["data"]>["league"];
+    readonly generatedAt: string;
+    readonly games: readonly TGame[];
+  },
+  nowMs: number,
+): TGame[] {
   const threshold = getLeagueCapability(data.league)?.minFreshnessHours;
   const age = (nowMs - Date.parse(data.generatedAt)) / 3_600_000;
   const stale = !isTier1League(data.league) && (threshold == null || !Number.isFinite(age) || age > threshold);
@@ -698,6 +709,10 @@ const finishedGamesCache = new BoundedStampCache<{
   readonly at: number;
   readonly games: PlatformGame[];
 }>(64);
+const finishedProjectedGamesCache = new BoundedStampCache<{
+  readonly at: number;
+  readonly games: PlatformGame[];
+}>(64);
 let stage1BaseSelectiveMemo: {
   readonly key: string;
   readonly at: number;
@@ -928,6 +943,7 @@ export function clearPlatformDataCachesForTests(): void {
   screenerApiWireCache.clear();
   singleLeagueBundleCache.clear();
   finishedGamesCache.clear();
+  finishedProjectedGamesCache.clear();
   perLeagueBuiltCache.clear();
   stage1BaseSelectiveMemo = null;
   stage1MemberSelectiveMemo = null;
@@ -1180,9 +1196,9 @@ function getInitialVisitorShell(bundle: DatasetMemoBundle): PlatformDataset {
 }
 
 function buildStage1LeagueSummariesFromShellIndex(
-  leaguesMap: Readonly<Record<string, SnapshotEnvelope>>,
+  leaguesMap: Readonly<Record<string, ShellCalendarLeagueEntry>>,
   nowMs: number = Date.now(),
-  eligibleByLeague?: ReadonlyMap<ProductLeague, ReturnType<typeof eligibleCalendarGames>>,
+  eligibleByLeague?: ReadonlyMap<ProductLeague, readonly ShellCalendarGame[]>,
 ): PlatformDataset["leagues"] {
   const mxDay = mxDayId(nowMs);
   const startDate = new Date(`${mxDay}T00:00:00Z`);
@@ -1221,7 +1237,6 @@ function buildStage1LeagueSummariesFromShellIndex(
         }
       }
     }
-    const leader = data.standings?.[0];
     summaries.push({
       league: data.league,
       label: data.leagueLabel,
@@ -1234,8 +1249,8 @@ function buildStage1LeagueSummariesFromShellIndex(
       upcomingCount,
       finishedCount,
       activeInWindow,
-      leaderName: leader?.name,
-      leaderPoints: leader?.points,
+      leaderName: data.leaderName,
+      leaderPoints: data.leaderPoints,
       standings: [],
     });
   }
@@ -1260,13 +1275,13 @@ function getOrBuildSelectiveStage1Base(
   ) {
     return stage1BaseSelectiveMemo;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) return null;
 
   const todayStr = mxDay;
   const tomorrowStr = mxDayId(nowMs + 86_400_000);
   const upcomingDaysSet = new Set<string>();
-  const eligibleByLeague = new Map<ProductLeague, ReturnType<typeof eligibleCalendarGames>>();
+  const eligibleByLeague = new Map<ProductLeague, readonly ShellCalendarGame[]>();
   for (const lg of PRODUCT_LEAGUES) {
     const data = shellIndex.leagues[lg]?.data;
     if (!data) continue;
@@ -1723,7 +1738,7 @@ function getOrBuildSelectiveParlayBundle(
   ) {
     return parlaySelectiveBundleMemo;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) return null;
 
   const parlayHorizonMs = nowMs + 2 * 86_400_000;
@@ -1916,7 +1931,7 @@ export function loadSelectivePublicPreviewDataset(
     }
   }
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   const validProductSet = new Set<string>(PRODUCT_LEAGUES);
   const candidateOrder: ProductLeague[] = [];
   const seen = new Set<ProductLeague>();
@@ -1942,7 +1957,7 @@ export function loadSelectivePublicPreviewDataset(
       const data = shellIndex.leagues[lg]?.data;
       if (!data || data.games.length === 0) continue;
       const hasUsable = data.games.some(
-        (g) => g.status === "FT" || Boolean(g.x12 || g.projection || (g.picks?.length ?? 0) > 0),
+        (g) => g.status === "FT" || Boolean(g.hasSignalOrPicks),
       );
       if (!hasUsable) continue;
       selectedLeagues.push(lg);
@@ -2013,7 +2028,7 @@ function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle 
     return cached;
   }
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     return getDatasetMemoBundle();
   }
@@ -2022,11 +2037,7 @@ function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle 
   for (const lg of PRODUCT_LEAGUES) {
     const data = shellIndex.leagues[lg]?.data;
     if (!data) continue;
-    if (
-      data.games.some(
-        (g) => g.status !== "FT" && (g.x12 || g.projection || (g.picks?.length ?? 0) > 0),
-      )
-    ) {
+    if (data.games.some((g) => g.status !== "FT" && Boolean(g.hasSignalOrPicks))) {
       promoCandidates.push(lg);
       if (promoCandidates.length >= 2) break;
     }
@@ -2297,18 +2308,30 @@ export function loadFinishedPlatformGames(league?: ProductLeague): PlatformGame[
 }
 
 export async function loadFinishedGames(league?: string): Promise<PlatformGame[]> {
-  if (league) {
-    const leagueKey = toProductLeagueKey(league);
-    if (!leagueKey) return [];
-    const nowMs = Date.now();
-    return loadFinishedPlatformGames(leagueKey).map((g) =>
-      projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
-    );
-  }
+  const rawLeagueKey = league ? toProductLeagueKey(league) : undefined;
+  if (league && !rawLeagueKey) return [];
+  const leagueKey = rawLeagueKey ?? undefined;
   const nowMs = Date.now();
-  return loadFinishedPlatformGames().map((g) =>
-    projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
+  const mxDay = mxDayId(nowMs);
+  const cacheKey = leagueKey ?? "__all__";
+  const snapStamp = leagueKey ? getSnapshotsRootStamp([leagueKey]) : getSnapshotsRootStamp();
+  const cacheStamp = `${snapStamp}|${mxDay}`;
+  const cached = finishedProjectedGamesCache.get(cacheKey, cacheStamp);
+  if (cached && nowMs >= cached.at && nowMs - cached.at < DATASET_WINDOW_MS) {
+    return cached.games;
+  }
+  const rawGames = loadFinishedPlatformGames(leagueKey);
+  const projected = rawGames.map((g) =>
+    projectShellGame(g, {
+      keepParlayCandidates: false,
+      isVisitorRedacted: true,
+      nowMs,
+      preserveAllFinishedPicks: true,
+    }),
   );
+  const resolvedStamp = `${leagueKey ? getSnapshotsRootStamp([leagueKey]) : getSnapshotsRootStamp()}|${mxDay}`;
+  finishedProjectedGamesCache.set(cacheKey, resolvedStamp, { at: nowMs, games: projected });
+  return projected;
 }
 
 export async function loadGameSummary(gameId: string): Promise<PlatformGame | null> {
@@ -2349,7 +2372,7 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
   if (cachedSelective) {
     return cachedSelective;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     const bundle = getDatasetMemoBundle();
     return ensureBundlePlayerProps(bundle);
@@ -2590,7 +2613,7 @@ function getOrBuildScreenerBundle(): DatasetMemoBundle {
   if (isDatasetMemoFresh(screenerSelectiveBundleMemo, now, stamp, mxDay)) {
     return screenerSelectiveBundleMemo;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     return getDatasetMemoBundle();
   }
@@ -2735,7 +2758,7 @@ function getOrBuildScreenerApiFastBundle(
     }
   }
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     return getDatasetMemoBundle();
   }

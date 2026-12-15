@@ -30,7 +30,7 @@ import {
   getSnapshotsRootStamp,
   loadLeagueSnapshotEnvelope,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
+  readShellCalendarIndexFast,
   resolveSnapshotsRoot,
   type ProductLeague,
 } from "./snapshots";
@@ -126,7 +126,7 @@ export function buildCompareLeagueCatalog(options?: { todayIso?: string }): Comp
   const cached = compareCatalogCache.get(todayIso, stamp);
   if (cached) return cached;
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   const out: CompareLeagueCatalog[] = [];
   for (const meta of COMPETITION_CATALOG) {
     const shellEnv = shellIndex?.root === root ? shellIndex.leagues[meta.id] : undefined;
@@ -135,26 +135,32 @@ export function buildCompareLeagueCatalog(options?: { todayIso?: string }): Comp
         shellEnv?.data &&
         getCachedFileMtimeMs(path.join(root, meta.id, "latest.json")) <= shellIndex.mtime,
     );
-    const snap = shellFresh ? shellEnv!.data : loadLeagueSnapshotEnvelope(meta.id as ProductLeague).data;
+    const shellData = shellFresh ? shellEnv?.data : undefined;
+    const fullData = shellData
+      ? undefined
+      : loadLeagueSnapshotEnvelope(meta.id as ProductLeague).data;
+    const snap = shellData ?? fullData;
     if (!snap) continue;
-    const active = isLeagueActiveInWindow(
-      snap.games.map((g) => ({
+    const activeGames: Array<{ league: typeof meta.id; status: "NS" | "FT" | "LIVE"; kickoffUtc: string }> = [];
+    for (const g of snap.games) {
+      activeGames.push({
         league: meta.id,
         status: g.status,
         kickoffUtc: g.kickoffUtc,
-      })),
-      meta.id,
-      todayIso,
-      30,
-    );
+      });
+    }
+    const active = isLeagueActiveInWindow(activeGames, meta.id, todayIso, 30);
     if (!active) continue;
     const seen = new Map<string, { slug: string; name: string; shortName: string; rank: number | null }>();
-    (snap.standings ?? []).forEach((row, idx) => {
+    const standingRows = shellData ? (shellData.standingTeams ?? []) : (fullData?.standings ?? []);
+    for (let idx = 0; idx < standingRows.length; idx += 1) {
+      const row = standingRows[idx];
+      if (!row) continue;
       const slug = row.teamId.includes(".") ? row.teamId.split(".").slice(1).join(".") : row.teamId;
       if (!seen.has(slug)) {
         seen.set(slug, { slug, name: row.name, shortName: row.shortName, rank: idx + 1 });
       }
-    });
+    }
     for (const g of snap.games) {
       for (const side of [g.home, g.away]) {
         const slug = side.slug;

@@ -1509,6 +1509,7 @@ export function clearSnapshotCausalityCachesForTests(): void {
   allSnapshotsMemo = null;
   shellIndexCache = null;
   shellLeagueMetaCache = null;
+  shellCalendarIndexCache = null;
   causalityCutDiskMemo = null;
   preKickoffSealLedger.clear();
   sealVersionByLeague.clear();
@@ -1571,8 +1572,258 @@ function isProductLeagueKey(raw: string): raw is ProductLeague {
   return PRODUCT_LEAGUE_SET.has(raw);
 }
 
+export interface ShellCalendarTeamSide {
+  readonly slug: string;
+  readonly name: string;
+  readonly shortName: string;
+}
+
+export interface ShellCalendarStandingTeam {
+  readonly teamId: string;
+  readonly name: string;
+  readonly shortName: string;
+}
+
+export interface ShellCalendarGame {
+  readonly id: string;
+  readonly league: LeagueId;
+  readonly sport: PlatformSport;
+  readonly status: "NS" | "FT" | "LIVE";
+  readonly day: string;
+  readonly kickoffUtc: string;
+  readonly hasForecast?: boolean;
+  readonly hasSignalOrPicks?: boolean;
+  readonly home: ShellCalendarTeamSide;
+  readonly away: ShellCalendarTeamSide;
+}
+
+export interface ShellCalendarLeagueData {
+  readonly league: LeagueId;
+  readonly leagueLabel: string;
+  readonly logoUrl?: string;
+  readonly sport: PlatformSport;
+  readonly season: string;
+  readonly roundLabel: string;
+  readonly generatedAt: string;
+  readonly leaderName?: string;
+  readonly leaderPoints?: number;
+  readonly standingTeams?: readonly ShellCalendarStandingTeam[];
+  readonly games: readonly ShellCalendarGame[];
+}
+
+export interface ShellCalendarLeagueEntry {
+  readonly state: SnapshotEnvelope["state"];
+  readonly data?: ShellCalendarLeagueData;
+}
+
+export interface CachedShellCalendarIndexEntry {
+  readonly root: string;
+  readonly mtime: number;
+  readonly size: number;
+  readonly leagues: Readonly<Record<string, ShellCalendarLeagueEntry>>;
+}
+
+interface ShellCalendarIndexDiskFile {
+  readonly schemaVersion: 1;
+  readonly root: string;
+  readonly indexMtime: number;
+  readonly indexSize: number;
+  readonly leagues: Record<string, ShellCalendarLeagueEntry>;
+}
+
 let shellIndexCache: CachedShellIndexEntry | null = null;
 let shellLeagueMetaCache: CachedShellLeagueMetaEntry | null = null;
+let shellCalendarIndexCache: CachedShellCalendarIndexEntry | null = null;
+
+function shellCalendarIndexDiskPath(root: string): string {
+  return path.join(
+    os.tmpdir(),
+    `pitchlab-shell-calendar-index-v1-${sha256Hex(root).slice(0, 16)}.json`,
+  );
+}
+
+function buildShellCalendarIndexMap(
+  leagues: Readonly<Record<string, SnapshotEnvelope>>,
+): Record<string, ShellCalendarLeagueEntry> {
+  const out: Record<string, ShellCalendarLeagueEntry> = {};
+  for (const [leagueKey, env] of Object.entries(leagues)) {
+    if (!isProductLeagueKey(leagueKey) || !env) continue;
+    const data = env.data;
+    if (!data) {
+      out[leagueKey] = { state: env.state };
+      continue;
+    }
+    const leader = data.standings?.[0];
+    const standingTeams =
+      data.standings && data.standings.length > 0
+        ? data.standings.map((row) => ({
+            teamId: row.teamId,
+            name: row.name,
+            shortName: row.shortName,
+          }))
+        : undefined;
+    const games: ShellCalendarGame[] = data.games.map((g) => {
+      const hasSignalOrPicks = Boolean(g.x12 || g.projection || (g.picks?.length ?? 0) > 0);
+      return {
+        id: g.id,
+        league: g.league,
+        sport: g.sport,
+        status: g.status,
+        day: g.day,
+        kickoffUtc: g.kickoffUtc,
+        ...(g.hasForecast !== undefined ? { hasForecast: g.hasForecast } : {}),
+        ...(hasSignalOrPicks ? { hasSignalOrPicks: true } : {}),
+        home: { slug: g.home.slug, name: g.home.name, shortName: g.home.shortName },
+        away: { slug: g.away.slug, name: g.away.name, shortName: g.away.shortName },
+      };
+    });
+    out[leagueKey] = {
+      state: env.state,
+      data: {
+        league: data.league,
+        leagueLabel: data.leagueLabel,
+        ...(data.logoUrl ? { logoUrl: data.logoUrl } : {}),
+        sport: data.sport,
+        season: data.season,
+        roundLabel: data.roundLabel,
+        generatedAt: data.generatedAt,
+        ...(leader?.name ? { leaderName: leader.name } : {}),
+        ...(leader?.points !== undefined ? { leaderPoints: leader.points } : {}),
+        ...(standingTeams ? { standingTeams } : {}),
+        games,
+      },
+    };
+  }
+  return out;
+}
+
+function isValidShellCalendarTeamSide(value: unknown): value is ShellCalendarTeamSide {
+  return (
+    isPlainRecord(value) &&
+    typeof value.slug === "string" &&
+    typeof value.name === "string" &&
+    typeof value.shortName === "string"
+  );
+}
+
+function isValidShellCalendarStandingTeam(value: unknown): value is ShellCalendarStandingTeam {
+  return (
+    isPlainRecord(value) &&
+    typeof value.teamId === "string" &&
+    typeof value.name === "string" &&
+    typeof value.shortName === "string"
+  );
+}
+
+function isValidShellCalendarSport(value: unknown): value is PlatformSport {
+  return (
+    value === "football" ||
+    value === "basketball" ||
+    value === "american-football" ||
+    value === "ice-hockey" ||
+    value === "baseball"
+  );
+}
+
+function isValidShellCalendarGame(value: unknown): value is ShellCalendarGame {
+  if (!isPlainRecord(value)) return false;
+  return (
+    typeof value.id === "string" &&
+    typeof value.league === "string" &&
+    isProductLeagueKey(value.league) &&
+    isValidShellCalendarSport(value.sport) &&
+    (value.status === "NS" || value.status === "FT" || value.status === "LIVE") &&
+    typeof value.day === "string" &&
+    typeof value.kickoffUtc === "string" &&
+    (value.hasForecast === undefined || typeof value.hasForecast === "boolean") &&
+    (value.hasSignalOrPicks === undefined || typeof value.hasSignalOrPicks === "boolean") &&
+    isValidShellCalendarTeamSide(value.home) &&
+    isValidShellCalendarTeamSide(value.away)
+  );
+}
+
+function isValidShellCalendarLeagueData(value: unknown): value is ShellCalendarLeagueData {
+  if (!isPlainRecord(value)) return false;
+  if (
+    typeof value.league !== "string" ||
+    !isProductLeagueKey(value.league) ||
+    typeof value.leagueLabel !== "string" ||
+    (value.logoUrl !== undefined && typeof value.logoUrl !== "string") ||
+    !isValidShellCalendarSport(value.sport) ||
+    typeof value.season !== "string" ||
+    typeof value.roundLabel !== "string" ||
+    typeof value.generatedAt !== "string" ||
+    (value.leaderName !== undefined && typeof value.leaderName !== "string") ||
+    (value.leaderPoints !== undefined && typeof value.leaderPoints !== "number") ||
+    !Array.isArray(value.games)
+  ) {
+    return false;
+  }
+  if (value.standingTeams !== undefined) {
+    if (!Array.isArray(value.standingTeams)) return false;
+    for (let i = 0; i < value.standingTeams.length; i += 1) {
+      if (!isValidShellCalendarStandingTeam(value.standingTeams[i])) return false;
+    }
+  }
+  for (let i = 0; i < value.games.length; i += 1) {
+    if (!isValidShellCalendarGame(value.games[i])) return false;
+  }
+  return true;
+}
+
+function isValidShellCalendarLeagueEntry(value: unknown): value is ShellCalendarLeagueEntry {
+  if (!isPlainRecord(value)) return false;
+  if (value.state !== "ready" && value.state !== "empty" && value.state !== "error") {
+    return false;
+  }
+  return value.data === undefined || isValidShellCalendarLeagueData(value.data);
+}
+
+function readShellCalendarIndexDiskFile(
+  root: string,
+  indexMtime: number,
+  indexSize: number,
+): CachedShellCalendarIndexEntry | null {
+  if (indexMtime <= 0 || indexSize <= 0) return null;
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(shellCalendarIndexDiskPath(root), "utf8"));
+    if (!isPlainRecord(raw)) return null;
+    if (
+      raw.schemaVersion !== 1 ||
+      raw.root !== root ||
+      raw.indexMtime !== indexMtime ||
+      raw.indexSize !== indexSize ||
+      !isPlainRecord(raw.leagues)
+    ) {
+      return null;
+    }
+    const leagues: Record<string, ShellCalendarLeagueEntry> = {};
+    for (const [k, entry] of Object.entries(raw.leagues)) {
+      if (!isProductLeagueKey(k) || !isValidShellCalendarLeagueEntry(entry)) {
+        return null;
+      }
+      leagues[k] = entry;
+    }
+    return { root, mtime: indexMtime, size: indexSize, leagues };
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+function persistShellCalendarIndexDiskFile(entry: CachedShellCalendarIndexEntry): void {
+  try {
+    writeJsonFileAtomic(shellCalendarIndexDiskPath(entry.root), {
+      schemaVersion: 1,
+      root: entry.root,
+      indexMtime: entry.mtime,
+      indexSize: entry.size,
+      leagues: entry.leagues,
+    } satisfies ShellCalendarIndexDiskFile);
+  } catch (err) {
+    void err;
+  }
+}
 
 function shellLeagueMetaDiskPath(): string {
   return path.join(os.tmpdir(), "pitchlab-shell-league-meta-v1.json");
@@ -1732,6 +1983,69 @@ function readFreshShellIndex(root: string): CachedShellIndexEntry | null {
 
 export function readShellIndexEntryFast(): CachedShellIndexEntry | null {
   return readFreshShellIndex(resolveSnapshotsRoot());
+}
+
+export function readShellCalendarIndexFast(): CachedShellCalendarIndexEntry | null {
+  const root = resolveSnapshotsRoot();
+  const indexPath = path.join(root, "shell-index.json");
+  const ttlMs = getEffectiveStampTtlMs();
+  const mtime = getCachedFileMtimeMs(indexPath);
+  if (mtime <= 0) {
+    shellCalendarIndexCache = null;
+    return null;
+  }
+  if (
+    ttlMs > 0 &&
+    shellCalendarIndexCache &&
+    shellCalendarIndexCache.root === root &&
+    shellCalendarIndexCache.mtime === mtime
+  ) {
+    return shellCalendarIndexCache;
+  }
+  const { mtimeMs: exactMtime, size: indexSize } = safeStatMtimeAndSize(indexPath);
+  if (exactMtime <= 0 || indexSize <= 0) {
+    shellCalendarIndexCache = null;
+    return null;
+  }
+  if (
+    shellCalendarIndexCache &&
+    shellCalendarIndexCache.root === root &&
+    shellCalendarIndexCache.mtime === exactMtime &&
+    shellCalendarIndexCache.size === indexSize
+  ) {
+    return shellCalendarIndexCache;
+  }
+  if (shellIndexCache && shellIndexCache.root === root && shellIndexCache.mtime === exactMtime) {
+    const entry: CachedShellCalendarIndexEntry = {
+      root,
+      mtime: exactMtime,
+      size: indexSize,
+      leagues: buildShellCalendarIndexMap(shellIndexCache.leagues),
+    };
+    shellCalendarIndexCache = entry;
+    persistShellCalendarIndexDiskFile(entry);
+    return entry;
+  }
+  const fromDisk = readShellCalendarIndexDiskFile(root, exactMtime, indexSize);
+  if (fromDisk) {
+    shellCalendarIndexCache = fromDisk;
+    return fromDisk;
+  }
+  const fullIndex = readFreshShellIndex(root);
+  if (!fullIndex) return null;
+  const resolvedSize =
+    fullIndex.mtime === exactMtime ? indexSize : safeStatMtimeAndSize(indexPath).size;
+  const entry: CachedShellCalendarIndexEntry = {
+    root,
+    mtime: fullIndex.mtime,
+    size: resolvedSize > 0 ? resolvedSize : indexSize,
+    leagues: buildShellCalendarIndexMap(fullIndex.leagues),
+  };
+  shellCalendarIndexCache = entry;
+  if (resolvedSize > 0) {
+    persistShellCalendarIndexDiskFile(entry);
+  }
+  return entry;
 }
 
 export function readShellLeagueIndexMetaFast(): CachedShellLeagueMetaEntry | null {
