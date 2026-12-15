@@ -788,6 +788,286 @@ test("no-masked-ring-border-slop bloquea mask-composite exclude/xor en pseudo-el
   }
 });
 
+test("no-layer-violation bloquea imports ascendentes, public <-> club y laterales club/* y respeta import type y misma feature", async () => {
+  const rootDir = createTempWorkspace({
+    "packages/contracts/src/ok.ts": "export const VERSION = 1;\nexport type Id = string;\n",
+    "packages/contracts/src/bad.ts": 'import { Button } from "@pitchlab/ui/primitives";\nexport const b = Button;\n',
+    "packages/ui/src/platform/lazy-css-registry.ts": "export const registerCss = () => {};\n",
+    "packages/ui/src/platform/atomic/Chip.tsx": [
+      'import type { SharedType } from "../shared-helper";',
+      'import { type SharedOther as Alias } from "../shared-helper";',
+      'import { registerCss } from "../lazy-css-registry";',
+      'import { VERSION, type Id } from "@pitchlab/contracts";',
+      'export const fake = "import { bad } from \\"../shared-helper\\"";',
+      "export const Chip = () => ({ registerCss, VERSION, t: null as SharedType | Alias | Id | null });",
+    ].join("\n"),
+    "packages/ui/src/platform/atomic/BadChip.tsx": [
+      'import { sharedFn } from "../shared-helper";',
+      'import { type SharedType, sharedOther } from "../shared-helper";',
+      'import { Avatar } from "../club/team/PersonAvatar";',
+      "export const BadChip = () => [sharedFn, sharedOther, Avatar];",
+    ].join("\n"),
+    "packages/ui/src/platform/shared-helper.ts": [
+      "export type SharedType = string;",
+      "export type SharedOther = number;",
+      "export const sharedFn = () => 1;",
+      "export const sharedOther = 2;",
+      "export const type = 3;",
+    ].join("\n"),
+    "packages/ui/src/platform/components/BadShared.tsx": [
+      'import { HomeView } from "../club/home/HomeView";',
+      'export const lazyAvatar = () => import("../club/team/PersonAvatar");',
+      "export const BadShared = () => HomeView;",
+    ].join("\n"),
+    "packages/ui/src/platform/components/TypeValueImport.tsx": [
+      'import { type as localVal } from "../shared-helper";',
+      'export { type HomeType } from "../club/home/HomeView";',
+      'export type { HomeType as HomeAlias } from "../club/home/HomeView";',
+      "export const x = localVal;",
+    ].join("\n"),
+    "packages/ui/src/platform/live/live-store.ts": "export const liveState = {};\n",
+    "packages/ui/src/platform/club/team/PersonAvatar.tsx": "export const Avatar = () => null;\n",
+    "packages/ui/src/platform/club/match/MatchTabs.tsx": "export const MatchTabs = () => null;\n",
+    "packages/ui/src/platform/club/CoreMatchViews.tsx": [
+      'import { MatchTabs } from "./match/MatchTabs";',
+      'import { liveState } from "../live/live-store";',
+      'import { sharedFn } from "../shared-helper";',
+      "export function CoreMatchViews() { return { MatchTabs, liveState, sharedFn }; }",
+      "export { MatchTabs };",
+    ].join("\n"),
+    "packages/ui/src/platform/club/home/HomeView.tsx": [
+      "export type HomeType = string;",
+      'import { MatchTabs } from "../match/MatchTabs";',
+      'import type { PubType } from "../../public/Landing";',
+      "export const HomeView = (p: PubType | null) => ({ MatchTabs, p });",
+    ].join("\n"),
+    "packages/ui/src/platform/club/ClubCross.tsx": [
+      'import { Landing } from "../public/Landing";',
+      "export const ClubCross = () => Landing;",
+    ].join("\n"),
+    "packages/ui/src/platform/public/Landing.tsx": [
+      "export type PubType = number;",
+      'import { Avatar } from "../club/team/PersonAvatar";',
+      "export const Landing = () => Avatar;",
+    ].join("\n"),
+    "packages/ui/src/platform/club/home/ReexportBug.tsx": [
+      "export function alpha() { return 1; }",
+      'export { MatchTabs } from "../match/MatchTabs";',
+    ].join("\n"),
+    "packages/ui/src/platform/club/home/HomeView.stories.tsx":
+      'import { MatchTabs } from "../match/MatchTabs";\nexport const S = MatchTabs;\n',
+    "packages/ui/src/index.ts": 'export * from "./platform/index";\n',
+    "packages/ui/src/platform/index.ts": 'export * from "./club/CoreMatchViews";\n',
+    "apps/web/src/page-helper.ts": 'export const routeVal = 1;\n',
+    "packages/ui/src/platform/club/BadRouteImport.tsx":
+      'import { routeVal } from "../../../../../apps/web/src/page-helper";\nexport const r = routeVal;\n',
+  });
+  try {
+    const result = await runLint({ rootDir });
+    assert.equal(result.ok, false);
+    const layerErrors = result.errors.filter((e) => e.startsWith("[no-layer-violation]"));
+    assert.equal(layerErrors.length, 8, layerErrors.join("\n"));
+    assertInstructiveDiagnostic(layerErrors[0], "no-layer-violation", "packages/contracts/src/bad.ts", 1);
+    assertInstructiveDiagnostic(layerErrors[1], "no-layer-violation", "packages/ui/src/platform/atomic/BadChip.tsx", 1);
+    assert.match(layerErrors[1], /3 encontrado\(s\)/);
+    assertInstructiveDiagnostic(layerErrors[2], "no-layer-violation", "packages/ui/src/platform/club/BadRouteImport.tsx", 1);
+    assertInstructiveDiagnostic(layerErrors[3], "no-layer-violation", "packages/ui/src/platform/club/ClubCross.tsx", 1);
+    assertInstructiveDiagnostic(layerErrors[4], "no-layer-violation", "packages/ui/src/platform/club/home/HomeView.tsx", 2);
+    assert.match(layerErrors[4], /1 encontrado\(s\)/);
+    assertInstructiveDiagnostic(layerErrors[5], "no-layer-violation", "packages/ui/src/platform/club/home/ReexportBug.tsx", 2);
+    assert.match(layerErrors[5], /1 encontrado\(s\)/);
+    assertInstructiveDiagnostic(layerErrors[6], "no-layer-violation", "packages/ui/src/platform/components/BadShared.tsx", 1);
+    assert.match(layerErrors[6], /2 encontrado\(s\)/);
+    assertInstructiveDiagnostic(layerErrors[7], "no-layer-violation", "packages/ui/src/platform/public/Landing.tsx", 2);
+
+    const strictSingle = await runLint({
+      rootDir,
+      strictFiles: ["packages/ui/src/platform/atomic/BadChip.tsx"],
+    });
+    assert.equal(strictSingle.ok, false);
+    assert.equal(strictSingle.errors.filter((e) => e.startsWith("[no-layer-violation]")).length, 1);
+
+    const strictClean = await runLint({
+      rootDir,
+      strictFiles: ["packages/ui/src/platform/club/CoreMatchViews.tsx"],
+    });
+    assert.equal(strictClean.ok, true, strictClean.errors.join("\n"));
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("no-import-cycle detecta ciclos de valor con Tarjan SCC, ignora import type y soporta ratchet y --shrink-baseline", async () => {
+  const rootDir = createTempWorkspace({
+    "apps/web/src/server/a.ts": 'import { b } from "./b";\nexport const a = () => b;\n',
+    "apps/web/src/server/b.ts": 'import { c } from "./c";\nexport const b = () => c;\n',
+    "apps/web/src/server/c.ts": 'import { a } from "./a";\nexport const c = () => a;\n',
+    "apps/web/src/server/t1.ts": 'import type { T2 } from "./t2";\nexport type T1 = T2 | null;\nexport const v1 = 1;\n',
+    "apps/web/src/server/t2.ts": 'import { v1, type T1 } from "./t1";\nexport type T2 = { prev: T1 | null; v: number };\nexport const v2 = v1;\n',
+  });
+  const baselinePath = join(rootDir, "scripts", "lint-ratchet-baseline.json");
+  try {
+    mkdirSync(dirname(baselinePath), { recursive: true });
+    const initialFail = await runLint({ rootDir });
+    assert.equal(initialFail.ok, false);
+    const cycleErrors = initialFail.errors.filter((e) => e.startsWith("[no-import-cycle]"));
+    assert.equal(cycleErrors.length, 1, cycleErrors.join("\n"));
+    assertInstructiveDiagnostic(cycleErrors[0], "no-import-cycle", "apps/web/src/server/a.ts", 1);
+
+    const targeted = await runLint({ rootDir, strictFiles: ["apps/web/src/server/a.ts"] });
+    assert.equal(targeted.ok, true, targeted.errors.join("\n"));
+
+    const initRes = runCli(["--root", rootDir, "--init-baseline"]);
+    assert.equal(initRes.status, 0, initRes.stderr);
+    const cycleKey = "apps/web/src/server/a.ts <-> apps/web/src/server/b.ts <-> apps/web/src/server/c.ts";
+    const bl = JSON.parse(readFileSync(baselinePath, "utf8"));
+    assert.deepEqual(bl.rules["no-import-cycle"], { [cycleKey]: 1 });
+
+    assert.equal(runCli(["--root", rootDir]).status, 0);
+
+    writeWorkspaceFile(rootDir, "apps/web/src/server/d.ts", 'import { a } from "./a";\nexport const d = () => a;\n');
+    writeWorkspaceFile(rootDir, "apps/web/src/server/c.ts", 'import { d } from "./d";\nexport const c = () => d;\n');
+    const grownRes = runCli(["--root", rootDir]);
+    assert.equal(grownRes.status, 1);
+    assert.match(grownRes.stderr, /\[no-import-cycle\] apps\/web\/src\/server\/a\.ts:1/);
+
+    rmSync(join(rootDir, "apps/web/src/server/d.ts"));
+    writeWorkspaceFile(rootDir, "apps/web/src/server/c.ts", 'export const c = () => 3;\n');
+    const shrinkRes = runCli(["--root", rootDir, "--shrink-baseline"]);
+    assert.equal(shrinkRes.status, 0, shrinkRes.stderr);
+    const shrunk = JSON.parse(readFileSync(baselinePath, "utf8"));
+    assert.deepEqual(shrunk.rules["no-import-cycle"], {});
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("no-sofascore-symbol-in-public bloquea símbolos Sofascore* solo en public/**/*.tsx", async () => {
+  const rootDir = createTempWorkspace({
+    "packages/ui/src/platform/public/BadPublic.tsx": [
+      'import { SofascoreCard } from "../../components/ui/primitives";',
+      "export const BadPublic = () => <SofascoreCard />;",
+    ].join("\n"),
+    "packages/ui/src/platform/public/GoodPublic.tsx": [
+      'import { EditorialCard } from "../../components/ui/primitives";',
+      "export const GoodPublic = () => <EditorialCard />;",
+    ].join("\n"),
+    "packages/ui/src/platform/public/Demo.stories.tsx":
+      'import { SofascoreKpiStrip } from "../../components/ui/primitives";\nexport const S = SofascoreKpiStrip;\n',
+    "packages/ui/src/platform/club/ClubView.tsx":
+      'import { SofascoreCard } from "../../components/ui/primitives";\nexport const C = SofascoreCard;\n',
+  });
+  try {
+    const result = await runLint({ rootDir });
+    const sofaErrors = result.errors.filter((e) => e.startsWith("[no-sofascore-symbol-in-public]"));
+    assert.equal(sofaErrors.length, 1, sofaErrors.join("\n"));
+    assertInstructiveDiagnostic(
+      sofaErrors[0],
+      "no-sofascore-symbol-in-public",
+      "packages/ui/src/platform/public/BadPublic.tsx",
+      1,
+    );
+    assert.match(sofaErrors[0], /2 encontrado\(s\)/);
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("no-window-in-usestate-init bloquea window/localStorage/sessionStorage en inicializadores useState", async () => {
+  const rootDir = createTempWorkspace({
+    "packages/ui/src/platform/club/BadHydration.tsx": [
+      "export function BadHydration() {",
+      '  const a = useState(() => (typeof window === "undefined" ? null : "x"));',
+      '  const b = useState<() => string>(() => localStorage.getItem("k") ?? "");',
+      '  const c = React.useState(sessionStorage.getItem("s"));',
+      '  const d = useState(() => window.localStorage.getItem("w"));',
+      "  return [a, b, c, d];",
+      "}",
+    ].join("\n"),
+    "packages/ui/src/platform/club/GoodHydration.tsx": [
+      "export function GoodHydration(initial: string | null) {",
+      "  const a = useState<string | null>(initial);",
+      '  const b = useState("localStorage");',
+      "  return [a, b];",
+      "}",
+    ].join("\n"),
+    "packages/ui/src/platform/club/Hydration.test.tsx":
+      'export const t = () => useState(() => localStorage.getItem("k"));\n',
+  });
+  try {
+    const result = await runLint({ rootDir });
+    const hits = result.errors.filter((e) => e.startsWith("[no-window-in-usestate-init]"));
+    assert.equal(hits.length, 1, hits.join("\n"));
+    assertInstructiveDiagnostic(
+      hits[0],
+      "no-window-in-usestate-init",
+      "packages/ui/src/platform/club/BadHydration.tsx",
+      2,
+    );
+    assert.match(hits[0], /4 encontrado\(s\)/);
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("no-unpinned-intl-datetime exige timeZone y rechaza hour12: false permitiendo resolvedOptions y variables", async () => {
+  const rootDir = createTempWorkspace({
+    "packages/ui/src/platform/bad-intl.ts": [
+      'export const a = new Intl.DateTimeFormat("es-MX");',
+      'export const b = (d: Date) => d.toLocaleDateString("es-MX");',
+      'export const c = (d: Date) => d.toLocaleTimeString("es-MX", undefined);',
+      'export const e = new Intl.DateTimeFormat("es-MX", { day: "numeric" });',
+      'export const f = new Intl.DateTimeFormat("es-MX", { timeZoneName: "short" });',
+      'export const g = new Intl.DateTimeFormat("es-MX", { timeZone: "UTC", hour12: false });',
+      'export const h = (d: Date) => d.toLocaleDateString("es-MX", { day: "numeric" } as const);',
+    ].join("\n"),
+    "packages/ui/src/platform/good-intl.ts": [
+      'export const a = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", hourCycle: "h23" });',
+      'export const b = (timeZone: string) => new Intl.DateTimeFormat("es-MX", { day: "numeric", timeZone });',
+      "export const c = () => Intl.DateTimeFormat().resolvedOptions().timeZone;",
+      'export const e = (d: Date, opts: Intl.DateTimeFormatOptions) => d.toLocaleDateString("es-MX", opts);',
+      'export const f = (d: Date) => d.toLocaleDateString("es-MX", { day: "numeric", timeZone: "UTC" } as const);',
+    ].join("\n"),
+    "packages/ui/src/platform/intl.stories.ts":
+      'export const s = new Intl.DateTimeFormat("es-MX", { hour12: false });\n',
+  });
+  try {
+    const result = await runLint({ rootDir });
+    const hits = result.errors.filter((e) => e.startsWith("[no-unpinned-intl-datetime]"));
+    assert.equal(hits.length, 1, hits.join("\n"));
+    assertInstructiveDiagnostic(hits[0], "no-unpinned-intl-datetime", "packages/ui/src/platform/bad-intl.ts", 1);
+    assert.match(hits[0], /7 encontrado\(s\)/);
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("baseline real mantiene las 3 reglas promovidas en 0, 1 ciclo congelado y 754 comentarios heredados", () => {
+  const baselinePath = join(REPO_ROOT, "scripts", "lint-ratchet-baseline.json");
+  const baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
+  for (const rule of [
+    "no-sofascore-symbol-in-public",
+    "no-window-in-usestate-init",
+    "no-unpinned-intl-datetime",
+  ]) {
+    assert.deepEqual(baseline.rules[rule], {}, `${rule} debe permanecer en 0 global`);
+  }
+  assert.deepEqual(baseline.rules["no-import-cycle"], {
+    "apps/web/src/server/auth.ts <-> apps/web/src/server/request-security.ts <-> apps/web/src/server/session-user.ts": 1,
+  });
+  const commentEntries = Object.values(baseline.rules["no-prod-comments"]);
+  assert.equal(commentEntries.length, 10);
+  assert.equal(
+    commentEntries.reduce((acc, n) => acc + n, 0),
+    754,
+  );
+  const layerEntries = Object.entries(baseline.rules["no-layer-violation"]);
+  assert.ok(layerEntries.length > 0);
+  for (const [, count] of layerEntries) {
+    assert.ok(typeof count === "number" && Number.isInteger(count) && count > 0);
+  }
+});
+
 test("el propio scripts/lint-codebase.mjs pasa en modo --strict-files con cero deuda y los tests tienen cero comentarios", () => {
   const selfCheck = runCli(["--strict-files", "scripts/lint-codebase.mjs"]);
   assert.equal(selfCheck.status, 0, selfCheck.stderr);

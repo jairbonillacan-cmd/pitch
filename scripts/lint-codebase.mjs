@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
-import { join, relative, resolve } from "node:path";
+import { join, posix, relative, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 
@@ -55,14 +55,58 @@ const API_WRAPPER_EXEMPTIONS = new Set([
 ]);
 
 const RATCHET_RULES = [
+  "no-import-cycle",
+  "no-layer-violation",
   "no-monolithic-use-platform",
   "no-prod-comments",
   "no-slop-wrapper-bloat",
+  "no-sofascore-symbol-in-public",
+  "no-unpinned-intl-datetime",
   "no-unsafe-number-cast",
   "no-unsafe-type-assertion",
   "no-view-use-effect",
+  "no-window-in-usestate-init",
   "require-api-wrapper",
 ];
+
+const LAYER_BARREL_EXEMPTIONS = new Set([
+  "packages/ui/src/index.ts",
+  "packages/ui/src/platform/index.ts",
+]);
+
+const CLUB_ENTRY_FEATURE = new Map([
+  ["CoreMatchViews", "match"],
+  ["PicksFinderView", "picks"],
+  ["AccountReferralsClubView", "account"],
+  ["BitacoraClubView", "record"],
+  ["HistorialClubView", "record"],
+  ["DailyParlaysResultsSection", "record"],
+  ["CommunityClubView", "community"],
+  ["SocialPostCard", "community"],
+  ["community-ui", "community"],
+  ["comment-tree", "community"],
+  ["followed-topics", "community"],
+  ["BlockUserDialog", "community"],
+  ["AnalystProfileClubView", "profile"],
+  ["EditProfileDialog", "profile"],
+  ["AvatarPresetPicker", "profile"],
+  ["FounderAdminClubView", "admin"],
+  ["AdminDataHealthSection", "admin"],
+  ["AdminPaymentsCouponsSection", "admin"],
+  ["AdminSecurityAbuseSection", "admin"],
+  ["StandingsBracketsSection", "league"],
+  ["CompareHubView", "compare"],
+  ["OddsCompareView", "compare"],
+  ["ParlayAndQuantViews", "parlays"],
+  ["PersonalParlayQuickBar", "parlays"],
+  ["AlertsClubView", "alerts"],
+  ["PropsLabClubView", "props"],
+  ["NotificationsClubView", "notifications"],
+  ["RefereesClubView", "referees"],
+  ["SocialAndTipsterViews", "tipster"],
+  ["ClubResponsiblePlayView", "club-responsible-play"],
+  ["ClubTechView", "club-tech"],
+]);
 
 const REGEX_PREFIX_KEYWORDS = new Set([
   "return",
@@ -159,6 +203,22 @@ const API_WRAPPER_RE =
   /\b(?:withPublicRead|withSessionRead|withMemberMutation|withActivePaseMutation|withAdminMutation|withCronSecret)\s*\(/;
 const API_HANDLER_EXPORT_RE =
   /\bexport\s+(?:async\s+)?(?:function|const)\s+(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b/;
+const SOFASCORE_PUBLIC_SYMBOL_RE =
+  /\bSofascore(?:Card|KpiStrip|KpiItem|Table|TableColumn|Tabs|TabItem|FilterBar|EmptyState|ValueCell|SignalPair)\b/g;
+const USE_STATE_CALL_RE = /(?<![.\w$])(?:React\s*\.\s*)?useState\b/g;
+const USE_STATE_BROWSER_GLOBAL_RE =
+  /(?<![.\w$])(?:typeof\s+window\b|(?:window\s*\.\s*)?(?:localStorage|sessionStorage)\b)/;
+const INTL_DATETIME_CALL_RE =
+  /(?<![.\w$])(?:new\s+)?Intl\s*\.\s*DateTimeFormat\s*\(|\.\s*toLocale(?:Date|Time)String\s*\(/g;
+const INTL_RESOLVED_OPTIONS_RE = /^\s*\.\s*resolvedOptions\s*\(/;
+const INTL_TIMEZONE_PROP_RE = /\btimeZone\s*(?::|,|\})/;
+const INTL_HOUR12_FALSE_RE = /\bhour12\s*:\s*false\b/;
+const IMPORT_OR_EXPORT_RE = /(?<![.\w$])(?:import|export)\b/g;
+const TYPE_ONLY_SPECIFIER_RE =
+  /^type\s+(?:[A-Za-z_$][\w$]*\s+as\s+[A-Za-z_$][\w$]*|(?!as\b)[A-Za-z_$][\w$]*)$/;
+const NON_CODE_IMPORT_EXT_RE = /\.(?:css|json|svg|png|webp|jpg|jpeg|gif|ico|woff2?|md|txt|mjs|cjs)$/;
+const UI_ROOT_FILE_RE = /^packages\/ui\/src\/[^/]+\.tsx?$/;
+const UI_PLATFORM_ROOT_FILE_RE = /^packages\/ui\/src\/platform\/[^/]+\.tsx?$/;
 
 function toPosix(filePath) {
   return filePath.replace(/\\/g, "/");
@@ -229,6 +289,40 @@ function isRawServerConsoleTarget(rel) {
     rel.startsWith("apps/web/src/server/") &&
     rel !== "apps/web/src/server/safe-logger.ts" &&
     !isTestPath(rel)
+  );
+}
+
+function isImportGraphTarget(rel) {
+  return (
+    (rel.endsWith(".ts") || rel.endsWith(".tsx")) &&
+    !rel.endsWith(".d.ts") &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !isGeneratedPath(rel) &&
+    (rel.startsWith("packages/contracts/src/") ||
+      rel.startsWith("packages/ui/src/") ||
+      rel.startsWith("apps/web/src/") ||
+      rel.startsWith("apps/web/app/"))
+  );
+}
+
+function isPublicSofascoreTarget(rel) {
+  return (
+    rel.startsWith("packages/ui/src/platform/public/") &&
+    rel.endsWith(".tsx") &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !isGeneratedPath(rel)
+  );
+}
+
+function isBrowserHydrationTarget(rel) {
+  return (
+    isProdScriptExt(rel) &&
+    !rel.endsWith(".d.ts") &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !isGeneratedPath(rel)
   );
 }
 
@@ -868,6 +962,443 @@ function collectMatchLines(text, regex, getLineStarts) {
   return matches;
 }
 
+function skipWs(text, idx) {
+  let i = idx;
+  const len = text.length;
+  while (i < len) {
+    const c = text.charCodeAt(i);
+    if (c !== 32 && c !== 9 && c !== 10 && c !== 13) break;
+    i += 1;
+  }
+  return i;
+}
+
+function readWord(text, idx) {
+  const i = skipWs(text, idx);
+  if (i >= text.length || !isIdentStartCode(text.charCodeAt(i))) return null;
+  let end = i + 1;
+  while (end < text.length && isIdentPartCode(text.charCodeAt(end))) {
+    end += 1;
+  }
+  return { word: text.slice(i, end), end };
+}
+
+function findBalancedDelimEnd(text, openIdx, openCode, closeCode) {
+  let depth = 0;
+  for (let i = openIdx; i < text.length; i += 1) {
+    const c = text.charCodeAt(i);
+    if (c === openCode) {
+      depth += 1;
+    } else if (c === closeCode) {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function skipBalancedAngles(text, start) {
+  let i = skipWs(text, start);
+  if (i >= text.length || text.charCodeAt(i) !== 60) return i;
+  let depth = 0;
+  while (i < text.length) {
+    const c = text.charCodeAt(i);
+    if (c === 60) {
+      depth += 1;
+    } else if (c === 62 && text.charCodeAt(i - 1) !== 61) {
+      depth -= 1;
+      if (depth === 0) {
+        return skipWs(text, i + 1);
+      }
+    } else if (c === 59) {
+      return start;
+    }
+    i += 1;
+  }
+  return start;
+}
+
+function splitTopLevelArgs(text) {
+  const parts = [];
+  let start = 0;
+  let parenDepth = 0;
+  let bracketDepth = 0;
+  let braceDepth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text.charCodeAt(i);
+    if (c === 40) parenDepth += 1;
+    else if (c === 41 && parenDepth > 0) parenDepth -= 1;
+    else if (c === 91) bracketDepth += 1;
+    else if (c === 93 && bracketDepth > 0) bracketDepth -= 1;
+    else if (c === 123) braceDepth += 1;
+    else if (c === 125 && braceDepth > 0) braceDepth -= 1;
+    else if (c === 44 && parenDepth === 0 && bracketDepth === 0 && braceDepth === 0) {
+      parts.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const tail = text.slice(start).trim();
+  if (tail.length > 0 || parts.length > 0) {
+    parts.push(tail);
+  }
+  return parts;
+}
+
+function readMaskedQuotedAt(codeOnly, codeWithoutComments, idx) {
+  const i = skipWs(codeWithoutComments, idx);
+  if (i >= codeWithoutComments.length) return null;
+  const quote = codeWithoutComments.charCodeAt(i);
+  if ((quote !== 34 && quote !== 39) || codeOnly.charCodeAt(i) !== 32) return null;
+  const endIdx = findSameLineStringEnd(codeWithoutComments, i, quote);
+  if (endIdx === -1) return null;
+  return { value: codeWithoutComments.slice(i + 1, endIdx), end: endIdx + 1 };
+}
+
+function readFromSpecifier(codeOnly, codeWithoutComments, idx) {
+  const fromWord = readWord(codeOnly, idx);
+  if (!fromWord || fromWord.word !== "from") return null;
+  return readMaskedQuotedAt(codeOnly, codeWithoutComments, fromWord.end);
+}
+
+function isAllTypeNamedClause(inner) {
+  const parts = inner
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+  return parts.length > 0 && parts.every((part) => TYPE_ONLY_SPECIFIER_RE.test(part));
+}
+
+function extractValueImports(codeOnly, codeWithoutComments) {
+  const results = [];
+  IMPORT_OR_EXPORT_RE.lastIndex = 0;
+  let m;
+  while ((m = IMPORT_OR_EXPORT_RE.exec(codeOnly)) !== null) {
+    const kw = m[0];
+    const start = m.index;
+    const afterKwRaw = start + kw.length;
+    if (kw === "import") {
+      const directQuote = readMaskedQuotedAt(codeOnly, codeWithoutComments, afterKwRaw);
+      if (directQuote) {
+        results.push({ spec: directQuote.value, offset: start, dynamic: false });
+        IMPORT_OR_EXPORT_RE.lastIndex = directQuote.end;
+        continue;
+      }
+      const i = skipWs(codeOnly, afterKwRaw);
+      const firstCode = codeOnly.charCodeAt(i);
+      if (firstCode === 40) {
+        const quoted = readMaskedQuotedAt(codeOnly, codeWithoutComments, i + 1);
+        if (quoted) {
+          const afterArg = codeOnly.charCodeAt(skipWs(codeOnly, quoted.end));
+          if (afterArg === 41 || afterArg === 44) {
+            results.push({ spec: quoted.value, offset: start, dynamic: true });
+            IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+          }
+        }
+        continue;
+      }
+      if (firstCode === 123) {
+        const closeBrace = findBalancedDelimEnd(codeOnly, i, 123, 125);
+        if (closeBrace === -1) continue;
+        const quoted = readFromSpecifier(codeOnly, codeWithoutComments, closeBrace + 1);
+        if (!quoted) continue;
+        IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+        if (!isAllTypeNamedClause(codeOnly.slice(i + 1, closeBrace))) {
+          results.push({ spec: quoted.value, offset: start, dynamic: false });
+        }
+        continue;
+      }
+      if (firstCode === 42) {
+        const asWord = readWord(codeOnly, i + 1);
+        if (!asWord || asWord.word !== "as") continue;
+        const nsWord = readWord(codeOnly, asWord.end);
+        if (!nsWord) continue;
+        const quoted = readFromSpecifier(codeOnly, codeWithoutComments, nsWord.end);
+        if (quoted) {
+          results.push({ spec: quoted.value, offset: start, dynamic: false });
+          IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+        }
+        continue;
+      }
+      const firstWord = readWord(codeOnly, i);
+      if (!firstWord) continue;
+      const afterFirst = skipWs(codeOnly, firstWord.end);
+      if (firstWord.word === "type") {
+        if (codeOnly.charCodeAt(afterFirst) !== 44) {
+          const quoted = readFromSpecifier(codeOnly, codeWithoutComments, afterFirst);
+          if (quoted) {
+            results.push({ spec: quoted.value, offset: start, dynamic: false });
+            IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+          }
+          continue;
+        }
+      }
+      let quoted = null;
+      if (codeOnly.charCodeAt(afterFirst) === 44) {
+        const afterComma = skipWs(codeOnly, afterFirst + 1);
+        const commaCode = codeOnly.charCodeAt(afterComma);
+        if (commaCode === 123) {
+          const closeBrace = findBalancedDelimEnd(codeOnly, afterComma, 123, 125);
+          if (closeBrace !== -1) {
+            quoted = readFromSpecifier(codeOnly, codeWithoutComments, closeBrace + 1);
+          }
+        } else if (commaCode === 42) {
+          const asWord = readWord(codeOnly, afterComma + 1);
+          const nsWord = asWord && asWord.word === "as" ? readWord(codeOnly, asWord.end) : null;
+          if (nsWord) {
+            quoted = readFromSpecifier(codeOnly, codeWithoutComments, nsWord.end);
+          }
+        }
+      } else {
+        quoted = readFromSpecifier(codeOnly, codeWithoutComments, afterFirst);
+      }
+      if (quoted) {
+        results.push({ spec: quoted.value, offset: start, dynamic: false });
+        IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+      }
+      continue;
+    }
+
+    const i = skipWs(codeOnly, afterKwRaw);
+    const firstCode = codeOnly.charCodeAt(i);
+    if (firstCode === 42) {
+      const afterStar = skipWs(codeOnly, i + 1);
+      const nextWord = readWord(codeOnly, afterStar);
+      let quoted = null;
+      if (nextWord && nextWord.word === "as") {
+        const nsWord = readWord(codeOnly, nextWord.end);
+        if (nsWord) {
+          quoted = readFromSpecifier(codeOnly, codeWithoutComments, nsWord.end);
+        }
+      } else {
+        quoted = readFromSpecifier(codeOnly, codeWithoutComments, afterStar);
+      }
+      if (quoted) {
+        results.push({ spec: quoted.value, offset: start, dynamic: false });
+        IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+      }
+      continue;
+    }
+    if (firstCode === 123) {
+      const closeBrace = findBalancedDelimEnd(codeOnly, i, 123, 125);
+      if (closeBrace === -1) continue;
+      const quoted = readFromSpecifier(codeOnly, codeWithoutComments, closeBrace + 1);
+      if (!quoted) continue;
+      IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+      if (!isAllTypeNamedClause(codeOnly.slice(i + 1, closeBrace))) {
+        results.push({ spec: quoted.value, offset: start, dynamic: false });
+      }
+    }
+  }
+  return results;
+}
+
+function classifyLayer(rel) {
+  if (LAYER_BARREL_EXEMPTIONS.has(rel)) return null;
+  if (rel.startsWith("packages/contracts/src/")) {
+    return { rank: 0, layer: "contracts", area: "contracts", feature: "contracts" };
+  }
+  if (
+    rel.startsWith("packages/ui/src/components/ui/") ||
+    rel.startsWith("packages/ui/src/platform/atomic/") ||
+    rel.startsWith("packages/ui/src/platform/hooks/") ||
+    rel === "packages/ui/src/platform/lazy-css-registry.ts" ||
+    UI_ROOT_FILE_RE.test(rel)
+  ) {
+    return { rank: 1, layer: "primitives", area: "primitives", feature: "primitives" };
+  }
+  if (
+    rel.startsWith("packages/ui/src/platform/components/") ||
+    rel.startsWith("packages/ui/src/platform/picks-catalog/") ||
+    UI_PLATFORM_ROOT_FILE_RE.test(rel)
+  ) {
+    return { rank: 2, layer: "shared", area: "shared", feature: "shared" };
+  }
+  if (rel.startsWith("packages/ui/src/platform/public/")) {
+    return { rank: 3, layer: "features", area: "public", feature: "public" };
+  }
+  if (rel.startsWith("packages/ui/src/platform/live/")) {
+    return { rank: 3, layer: "features", area: "live", feature: "live" };
+  }
+  if (rel.startsWith("packages/ui/src/platform/club/")) {
+    const rest = rel.slice("packages/ui/src/platform/club/".length);
+    const slash = rest.indexOf("/");
+    const feature =
+      slash !== -1
+        ? rest.slice(0, slash)
+        : (CLUB_ENTRY_FEATURE.get(rest.replace(/\.tsx?$/, "")) ?? rest.replace(/\.tsx?$/, "").toLowerCase());
+    return { rank: 3, layer: "features", area: "club", feature };
+  }
+  if (rel.startsWith("apps/web/src/") || rel.startsWith("apps/web/app/")) {
+    return { rank: 4, layer: "routes", area: "routes", feature: "routes" };
+  }
+  return null;
+}
+
+function resolveRelativeTsImport(fromRel, spec, knownFiles, rootDir) {
+  if (!spec.startsWith(".")) return null;
+  const clean = spec.split(/[?#]/)[0];
+  if (NON_CODE_IMPORT_EXT_RE.test(clean)) return null;
+  const base = posix.normalize(posix.join(posix.dirname(fromRel), clean));
+  const candidates =
+    base.endsWith(".ts") || base.endsWith(".tsx")
+      ? [base]
+      : base.endsWith(".js")
+        ? [`${base.slice(0, -3)}.ts`, `${base.slice(0, -3)}.tsx`]
+        : [`${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`];
+  for (const candidate of candidates) {
+    if (knownFiles !== null) {
+      if (knownFiles.has(candidate)) return candidate;
+    } else if (rootDir && existsSync(join(rootDir, candidate))) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function resolveExternalLayer(spec) {
+  if (spec === "@pitchlab/contracts" || spec.startsWith("@pitchlab/contracts/")) {
+    return { rank: 0, layer: "contracts", area: "contracts", feature: "contracts" };
+  }
+  if (spec === "@pitchlab/ui" || spec === "@pitchlab/ui/platform") {
+    return { rank: 3, layer: "features", area: "barrel", feature: "barrel" };
+  }
+  if (spec.startsWith("@pitchlab/ui/")) {
+    return { rank: 1, layer: "primitives", area: "primitives", feature: "primitives" };
+  }
+  if (spec === "@pitchlab/web" || spec.startsWith("@pitchlab/web/")) {
+    return { rank: 4, layer: "routes", area: "routes", feature: "routes" };
+  }
+  return null;
+}
+
+function describeLayerViolation(src, tgt) {
+  if (!src || !tgt) return null;
+  if (src.rank < tgt.rank) {
+    return `${src.layer} -> ${tgt.layer}`;
+  }
+  if (src.layer === "features" && tgt.layer === "features") {
+    if ((src.area === "public" && tgt.area === "club") || (src.area === "club" && tgt.area === "public")) {
+      return `${src.area} -> ${tgt.area}`;
+    }
+    if (src.area === "club" && tgt.area === "club" && src.feature !== tgt.feature) {
+      return `club/${src.feature} -> club/${tgt.feature}`;
+    }
+  }
+  return null;
+}
+
+function findImportCycles(adjacency) {
+  let nextIndex = 0;
+  const indices = new Map();
+  const lowlinks = new Map();
+  const onStack = new Set();
+  const tarjanStack = [];
+  const cycles = [];
+
+  for (const startNode of adjacency.keys()) {
+    if (indices.has(startNode)) continue;
+    const callStack = [{ node: startNode, neighbors: adjacency.get(startNode) ?? [], edgeIdx: 0 }];
+    indices.set(startNode, nextIndex);
+    lowlinks.set(startNode, nextIndex);
+    nextIndex += 1;
+    tarjanStack.push(startNode);
+    onStack.add(startNode);
+
+    while (callStack.length > 0) {
+      const frame = callStack[callStack.length - 1];
+      if (frame.edgeIdx < frame.neighbors.length) {
+        const next = frame.neighbors[frame.edgeIdx];
+        frame.edgeIdx += 1;
+        if (!indices.has(next)) {
+          indices.set(next, nextIndex);
+          lowlinks.set(next, nextIndex);
+          nextIndex += 1;
+          tarjanStack.push(next);
+          onStack.add(next);
+          callStack.push({ node: next, neighbors: adjacency.get(next) ?? [], edgeIdx: 0 });
+        } else if (onStack.has(next)) {
+          const nextIdx = indices.get(next);
+          if (nextIdx < lowlinks.get(frame.node)) {
+            lowlinks.set(frame.node, nextIdx);
+          }
+        }
+      } else {
+        callStack.pop();
+        const nodeLow = lowlinks.get(frame.node);
+        if (callStack.length > 0) {
+          const parent = callStack[callStack.length - 1].node;
+          if (nodeLow < lowlinks.get(parent)) {
+            lowlinks.set(parent, nodeLow);
+          }
+        }
+        if (nodeLow === indices.get(frame.node)) {
+          const component = [];
+          while (tarjanStack.length > 0) {
+            const member = tarjanStack.pop();
+            onStack.delete(member);
+            component.push(member);
+            if (member === frame.node) break;
+          }
+          if (component.length > 1 || frame.neighbors.includes(frame.node)) {
+            component.sort();
+            cycles.push(component);
+          }
+        }
+      }
+    }
+  }
+
+  cycles.sort((a, b) => {
+    const ka = a.join(" <-> ");
+    const kb = b.join(" <-> ");
+    return ka < kb ? -1 : ka > kb ? 1 : 0;
+  });
+  return cycles;
+}
+
+function collectUseStateBrowserHits(codeOnly, getLineStarts) {
+  const lines = [];
+  USE_STATE_CALL_RE.lastIndex = 0;
+  let m;
+  while ((m = USE_STATE_CALL_RE.exec(codeOnly)) !== null) {
+    const afterAngles = skipBalancedAngles(codeOnly, m.index + m[0].length);
+    if (codeOnly.charCodeAt(afterAngles) !== 40) continue;
+    const closeIdx = findBalancedDelimEnd(codeOnly, afterAngles, 40, 41);
+    if (closeIdx === -1) continue;
+    const initExpr = codeOnly.slice(afterAngles + 1, closeIdx);
+    if (USE_STATE_BROWSER_GLOBAL_RE.test(initExpr)) {
+      lines.push(lineAtOffset(getLineStarts(), m.index));
+    }
+  }
+  return lines;
+}
+
+function collectUnpinnedIntlHits(codeOnly, getLineStarts) {
+  const lines = [];
+  INTL_DATETIME_CALL_RE.lastIndex = 0;
+  let m;
+  while ((m = INTL_DATETIME_CALL_RE.exec(codeOnly)) !== null) {
+    const openIdx = m.index + m[0].length - 1;
+    const closeIdx = findBalancedDelimEnd(codeOnly, openIdx, 40, 41);
+    if (closeIdx === -1) continue;
+    if (INTL_RESOLVED_OPTIONS_RE.test(codeOnly.slice(closeIdx + 1, closeIdx + 32))) {
+      continue;
+    }
+    const args = splitTopLevelArgs(codeOnly.slice(openIdx + 1, closeIdx));
+    const rawOptions = (args[1] ?? "").replace(/\s+as\s+[\s\S]*$/, "").trim();
+    if (rawOptions.length === 0 || rawOptions === "undefined") {
+      lines.push(lineAtOffset(getLineStarts(), m.index));
+      continue;
+    }
+    if (rawOptions.startsWith("{") && rawOptions.endsWith("}")) {
+      if (!INTL_TIMEZONE_PROP_RE.test(rawOptions) || INTL_HOUR12_FALSE_RE.test(rawOptions)) {
+        lines.push(lineAtOffset(getLineStarts(), m.index));
+      }
+    }
+  }
+  return lines;
+}
+
 function stripBalancedParens(text) {
   let out = "";
   let depth = 0;
@@ -1209,7 +1740,7 @@ async function readFilesInBatches(filePaths) {
   return contents;
 }
 
-function evaluateFile(rel, content) {
+function evaluateFile(rel, content, ctx = null) {
   const isCss = rel.endsWith(".css");
   const scanned = scanSource(content, isCss);
   let cachedLineStarts = null;
@@ -1537,7 +2068,92 @@ function evaluateFile(rel, content) {
     };
   }
 
-  return { immediateErrors, ratchetMeasurements };
+  if (isPublicSofascoreTarget(rel) && scanned.codeWithoutComments.includes("Sofascore")) {
+    const hits = collectMatchLines(scanned.codeWithoutComments, SOFASCORE_PUBLIC_SYMBOL_RE, getLineStarts);
+    if (hits.length > 0) {
+      ratchetMeasurements["no-sofascore-symbol-in-public"] = {
+        count: hits.length,
+        lines: hits.map((h) => h.line),
+      };
+    }
+  }
+
+  if (isBrowserHydrationTarget(rel) && scanned.codeOnly.includes("useState")) {
+    const lines = collectUseStateBrowserHits(scanned.codeOnly, getLineStarts);
+    if (lines.length > 0) {
+      ratchetMeasurements["no-window-in-usestate-init"] = {
+        count: lines.length,
+        lines,
+      };
+    }
+  }
+
+  if (
+    isBrowserHydrationTarget(rel) &&
+    (scanned.codeOnly.includes("DateTimeFormat") ||
+      scanned.codeOnly.includes("toLocaleDateString") ||
+      scanned.codeOnly.includes("toLocaleTimeString"))
+  ) {
+    const lines = collectUnpinnedIntlHits(scanned.codeOnly, getLineStarts);
+    if (lines.length > 0) {
+      ratchetMeasurements["no-unpinned-intl-datetime"] = {
+        count: lines.length,
+        lines,
+      };
+    }
+  }
+
+  let importEdges = null;
+  if (
+    isImportGraphTarget(rel) &&
+    (scanned.codeOnly.includes("import") || scanned.codeOnly.includes("export"))
+  ) {
+    const knownFiles = ctx ? ctx.knownFiles : null;
+    const rootDir = ctx ? ctx.rootDir : null;
+    const valueImports = extractValueImports(scanned.codeOnly, scanned.codeWithoutComments);
+    const srcLayer = classifyLayer(rel);
+    const edgeSet = ctx && ctx.collectGraph ? new Set() : null;
+    const layerLines = [];
+    const sampleDetails = [];
+    for (const imp of valueImports) {
+      if (imp.spec.startsWith(".")) {
+        const resolved = resolveRelativeTsImport(rel, imp.spec, knownFiles, rootDir);
+        if (resolved && isImportGraphTarget(resolved)) {
+          if (edgeSet) edgeSet.add(resolved);
+          const reason = describeLayerViolation(srcLayer, classifyLayer(resolved));
+          if (reason) {
+            layerLines.push(lineAtOffset(getLineStarts(), imp.offset));
+            if (sampleDetails.length < 3) {
+              sampleDetails.push(`${imp.spec} (${reason})`);
+            }
+          }
+        }
+      } else if (srcLayer) {
+        const extLayer = resolveExternalLayer(imp.spec);
+        const reason = describeLayerViolation(srcLayer, extLayer);
+        if (reason) {
+          layerLines.push(lineAtOffset(getLineStarts(), imp.offset));
+          if (sampleDetails.length < 3) {
+            sampleDetails.push(`${imp.spec} (${reason})`);
+          }
+        }
+      }
+    }
+    if (edgeSet) {
+      importEdges = [...edgeSet].sort();
+    }
+    if (layerLines.length > 0) {
+      ratchetMeasurements["no-layer-violation"] = {
+        count: layerLines.length,
+        lines: layerLines,
+        sampleDetails,
+      };
+    }
+  } else if (ctx && ctx.collectGraph && isImportGraphTarget(rel)) {
+    importEdges = [];
+  }
+
+  return { immediateErrors, ratchetMeasurements, importEdges };
 }
 
 function buildRatchetDiagnostic(rule, rel, measurement, allowed) {
@@ -1603,6 +2219,62 @@ function buildRatchetDiagnostic(rule, rel, measurement, allowed) {
       `Supresión de compilador/linter o marcador pendiente detectado (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
       "Encubre deuda técnica o errores de tipo sin corregir la causa raíz y contamina el contexto (Unslop)",
       "narrowing/tipos reales sin @ts-ignore/@ts-nocheck, eslint-disable con regla y causa estructural (-- razón), o resolver TODO/FIXME antes de integrar",
+    );
+  }
+  if (rule === "no-layer-violation") {
+    const details =
+      measurement.sampleDetails && measurement.sampleDetails.length > 0
+        ? `; ej.: ${measurement.sampleDetails.join(", ")}`
+        : "";
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Import de valor fuera de capa o lateral prohibido (${count} encontrado(s), límite ${allowed}; líneas: ${preview}${details})`,
+      "Viola la arquitectura unidireccional contracts -> primitives -> shared -> features -> routes o cruza public <-> club / club/* lateral",
+      "módulos de la misma feature o capas inferiores, import type para tipos, o extraer el contrato compartido a shared/primitives/contracts",
+    );
+  }
+  if (rule === "no-import-cycle") {
+    const cycle = measurement.cycle ?? [rel];
+    const cycleLabel = `${cycle.join(" -> ")} -> ${cycle[0]}`;
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Ciclo de imports de valor detectado (${cycleLabel}; límite ${allowed})`,
+      "Los ciclos entre módulos rompen el orden de inicialización, el tree-shaking y acoplan capas",
+      "import type para referencias de tipo o extraer la dependencia compartida a un módulo hoja sin ciclos",
+    );
+  }
+  if (rule === "no-sofascore-symbol-in-public") {
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Símbolo Sofascore* prohibido en superficie pública (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
+      "Viola el blindaje FD-16 de superficies públicas (public-funnel-contracts.test.ts)",
+      "primitivas editoriales neutras Editorial* desde ../../components/ui/primitives",
+    );
+  }
+  if (rule === "no-window-in-usestate-init") {
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Acceso a window/localStorage/sessionStorage dentro de inicializador useState (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
+      "Produce divergencia SSR/cliente y riesgo de error de hidratación React 418",
+      "estado inicial determinista (p. ej. null o prop desde RSC) y sincronización post-montaje vía useSafeEffect",
+    );
+  }
+  if (rule === "no-unpinned-intl-datetime") {
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Formateo Intl.DateTimeFormat o toLocale(Date|Time)String sin timeZone fijo o con hour12: false (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
+      "Depende de la zona horaria o ICU del host y provoca divergencia SSR/cliente o formato 24:00",
+      'timeZone explícito (p. ej. "America/Mexico_City") y hourCycle: "h23" en lugar de hour12: false',
     );
   }
   return formatDiagnostic(
@@ -1736,14 +2408,24 @@ export async function runLint(options) {
   }
 
   const fileContents = await readFilesInBatches(lintableTargets.map((item) => item.full));
+  const evalCtx = {
+    rootDir,
+    knownFiles: targetedMode ? null : new Set(lintableTargets.map((item) => item.rel)),
+    collectGraph: !targetedMode,
+  };
+  const importGraph = targetedMode ? null : new Map();
 
   for (let idx = 0; idx < lintableTargets.length; idx += 1) {
     const { rel } = lintableTargets[idx];
     const content = fileContents[idx];
-    const { immediateErrors, ratchetMeasurements } = evaluateFile(rel, content);
+    const { immediateErrors, ratchetMeasurements, importEdges } = evaluateFile(rel, content, evalCtx);
     errors.push(...immediateErrors);
+    if (importGraph && importEdges !== null) {
+      importGraph.set(rel, importEdges);
+    }
 
     for (const rule of RATCHET_RULES) {
+      if (rule === "no-import-cycle") continue;
       const measurement = ratchetMeasurements[rule];
       const count = measurement ? measurement.count : 0;
       if (count > 0) {
@@ -1763,6 +2445,23 @@ export async function runLint(options) {
 
       if (count > allowed) {
         errors.push(buildRatchetDiagnostic(rule, rel, measurement, allowed));
+      }
+    }
+  }
+
+  if (importGraph) {
+    for (const cycle of findImportCycles(importGraph)) {
+      const cycleKey = cycle.join(" <-> ");
+      observedCounts.rules["no-import-cycle"][cycleKey] = 1;
+      if (initBaseline) {
+        baseline.rules["no-import-cycle"][cycleKey] = 1;
+        continue;
+      }
+      const allowed = baseline.rules["no-import-cycle"][cycleKey] ?? 0;
+      if (1 > allowed) {
+        errors.push(
+          buildRatchetDiagnostic("no-import-cycle", cycle[0], { count: 1, lines: [1], cycle }, allowed),
+        );
       }
     }
   }
