@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-15T13:29:43.807Z",
+  "updatedAtUtc": "2026-12-15T16:09:03Z",
   "openIncidents": {
     "stale::momios::liga-mx": {
       "incidentKey": "stale::momios::liga-mx",
@@ -9,11 +9,11 @@
       "targetLabel": "Liga MX · Momios",
       "league": "liga-mx",
       "dataType": "momios",
-      "message": "Última cuota de Liga MX capturada hace 36.4 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Liga MX capturada hace 39 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-15T13:29:43.807Z",
-      "lastSeenAtUtc": "2026-12-15T13:29:43.807Z",
+      "lastSeenAtUtc": "2026-12-15T16:09:03Z",
       "emailedAtUtc": null,
-      "occurrences": 1
+      "occurrences": 2
     },
     "stale::momios::ligue-1": {
       "incidentKey": "stale::momios::ligue-1",
@@ -22,11 +22,11 @@
       "targetLabel": "Ligue 1 · Momios",
       "league": "ligue-1",
       "dataType": "momios",
-      "message": "Última cuota de Ligue 1 capturada hace 47.8 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Ligue 1 capturada hace 50.4 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-15T08:27:20.980Z",
-      "lastSeenAtUtc": "2026-12-15T13:29:43.807Z",
+      "lastSeenAtUtc": "2026-12-15T16:09:03Z",
       "emailedAtUtc": null,
-      "occurrences": 3
+      "occurrences": 4
     }
   }
 }

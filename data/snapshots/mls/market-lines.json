@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "mls",
-  "updatedAt": "2026-12-15T13:29:39.163Z",
+  "updatedAt": "2026-12-15T16:10:12.353Z",
   "lines": [
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -55,13 +55,28 @@
       "market": "1x2",
       "outcome": "HOME",
       "line": null,
+      "book": "bwin",
+      "decimal": 1.55,
+      "openingDecimal": 1.55,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
       "book": "betway",
-      "decimal": 1.53,
+      "decimal": 1.55,
       "openingDecimal": 1.5,
-      "deltaPct": 2,
+      "deltaPct": 3.33,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -76,7 +91,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -91,7 +106,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -106,7 +121,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -160,6 +175,21 @@
       "market": "1x2",
       "outcome": "HOME",
       "line": null,
+      "book": "betuk",
+      "decimal": 1.52,
+      "openingDecimal": 1.52,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
       "book": "coral",
       "decimal": 1.53,
       "openingDecimal": 1.5,
@@ -196,7 +226,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -256,7 +286,7 @@
       "deltaPct": 0.67,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -271,7 +301,7 @@
       "deltaPct": -1.96,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -286,7 +316,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "betmgm-uk",
+      "decimal": 1.5,
+      "openingDecimal": 1.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -296,12 +341,27 @@
       "outcome": "HOME",
       "line": null,
       "book": "fanatics",
-      "decimal": 1.56,
+      "decimal": 1.55,
       "openingDecimal": 1.55,
-      "deltaPct": 0.65,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "10bet",
+      "decimal": 1.54,
+      "openingDecimal": 1.52,
+      "deltaPct": 1.32,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -317,6 +377,21 @@
       "movement": "stable",
       "movementSignal": "STABLE",
       "capturedAtUtc": "2026-12-15T13:10:52Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "midnite",
+      "decimal": 1.53,
+      "openingDecimal": 1.53,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -361,7 +436,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -466,7 +541,7 @@
       "deltaPct": 3.6,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -481,7 +556,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -565,6 +640,21 @@
       "market": "1x2",
       "outcome": "HOME",
       "line": null,
+      "book": "unibetuk",
+      "decimal": 1.54,
+      "openingDecimal": 1.54,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
       "book": "betanocouk",
       "decimal": 1.47,
       "openingDecimal": 1.5,
@@ -580,13 +670,43 @@
       "market": "1x2",
       "outcome": "HOME",
       "line": null,
-      "book": "rainbet",
-      "decimal": 1.56,
-      "openingDecimal": 1.56,
+      "book": "7betuk",
+      "decimal": 1.47,
+      "openingDecimal": 1.47,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "allbritishcasino",
+      "decimal": 1.47,
+      "openingDecimal": 1.47,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "rainbet",
+      "decimal": 1.55,
+      "openingDecimal": 1.56,
+      "deltaPct": -0.64,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -691,7 +811,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -721,7 +841,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -736,7 +856,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "HOME",
+      "line": null,
+      "book": "spreadex",
+      "decimal": 1.5,
+      "openingDecimal": 1.5,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -751,7 +886,7 @@
       "deltaPct": -1.96,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -766,7 +901,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -841,7 +976,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -851,12 +986,12 @@
       "outcome": "HOME",
       "line": null,
       "book": "roobet",
-      "decimal": 1.56,
+      "decimal": 1.55,
       "openingDecimal": 1.56,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "deltaPct": -0.64,
+      "movement": "shortening",
+      "movementSignal": "SHORTENING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -871,7 +1006,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -886,7 +1021,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -901,7 +1036,7 @@
       "deltaPct": -1.88,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1315,21 +1450,6 @@
       "market": "1x2",
       "outcome": "HOME",
       "line": null,
-      "book": "tab",
-      "decimal": 1.52,
-      "openingDecimal": 1.52,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:05:46Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "HOME",
-      "line": null,
       "book": "tabtouch",
       "decimal": 1.5,
       "openingDecimal": 1.51,
@@ -1510,13 +1630,28 @@
       "market": "1x2",
       "outcome": "DRAW",
       "line": null,
-      "book": "betway",
+      "book": "bwin",
       "decimal": 4.33,
       "openingDecimal": 4.2,
       "deltaPct": 3.1,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "betway",
+      "decimal": 4.2,
+      "openingDecimal": 4.2,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1531,7 +1666,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1546,7 +1681,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1561,7 +1696,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1615,6 +1750,21 @@
       "market": "1x2",
       "outcome": "DRAW",
       "line": null,
+      "book": "betuk",
+      "decimal": 4.2,
+      "openingDecimal": 4.2,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
       "book": "coral",
       "decimal": 4,
       "openingDecimal": 4,
@@ -1651,7 +1801,7 @@
       "deltaPct": 2.5,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1711,7 +1861,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1726,7 +1876,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1741,7 +1891,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "betmgm-uk",
+      "decimal": 4.2,
+      "openingDecimal": 4.2,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1756,7 +1921,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "10bet",
+      "decimal": 4.2,
+      "openingDecimal": 4.1,
+      "deltaPct": 2.44,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1772,6 +1952,21 @@
       "movement": "stable",
       "movementSignal": "STABLE",
       "capturedAtUtc": "2026-12-15T13:10:52Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "midnite",
+      "decimal": 4.2,
+      "openingDecimal": 4,
+      "deltaPct": 5,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1816,7 +2011,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1831,7 +2026,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1921,7 +2116,7 @@
       "deltaPct": -1.28,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -1936,7 +2131,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2020,13 +2215,58 @@
       "market": "1x2",
       "outcome": "DRAW",
       "line": null,
+      "book": "unibetuk",
+      "decimal": 4.25,
+      "openingDecimal": 4.25,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
       "book": "betanocouk",
       "decimal": 4.1,
       "openingDecimal": 4.1,
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "7betuk",
+      "decimal": 4.2,
+      "openingDecimal": 4,
+      "deltaPct": 5,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "allbritishcasino",
+      "decimal": 4.2,
+      "openingDecimal": 4,
+      "deltaPct": 5,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2036,12 +2276,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "rainbet",
-      "decimal": 4.1,
+      "decimal": 4.2,
       "openingDecimal": 4.1,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "deltaPct": 2.44,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2146,7 +2386,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2176,7 +2416,7 @@
       "deltaPct": -1.27,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2191,7 +2431,22 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
+    },
+    {
+      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
+      "homeName": "Vancouver Whitecaps",
+      "awayName": "New England Revolution",
+      "market": "1x2",
+      "outcome": "DRAW",
+      "line": null,
+      "book": "spreadex",
+      "decimal": 4,
+      "openingDecimal": 4,
+      "deltaPct": 0,
+      "movement": "stable",
+      "movementSignal": "STABLE",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2206,7 +2461,7 @@
       "deltaPct": -4.76,
       "movement": "shortening",
       "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2281,7 +2536,7 @@
       "deltaPct": 3.1,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2296,7 +2551,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2306,12 +2561,12 @@
       "outcome": "DRAW",
       "line": null,
       "book": "roobet",
-      "decimal": 4.1,
+      "decimal": 4.2,
       "openingDecimal": 4.1,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "deltaPct": 2.44,
+      "movement": "drifting",
+      "movementSignal": "DRIFTING",
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2326,7 +2581,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2341,7 +2596,7 @@
       "deltaPct": 0,
       "movement": "stable",
       "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2356,7 +2611,7 @@
       "deltaPct": 3.8,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T09:39:01Z"
+      "capturedAtUtc": "2026-12-15T13:39:02Z"
     },
     {
       "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
@@ -2746,261 +3001,6 @@
       "deltaPct": 2.33,
       "movement": "drifting",
       "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "swiftbet",
-      "decimal": 4.1,
-      "openingDecimal": 4.1,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "tab",
-      "decimal": 4.25,
-      "openingDecimal": 4.25,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T09:05:46Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "tabtouch",
-      "decimal": 3.95,
-      "openingDecimal": 3.9,
-      "deltaPct": 1.28,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "thescore-bet",
-      "decimal": 4.4,
-      "openingDecimal": 4.4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "unibet-nl",
-      "decimal": 4.2,
-      "openingDecimal": 4.1,
-      "deltaPct": 2.44,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "unibet-se",
-      "decimal": 4.2,
-      "openingDecimal": 4.1,
-      "deltaPct": 2.44,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "virgin-bet",
-      "decimal": 4,
-      "openingDecimal": 3.95,
-      "deltaPct": 1.27,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "winamax-fr",
-      "decimal": 3.9,
-      "openingDecimal": 3.95,
-      "deltaPct": -1.27,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "ladbrokes-au",
-      "decimal": 4,
-      "openingDecimal": 4,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "codere-it",
-      "decimal": 4.1,
-      "openingDecimal": 4.1,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "DRAW",
-      "line": null,
-      "book": "leovegas-se",
-      "decimal": 4.4,
-      "openingDecimal": 4.3,
-      "deltaPct": 2.33,
-      "movement": "drifting",
-      "movementSignal": "DRIFTING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "1xbet",
-      "decimal": 5.88,
-      "openingDecimal": 5.88,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "pinnacle",
-      "decimal": 5.66,
-      "openingDecimal": 5.69,
-      "deltaPct": -0.53,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "unibet",
-      "decimal": 5.4,
-      "openingDecimal": 5.5,
-      "deltaPct": -1.82,
-      "movement": "shortening",
-      "movementSignal": "SHORTENING",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "betway",
-      "decimal": 5.25,
-      "openingDecimal": 5.25,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "888sport",
-      "decimal": 5,
-      "openingDecimal": 5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
-      "capturedAtUtc": "2026-12-15T13:10:52Z"
-    },
-    {
-      "gameId": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
-      "homeName": "Vancouver Whitecaps",
-      "awayName": "New England Revolution",
-      "market": "1x2",
-      "outcome": "AWAY",
-      "line": null,
-      "book": "william-hill",
-      "decimal": 5,
-      "openingDecimal": 5,
-      "deltaPct": 0,
-      "movement": "stable",
-      "movementSignal": "STABLE",
       "capturedAtUtc": "2026-12-15T13:10:52Z"
     }
   ]
