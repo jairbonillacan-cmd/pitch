@@ -4,6 +4,7 @@ import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "r
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import { TipsterVerifiedBadge } from "../components/BadgePrimitives";
 import { UltraTag } from "../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import { scrollNearestIntoView as scrollAccountTabIntoView } from "../components/scroll-helpers";
 import {
   ACCOUNT_TAB_EVENT,
@@ -408,26 +409,31 @@ export function AccountReferralsClubView({
               role="tabpanel"
               aria-labelledby="pl-acct-tab-referrals"
             >
-              <Suspense
-                fallback={
-                  <AccountTabFallback
-                    label="Cargando programa de referidos"
-                    minBlockSize="100dvh"
-                  />
-                }
+              <PanelErrorBoundary
+                resetKeys={[accountTab]}
+                title="No pudimos cargar el programa de referidos"
               >
-                <LazyInviteTab
-                  identity={identity}
-                  serverReferrals={serverPayload}
-                  referralsLoading={referralsLoading}
-                  storyOverride={
-                    storyOverride?.invite ??
-                    (storyOverride?.accountsEnabled !== undefined
-                      ? { accountsEnabled: storyOverride.accountsEnabled }
-                      : undefined)
+                <Suspense
+                  fallback={
+                    <AccountTabFallback
+                      label="Cargando programa de referidos"
+                      minBlockSize="100dvh"
+                    />
                   }
-                />
-              </Suspense>
+                >
+                  <LazyInviteTab
+                    identity={identity}
+                    serverReferrals={serverPayload}
+                    referralsLoading={referralsLoading}
+                    storyOverride={
+                      storyOverride?.invite ??
+                      (storyOverride?.accountsEnabled !== undefined
+                        ? { accountsEnabled: storyOverride.accountsEnabled }
+                        : undefined)
+                    }
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </div>
           ) : null}
 
@@ -459,26 +465,31 @@ export function AccountReferralsClubView({
               role="tabpanel"
               aria-labelledby="pl-acct-tab-prefs"
             >
-              <Suspense
-                fallback={
-                  <AccountTabFallback
-                    label="Cargando preferencias de cuenta"
-                    minBlockSize="100dvh"
-                  />
-                }
+              <PanelErrorBoundary
+                resetKeys={[accountTab]}
+                title="No pudimos cargar las preferencias"
               >
-                <LazyPrefsTab
-                  identity={identity}
-                  serverEmail={storyOverride?.profile?.email ?? serverPayload?.email}
-                  onSaved={handlePrefsSaved}
-                  storyOverride={
-                    storyOverride?.prefs ??
-                    (storyOverride?.accountsEnabled !== undefined
-                      ? { accountsEnabled: storyOverride.accountsEnabled }
-                      : undefined)
+                <Suspense
+                  fallback={
+                    <AccountTabFallback
+                      label="Cargando preferencias de cuenta"
+                      minBlockSize="100dvh"
+                    />
                   }
-                />
-              </Suspense>
+                >
+                  <LazyPrefsTab
+                    identity={identity}
+                    serverEmail={storyOverride?.profile?.email ?? serverPayload?.email}
+                    onSaved={handlePrefsSaved}
+                    storyOverride={
+                      storyOverride?.prefs ??
+                      (storyOverride?.accountsEnabled !== undefined
+                        ? { accountsEnabled: storyOverride.accountsEnabled }
+                        : undefined)
+                    }
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </div>
           ) : null}
 
@@ -488,16 +499,21 @@ export function AccountReferralsClubView({
               role="tabpanel"
               aria-labelledby="pl-acct-tab-cfdi"
             >
-              <Suspense
-                fallback={
-                  <AccountTabFallback
-                    label="Cargando facturación"
-                    minBlockSize="320px"
-                  />
-                }
+              <PanelErrorBoundary
+                resetKeys={[accountTab]}
+                title="No pudimos cargar la sección de facturación"
               >
-                <LazyBillingTab accountsEnabledOverride={storyOverride?.accountsEnabled} />
-              </Suspense>
+                <Suspense
+                  fallback={
+                    <AccountTabFallback
+                      label="Cargando facturación"
+                      minBlockSize="320px"
+                    />
+                  }
+                >
+                  <LazyBillingTab accountsEnabledOverride={storyOverride?.accountsEnabled} />
+                </Suspense>
+              </PanelErrorBoundary>
             </div>
           ) : null}
         </div>
