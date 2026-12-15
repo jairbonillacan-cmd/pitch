@@ -19,7 +19,6 @@ import {
   MarketTable,
   CalcTrace,
   FactorsList,
-  PublicFooter,
 } from "../src/index";
 
 describe("@pitchlab/ui components", () => {
@@ -50,7 +49,7 @@ describe("@pitchlab/ui components", () => {
     expect(toggle).toContain('data-theme-toggle=""');
   });
 
-  it("renders sports components and footer without leaking internal model names", () => {
+  it("renders sports components without leaking internal model names", () => {
     const outcomes = [
       {
         key: "home" as const,
@@ -117,14 +116,12 @@ describe("@pitchlab/ui components", () => {
             trace: [{ step: "Datos de entrada", value: "45 partidos" }],
           }}
         />
-        <PublicFooter />
       </div>,
     );
 
     expect(html).toContain("45.3 %");
     expect(html).toContain("2.21");
     expect(html).toContain("Emirates Stadium");
-    expect(html).toContain("/legal/creditos");
   });
 
   it("colors finished MatchCards green (final-hit) or red (final-miss) and renders ResultsSection", () => {

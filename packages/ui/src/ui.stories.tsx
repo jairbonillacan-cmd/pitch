@@ -26,13 +26,6 @@ import {
   CalcTrace,
   FactorsList,
 } from "./sports";
-import {
-  FloatingNav,
-  PublicFooter,
-  PinPad,
-  AnalysisDialog,
-} from "./shells";
-import { DashboardLoading } from "./dashboard-loading";
 
 export default {
   title: "PitchLab/D1 Design System",
@@ -228,13 +221,6 @@ export const MarketTableAndCompare = () => (
   </div>
 );
 
-export const NavigationAndFooter = () => (
-  <div style={{ minHeight: "360px", paddingTop: "96px" }}>
-    <FloatingNav activeAuthRoute="landing" />
-    <PublicFooter />
-  </div>
-);
-
 const BadgesRow = () => (
   <div style={{ display: "grid", gap: "20px", padding: "24px" }}>
     <EmblemSurfaceProvider surface="app">
@@ -351,34 +337,3 @@ export const BadgesShowcaseLight = () => (
 
 export const ClubEscudosEstadosDark = BadgesShowcaseDark;
 export const ClubEscudosEstadosLight = BadgesShowcaseLight;
-
-export const PinPadDialog = () => {
-  const [entered, setEntered] = React.useState(false);
-  if (entered) {
-    return (
-      <div className="dashboard-entry-overlay">
-        <DashboardLoading confirmed />
-      </div>
-    );
-  }
-  return (
-    <PinPad
-      open
-      onClose={() => setEntered(false)}
-      onSubmitPin={async (code) =>
-        code === "2026"
-          ? { ok: true, continueToApp: () => setEntered(true) }
-          : { ok: false, error: "Ese código no es. Revisa con quien te invitó." }
-      }
-    />
-  );
-};
-
-export const AnalysisModalResult = () => (
-  <AnalysisDialog
-    match={sampleMatch}
-    open
-    skipTrace
-    onClose={() => {}}
-  />
-);
