@@ -1,9 +1,18 @@
 import {
+  MAX_PARLAY_LEGS,
   MAX_POSITIVE_DECIMAL_ODDS,
+  clamp,
+  clampProb as clampProbRange,
+  decimalToAmericanSafe,
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
+  normalizeZero,
   parseStrictFiniteNumber,
   probabilityToFairOdds,
+  round1,
+  round2,
+  round4,
+  roundToHalf,
 } from "@pitchlab/contracts";
 import type { EpistemicProbabilityBandV5 } from "@pitchlab/spacetime/v6";
 import {
@@ -29,7 +38,7 @@ export const DEFAULT_MAX_VISITOR_LOCKED_SLOTS = 8;
 export const MAX_DEVIG_PROB_DIVERGENCE_PTS = 12;
 export const MAX_SHARP_EV_PCT = PROPS_V6_SHARP_EV_CAP_PCT;
 export const MAX_SOFT_EV_PCT = PROPS_V6_SOFT_EV_CAP_PCT;
-export const MAX_PARLAY_LEGS_V6 = 6;
+export const MAX_PARLAY_LEGS_V6 = MAX_PARLAY_LEGS;
 export const SHARP_BOOK_TOKENS = ["pinnacle", "betcris", "betonline"] as const;
 export const SHARP_COMPANION_BOOK_PRIORITY: readonly string[] = [
   "pinnacle",
@@ -49,32 +58,10 @@ export const NFL_DEFAULT_ALT_TOTAL_LINES: readonly number[] = [
 const SPANISH_UNIT_RE =
   /\b(goles?|gol|tiros?|remates?|atajadas?|c[oó]rners?|tarjetas?|faltas?|puntos?|carreras?|rebotes?|asistencias?|triples?|ponches?|hits?|bases?|jonrones?|entradas?|yardas?|pases?|recepciones?|touchdowns?|acarreos?|targets?|pts|reb|ast|3pm|sog|sot)\b/i;
 
-export function clamp(v: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, v));
-}
+export { clamp, normalizeZero, round1, round2, round4, roundToHalf };
 
 export function clampProb(p: number): number {
-  return clamp(Number.isFinite(p) ? p : 0.5, 0.01, 0.99);
-}
-
-export function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
-
-export function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-export function round4(v: number): number {
-  return Math.round(v * 10_000) / 10_000;
-}
-
-export function normalizeZero(v: number): number {
-  return v === 0 ? 0 : v;
-}
-
-export function roundToHalf(v: number): number {
-  return Math.round(v - 0.5) + 0.5;
+  return clampProbRange(p, 0.01, 0.99);
 }
 
 export function formatSignedLine(line: number): string {
@@ -84,9 +71,7 @@ export function formatSignedLine(line: number): string {
 }
 
 export function decimalToAmericanOdds(decimal: number): number {
-  const safe = Math.max(1.01, decimal);
-  if (safe >= 2.0) return Math.round((safe - 1) * 100);
-  return -Math.round(100 / (safe - 1));
+  return decimalToAmericanSafe(decimal) ?? 0;
 }
 
 export function normalizeBookKey(raw: string): string {

@@ -1,7 +1,11 @@
 import {
   MAX_POSITIVE_DECIMAL_ODDS,
+  clamp,
   isBlockedMarketQuoteBook,
   isPermittedMarketQuoteBook,
+  round1,
+  round2,
+  round4,
   sportScoringUnit,
 } from "@pitchlab/contracts/client";
 import { decimalToAmericanInt, formatOddsValue } from "../access-guard";
@@ -66,22 +70,6 @@ const MATCH_LEVEL_EVIDENCE_FAMILIES: ReadonlySet<MarketFamilyId> = new Set([
   "nhl_totals",
   "nfl_totals",
 ]);
-
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
-
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-function round4(v: number): number {
-  return Math.round(v * 10_000) / 10_000;
-}
-
-function clamp(v: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, v));
-}
 
 function normalizeText(value: string): string {
   return value

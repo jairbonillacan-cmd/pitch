@@ -1,7 +1,12 @@
 import {
   MAX_POSITIVE_DECIMAL_ODDS,
+  clamp,
+  clampProb as clampProbRange,
   isPermittedMarketQuoteBook,
   parseStrictFiniteNumber,
+  round1,
+  round2,
+  roundToHalf,
 } from "@pitchlab/contracts/client";
 import { resolvePersonPhotoUrl } from "@pitchlab/sports-assets/person-photo";
 import { normalCdf } from "../spacetime-markets";
@@ -24,24 +29,10 @@ import {
 } from "./catalog-types";
 import { isMarketBookLabelPermitted, isMarketQuoteFreshWithin72h } from "./evidence-engine";
 
-export function clamp(v: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, v));
-}
+export { clamp, round1, round2, roundToHalf };
 
 export function clampProb(p: number): number {
-  return clamp(Number.isFinite(p) ? p : 0.5, 0.015, 0.985);
-}
-
-export function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
-
-export function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-export function roundToHalf(n: number): number {
-  return Math.round(n - 0.5) + 0.5;
+  return clampProbRange(p, 0.015, 0.985);
 }
 
 export function formatSignedLine(line: number): string {

@@ -9,6 +9,7 @@ import React, {
   useTransition,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { decimalToAmericanSafe } from "@pitchlab/contracts/client";
 import {
   isDetailRoutePath,
   runWithViewTransition,
@@ -173,12 +174,6 @@ function hasDedicatedEndpointRoute(rawPath: string | null | undefined): boolean 
   return /^\/app\/[^/]+$/.test(clean) && !EAGER_EXTEND_PATHS.has(clean);
 }
 
-function decimalToAmericanFallback(decimal: number): number {
-  if (!Number.isFinite(decimal) || decimal <= 1.01) return 100;
-  if (decimal >= 2) return Math.round((decimal - 1) * 100);
-  return Math.round(-100 / (decimal - 1));
-}
-
 function hydrateExtendedPick(raw: WireExtendedPick, g: WireExtendedGame): MatchPick {
   const matchLabel = raw.matchLabel ?? `${g.home.shortName} vs ${g.away.shortName}`;
   return {
@@ -204,13 +199,13 @@ function hydrateExtendedPick(raw: WireExtendedPick, g: WireExtendedGame): MatchP
     rationale: raw.rationale ?? "",
     p: raw.p,
     fairDecimal: raw.fairDecimal,
-    fairAmerican: raw.fairAmerican ?? decimalToAmericanFallback(raw.fairDecimal),
+    fairAmerican: raw.fairAmerican ?? decimalToAmericanSafe(raw.fairDecimal) ?? 0,
     marketDecimal: raw.marketDecimal,
     marketAmerican:
       raw.marketAmerican !== undefined
         ? raw.marketAmerican
         : raw.marketDecimal !== null
-          ? decimalToAmericanFallback(raw.marketDecimal)
+          ? decimalToAmericanSafe(raw.marketDecimal)
           : null,
     ...(raw.marketBookLabel !== undefined ? { marketBookLabel: raw.marketBookLabel } : {}),
     ...(raw.marketCapturedAtUtc !== undefined

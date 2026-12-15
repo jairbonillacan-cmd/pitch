@@ -5,7 +5,9 @@ import {
   isLivePhaseTerminal,
   isSafePublicLabel,
   LIVE_PHASE_LABEL_ES,
+  normalizeZero,
   parseStrictFiniteNumber,
+  round2 as round2Raw,
   type LiveMatchDetail,
   type LivePhase,
   type LivePlayerStatRow,
@@ -245,13 +247,9 @@ const ASIAN_STATE_LABELS: Readonly<Record<LiveAsianPickState, string>> = {
   lost_full: "Perdida completa",
 };
 
-function normalizeZero(value: number): number {
-  return Object.is(value, -0) || value === 0 ? 0 : value;
-}
-
 function round2(value: number): number {
   if (!Number.isFinite(value)) return 0;
-  return normalizeZero(Math.round(value * 100) / 100);
+  return normalizeZero(round2Raw(value));
 }
 
 function clampBoundedLimit(raw: number | undefined, max: number): number {

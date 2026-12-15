@@ -1,6 +1,11 @@
 import {
   COMPETITION_BY_ID,
+  clamp,
+  normalizeZero,
   parseStrictFiniteNumber,
+  round1,
+  round2,
+  round4,
   type LiveInPlayWinProb,
 } from "@pitchlab/contracts";
 import { probabilityToFairOdds } from "@pitchlab/spacetime";
@@ -286,10 +291,6 @@ export interface NflMarketContextV5 {
   readonly isTurf: boolean;
 }
 
-function normalizeZero(value: number): number {
-  return value === 0 ? 0 : value;
-}
-
 function formatSignedLine(line: number): string {
   const clean = normalizeZero(round1(line));
   return clean > 0 ? `+${clean}` : `${clean}`;
@@ -399,19 +400,7 @@ export function extractNflMarketContextV5(
 }
 
 function clampProb(p: number): number {
-  return Math.max(0.001, Math.min(0.999, p));
-}
-
-function round4(v: number): number {
-  return Math.round(v * 10_000) / 10_000;
-}
-
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
+  return clamp(p, 0.001, 0.999);
 }
 
 function toBandView(band: EpistemicProbabilityBandV5): EpistemicBandView {

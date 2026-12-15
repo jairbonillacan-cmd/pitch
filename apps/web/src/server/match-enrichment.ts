@@ -1,6 +1,7 @@
 import {
   canonicalPlayerHref,
   cleanTeamRouteSlug,
+  decimalToAmericanSafe,
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
   slugifyPlayerName,
@@ -892,9 +893,7 @@ function hasNumericSelectionUnit(label: string): boolean {
 }
 
 function decimalToAmericanOdds(decimal: number): number {
-  const safe = Math.max(1.01, decimal);
-  if (safe >= 2.0) return Math.round((safe - 1) * 100);
-  return -Math.round(100 / (safe - 1));
+  return decimalToAmericanSafe(decimal) ?? 0;
 }
 
 function collectTeamSlugAliases(

@@ -3,9 +3,12 @@ import os from "node:os";
 import path from "node:path";
 import {
   COMPETITION_BY_ID,
+  decimalToAmericanSafe,
   isBlockedMarketQuoteBook,
   isPermittedMarketQuoteBook,
+  normalizeZero,
   parseStrictFiniteNumber,
+  round2,
   type SpacetimeAnchoredQuote,
 } from "@pitchlab/contracts";
 import {
@@ -20,7 +23,6 @@ import {
   type LineMovementSignal,
   type SelectionOddsComparison,
 } from "@pitchlab/ingest/odds/bzzoiro-odds";
-import { decimalToAmericanInt } from "@pitchlab/ui/access-guard";
 import {
   formatCanonicalBookLabel,
   normalizeBookKey,
@@ -314,10 +316,6 @@ function normalizeServerBookKey(raw: string): string {
   return normalizeBookKey(raw);
 }
 
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
 function round3(v: number): number {
   return Math.round(v * 1000) / 1000;
 }
@@ -554,8 +552,7 @@ function normalizeSelectionToken(market: string, rawSelection: string | undefine
 }
 
 function normalizeSignedZero(v: number): number {
-  const rounded = Math.round(v * 100) / 100;
-  return rounded === 0 ? 0 : rounded;
+  return normalizeZero(round2(v));
 }
 
 function normalizeLineValue(
@@ -1464,7 +1461,7 @@ function enrichPickWithQuotes(
   return {
     ...pick,
     marketDecimal: roundedDec,
-    marketAmerican: decimalToAmericanInt(roundedDec),
+    marketAmerican: decimalToAmericanSafe(roundedDec),
     marketBookLabel: top.bookLabel,
     marketCapturedAtUtc: top.capturedAtUtc,
     edgePts: computeGuardedEdgePts(

@@ -1,3 +1,4 @@
+import { decimalToAmericanSafe } from "@pitchlab/contracts/client";
 import type {
   MatchPick,
   OddsFormat,
@@ -234,11 +235,7 @@ export function formatOddsValue(
   return `${am}`;
 }
 export function decimalToAmericanInt(decimalOdds: number): number {
-  const safeDec = Math.max(1.02, decimalOdds);
-  if (safeDec >= 2.0) {
-    return Math.round((safeDec - 1) * 100);
-  }
-  return Math.round(-100 / (safeDec - 1));
+  return decimalToAmericanSafe(decimalOdds) ?? 0;
 }
 export function pickReferenceDecimal(pick: {
   marketDecimal: number | null;

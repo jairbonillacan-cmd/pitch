@@ -1,7 +1,13 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import {
+  clamp as clampValue,
+  parseStrictFiniteNumber,
+  round1,
+  round2,
+  round4,
+} from "@pitchlab/contracts";
 import { probabilityToFairOdds, type FairOdds } from "@pitchlab/spacetime/outlook";
 import {
   buildSoccerMicroMatchOutlookV5,
@@ -825,23 +831,7 @@ function normalizeLeagueSlugV6(league: string): string {
 }
 
 function clampProb(p: number): number {
-  return Math.max(0.001, Math.min(0.999, p));
-}
-
-function clampValue(v: number, lo: number, hi: number): number {
-  return Math.max(lo, Math.min(hi, v));
-}
-
-function round4(v: number): number {
-  return Math.round(v * 10_000) / 10_000;
-}
-
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
+  return clampValue(p, 0.001, 0.999);
 }
 
 function hasOwn(obj: object, key: string): boolean {
