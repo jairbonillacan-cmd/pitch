@@ -301,9 +301,9 @@ test("Club PitchLab v4 + Ola 6: Inicio Maestro-Detalle, Jornada, Buscador, Parla
   await toggleClubTheme(page, "dark");
 
   await page.getByRole("button", { name: "Buscar" }).click();
-  const searchInput = page.getByRole("combobox", {
-    name: /Buscar partido,.*liga/i,
-  });
+  const searchInput = page
+    .getByRole("dialog", { name: "Buscar en PitchLab" })
+    .getByRole("combobox", { name: "Buscar en PitchLab" });
   await expect(searchInput).toBeVisible();
   await searchInput.fill("NFL");
   await expect(
@@ -368,7 +368,7 @@ test("Club PitchLab v4 + Ola 6: Inicio Maestro-Detalle, Jornada, Buscador, Parla
 
   await page.goto("/app/props");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Props de jugadores/i }),
+    page.getByRole("heading", { level: 1, name: /Mercados de jugadores/i }),
   ).toBeVisible();
   const plusButtons = page.getByRole("button", { name: /Subir línea/i });
   if ((await plusButtons.count()) > 0) {

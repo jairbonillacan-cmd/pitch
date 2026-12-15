@@ -997,7 +997,7 @@ test.describe("Ola 5 · Adversarial UI Fuzzing across Redesigned, Social, Ola 4 
     monitors.assertClean(`Double-click stress final (${testInfo.project.name})`);
   });
 
-  test("5. Apertura y cierre de diálogos, drawers y hojas (Cmd+K, Filtros, Maestro-Detalle, Bet Lab, Explorar) con 0 <dialog open> trabados", async ({
+  test("5. Apertura y cierre de diálogos, drawers y hojas (Cmd+K, Filtros, Maestro-Detalle, Bet Lab) con 0 <dialog open> trabados", async ({
     page,
   }, testInfo) => {
     test.setTimeout(120_000);
@@ -1084,14 +1084,8 @@ test.describe("Ola 5 · Adversarial UI Fuzzing across Redesigned, Social, Ola 4 
     }
 
     if (isMobile) {
-      const moreTrigger = page.locator("[data-mobile-more-trigger]:visible").first();
-      await expect(moreTrigger).toBeVisible();
-      await moreTrigger.click();
-      const moreDialog = page.getByRole("dialog", { name: "Explorar" });
-      await expect(moreDialog).toBeVisible();
-      await auditPageInvariants(page, "/app hoja Explorar abierta", { allowOpenDialog: true });
-      await page.keyboard.press("Escape");
-      await expect(page.locator("dialog[open]")).toHaveCount(0);
+      await expect(page.locator("[data-mobile-more-trigger]")).toHaveCount(0);
+      await expect(page.locator('nav[aria-label="Navegación móvil"] a')).toHaveCount(5);
     }
 
     await navigateAndCheckStatus(page, "/app/picks");

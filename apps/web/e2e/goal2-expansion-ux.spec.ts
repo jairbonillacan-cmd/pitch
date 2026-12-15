@@ -66,8 +66,9 @@ test.describe("ADR-042/043/044 · URLs cortas 308, expansión fútbol, insignias
     await profileTrigger.click();
     const profileMenu = page.locator('[aria-label="Menú de tu cuenta"]');
     await expect(profileMenu).toBeVisible();
-    await expect(profileMenu).not.toContainText("Invitar amigos");
+    await expect(profileMenu).toContainText("Invitar amigos");
     await expect(profileMenu).not.toContainText("Facturación");
+    await expect(profileMenu).not.toContainText("0.0.1-alpha");
 
     await page.goto("/app/account?tab=prefs");
     const preferences = page.locator("#main").getByRole("tabpanel", { name: /Preferencias/i });

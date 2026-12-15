@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  asGameId,
   asLeagueId,
   asTeamId,
   type LeagueInjuriesFile,
@@ -350,6 +351,11 @@ describe("Parte 3 · Validador común previo a publicar snapshots", () => {
 
   it("permite avance de ventana en Liguilla cuando salen finales previos fuera del rango temporal, pero rechaza regresiones reales", () => {
     const previous = loadRealSnapshot("liga-mx");
+    if (!previous.games.some((g) => g.status !== "final")) {
+      const template = structuredClone(previous.games[0]!);
+      previous.games.push({ ...template, id: asGameId(`${template.id}-pendiente`), status: "scheduled", result: undefined });
+    }
+    expect(previous.games.some((g) => g.status === "final")).toBe(true);
     const prevMs = Date.parse(previous.updatedAt);
     const laterFinals = previous.games.filter((g) => g.status !== "final").slice(0, 3);
     expect(laterFinals.length).toBeGreaterThan(0);

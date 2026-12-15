@@ -33,7 +33,7 @@ test.describe("Integración web y fluidez móvil multi-breakpoint", () => {
     await unlockClub(page);
   });
 
-  test("1. Matriz móvil (320/375/390/768 px) y web (1440 px): Inicio, Calendario, Campana, Menú 0.0.1-alpha, Bundesliga, Bayern, Jugador, Selección México y 404 sin scroll", async ({
+  test("1. Matriz móvil (320/375/390/768 px) y web (1440 px): Inicio, Calendario, Campana, Menú de perfil, Bundesliga, Bayern, Jugador, Selección México y 404 sin scroll", async ({
     page,
   }, testInfo) => {
     test.setTimeout(180_000);
@@ -50,7 +50,7 @@ test.describe("Integración web y fluidez móvil multi-breakpoint", () => {
     const widths =
       testInfo.project.name === "mobile" ? [320, 375, 390] : [768, 1440];
 
-    // 1) Inicio (/app): calendario interactivo, campana, menú con semver 0.0.1-alpha sin scrollbar y dock móvil
+    // 1) Inicio (/app): calendario interactivo, campana, menú de perfil sin scrollbar y dock móvil de 5 pestañas
     await page.goto("/app");
     for (const w of widths) {
       await page.setViewportSize({ width: w, height: w <= 390 ? 812 : 900 });
@@ -72,7 +72,7 @@ test.describe("Integración web y fluidez móvil multi-breakpoint", () => {
       await expect(cal).toHaveCount(0);
     }
 
-    // Verificar menú de perfil con semver 0.0.1-alpha y barra oculta + campana de notificaciones
+    // Verificar menú de perfil sin versión visible y barra oculta + campana de notificaciones
     const checkWidth = testInfo.project.name === "mobile" ? 375 : 1440;
     await page.setViewportSize({ width: checkWidth, height: 844 });
 
@@ -85,7 +85,8 @@ test.describe("Integración web y fluidez móvil multi-breakpoint", () => {
     await page.locator("[data-profile-menu-trigger]:visible").first().click();
     const profMenu = page.locator(".pl-profile-menu:popover-open");
     await expect(profMenu).toBeVisible();
-    await expect(profMenu).toContainText("0.0.1-alpha");
+    await expect(profMenu).toContainText("Invitar amigos");
+    await expect(profMenu).not.toContainText("0.0.1-alpha");
     const scrollbarWidth = await profMenu.evaluate((el) => getComputedStyle(el).scrollbarWidth);
     expect(scrollbarWidth).toBe("none");
     await page.keyboard.press("Escape");
@@ -103,13 +104,10 @@ test.describe("Integración web y fluidez móvil multi-breakpoint", () => {
       await page.mouse.up();
       await expect(profMenu).toHaveCount(0);
 
-      const moreTrigger = page.locator("[data-mobile-more-trigger]:visible");
-      await expect(moreTrigger).toBeVisible();
-      await moreTrigger.click();
-      await expect(page.getByRole("dialog", { name: "Explorar" })).toBeVisible();
-      await assertNoHorizontalOverflow(page, "Hoja Explorar móvil @ 375px");
-      await page.keyboard.press("Escape");
-      await expect(page.getByRole("dialog", { name: "Explorar" })).toHaveCount(0);
+      const mobileDock = page.locator('nav[aria-label="Navegación móvil"]');
+      await expect(mobileDock).toBeVisible();
+      await expect(mobileDock.locator("a")).toHaveCount(5);
+      await expect(page.locator("[data-mobile-more-trigger]")).toHaveCount(0);
     }
 
     // 2) Hub de Liga (/app/bundesliga): 2 columnas, Clasificaciones con zonas y leyenda desplegable

@@ -37,23 +37,28 @@ async function verifyTablistRoving(
   await firstTab.focus();
   await firstTab.press("ArrowRight");
 
-  const secondSelected = await tabs.nth(1).getAttribute("aria-selected");
-  expect(secondSelected, `${label}: ArrowRight debe seleccionar el 2.º tab`).toBe("true");
-  const focusedAfterRight = await page.evaluate(() => {
-    const active = document.activeElement;
-    return active?.getAttribute("role") === "tab" ? active.textContent?.trim() ?? "" : "";
-  });
+  await expect(tabs.nth(1), `${label}: ArrowRight debe seleccionar el 2.º tab`).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   const secondText = ((await tabs.nth(1).textContent()) ?? "").trim();
-  expect(focusedAfterRight).toBe(secondText);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const active = document.activeElement;
+        return active?.getAttribute("role") === "tab" ? active.textContent?.trim() ?? "" : "";
+      }),
+    )
+    .toBe(secondText);
 
   if (count > 2) {
     await tabs.nth(1).press("End");
-    expect(await tabs.nth(count - 1).getAttribute("aria-selected")).toBe("true");
+    await expect(tabs.nth(count - 1)).toHaveAttribute("aria-selected", "true");
     await tabs.nth(count - 1).press("Home");
-    expect(await tabs.first().getAttribute("aria-selected")).toBe("true");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   } else {
     await tabs.nth(1).press("ArrowLeft");
-    expect(await tabs.first().getAttribute("aria-selected")).toBe("true");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   }
 }
 

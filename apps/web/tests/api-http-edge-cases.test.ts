@@ -11,6 +11,7 @@ import { GET as getPickLab } from "../app/api/picks/lab/[pickId]/route";
 import { GET as getScreener } from "../app/api/picks/screener/route";
 import { GET as getSearchPlayers } from "../app/api/search/players/route";
 import { GET as getSearchReferees } from "../app/api/search/referees/route";
+import { GET as getSearchTeams } from "../app/api/search/teams/route";
 import { PUT as putPostLike } from "../app/api/social/posts/[id]/like/route";
 import { GET as getSocialPosts } from "../app/api/social/posts/route";
 import { resetScrapingVelocityForTests } from "../src/server/api-guards";
@@ -225,6 +226,14 @@ describe("Auditoría HTTP edge cases en rutas /api/**", () => {
     );
     expect(rPlayers.status).toBe(200);
     expect(rPlayers.headers.get("Cache-Control")).toContain("no-store");
+
+    const rTeams = await getSearchTeams(
+      new Request("http://localhost:3000/api/search/teams?q=chiefs%E2%80%AE%00&limit=5000"),
+    );
+    expect(rTeams.status).toBe(200);
+    expect(rTeams.headers.get("Cache-Control")).toContain("no-store");
+    const teamsBody = (await rTeams.json()) as { items: Array<{ href: string }> };
+    expect(teamsBody.items.length).toBeLessThanOrEqual(24);
 
     const rReferees = await getSearchReferees(
       new Request("http://localhost:3000/api/search/referees?q=ramos%E2%80%8B&league=liga-no-existe"),

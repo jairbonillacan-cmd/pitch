@@ -193,6 +193,23 @@ interface CommandRefereeHit {
   readonly hasNextAssignment: boolean;
 }
 
+interface CommandTeamHit {
+  readonly id: string;
+  readonly slug: string;
+  readonly name: string;
+  readonly league: string;
+  readonly leagueLabel: string;
+  readonly href: string;
+}
+
+interface CommandTeamRow extends CommandTeamHit {
+  readonly rank: number | null;
+}
+
+interface TeamsSearchResponse {
+  readonly items?: readonly CommandTeamHit[];
+}
+
 interface PlayersSearchResponse {
   readonly items?: readonly CommandPlayerHit[];
 }
@@ -219,7 +236,7 @@ function firstMatches<T>(index: readonly { item: T; search: string }[], query: s
   return matches;
 }
 
-function safeHits<T extends CommandPlayerHit | CommandRefereeHit>(items?: readonly T[]): T[] {
+function safeHits<T extends CommandPlayerHit | CommandRefereeHit | CommandTeamHit>(items?: readonly T[]): T[] {
   if (!Array.isArray(items)) return [];
   const hits: T[] = [];
   for (const item of items) {
@@ -321,6 +338,9 @@ function CommandPaletteModalBody({
   const playersUrl = searchTerm && (activeScope === "all" || activeScope === "players")
     ? "/api/search/players?" + searchTerm
     : null;
+  const teamsUrl = searchTerm && (activeScope === "all" || activeScope === "teams")
+    ? "/api/search/teams?" + searchTerm
+    : null;
   const refereesUrl = searchTerm && (activeScope === "all" || activeScope === "referees")
     ? "/api/search/referees?" + searchTerm
     : activeScope === "referees" && !q ? "/api/search/referees?league=liga-mx&limit=6" : null;
@@ -329,6 +349,7 @@ function CommandPaletteModalBody({
   const policy = { viewerScope, debounceMs: 150, staleTimeMs: 25_000, ttlMs: 25_000 };
   const playersRemote = useClientJsonSwr<PlayersSearchResponse>(playersUrl, policy);
   const refereesRemote = useClientJsonSwr<RefereesSearchResponse>(refereesUrl, policy);
+  const teamsRemote = useClientJsonSwr<TeamsSearchResponse>(teamsUrl, policy);
 
   const needsTeamIndex = deferredScope === "teams" || Boolean(deferredNq);
   const needsSearchIndex = Boolean(deferredNq);
@@ -477,19 +498,39 @@ function CommandPaletteModalBody({
     };
   }, [deferredScope, deferredNq, canSeeAdmin, canSeeTipster, indexedTeams, indexedGames, indexedLeagues, dataset.games, dataset.leagues]);
 
+  const displayTeams = useMemo(() => {
+    const rows: CommandTeamRow[] = matchingTeams.map((t) => ({
+      id: t.id,
+      slug: t.slug,
+      name: t.name,
+      league: t.league,
+      leagueLabel: t.leagueLabel,
+      href: t.href,
+      rank: t.rank,
+    }));
+    if (!deferredNq) return rows;
+    const seen = new Set(rows.map((r) => r.href));
+    for (const hit of safeHits(teamsRemote.data?.items)) {
+      if (rows.length >= 8) break;
+      if (seen.has(hit.href)) continue;
+      seen.add(hit.href);
+      rows.push({ ...hit, rank: null });
+    }
+    return rows;
+  }, [matchingTeams, teamsRemote.data, deferredNq]);
   const matchingPlayers = useMemo(() => safeHits(playersRemote.data?.items), [playersRemote.data]);
   const matchingReferees = useMemo(() => safeHits(refereesRemote.data?.items), [refereesRemote.data]);
   const orderedTargets = useMemo(() => [
-    ...matchingTeams.map((t) => t.href),
+    ...displayTeams.map((t) => t.href),
     ...matchingPlayers.map((p) => p.href),
     ...matchingReferees.map((r) => r.href),
     ...matchingGames.map((g) => g.href),
     ...matchingLeagues.map((lg) => "/app/" + lg.league),
     ...matchingTipsters.map((c) => "/app/u/" + c.handle),
     ...quickRoutes.map((r) => r.href),
-  ], [matchingTeams, matchingPlayers, matchingReferees, matchingGames, matchingLeagues, matchingTipsters, quickRoutes]);
+  ], [displayTeams, matchingPlayers, matchingReferees, matchingGames, matchingLeagues, matchingTipsters, quickRoutes]);
 
-  const isRemoteLoading = playersRemote.loading || refereesRemote.loading;
+  const isRemoteLoading = playersRemote.loading || refereesRemote.loading || teamsRemote.loading;
   const failedGroup = playersRemote.error && refereesRemote.error ? "jugadores y árbitros"
     : playersRemote.error ? "jugadores" : refereesRemote.error ? "árbitros" : null;
   const hasResults = orderedTargets.length > 0;
@@ -503,7 +544,7 @@ function CommandPaletteModalBody({
   );
 
   const teamsOffset = 0;
-  const playersOffset = teamsOffset + matchingTeams.length;
+  const playersOffset = teamsOffset + displayTeams.length;
   const refereesOffset = playersOffset + matchingPlayers.length;
   const gamesOffset = refereesOffset + matchingReferees.length;
   const leaguesOffset = gamesOffset + matchingGames.length;
@@ -522,6 +563,7 @@ function CommandPaletteModalBody({
         inputRef.current?.focus();
         if (playersRemote.error) playersRemote.reload();
         if (refereesRemote.error) refereesRemote.reload();
+        if (teamsRemote.error) teamsRemote.reload();
       }}
     >
       Reintentar
@@ -700,14 +742,14 @@ function CommandPaletteModalBody({
             </div>
           ) : null}
 
-          {matchingTeams.length > 0 ? (
+          {displayTeams.length > 0 ? (
             <section className="pl-cmd-group" role="group" aria-label="Equipos y selecciones">
               <div className="pl-cmd-group-head" role="none" aria-hidden="true">
                 <span>Equipos y selecciones</span>
-                <span className="pl-cmd-group-count num">{matchingTeams.length}</span>
+                <span className="pl-cmd-group-count num">{displayTeams.length}</span>
               </div>
               <div className="pl-cmd-list" role="none">
-                {matchingTeams.map((teamItem, i) => {
+                {displayTeams.map((teamItem, i) => {
                   const idx = teamsOffset + i;
                   const active = idx === clampedActive;
                   return (

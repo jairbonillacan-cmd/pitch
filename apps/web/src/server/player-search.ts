@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   canonicalPlayerHref,
+  canonicalTeamHref,
   isNationalCompetition,
   LeagueSquadsFileSchema,
 } from "@pitchlab/contracts";
@@ -43,18 +44,31 @@ function normSearch(raw: string): string {
     .trim();
 }
 
-let cachedIndex: { builtAtMs: number; items: PlayerSearchItem[] } | null = null;
+export interface TeamSearchItem {
+  id: string;
+  slug: string;
+  name: string;
+  league: ProductLeague;
+  leagueLabel: string;
+  href: string;
+  isNational: boolean;
+  searchName: string;
+  searchHaystack: string;
+}
+
+let cachedIndex: { builtAtMs: number; items: PlayerSearchItem[]; teams: TeamSearchItem[] } | null = null;
 const INDEX_TTL_MS = 5 * 60 * 1000;
 const byName = new Intl.Collator("es-MX");
 
-export function getPlayerSearchIndex(): readonly PlayerSearchItem[] {
+function getSearchIndexes(): { items: PlayerSearchItem[]; teams: TeamSearchItem[] } {
   const now = Date.now();
   if (cachedIndex && now - cachedIndex.builtAtMs < INDEX_TTL_MS) {
-    return cachedIndex.items;
+    return cachedIndex;
   }
 
   const root = resolveSnapshotsRoot();
   const items: PlayerSearchItem[] = [];
+  const teams: TeamSearchItem[] = [];
 
   for (const league of PRODUCT_LEAGUES) {
     const filePath = path.join(root, league, "squads.json");
@@ -68,6 +82,18 @@ export function getPlayerSearchIndex(): readonly PlayerSearchItem[] {
       const isNat = isNationalCompetition(league);
 
       for (const team of parsed.data.teams) {
+        const teamSearchName = normSearch(team.teamName);
+        teams.push({
+          id: `${league}:${team.teamSlug}`,
+          slug: team.teamSlug,
+          name: team.teamName,
+          league,
+          leagueLabel,
+          href: canonicalTeamHref(league, team.teamSlug),
+          isNational: isNat,
+          searchName: teamSearchName,
+          searchHaystack: normSearch(`${team.teamName} ${team.teamSlug} ${leagueLabel}`),
+        });
         for (const p of team.players) {
           const searchName = normSearch(`${p.name} ${p.shortName}`);
           const searchHaystack = normSearch(
@@ -102,8 +128,56 @@ export function getPlayerSearchIndex(): readonly PlayerSearchItem[] {
     }
   }
 
-  cachedIndex = { builtAtMs: now, items };
-  return items;
+  cachedIndex = { builtAtMs: now, items, teams };
+  return cachedIndex;
+}
+
+export function getPlayerSearchIndex(): readonly PlayerSearchItem[] {
+  return getSearchIndexes().items;
+}
+
+export interface TeamSearchPublicHit {
+  id: string;
+  slug: string;
+  name: string;
+  league: ProductLeague;
+  leagueLabel: string;
+  href: string;
+}
+
+export function searchTeamsDirectory(rawQuery: string, requestedLimit = 8): TeamSearchPublicHit[] {
+  const nq = normSearch(rawQuery);
+  if (nq.length < 2) return [];
+  const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(24, Math.ceil(requestedLimit))) : 8;
+  const tokens = nq.split(" ").filter(Boolean);
+  const ranked: Array<{ score: number; item: TeamSearchItem }> = [];
+  for (const item of getSearchIndexes().teams) {
+    if (!tokens.every((tok) => item.searchHaystack.includes(tok))) continue;
+    let score = 10;
+    if (item.searchName === nq) score += 100;
+    else if (item.searchName.startsWith(nq)) score += 60;
+    else if (tokens.every((tok) => item.searchName.includes(tok))) score += 40;
+    if (!item.isNational) score += 12;
+    ranked.push({ score, item });
+  }
+  ranked.sort((a, b) => b.score - a.score || byName.compare(a.item.name, b.item.name));
+  const seen = new Set<string>();
+  const hits: TeamSearchPublicHit[] = [];
+  for (const { item } of ranked) {
+    const key = item.isNational ? `national:${item.slug}` : item.id;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push({
+      id: item.id,
+      slug: item.slug,
+      name: item.name,
+      league: item.league,
+      leagueLabel: item.leagueLabel,
+      href: item.href,
+    });
+    if (hits.length >= limit) break;
+  }
+  return hits;
 }
 
 export interface PlayerSearchPublicHit {

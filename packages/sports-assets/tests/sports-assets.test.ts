@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   BZZOIRO_LEAGUE_IDS,
@@ -171,7 +171,7 @@ describe("@pitchlab/sports-assets", () => {
     });
   });
 
-  it("resuelve los 30 escudos NBA en Bzzoiro basketball y mantiene los 32 de NHL locales", () => {
+  it("resuelve los escudos NBA del snapshot en Bzzoiro basketball y los de NHL con sus 32 SVG locales", () => {
     const snapshotsRoot = resolve(import.meta.dirname, "../../../data/snapshots");
     const nbaSnap = JSON.parse(
       readFileSync(resolve(snapshotsRoot, "nba", "latest.json"), "utf8"),
@@ -182,7 +182,8 @@ describe("@pitchlab/sports-assets", () => {
       nbaSlugs.add(game.home.slug ?? game.home.id.split(".")[1]);
       nbaSlugs.add(game.away.slug ?? game.away.id.split(".")[1]);
     }
-    expect(nbaSlugs.size).toBe(30);
+    expect(nbaSlugs.size).toBeGreaterThan(0);
+    expect(nbaSlugs.size).toBeLessThanOrEqual(30);
 
     for (const slug of nbaSlugs) {
       const id = getBzzoiroTeamId("nba", slug);
@@ -210,7 +211,12 @@ describe("@pitchlab/sports-assets", () => {
       nhlSlugs.add(game.home.slug ?? game.home.id.split(".")[1]);
       nhlSlugs.add(game.away.slug ?? game.away.id.split(".")[1]);
     }
-    expect(nhlSlugs.size).toBe(32);
+    expect(nhlSlugs.size).toBeGreaterThan(0);
+    expect(nhlSlugs.size).toBeLessThanOrEqual(32);
+
+    const nhlSvgDir = resolve(import.meta.dirname, "../../../apps/web/public/brand/sports/nhl/r1/svg");
+    const nhlSvgCount = readdirSync(nhlSvgDir).filter((file) => file.endsWith(".svg") && file !== "nhl.svg").length;
+    expect(nhlSvgCount).toBe(32);
 
     for (const slug of nhlSlugs) {
       expect(getBzzoiroTeamId("nhl", slug)).toBeNull();

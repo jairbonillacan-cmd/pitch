@@ -128,7 +128,7 @@ test.describe("Perfiles de equipo multi-deporte y descubrimiento", () => {
 
     const modelSection = page.locator("#main [data-team-model-section]:visible");
     await expect(modelSection).toBeVisible();
-    await expect(modelSection).toContainText(/Tachyon v3\.0/i);
+    await expect(modelSection).toContainText(/Tachyon · Índice de fuerza/i);
     await expect(page.locator("#main [data-team-coach-card]:visible")).toBeVisible();
 
     const main = page.locator("#main");
@@ -236,7 +236,7 @@ test.describe("Perfiles de equipo multi-deporte y descubrimiento", () => {
 
     await expect(page).toHaveURL(/\/app\/nfl\/t\/kansas-city-chiefs/);
     await expect(page.locator('#main [data-team-hero="kansas-city-chiefs"]:visible')).toBeVisible();
-    await expect(page.locator("#main [data-team-model-section]:visible")).toContainText(/Minkowski v3\.0/i);
+    await expect(page.locator("#main [data-team-model-section]:visible")).toContainText(/Minkowski · Eficiencia por jugada/i);
     await assertNoHorizontalOverflow(page);
 
     // Equipo inexistente retorna 404 real

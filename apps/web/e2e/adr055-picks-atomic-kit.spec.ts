@@ -420,7 +420,7 @@ test.describe("ADR-055 / Ola 6 · Screener de Picks, Pick del día, Bet Lab, Fic
     expect(res?.status()).toBe(200);
 
     await expect(
-      page.getByRole("heading", { level: 1, name: /Tendencias y props de jugadores/i }),
+      page.getByRole("heading", { level: 1, name: /Mercados de jugadores/i }),
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /Props de jugadores para Pase PitchLab Ultra/i }),
@@ -449,7 +449,7 @@ test.describe("ADR-055 / Ola 6 · Screener de Picks, Pick del día, Bet Lab, Fic
     expect(consoleErrors).toEqual([]);
   });
 
-  test("4. Móvil 375×812: hoja Explorar (nunca «Más del Club»), 0 px overflow horizontal y objetivos táctiles >= 44 px", async ({
+  test("4. Móvil 375×812: dock de 5 pestañas (sin «Más del Club»), 0 px overflow horizontal y objetivos táctiles >= 44 px", async ({
     page,
   }) => {
     test.setTimeout(90_000);
@@ -473,40 +473,12 @@ test.describe("ADR-055 / Ola 6 · Screener de Picks, Pick del día, Bet Lab, Fic
       expect(h, "Cada objetivo del dock móvil debe medir >= 44 px").toBeGreaterThanOrEqual(44);
     }
 
-    const moreTrigger = page.locator("[data-mobile-more-trigger]:visible");
-    await expect(moreTrigger).toBeVisible();
-    await moreTrigger.click();
+    await expect(page.locator("[data-mobile-more-trigger]")).toHaveCount(0);
+    await expect(mobileDock.locator("a")).toHaveCount(5);
+    expect((await mobileDock.innerText()) ?? "").not.toMatch(/Más del Club|Explorar/i);
 
-    const explorarDialog = page.getByRole("dialog", { name: "Explorar" });
-    await expect(explorarDialog).toBeVisible();
-    await expect(
-      explorarDialog.getByRole("heading", { name: "Explorar", exact: true }),
-    ).toBeVisible();
-    expect((await explorarDialog.innerText()) ?? "").not.toMatch(/Más del Club/i);
-    await assertNoHorizontalOverflow(page, "Hoja Explorar @ 375x812");
-
-    const sheetControlHeights = await explorarDialog
-      .locator("a, button")
-      .evaluateAll((els) =>
-        els
-          .filter((el) => {
-            const style = getComputedStyle(el);
-            return style.display !== "none" && style.visibility !== "hidden";
-          })
-          .map((el) => Math.round(el.getBoundingClientRect().height))
-          .filter((h) => h > 0),
-      );
-    expect(sheetControlHeights.length).toBeGreaterThan(0);
-    for (const h of sheetControlHeights) {
-      expect(
-        h,
-        "Los objetivos táctiles dentro de Explorar deben medir >= 44 px",
-      ).toBeGreaterThanOrEqual(44);
-    }
-
-    await explorarDialog.locator('a[href="/app/picks"]').click();
+    await mobileDock.locator('a[href="/app/picks"]').click();
     await page.waitForURL(/\/app\/picks$/);
-    await expect(explorarDialog).toHaveCount(0);
     await assertNoHorizontalOverflow(page, "/app/picks @ 375x812");
     await assertNoForbiddenAdrCopy(page, "/app/picks @ 375x812", { strictConfianza: true });
 

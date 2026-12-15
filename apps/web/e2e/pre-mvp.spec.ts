@@ -633,58 +633,10 @@ test.describe("PitchLab v4 Liquid Glass & Spacetime Suite E2E", () => {
       path: path.join(SCREENSHOT_DIR, `studio-pl-${testInfo.project.name}-dark.png`),
     });
 
-    // Cambiar a Bundesliga (o liga activa visible si estuviera ausente) y verificar emblema + tabla de posiciones + cero desborde horizontal
-    // En escritorio se despliega el overlay de Ligas; en móvil se abre «Explorar» desde el dock inferior.
-    const ligasToggle = page.locator('.rail-group-toggle[aria-expanded="false"]');
-    if (await ligasToggle.isVisible()) {
-      await ligasToggle.click();
-    } else {
-      const mobileMoreBtn = page.locator("[data-mobile-more-trigger]:visible");
-      if (await mobileMoreBtn.isVisible()) await mobileMoreBtn.click();
-    }
-
-    let selectedLeague = "bundesliga";
-    const bundesligaTab = page.locator(".league-tab[data-league='bundesliga']:visible").first();
-    if ((await bundesligaTab.count()) > 0) {
-      await bundesligaTab.click();
-    } else {
-      const exploreAllLeaguesBtn = page
-        .getByRole("button", { name: /Todas las ligas|Ver todas/i })
-        .first();
-      if ((await exploreAllLeaguesBtn.count()) > 0 && (await exploreAllLeaguesBtn.isVisible())) {
-        await exploreAllLeaguesBtn.click();
-        const leagueSheet = page.locator("[data-league-category-sheet]:visible");
-        await expect(leagueSheet).toBeVisible();
-        const sheetBundesliga = leagueSheet
-          .locator("[data-sheet-league='bundesliga']:visible")
-          .first();
-        if ((await sheetBundesliga.count()) === 0) {
-          const pausedToggle = leagueSheet.locator(".pl-sheet-inactive-toggle:visible").first();
-          if ((await pausedToggle.count()) > 0) {
-            await pausedToggle.click();
-          }
-        }
-        if ((await sheetBundesliga.count()) > 0) {
-          await expect(sheetBundesliga).toBeVisible();
-          await sheetBundesliga.click();
-        } else {
-          const fallbackSheetLeague = leagueSheet
-            .locator("[data-sheet-league]:not([data-sheet-league='premier-league']):visible")
-            .first();
-          await expect(fallbackSheetLeague).toBeVisible();
-          selectedLeague =
-            (await fallbackSheetLeague.getAttribute("data-sheet-league")) ?? "liga-mx";
-          await fallbackSheetLeague.click();
-        }
-      } else {
-        const fallbackTab = page
-          .locator(".league-tab[data-league]:not([data-league='premier-league']):visible")
-          .first();
-        await expect(fallbackTab).toBeVisible();
-        selectedLeague = (await fallbackTab.getAttribute("data-league")) ?? "liga-mx";
-        await fallbackTab.click();
-      }
-    }
+    // Abrir el hub de Bundesliga y verificar emblema + tabla de posiciones + cero desborde horizontal.
+    // La cabecera ya no tiene menú de ligas (4c69d80b): se entra por URL.
+    const selectedLeague = "bundesliga";
+    await page.goto(`/app/${selectedLeague}`);
     await page.waitForURL(`**/app/${selectedLeague}`);
     await expect(page.locator("#main #panel-league-name:visible")).toBeVisible();
     if (selectedLeague === "bundesliga") {
