@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
 import { useSafeEffect } from "../../hooks";
 import type { ReferralCard3DProps } from "../../public/ReferralCard3D";
 
@@ -51,5 +52,15 @@ export function LazyReferralCard3D(props: ReferralCard3DProps): React.JSX.Elemen
     return placeholder;
   }
 
-  return <Suspense fallback={placeholder}><ReferralCard3DLazy {...props} /></Suspense>;
+  return (
+    <PanelErrorBoundary
+      variant="inline"
+      title="Tarjeta 3D no disponible"
+      resetKeys={[props.code]}
+    >
+      <Suspense fallback={placeholder}>
+        <ReferralCard3DLazy {...props} />
+      </Suspense>
+    </PanelErrorBoundary>
+  );
 }

@@ -26,6 +26,7 @@ import {
 import { MatchPicksEvidenceBoard } from "./match/MatchPicksEvidenceBoard";
 import { MatchTabPanel, MatchTabs, useMatchUrlTab } from "./match/MatchTabs";
 import { useLiveMatch } from "../live/live-store";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import {
   AtmosphereStage,
   ClubWorkspaceShell,
@@ -442,60 +443,80 @@ export function MatchStudioClubView({
                   catalog={detail?.picksCatalog ?? null}
                 />
               ) : (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyMatchPlayerPicksBoard
-                    picks={playerPicksList}
-                    allowFull={intelUnlocked || isFinished}
-                    homeLabel={game.home.shortName || game.home.name}
-                    awayLabel={game.away.shortName || game.away.name}
-                    oddsFormat={oddsFormat}
-                    upgradeHref={upgradeHref}
-                    hasAccountSession={viewerIdentity !== null}
-                    parlayPickIds={parlayPickIds}
-                    sealedPickIds={sealedPickIds}
-                    onToggleParlay={(pk) => {
-                      if (parlayPickIds.has(pk.id)) {
-                        removePickFromParlay(pk.id);
-                      } else {
-                        addPickToParlay(pk);
-                      }
-                    }}
-                    onSealPick={openComposer}
-                    onNavigate={navigateTo}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar los picks de jugadores"
+                  resetKeys={[activeTab, picksSubTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazyMatchPlayerPicksBoard
+                      picks={playerPicksList}
+                      allowFull={intelUnlocked || isFinished}
+                      homeLabel={game.home.shortName || game.home.name}
+                      awayLabel={game.away.shortName || game.away.name}
+                      oddsFormat={oddsFormat}
+                      upgradeHref={upgradeHref}
+                      hasAccountSession={viewerIdentity !== null}
+                      parlayPickIds={parlayPickIds}
+                      sealedPickIds={sealedPickIds}
+                      onToggleParlay={(pk) => {
+                        if (parlayPickIds.has(pk.id)) {
+                          removePickFromParlay(pk.id);
+                        } else {
+                          addPickToParlay(pk);
+                        }
+                      }}
+                      onSealPick={openComposer}
+                      onNavigate={navigateTo}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               )}
             </MatchTabPanel>
 
             <MatchTabPanel idPrefix="pl-match" tabKey="resumen" active={activeTab}>
               {isTabMounted("resumen") && (liveSupported || liveDetailOverride) ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyLiveMatchPanelView
-                    game={game}
-                    detail={liveDetail}
-                    loading={liveDetailOverride ? false : liveSnap.loading}
-                    error={liveDetailOverride ? false : liveSnap.error}
-                    showFollow={false}
-                    hideMomentum={hasLiveMomentum}
-                    hideTimeline={hasLiveIncidents}
-                    hideScoreboard
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar el seguimiento en vivo"
+                  resetKeys={[activeTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazyLiveMatchPanelView
+                      game={game}
+                      detail={liveDetail}
+                      loading={liveDetailOverride ? false : liveSnap.loading}
+                      error={liveDetailOverride ? false : liveSnap.error}
+                      showFollow={false}
+                      hideMomentum={hasLiveMomentum}
+                      hideTimeline={hasLiveIncidents}
+                      hideScoreboard
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
 
               {isTabMounted("resumen") && !isFinished ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyPreMatchModule game={game} detail={detail} />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar la previa del partido"
+                  resetKeys={[activeTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazyPreMatchModule game={game} detail={detail} />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
               {isTabMounted("resumen") && !isFinished ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazySportOutlookCard
-                    game={game}
-                    detail={detail}
-                    oddsFormat={oddsFormat}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar la proyección del encuentro"
+                  resetKeys={[activeTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazySportOutlookCard
+                      game={game}
+                      detail={detail}
+                      oddsFormat={oddsFormat}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
 
               <section
@@ -538,82 +559,111 @@ export function MatchStudioClubView({
               </section>
 
               {isTabMounted("resumen") ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyMatchContextPanel
-                    game={game}
-                    standings={
-                      leagueStandings && leagueStandings.length > 0
-                        ? [...leagueStandings]
-                        : (dataset.leagues.find((l) => l.league === game.league)?.standings ?? [])
-                    }
-                    unlocked={intelUnlocked}
-                    v5={detail?.v5 ?? null}
-                    opinionsSlot={
-                      <Suspense fallback={<MatchTabFallback />}>
-                        <LazyMatchOpinionsAside
-                          game={game}
-                          matchLabelShort={matchLabelShort}
-                        />
-                      </Suspense>
-                    }
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar el contexto del partido"
+                  resetKeys={[activeTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazyMatchContextPanel
+                      game={game}
+                      standings={
+                        leagueStandings && leagueStandings.length > 0
+                          ? [...leagueStandings]
+                          : (dataset.leagues.find((l) => l.league === game.league)?.standings ?? [])
+                      }
+                      unlocked={intelUnlocked}
+                      v5={detail?.v5 ?? null}
+                      opinionsSlot={
+                        <PanelErrorBoundary
+                          title="No pudimos cargar las opiniones"
+                          resetKeys={[activeTab, game.id]}
+                        >
+                          <Suspense fallback={<MatchTabFallback />}>
+                            <LazyMatchOpinionsAside
+                              game={game}
+                              matchLabelShort={matchLabelShort}
+                            />
+                          </Suspense>
+                        </PanelErrorBoundary>
+                      }
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
             </MatchTabPanel>
 
             {hasLineupsTab ? (
               <MatchTabPanel idPrefix="pl-match" tabKey="alineaciones" active={activeTab}>
                 {isTabMounted("alineaciones") ? (
-                  <Suspense fallback={<MatchTabFallback />}>
-                    <LazyMatchLineupsPanel
-                      lineups={enrichedLineups}
-                      incidents={liveDetail?.incidents}
-                      onNavigate={navigateTo}
-                    />
-                  </Suspense>
+                  <PanelErrorBoundary
+                    title="No pudimos cargar las alineaciones"
+                    resetKeys={[activeTab, game.id]}
+                  >
+                    <Suspense fallback={<MatchTabFallback />}>
+                      <LazyMatchLineupsPanel
+                        lineups={enrichedLineups}
+                        incidents={liveDetail?.incidents}
+                        onNavigate={navigateTo}
+                      />
+                    </Suspense>
+                  </PanelErrorBoundary>
                 ) : null}
               </MatchTabPanel>
             ) : null}
 
             <MatchTabPanel idPrefix="pl-match" tabKey="enfrentamientos" active={activeTab}>
               {isTabMounted("enfrentamientos") ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyMatchEnfrentamientosPanel
-                    enfrentamientos={resolvedEnfrentamientos}
-                    league={game.league}
-                    homeName={game.home.shortName || game.home.name}
-                    homeSlug={game.home.slug}
-                    homeLogoUrl={game.home.logoUrl}
-                    awayName={game.away.shortName || game.away.name}
-                    awaySlug={game.away.slug}
-                    awayLogoUrl={game.away.logoUrl}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar los enfrentamientos"
+                  resetKeys={[activeTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazyMatchEnfrentamientosPanel
+                      enfrentamientos={resolvedEnfrentamientos}
+                      league={game.league}
+                      homeName={game.home.shortName || game.home.name}
+                      homeSlug={game.home.slug}
+                      homeLogoUrl={game.home.logoUrl}
+                      awayName={game.away.shortName || game.away.name}
+                      awaySlug={game.away.slug}
+                      awayLogoUrl={game.away.logoUrl}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
             </MatchTabPanel>
 
             <MatchTabPanel idPrefix="pl-match" tabKey="lesiones" active={activeTab}>
               {isTabMounted("lesiones") ? (
-                <Suspense fallback={<MatchTabFallback />}>
-                  <LazyMatchInjuriesPanel
-                    injuries={injuriesList}
-                    league={game.league}
-                    homeName={game.home.name}
-                    homeSlug={game.home.slug}
-                    homeLogoUrl={game.home.logoUrl}
-                    awayName={game.away.name}
-                    awaySlug={game.away.slug}
-                    awayLogoUrl={game.away.logoUrl}
-                    onNavigate={navigateTo}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar las bajas y lesiones"
+                  resetKeys={[activeTab, game.id]}
+                >
+                  <Suspense fallback={<MatchTabFallback />}>
+                    <LazyMatchInjuriesPanel
+                      injuries={injuriesList}
+                      league={game.league}
+                      homeName={game.home.name}
+                      homeSlug={game.home.slug}
+                      homeLogoUrl={game.home.logoUrl}
+                      awayName={game.away.name}
+                      awaySlug={game.away.slug}
+                      awayLogoUrl={game.away.logoUrl}
+                      onNavigate={navigateTo}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
             </MatchTabPanel>
 
         <MatchTabPanel idPrefix="pl-match" tabKey="ia" active={activeTab}>
           {isTabMounted("ia") ? (
-            <Suspense fallback={<MatchTabFallback />}>
-              <LazyCortexAnalysisCard
+            <PanelErrorBoundary
+              title="No pudimos cargar el análisis"
+              resetKeys={[activeTab, game.id]}
+            >
+              <Suspense fallback={<MatchTabFallback />}>
+                <LazyCortexAnalysisCard
             game={game}
             synthesis={
               cortexSections?.find((sec) => sec.key === "lectura")?.text ??
@@ -695,14 +745,19 @@ export function MatchStudioClubView({
               ) : null
             }
           />
-            </Suspense>
+              </Suspense>
+            </PanelErrorBoundary>
           ) : null}
         </MatchTabPanel>
 
         <MatchTabPanel idPrefix="pl-match" tabKey="numeros" active={activeTab}>
           {isTabMounted("numeros") ? (
-            <Suspense fallback={<MatchTabFallback />}>
-              <LazyMatchNumbersPanel
+            <PanelErrorBoundary
+              title="No pudimos cargar los números del partido"
+              resetKeys={[activeTab, game.id]}
+            >
+              <Suspense fallback={<MatchTabFallback />}>
+                <LazyMatchNumbersPanel
             game={game}
             markets={activeMarkets}
             oddsFormat={oddsFormat}
@@ -728,14 +783,19 @@ export function MatchStudioClubView({
               handleSealMarketRow(row, sealedMarketKeys.size, houseOddsByKey[rowKey]);
             }}
           />
-            </Suspense>
+              </Suspense>
+            </PanelErrorBoundary>
           ) : null}
         </MatchTabPanel>
 
         <MatchTabPanel idPrefix="pl-match" tabKey="dinero" active={activeTab}>
           {isTabMounted("dinero") ? (
-            <Suspense fallback={<MatchTabFallback />}>
-              <LazyMatchMoneyPanel
+            <PanelErrorBoundary
+              title="No pudimos cargar las cuotas y mercados"
+              resetKeys={[activeTab, game.id]}
+            >
+              <Suspense fallback={<MatchTabFallback />}>
+                <LazyMatchMoneyPanel
             game={game}
             markets={activeMarkets}
             oddsFormat={oddsFormat}
@@ -752,7 +812,8 @@ export function MatchStudioClubView({
             }
             inParlayPickIds={parlayPickIds}
           />
-            </Suspense>
+              </Suspense>
+            </PanelErrorBoundary>
           ) : null}
         </MatchTabPanel>
           </section>

@@ -4,6 +4,7 @@ import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "r
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import { GlossaryHint } from "../components/GlossaryHint";
 import { MaestroIcon, type MaestroIconName } from "../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import { scrollNearestIntoView as scrollRecordTabIntoView } from "../components/scroll-helpers";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import {
@@ -952,25 +953,30 @@ export function BitacoraClubView({
             hidden={tab !== "banca"}
           >
             {tab === "banca" ? (
-              <Suspense
-                fallback={
-                  <RecordTabFallback
-                    label="Cargando banca y estadísticas"
-                    minBlockSize="420px"
-                  />
-                }
+              <PanelErrorBoundary
+                title="No pudimos cargar banca y estadísticas"
+                resetKeys={[tab]}
               >
-                <LazyRecordBankStatsTab
-                  stats={stats}
-                  unitMxn={effectiveUnitMxn}
-                  bankrollStartMxn={prefs.bankrollStartMxn}
-                  oddsFormat={oddsFormat}
-                  onSaveBankroll={handleSaveBankroll}
-                  entries={journal}
-                  pickById={pickById}
-                  userTimezone={userTimezone || "America/Mexico_City"}
-                />
-              </Suspense>
+                <Suspense
+                  fallback={
+                    <RecordTabFallback
+                      label="Cargando banca y estadísticas"
+                      minBlockSize="420px"
+                    />
+                  }
+                >
+                  <LazyRecordBankStatsTab
+                    stats={stats}
+                    unitMxn={effectiveUnitMxn}
+                    bankrollStartMxn={prefs.bankrollStartMxn}
+                    oddsFormat={oddsFormat}
+                    onSaveBankroll={handleSaveBankroll}
+                    entries={journal}
+                    pickById={pickById}
+                    userTimezone={userTimezone || "America/Mexico_City"}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             ) : null}
           </div>
 
@@ -981,37 +987,49 @@ export function BitacoraClubView({
             hidden={tab !== "privacidad"}
           >
             {tab === "privacidad" ? (
-              <Suspense
-                fallback={
-                  <RecordTabFallback
-                    label="Cargando opciones de privacidad"
-                    minBlockSize="420px"
-                  />
-                }
+              <PanelErrorBoundary
+                title="No pudimos cargar las opciones de privacidad"
+                resetKeys={[tab]}
               >
-                <LazyRecordPrivacyTab
-                  handle={ownHandle}
-                  stats={stats}
-                  entries={journal}
-                  oddsFormat={oddsFormat}
-                  publicRecordVisible={prefs.privacy.publicProfile}
-                  showInRanking={prefs.privacy.showInRanking}
-                  privacy={prefs.recordPrivacy}
-                  onTogglePublicRecord={handleTogglePublicRecord}
-                  onToggleShowInRanking={handleToggleShowInRanking}
-                  onToggleBlock={handleToggleBlock}
-                  onToggleField={handleToggleField}
-                  onResetPrivacy={handleResetPrivacy}
-                />
-              </Suspense>
+                <Suspense
+                  fallback={
+                    <RecordTabFallback
+                      label="Cargando opciones de privacidad"
+                      minBlockSize="420px"
+                    />
+                  }
+                >
+                  <LazyRecordPrivacyTab
+                    handle={ownHandle}
+                    stats={stats}
+                    entries={journal}
+                    oddsFormat={oddsFormat}
+                    publicRecordVisible={prefs.privacy.publicProfile}
+                    showInRanking={prefs.privacy.showInRanking}
+                    privacy={prefs.recordPrivacy}
+                    onTogglePublicRecord={handleTogglePublicRecord}
+                    onToggleShowInRanking={handleToggleShowInRanking}
+                    onToggleBlock={handleToggleBlock}
+                    onToggleField={handleToggleField}
+                    onResetPrivacy={handleResetPrivacy}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             ) : null}
           </div>
         </div>
 
         {winningEntry ? (
-          <Suspense fallback={null}>
-            <LazyWinningTicketDialog entry={winningEntry} onClose={handleCloseWinningEntry} />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos abrir el boleto ganador"
+            resetKeys={[winningEntry.id]}
+            onClose={handleCloseWinningEntry}
+          >
+            <Suspense fallback={null}>
+              <LazyWinningTicketDialog entry={winningEntry} onClose={handleCloseWinningEntry} />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>

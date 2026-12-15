@@ -32,6 +32,7 @@ import { AtmosphereStage, ClubWorkspaceShell } from "../../components/ShellChrom
 import { resolveCircularCountryFlag } from "../../country-flags";
 import { useSafeEffect } from "../../hooks";
 import { useLiveScoreboard } from "../../live/live-store";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
 import { usePlatformActions, usePlatformCore } from "../../platform-provider";
 import type {
   LeagueNewsArticleSummary,
@@ -1477,12 +1478,17 @@ export function LeagueHubClubView({
                   >
                     {effectiveSection === "eliminatorias" ? (
                       <div className="pl-lh-tabpanel-body">
-                        <Suspense fallback={<LeagueSecondaryPanelFallback />}>
-                          <LazyKnockoutBracketSvgPanel
-                            bracket={enrichment.bracket}
-                            onNavigate={navigateTo}
-                          />
-                        </Suspense>
+                        <PanelErrorBoundary
+                          title="No pudimos cargar las eliminatorias"
+                          resetKeys={[effectiveSection, leagueSummary.league]}
+                        >
+                          <Suspense fallback={<LeagueSecondaryPanelFallback />}>
+                            <LazyKnockoutBracketSvgPanel
+                              bracket={enrichment.bracket}
+                              onNavigate={navigateTo}
+                            />
+                          </Suspense>
+                        </PanelErrorBoundary>
                       </div>
                     ) : null}
                   </div>
@@ -1497,15 +1503,20 @@ export function LeagueHubClubView({
                     hidden={effectiveSection !== "estadisticas"}
                   >
                     {effectiveSection === "estadisticas" ? (
-                      <Suspense fallback={<LeagueSecondaryPanelFallback />}>
-                        <LazyLeagueStatsTabPanel
-                          key={leagueSummary.league}
-                          leagueSummary={leagueSummary}
-                          statLeaders={statLeaders}
-                          standingsLogoBySlug={standingsLogoBySlug}
-                          navigateTo={navigateTo}
-                        />
-                      </Suspense>
+                      <PanelErrorBoundary
+                        title="No pudimos cargar las estadísticas"
+                        resetKeys={[effectiveSection, leagueSummary.league]}
+                      >
+                        <Suspense fallback={<LeagueSecondaryPanelFallback />}>
+                          <LazyLeagueStatsTabPanel
+                            key={leagueSummary.league}
+                            leagueSummary={leagueSummary}
+                            statLeaders={statLeaders}
+                            standingsLogoBySlug={standingsLogoBySlug}
+                            navigateTo={navigateTo}
+                          />
+                        </Suspense>
+                      </PanelErrorBoundary>
                     ) : null}
                   </div>
                 ) : null}
@@ -1539,14 +1550,19 @@ export function LeagueHubClubView({
                           ))}
                         </div>
 
-                        <Suspense fallback={<LeagueSecondaryPanelFallback />}>
-                          <LazyLeaguePartidosMatchesSection
-                            leagueLabel={leagueSummary.label}
-                            isNational={isNational}
-                            upcoming={upcoming}
-                            finished={finished}
-                          />
-                        </Suspense>
+                        <PanelErrorBoundary
+                          title="No pudimos cargar los partidos"
+                          resetKeys={[effectiveSection, leagueSummary.league, dayFilter]}
+                        >
+                          <Suspense fallback={<LeagueSecondaryPanelFallback />}>
+                            <LazyLeaguePartidosMatchesSection
+                              leagueLabel={leagueSummary.label}
+                              isNational={isNational}
+                              upcoming={upcoming}
+                              finished={finished}
+                            />
+                          </Suspense>
+                        </PanelErrorBoundary>
                       </div>
                     ) : null}
                   </div>
@@ -1562,15 +1578,20 @@ export function LeagueHubClubView({
                     hidden={effectiveSection !== "noticias"}
                   >
                     {effectiveSection === "noticias" ? (
-                      <Suspense fallback={<LeagueSecondaryPanelFallback />}>
-                        <LazyLeagueNoticiasTabPanel
-                          key={leagueSummary.league}
-                          leagueSummary={leagueSummary}
-                          newsItems={newsItems}
-                          navigateTo={navigateTo}
-                          onOpenNewsSummary={(item) => void openNewsSummary(item)}
-                        />
-                      </Suspense>
+                      <PanelErrorBoundary
+                        title="No pudimos cargar las noticias"
+                        resetKeys={[effectiveSection, leagueSummary.league]}
+                      >
+                        <Suspense fallback={<LeagueSecondaryPanelFallback />}>
+                          <LazyLeagueNoticiasTabPanel
+                            key={leagueSummary.league}
+                            leagueSummary={leagueSummary}
+                            newsItems={newsItems}
+                            navigateTo={navigateTo}
+                            onOpenNewsSummary={(item) => void openNewsSummary(item)}
+                          />
+                        </Suspense>
+                      </PanelErrorBoundary>
                     ) : null}
                   </div>
                 ) : null}
@@ -1584,16 +1605,21 @@ export function LeagueHubClubView({
                     hidden={effectiveSection !== "equipos"}
                   >
                     {effectiveSection === "equipos" ? (
-                      <Suspense fallback={<LeagueSecondaryPanelFallback />}>
-                        <LazyLeagueEquiposTabPanel
-                          key={leagueSummary.league}
-                          leagueSummary={leagueSummary}
-                          isNational={isNational}
-                          directoryTeams={directoryTeams}
-                          standingsLogoBySlug={standingsLogoBySlug}
-                          navigateTo={navigateTo}
-                        />
-                      </Suspense>
+                      <PanelErrorBoundary
+                        title="No pudimos cargar los equipos"
+                        resetKeys={[effectiveSection, leagueSummary.league]}
+                      >
+                        <Suspense fallback={<LeagueSecondaryPanelFallback />}>
+                          <LazyLeagueEquiposTabPanel
+                            key={leagueSummary.league}
+                            leagueSummary={leagueSummary}
+                            isNational={isNational}
+                            directoryTeams={directoryTeams}
+                            standingsLogoBySlug={standingsLogoBySlug}
+                            navigateTo={navigateTo}
+                          />
+                        </Suspense>
+                      </PanelErrorBoundary>
                     ) : null}
                   </div>
                 ) : null}
@@ -1607,18 +1633,23 @@ export function LeagueHubClubView({
                     hidden={effectiveSection !== "arbitros"}
                   >
                     {effectiveSection === "arbitros" ? (
-                      <Suspense fallback={<LeagueSecondaryPanelFallback />}>
-                        <LazyLeagueArbitrosTabPanel
-                          key={leagueSummary.league}
-                          leagueSummary={leagueSummary}
-                          datasetGames={dataset.games}
-                          refereeRanking={enrichment?.refereeRanking ?? null}
-                          hasServerReferees={hasServerReferees}
-                          navigateTo={navigateTo}
-                          RefereeRigorBadgeComponent={LazyRefereeRigorBadge}
-                          fallback={<LeagueSecondaryPanelFallback />}
-                        />
-                      </Suspense>
+                      <PanelErrorBoundary
+                        title="No pudimos cargar los árbitros"
+                        resetKeys={[effectiveSection, leagueSummary.league]}
+                      >
+                        <Suspense fallback={<LeagueSecondaryPanelFallback />}>
+                          <LazyLeagueArbitrosTabPanel
+                            key={leagueSummary.league}
+                            leagueSummary={leagueSummary}
+                            datasetGames={dataset.games}
+                            refereeRanking={enrichment?.refereeRanking ?? null}
+                            hasServerReferees={hasServerReferees}
+                            navigateTo={navigateTo}
+                            RefereeRigorBadgeComponent={LazyRefereeRigorBadge}
+                            fallback={<LeagueSecondaryPanelFallback />}
+                          />
+                        </Suspense>
+                      </PanelErrorBoundary>
                     ) : null}
                   </div>
                 ) : null}
@@ -1628,18 +1659,25 @@ export function LeagueHubClubView({
         </div>
 
         {selectedNewsItem ? (
-          <Suspense fallback={null}>
-            <LazyLeagueNewsReaderModal
-              leagueSummary={leagueSummary}
-              selectedNewsItem={selectedNewsItem}
-              loadedNewsSummary={loadedNewsSummary}
-              summaryLoading={summaryLoading}
-              newsDialogTitleId={newsDialogTitleId}
-              onClose={closeNewsModal}
-              navigateTo={navigateTo}
-              ModalDialogComponent={LazyTopLayerModalDialog}
-            />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos abrir la noticia"
+            resetKeys={[selectedNewsItem]}
+            onClose={closeNewsModal}
+          >
+            <Suspense fallback={null}>
+              <LazyLeagueNewsReaderModal
+                leagueSummary={leagueSummary}
+                selectedNewsItem={selectedNewsItem}
+                loadedNewsSummary={loadedNewsSummary}
+                summaryLoading={summaryLoading}
+                newsDialogTitleId={newsDialogTitleId}
+                onClose={closeNewsModal}
+                navigateTo={navigateTo}
+                ModalDialogComponent={LazyTopLayerModalDialog}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>
