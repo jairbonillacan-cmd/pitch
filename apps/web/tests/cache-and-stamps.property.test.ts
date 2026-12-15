@@ -87,7 +87,7 @@ afterEach(() => {
 
 describe("@pitchlab/web · cache, session purge & stamp fast-check properties", () => {
   describe("BoundedStampCache", () => {
-    it("enforces bounded capacity for edge maxEntries (0.5, 0, -1, NaN, Infinity), LRU eviction, and stale-stamp deletion on get()", () => {
+    it("enforces bounded capacity for edge maxEntries (0.5, 0, -1, NaN, Infinity), LRU eviction, and non-destructive stamp isolation on get()", () => {
       const arbMaxEntries = fc.oneof(
         fc.constantFrom(
           0.5,
@@ -141,9 +141,8 @@ describe("@pitchlab/web · cache, session purge & stamp fast-check properties", 
                 if (!existing) {
                   expect(actual).toBeUndefined();
                 } else if (existing.stamp !== op.stamp) {
-                  model.delete(op.key);
                   expect(actual).toBeUndefined();
-                  expect(cache.getAny(op.key)).toBeUndefined();
+                  expect(cache.getAny(op.key)).toEqual(existing);
                 } else {
                   model.delete(op.key);
                   model.set(op.key, existing);
@@ -173,8 +172,50 @@ describe("@pitchlab/web · cache, session purge & stamp fast-check properties", 
       expect(fractional.get("a", "s1")).toBeUndefined();
       expect(fractional.get("b", "s1")).toBe("vb");
       expect(fractional.get("b", "s2")).toBeUndefined();
-      expect(fractional.size()).toBe(0);
-      expect(fractional.getAny("b")).toBeUndefined();
+      expect(fractional.size()).toBe(1);
+      expect(fractional.get("b", "s1")).toBe("vb");
+      fractional.set("b", "s2", "vb2");
+      expect(fractional.size()).toBe(1);
+      expect(fractional.get("b", "s1")).toBeUndefined();
+      expect(fractional.get("b", "s2")).toBe("vb2");
+      fractional.set("c", "s2", "vc");
+      expect(fractional.size()).toBe(1);
+      expect(fractional.get("b", "s2")).toBeUndefined();
+      expect(fractional.get("c", "s2")).toBe("vc");
+    });
+
+    it("returns undefined on stamp mismatch without dropping or promoting the matching-stamp entry until overwritten or evicted", () => {
+      fc.assert(
+        fc.property(
+          fc.string({ minLength: 1, maxLength: 12 }),
+          fc.string({ minLength: 1, maxLength: 12 }),
+          fc.integer(),
+          (rightStamp, wrongStamp, value) => {
+            fc.pre(rightStamp !== wrongStamp);
+            const cache = new BoundedStampCache<number>(2);
+            cache.set("a", rightStamp, value);
+            cache.set("b", rightStamp, value + 1);
+            expect(cache.get("a", wrongStamp)).toBeUndefined();
+            expect(cache.size()).toBe(2);
+            cache.set("c", rightStamp, value + 2);
+            expect(cache.get("a", rightStamp)).toBeUndefined();
+            expect(cache.get("b", rightStamp)).toBe(value + 1);
+            expect(cache.get("c", rightStamp)).toBe(value + 2);
+          },
+        ),
+        { numRuns: NUM_RUNS },
+      );
+
+      const cache = new BoundedStampCache<number>(2);
+      cache.set("a", "1", 10);
+      cache.set("b", "1", 20);
+      expect(cache.get("a", "1")).toBe(10);
+      expect(cache.get("a", "2")).toBeUndefined();
+      expect(cache.get("a", "1")).toBe(10);
+      cache.set("c", "1", 30);
+      expect(cache.get("b", "1")).toBeUndefined();
+      expect(cache.get("a", "1")).toBe(10);
+      expect(cache.get("c", "1")).toBe(30);
     });
   });
 

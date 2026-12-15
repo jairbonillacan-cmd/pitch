@@ -19,7 +19,6 @@ export class BoundedStampCache<T> {
       return undefined;
     }
     if (existing.stamp !== stamp) {
-      this.entries.delete(key);
       return undefined;
     }
     this.entries.delete(key);
