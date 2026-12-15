@@ -178,7 +178,9 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
       "apps/web/app/momios-compare.css",
       "apps/web/app/editorial-verificacion.css",
       "apps/web/app/team-profile.css",
-      "apps/web/app/alerts-referees.css",
+      "apps/web/app/alerts.css",
+      "apps/web/app/referees.css",
+      "apps/web/app/standings-brackets.css",
     ] as const;
 
     for (const relPath of cssFiles) {

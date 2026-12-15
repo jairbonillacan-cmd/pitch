@@ -785,6 +785,155 @@
       transition-duration: 0ms;
     }
   }
+
+  :where(
+    .pl-sf-pill,
+    .pl-dh-overall-badge,
+    .pl-dh-status-badge,
+    .pl-al-trigger-pill,
+    .pl-al-status-badge,
+    .pl-al-source-pill,
+    .pl-al-manual-badge,
+    .pl-al-summary-pill,
+    .pl-rf-tier-pill,
+    .pl-rf-side-pill,
+    .pl-rf-status-pill,
+    .pl-sb-mode-pill,
+    .pl-sb-champion-pill,
+    .pl-pb-preview-pill,
+    .pl-pb-in-slip-badge,
+    .pl-pb-sgp-tag,
+    .pl-ed-badge,
+    .pl-ta-badge,
+    .pl-scr-live-badge,
+    .pl-scr-live-status-pill,
+    .pl-scr-count-badge,
+    .pl-scr-preset-count,
+    .pl-scr-rail-badge,
+    .pl-scr-adv-badge,
+    .pl-scr-conv-badge,
+    .pl-scr-locked-tag,
+    .pl-scr-settlement-badge,
+    .pl-pb-eyebrow,
+    .pl-pb-code,
+    .pl-pb-status-pill
+  ) {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-pill, 999px);
+    border: 1px solid var(--pl-border);
+    background: var(--pl-surface-elevated);
+    color: var(--pl-text-secondary);
+  }
+
+  :where(
+    .pl-sf-pill,
+    .pl-al-trigger-pill,
+    .pl-al-status-badge,
+    .pl-rf-tier-pill,
+    .pl-rf-side-pill,
+    .pl-rf-status-pill,
+    .pl-sb-mode-pill,
+    .pl-sb-champion-pill
+  ) {
+    justify-content: center;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 750;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .pl-sf-pill[data-pl-sf-tone="brand"],
+  .pl-al-preset-btn.is-active,
+  .pl-al-trigger-pill.is-sharp_steam,
+  .pl-al-manual-badge,
+  .pl-rf-side-pill.is-home,
+  .pl-rf-toggle-chip.is-active,
+  .pl-sb-mode-pill,
+  .pl-sb-conf-btn.is-active,
+  .pl-ta-badge[data-tone="brand"],
+  .pl-scr-live-status-pill.is-brand,
+  .pl-scr-rail-badge,
+  .pl-scr-adv-badge,
+  .pl-pb-eyebrow {
+    background: var(--pl-pill-brand-bg);
+    border-color: var(--pl-pill-brand-border);
+    color: var(--pl-pill-brand-fg);
+  }
+
+  .pl-sf-pill[data-pl-sf-tone="success"],
+  .pl-dh-overall-badge[data-tone="success"],
+  .pl-dh-status-badge[data-tone="ok"],
+  .pl-al-inline-alert.is-success,
+  .pl-al-trigger-pill.is-stale_line_ev,
+  .pl-al-status-badge.is-active,
+  .pl-rf-tier-pill.is-lenient,
+  .pl-sb-champion-pill,
+  .pl-pb-alert.is-success,
+  .pl-pb-in-slip-badge,
+  .pl-ed-badge--ok,
+  .pl-ta-badge[data-tone="success"],
+  .pl-scr-live-status-pill.is-pos,
+  .pl-scr-settlement-badge.is-hit,
+  .pl-pb-status-pill.is-confirmed,
+  .pl-pb-status-pill.is-guard {
+    background: var(--pl-pill-success-bg);
+    border-color: var(--pl-pill-success-border);
+    color: var(--pl-pill-success-fg);
+  }
+
+  .pl-sf-pill[data-pl-sf-tone="warning"],
+  .pl-dh-overall-badge[data-tone="warning"],
+  .pl-dh-status-badge[data-tone="warning"],
+  .pl-al-trigger-pill.is-schedule_change,
+  .pl-rf-tier-pill.is-average,
+  .pl-pb-alert.is-warning,
+  .pl-ta-badge[data-tone="warning"],
+  .pl-scr-live-status-pill.is-warn,
+  .pl-scr-conv-badge,
+  .pl-pb-status-pill.is-doubtful {
+    background: var(--pl-pill-warning-bg);
+    border-color: var(--pl-pill-warning-border);
+    color: var(--pl-pill-warning-fg);
+  }
+
+  .pl-sf-pill[data-pl-sf-tone="danger"],
+  .pl-dh-overall-badge[data-tone="danger"],
+  .pl-dh-status-badge[data-tone="danger"],
+  .pl-al-inline-alert.is-danger,
+  .pl-rf-tier-pill.is-strict,
+  .pl-rf-status-pill.is-live,
+  .pl-pb-alert.is-danger,
+  .pl-ed-badge--miss,
+  .pl-ta-badge[data-tone="danger"],
+  .pl-scr-live-status-pill.is-neg,
+  .pl-scr-settlement-badge.is-miss,
+  .pl-scr-live-badge,
+  .pl-scr-preset-count {
+    background: var(--pl-pill-danger-bg);
+    border-color: var(--pl-pill-danger-border);
+    color: var(--pl-pill-danger-fg);
+  }
+
+  .pl-sf-pill[data-pl-sf-tone="info"],
+  .pl-dh-status-badge[data-tone="info"],
+  .pl-al-source-pill,
+  .pl-al-inline-alert.is-info,
+  .pl-al-trigger-pill.is-lineup_confirmed,
+  .pl-rf-side-pill.is-away,
+  .pl-pb-alert.is-info,
+  .pl-pb-preview-pill,
+  .pl-pb-sgp-tag,
+  .pl-ed-badge--info,
+  .pl-ta-badge[data-tone="info"],
+  .pl-scr-settlement-badge.is-push,
+  .pl-pb-code,
+  .pl-pb-status-pill.is-probable {
+    background: var(--pl-pill-info-bg);
+    border-color: var(--pl-pill-info-border);
+    color: var(--pl-pill-info-fg);
+  }
 }
 
 @layer components {

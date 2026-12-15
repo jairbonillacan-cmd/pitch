@@ -196,15 +196,9 @@
   }
 
   .pl-pb-eyebrow {
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
     align-self: flex-start;
     padding: 3px 10px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-brand-border);
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
     font-size: 0.72rem;
     font-weight: 750;
     line-height: 1.25;
@@ -411,14 +405,8 @@
   }
 
   .pl-pb-code {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     padding: 1px 6px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
     font-size: 0.65rem;
     font-weight: 800;
     line-height: 1.25;
@@ -465,37 +453,12 @@
   }
 
   .pl-pb-status-pill {
-    display: inline-flex;
-    align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
     font-size: 0.6875rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
-  }
-
-  .pl-pb-status-pill.is-confirmed,
-  .pl-pb-status-pill.is-guard {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-pb-status-pill.is-probable {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
-  }
-
-  .pl-pb-status-pill.is-doubtful {
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    border-color: var(--pl-pill-warning-border);
   }
 
   .pl-pb-status-pill.is-unknown {

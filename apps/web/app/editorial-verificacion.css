@@ -158,37 +158,15 @@
   }
 
   .pl-ed-badge {
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
     min-block-size: 24px;
     padding: 2px 7px;
     border-radius: 6px;
     border: 0;
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
-  }
-
-  .pl-ed-badge--ok {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-ed-badge--miss {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-ed-badge--info {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
   }
 
   .pl-ed-badge-dot {

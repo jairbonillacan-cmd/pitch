@@ -48,52 +48,17 @@
 }
 
 .pl-scr-live-badge {
-  display: inline-flex;
-  align-items: center;
   padding: 1px 6px;
   border-radius: 6px;
-  background: var(--pl-pill-danger-bg);
-  border: 1px solid var(--pl-pill-danger-border);
-  color: var(--pl-pill-danger-fg);
   font-size: 0.68rem;
   font-weight: 800;
 }
 
 .pl-scr-live-status-pill {
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
   padding: 1px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
   font-size: 0.68rem;
   font-weight: 800;
-  color: var(--pl-text-secondary);
-}
-
-.pl-scr-live-status-pill.is-pos {
-  border-color: var(--pl-pill-success-border);
-  background: var(--pl-pill-success-bg);
-  color: var(--pl-pill-success-fg);
-}
-
-.pl-scr-live-status-pill.is-warn {
-  border-color: var(--pl-pill-warning-border);
-  background: var(--pl-pill-warning-bg);
-  color: var(--pl-pill-warning-fg);
-}
-
-.pl-scr-live-status-pill.is-neg {
-  border-color: var(--pl-pill-danger-border);
-  background: var(--pl-pill-danger-bg);
-  color: var(--pl-pill-danger-fg);
-}
-
-.pl-scr-live-status-pill.is-brand {
-  border-color: var(--pl-pill-brand-border);
-  background: var(--pl-pill-brand-bg);
-  color: var(--pl-pill-brand-fg);
 }
 
 
@@ -234,16 +199,11 @@
 }
 
 .pl-scr-count-badge {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   min-inline-size: 92px;
   min-block-size: 28px;
   padding: 2px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-border);
   background: var(--pl-surface);
-  color: var(--pl-text-secondary);
   font-size: 0.74rem;
   font-weight: 750;
   white-space: nowrap;
@@ -610,16 +570,10 @@
 }
 
 .pl-scr-preset-count {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   min-inline-size: 18px;
   min-block-size: 18px;
   padding: 0 5px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-pill-danger-border);
-  background: var(--pl-pill-danger-bg);
-  color: var(--pl-pill-danger-fg);
   font-size: 0.66rem;
   font-weight: 800;
   line-height: 1;
@@ -669,16 +623,10 @@
 }
 
 .pl-scr-rail-badge {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   min-inline-size: 22px;
   min-block-size: 20px;
   padding: 1px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-pill-brand-border);
-  background: var(--pl-pill-brand-bg);
-  color: var(--pl-pill-brand-fg);
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -786,16 +734,10 @@
 }
 
 .pl-scr-adv-badge {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   min-inline-size: 20px;
   min-block-size: 20px;
   padding: 1px 6px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-pill-brand-border);
-  background: var(--pl-pill-brand-bg);
-  color: var(--pl-pill-brand-fg);
   font-size: 0.7rem;
   font-weight: 800;
   line-height: 1;
@@ -1551,14 +1493,9 @@
 }
 
 .pl-scr-conv-badge {
-  display: inline-flex;
-  align-items: center;
   gap: 3px;
   padding: 1px 6px;
   border-radius: 6px;
-  border: 1px solid var(--pl-pill-warning-border);
-  background: var(--pl-pill-warning-bg);
-  color: var(--pl-pill-warning-fg);
   font-size: 0.67rem;
   font-weight: 800;
   line-height: 1.2;
@@ -1758,13 +1695,8 @@
 }
 
 .pl-scr-locked-tag {
-  display: inline-flex;
-  align-items: center;
   gap: 4px;
   padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
   color: var(--pl-text-muted);
   font-size: 0.7rem;
   font-weight: 700;
@@ -1778,36 +1710,12 @@
 }
 
 .pl-scr-settlement-badge {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   min-block-size: 22px;
   padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--pl-border);
-  background: var(--pl-surface-elevated);
-  color: var(--pl-text-secondary);
   font-size: 0.7rem;
   font-weight: 800;
   white-space: nowrap;
-}
-
-.pl-scr-settlement-badge.is-hit {
-  background: var(--pl-pill-success-bg);
-  border-color: var(--pl-pill-success-border);
-  color: var(--pl-pill-success-fg);
-}
-
-.pl-scr-settlement-badge.is-miss {
-  background: var(--pl-pill-danger-bg);
-  border-color: var(--pl-pill-danger-border);
-  color: var(--pl-pill-danger-fg);
-}
-
-.pl-scr-settlement-badge.is-push {
-  background: var(--pl-pill-info-bg);
-  border-color: var(--pl-pill-info-border);
-  color: var(--pl-pill-info-fg);
 }
 
 .pl-scr-settlement-score {

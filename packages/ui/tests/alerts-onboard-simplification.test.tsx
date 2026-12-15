@@ -1010,10 +1010,9 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
       path.join(REPO_ROOT, "apps/web/app/app/layout.tsx"),
       "utf8",
     );
-    const alertsCss = fs.readFileSync(
-      path.join(REPO_ROOT, "apps/web/app/alerts-referees.css"),
-      "utf8",
-    );
+    const splitCss = (
+      ["alerts.css", "referees.css", "standings-brackets.css"] as const
+    ).map((file) => fs.readFileSync(path.join(REPO_ROOT, "apps/web/app", file), "utf8"));
     const onboardingPageSrc = fs.readFileSync(
       path.join(REPO_ROOT, "apps/web/app/onboarding/page.tsx"),
       "utf8",
@@ -1049,11 +1048,13 @@ describe("Fase 2B · Centro Único de Avisos, Onboarding 20 s y Glosario Inline"
     expect(shellCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(shellCss).not.toMatch(/sofascore/i);
 
-    expect(alertsCss).toContain("min-inline-size: 44px");
-    expect(alertsCss).toContain("min-block-size: 44px");
-    expect(alertsCss).not.toMatch(/backdrop-filter/i);
-    expect(alertsCss).not.toMatch(/transition[^;{}]*box-shadow/i);
-    expect(alertsCss).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-    expect(alertsCss).not.toMatch(/sofascore/i);
+    for (const css of splitCss) {
+      expect(css).toContain("min-inline-size: 44px");
+      expect(css).toContain("min-block-size: 44px");
+      expect(css).not.toMatch(/backdrop-filter/i);
+      expect(css).not.toMatch(/transition[^;{}]*box-shadow/i);
+      expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+      expect(css).not.toMatch(/sofascore/i);
+    }
   });
 });

@@ -573,16 +573,10 @@
   }
 
   .pl-pb-preview-pill {
-    display: inline-flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 5px;
     max-inline-size: 100%;
     padding: 3px 8px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
     font-size: 0.72rem;
     font-weight: 750;
   }
@@ -643,14 +637,8 @@
   }
 
   .pl-pb-in-slip-badge {
-    display: inline-flex;
-    align-items: center;
     gap: 4px;
     padding: 2px 7px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-success-border);
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
     font-size: 0.65rem;
     font-weight: 800;
     white-space: nowrap;
@@ -753,30 +741,6 @@
     color: var(--pl-text-secondary);
     font-size: 0.78rem;
     line-height: 1.4;
-  }
-
-  .pl-pb-alert.is-danger {
-    border-color: var(--pl-pill-danger-border);
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-  }
-
-  .pl-pb-alert.is-warning {
-    border-color: var(--pl-pill-warning-border);
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-  }
-
-  .pl-pb-alert.is-info {
-    border-color: var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-  }
-
-  .pl-pb-alert.is-success {
-    border-color: var(--pl-pill-success-border);
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
   }
 
   .pl-pb-alert-body {
@@ -994,13 +958,7 @@
   }
 
   .pl-pb-sgp-tag {
-    display: inline-flex;
-    align-items: center;
     padding: 1px 6px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
     font-size: 0.625rem;
     font-weight: 800;
     letter-spacing: 0.03em;

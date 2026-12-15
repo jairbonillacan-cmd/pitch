@@ -225,48 +225,12 @@
   }
 
   .pl-ta-badge {
-    display: inline-flex;
-    align-items: center;
     gap: 5px;
     padding: 3px 9px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.25;
     white-space: nowrap;
-  }
-
-  .pl-ta-badge[data-tone="success"] {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-ta-badge[data-tone="warning"] {
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    border-color: var(--pl-pill-warning-border);
-  }
-
-  .pl-ta-badge[data-tone="danger"] {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-ta-badge[data-tone="brand"] {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border-color: var(--pl-pill-brand-border);
-  }
-
-  .pl-ta-badge[data-tone="info"] {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
   }
 
   .pl-ta-field {
