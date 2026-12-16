@@ -8067,6 +8067,84 @@
     },
     "pl-2026-27-md16-brentford-newcastle-united": {
       "game": "pl-2026-27-md16-brentford-newcastle-united",
+      "cortex": {
+        "headline": "Brentford llega mejor y sostiene la ventaja en casa",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Brentford es quinto con 25 puntos y diferencia de 15, mientras Newcastle es décimo con 22 y diferencia de 1. La probabilidad de 47 % para el local frente al 27 % del visitante confirma esa distancia, aunque ambos llegan con el mismo descanso.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 3.01 goles: Brentford aporta 1.92 y Newcastle 1.09. El 56 % de más de 2.5 y el 58 % de ambos anotan hablan de un juego con llegadas de los dos lados, con el local cargando el peso ofensivo.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.92,
+                "away": 1.09
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "58 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "56 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los tiros de esquina están parejos, 5.0 de Brentford y 4.9 de Newcastle, con 9.9 en total. Las faltas también se reparten: 11.7 y 11.4, para 23.1. Ninguno impone un cerco, será un partido de ida y vuelta con cortes moderados.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5,
+                "away": 4.9
+              },
+              {
+                "label": "Faltas",
+                "home": 11.7,
+                "away": 11.4
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 2.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Brentford es quinto con 25 puntos en 15 partidos y diferencia de 15. Newcastle es décimo con 22 unidades y diferencia de 1. Los dos llegan con 7 días de descanso, sin ventaja física de un lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 25,
+                "away": 22
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada equipo. El criterio del árbitro influye en un partido con faltas repartidas. El primer gol define si Newcastle se estira o se cierra atrás.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "72c56f952c0086b1",
+        "generatedAt": "2026-12-16T00:44:02.929Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.01,
@@ -9397,6 +9475,84 @@
     },
     "pl-2026-27-md16-leeds-united-fulham": {
       "game": "pl-2026-27-md16-leeds-united-fulham",
+      "cortex": {
+        "headline": "Leeds sostiene el partido en casa y Fulham llega con menos",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Leeds llega mejor: séptimo con 24 puntos y diferencia de más siete, mientras Fulham es decimosexto con 13 puntos y menos cinco. La probabilidad de 48 por ciento para el local frente al 25 del visitante confirma esa diferencia en la cancha.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.28 goles, con Leeds aportando 1.42 y Fulham 0.86. El 66 por ciento de más de 1.5 goles y solo 40 de más de 2.5 dice que habrá goles sin llegar a un marcador amplio; ambos anotan queda en 44.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.42,
+                "away": 0.86
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "44 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "40 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Leeds empuja más desde los costados con 5.3 tiros de esquina por 4.4 de Fulham, 9.7 en total. Las faltas suman 21.7, con Fulham cometiendo 11.2: un partido cortado, con más interrupciones del visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.3,
+                "away": 4.4
+              },
+              {
+                "label": "Faltas",
+                "home": 10.5,
+                "away": 11.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.5,
+                "away": 2.3
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Leeds es séptimo con 24 puntos en 15 partidos y diferencia de más siete. Fulham es decimosexto con 13 puntos y menos cinco. Ambos llegan con 7 días de descanso, así que el desgaste se iguala.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 24,
+                "away": 13
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con 21.7 faltas proyectadas. El primer gol cambia el guion: si Leeds anota temprano, Fulham debe abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "b6b860cc6c2b1ee6",
+        "generatedAt": "2026-12-16T00:44:09.784Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.29,

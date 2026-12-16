@@ -8927,6 +8927,84 @@
     },
     "laliga-2026-27-md17-valencia-espanyol": {
       "game": "laliga-2026-27-md17-valencia-espanyol",
+      "cortex": {
+        "headline": "Valencia favorito en casa ante un Espanyol con más descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Valencia llega con la ventaja de jugar en casa y la mayor probabilidad del partido, 46 %, aunque es decimoquinto con 17 puntos y diferencia de menos ocho. El Espanyol está un puesto arriba, con 18 puntos y diferencia de cero, y acumula 15 días de descanso frente a los 6 del local.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de pocos goles: el total proyectado es 2.21, con 66 % de superar 1.5 y solo 39 % de pasar 2.5. El Valencia aporta más con 1.19 esperados por 1.02 del Espanyol, y ambos anotan aparece en 45 %.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.19,
+                "away": 1.02
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "45 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "39 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Valencia empuja más desde los costados con 5.7 tiros de esquina por 4.1 del Espanyol, 9.8 en total. Las faltas están parejas, 13.0 y 13.2, con 26.3 en conjunto: un partido cortado, con pocas continuidad y muchas interrupciones.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.7,
+                "away": 4.1
+              },
+              {
+                "label": "Faltas",
+                "home": 13,
+                "away": 13.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.5,
+                "away": 2.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Espanyol es decimotercero con 18 puntos y diferencia de cero; el Valencia es decimoquinto con 17 y menos ocho. El descanso marca la diferencia: 15 días para el visitante y solo 6 para el local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 17,
+                "away": 18
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro influye en un partido con muchas faltas. El primer gol definiría si el Valencia sostiene el empuje o el Espanyol se cierra.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "339c7824c00517fc",
+        "generatedAt": "2026-12-16T00:44:20.950Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.72,
@@ -9592,6 +9670,84 @@
     },
     "laliga-2026-27-md17-osasuna-villarreal": {
       "game": "laliga-2026-27-md17-osasuna-villarreal",
+      "cortex": {
+        "headline": "Villarreal llega con más peso ofensivo y ventaja en la tabla",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Villarreal llega mejor: suma 24 puntos por 19 de Osasuna y tiene diferencia de 6 contra -13. Su 49 % de probabilidad lo pone como favorito frente al 26 % local.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.81 goles en total y 53 % de más de 2.5. El Villarreal aporta más con 1.67 esperados contra 1.13 de Osasuna, y ambos anotan aparece con 56 %.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.13,
+                "away": 1.67
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "56 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "53 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners están parejos: 4.9 de Osasuna y 4.7 del Villarreal, 9.6 en total. Las faltas sí se cargan al local con 14.0 frente a 10.6, y 24.6 en conjunto cortan el juego.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.9,
+                "away": 4.7
+              },
+              {
+                "label": "Faltas",
+                "home": 14,
+                "away": 10.6
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.5,
+                "away": 2.1
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Osasuna es 12 con 19 puntos en 16 partidos y diferencia de -13. El Villarreal es 8 con 24 puntos, diferencia de 6 y un día más de descanso: 7 contra 6.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 19,
+                "away": 24
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del Villarreal. El árbitro importa por las 24.6 faltas y 4.6 amarillas. El primer gol definiría si Osasuna se estira o se cierra.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "7e8df9d1e30bbb35",
+        "generatedAt": "2026-12-16T00:44:24.240Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.88,

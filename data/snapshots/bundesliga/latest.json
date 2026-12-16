@@ -8880,6 +8880,84 @@
     },
     "bundesliga-2026-27-md14-augsburg-paderborn": {
       "game": "bundesliga-2026-27-md14-augsburg-paderborn",
+      "cortex": {
+        "headline": "Augsburg con más peso en casa ante un Paderborn que concede",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Augsburg llega mejor: 57 % de probabilidad, noveno con 18 puntos y diferencia de más 6. El Paderborn es decimoquinto con 13 puntos y diferencia de menos 4, y su 22 % lo deja lejos del empate.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: 3.42 goles esperados en total, con 2.06 del Augsburg y 1.36 del Paderborn. El 86 % de más de 1.5 y el 65 % de ambos anotan apuntan a un partido con anotaciones de los dos lados.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.06,
+                "away": 1.36
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "65 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "66 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Augsburg empuja más: 5.7 tiros de esquina por 4.4 del Paderborn, 10.1 en total. Las faltas van parejas, 9.5 y 10.2 para 19.8, con 3.4 amarillas: juego cortado pero sin dominio claro en infracciones.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.7,
+                "away": 4.4
+              },
+              {
+                "label": "Faltas",
+                "home": 9.5,
+                "away": 10.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.7,
+                "away": 1.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Augsburg es noveno con 18 puntos en 13 partidos y diferencia de más 6. El Paderborn es decimoquinto con 13 puntos y diferencia de menos 4. Los dos llegan con 7 días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 18,
+                "away": 13
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define qué tan cortado se juega con ese volumen de faltas. El primer gol ordena el partido: si cae temprano, el Paderborn se estira.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "24356a697181e4a2",
+        "generatedAt": "2026-12-16T00:44:48.467Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.7,
@@ -9537,6 +9615,84 @@
     },
     "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt": {
       "game": "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt",
+      "cortex": {
+        "headline": "Leverkusen manda en casa y Frankfurt llega a aguantar",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Leverkusen llega mejor: segundo con 28 puntos y diferencia de 13, frente al sexto del Frankfurt con 20 puntos y diferencia de -3. La probabilidad de 64 % para el local se apoya en esa distancia y en jugar en casa.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: el total esperado es 3.84, con 73 % de más de 2.5 y 67 % de ambos anotan. El Leverkusen aporta 2.54 y el Frankfurt 1.30, así que el peso anotador cae del lado local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.54,
+                "away": 1.3
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "67 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "73 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Leverkusen empuja con 6.5 tiros de esquina por 3.8 del Frankfurt, total de 10.3. Las faltas van parejas, 10.0 y 10.8 para un total de 20.7, con 4.0 amarillas: partido cortado pero no roto.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.5,
+                "away": 3.8
+              },
+              {
+                "label": "Faltas",
+                "home": 10,
+                "away": 10.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 2.1
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Leverkusen es segundo con 28 puntos en 13 partidos y llega con 6 días de descanso. El Frankfurt es sexto con 20 puntos y tuvo 7 días, un día más para preparar la visita.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 28,
+                "away": 20
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones de última hora, el criterio del árbitro con las faltas y quién anota primero pueden mover la lectura. Un gol temprano del Frankfurt obligaría al Leverkusen a estirarse y abriría más el partido.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "aab56c30d13cc2f6",
+        "generatedAt": "2026-12-16T00:44:51.037Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.47,
@@ -10863,6 +11019,84 @@
     },
     "bundesliga-2026-27-md14-rb-leipzig-borussia-dortmund": {
       "game": "bundesliga-2026-27-md14-rb-leipzig-borussia-dortmund",
+      "cortex": {
+        "headline": "Dortmund favorito por margen mínimo, Leipzig responde en casa",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Dortmund llega mejor: lidera la Bundesliga con 30 puntos y la probabilidad más alta del partido, 38 %. El Leipzig es quinto con 22 puntos y sostiene la localía con 36 %, un margen que no alcanza para separar a ninguno de los dos.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido abierto: 3.26 goles de total y 62 % de que se superen los 2.5. El Leipzig aporta 1.68 y el Dortmund 1.58, con 65 % de que ambos anoten. Ninguno de los dos carga todo el peso ofensivo.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.68,
+                "away": 1.58
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "65 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "62 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Leipzig empuja desde los costados con 5.3 tiros de esquina por 4.6 del Dortmund, 9.9 en total. Las faltas suman 21.8 y el Dortmund comete más, 12.0 contra 9.8, así que el juego se corta sobre todo de su lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.3,
+                "away": 4.6
+              },
+              {
+                "label": "Faltas",
+                "home": 9.8,
+                "away": 12
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.5,
+                "away": 1.7
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Dortmund es primero con 30 puntos y diferencia de 12 en 13 jornadas. El Leipzig es quinto con 22 puntos y diferencia de 13. Ambos llegan con 7 días de descanso, sin ventaja física de un lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 22,
+                "away": 30
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta un partido con faltas repartidas. El primer gol mueve la lectura: el Dortmund defiende mejor con ventaja y el Leipzig crece si anota antes.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "b946ebea36b7bd98",
+        "generatedAt": "2026-12-16T00:44:57.042Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.33,

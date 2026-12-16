@@ -4,8 +4,8 @@
   "logoUrl": "https://sports.bzzoiro.com/img/basketball/league/1/?bg=transparent",
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
-  "periodLabel": "13 dic – 17 dic",
-  "updatedAt": "2026-12-15T13:29:03.448Z",
+  "periodLabel": "14 dic – 18 dic",
+  "updatedAt": "2026-12-16T00:41:55.990Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -373,36 +373,6 @@
   },
   "games": [
     {
-      "id": "nba-2026-12-14-nop-sac",
-      "league": "nba",
-      "season": "nba-2026-27",
-      "startTime": "2026-12-14T02:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "nba.sacramento-kings",
-        "league": "nba",
-        "name": "Sacramento Kings",
-        "shortName": "Kings",
-        "code": "SAC",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/21/?bg=transparent"
-      },
-      "away": {
-        "id": "nba.new-orleans-pelicans",
-        "league": "nba",
-        "name": "New Orleans Pelicans",
-        "shortName": "Pelicans",
-        "code": "NOP",
-        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/29/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 110,
-        "away": 122,
-        "observedAt": "2026-12-15T13:27:56.858Z",
-        "source": "bzzoiro"
-      }
-    },
-    {
       "id": "nba-2026-12-15-phi-orl",
       "league": "nba",
       "season": "nba-2026-27",
@@ -428,7 +398,7 @@
       "result": {
         "home": 133,
         "away": 101,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +428,7 @@
       "result": {
         "home": 106,
         "away": 108,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +458,7 @@
       "result": {
         "home": 110,
         "away": 99,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -518,7 +488,7 @@
       "result": {
         "home": 134,
         "away": 103,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -548,7 +518,7 @@
       "result": {
         "home": 135,
         "away": 129,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +548,7 @@
       "result": {
         "home": 119,
         "away": 104,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -608,7 +578,7 @@
       "result": {
         "home": 120,
         "away": 125,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -638,7 +608,7 @@
       "result": {
         "home": 107,
         "away": 113,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -668,7 +638,7 @@
       "result": {
         "home": 115,
         "away": 119,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -698,7 +668,7 @@
       "result": {
         "home": 124,
         "away": 106,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -728,7 +698,7 @@
       "result": {
         "home": 111,
         "away": 103,
-        "observedAt": "2026-12-15T13:27:56.858Z",
+        "observedAt": "2026-12-16T00:40:49.471Z",
         "source": "bzzoiro"
       }
     },
@@ -1163,262 +1133,153 @@
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/6/?bg=transparent"
       },
       "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-19-okc-cha",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-19T00:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.charlotte-hornets",
+        "league": "nba",
+        "name": "Charlotte Hornets",
+        "shortName": "Hornets",
+        "code": "CHA",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/27/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.oklahoma-city-thunder",
+        "league": "nba",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "code": "OKC",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/15/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-19-nyk-was",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-19T00:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.washington-wizards",
+        "league": "nba",
+        "name": "Washington Wizards",
+        "shortName": "Wizards",
+        "code": "WAS",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/24/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.new-york-knicks",
+        "league": "nba",
+        "name": "New York Knicks",
+        "shortName": "Knicks",
+        "code": "NYK",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/5/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-19-gsw-tor",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-19T00:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.toronto-raptors",
+        "league": "nba",
+        "name": "Toronto Raptors",
+        "shortName": "Raptors",
+        "code": "TOR",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/12/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.golden-state-warriors",
+        "league": "nba",
+        "name": "Golden State Warriors",
+        "shortName": "Warriors",
+        "code": "GSW",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/22/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-19-uta-bos",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-19T00:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.boston-celtics",
+        "league": "nba",
+        "name": "Boston Celtics",
+        "shortName": "Celtics",
+        "code": "BOS",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/3/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.utah-jazz",
+        "league": "nba",
+        "name": "Utah Jazz",
+        "shortName": "Jazz",
+        "code": "UTA",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/18/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-19-cle-det",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-19T00:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.detroit-pistons",
+        "league": "nba",
+        "name": "Detroit Pistons",
+        "shortName": "Pistons",
+        "code": "DET",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/9/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.cleveland-cavaliers",
+        "league": "nba",
+        "name": "Cleveland Cavaliers",
+        "shortName": "Cavaliers",
+        "code": "CLE",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/11/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nba-2026-12-19-orl-bkn",
+      "league": "nba",
+      "season": "nba-2026-27",
+      "startTime": "2026-12-19T00:30:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nba.brooklyn-nets",
+        "league": "nba",
+        "name": "Brooklyn Nets",
+        "shortName": "Nets",
+        "code": "BKN",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/23/?bg=transparent"
+      },
+      "away": {
+        "id": "nba.orlando-magic",
+        "league": "nba",
+        "name": "Orlando Magic",
+        "shortName": "Magic",
+        "code": "ORL",
+        "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/10/?bg=transparent"
+      },
+      "neutralSite": false
     }
   ],
   "analyses": {
-    "nba-2026-12-14-nop-sac": {
-      "game": "nba-2026-12-14-nop-sac",
-      "model": {
-        "id": "pitchlab-ratings-nba",
-        "version": "1.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 114.90350040527719,
-        "away": 117.50875104004164,
-        "total": 232.41225144531882,
-        "margin": -2.6052506347644595
-      },
-      "x12": [
-        0.42058237872558885,
-        0,
-        0.5794176212744111
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Kings gana",
-          "p": 0.42058237872558885,
-          "fairOdds": 2.3776554857816694
-        },
-        {
-          "market": "h2h",
-          "selection": "Pelicans gana",
-          "p": 0.5794176212744111,
-          "fairOdds": 1.7258708801443265
-        },
-        {
-          "market": "spreads",
-          "selection": "SAC cubre",
-          "line": 2.5,
-          "p": 0.4967700983323522,
-          "fairOdds": 2.0130036074171556
-        },
-        {
-          "market": "spreads",
-          "selection": "NOP cubre",
-          "line": -2.5,
-          "p": 0.5032299016676478,
-          "fairOdds": 1.9871633157849156
-        },
-        {
-          "market": "totals",
-          "selection": "Más",
-          "line": 232.5,
-          "p": 0.4981077459596066,
-          "fairOdds": 2.007597769983472
-        },
-        {
-          "market": "totals",
-          "selection": "Menos",
-          "line": 232.5,
-          "p": 0.5018922540403934,
-          "fairOdds": 1.99245952084273
-        },
-        {
-          "market": "team_totals",
-          "selection": "SAC más de 115.5",
-          "line": 115.5,
-          "p": 0.48181494625967103,
-          "fairOdds": 2.075485635642894
-        },
-        {
-          "market": "team_totals",
-          "selection": "SAC menos de 115.5",
-          "line": 115.5,
-          "p": 0.518185053740329,
-          "fairOdds": 1.92981251153785
-        },
-        {
-          "market": "team_totals",
-          "selection": "NOP más de 117.5",
-          "line": 117.5,
-          "p": 0.5002668803485751,
-          "fairOdds": 1.998933048102688
-        },
-        {
-          "market": "team_totals",
-          "selection": "NOP menos de 117.5",
-          "line": 117.5,
-          "p": 0.49973311965142486,
-          "fairOdds": 2.001068091499564
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Ganador",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Kings gana",
-              "p": 0.42058237872558885,
-              "fairOdds": 2.3776554857816694
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Pelicans gana",
-              "p": 0.5794176212744111,
-              "fairOdds": 1.7258708801443265
-            }
-          ]
-        },
-        {
-          "group": "Spread SAC +2.5",
-          "rows": [
-            {
-              "market": "spreads",
-              "selection": "home",
-              "label": "SAC cubre",
-              "line": 2.5,
-              "p": 0.4967700983323522,
-              "fairOdds": 2.0130036074171556
-            },
-            {
-              "market": "spreads",
-              "selection": "away",
-              "label": "NOP cubre",
-              "line": -2.5,
-              "p": 0.5032299016676478,
-              "fairOdds": 1.9871633157849156
-            }
-          ]
-        },
-        {
-          "group": "Total 232.5",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over",
-              "label": "Más",
-              "line": 232.5,
-              "p": 0.4981077459596066,
-              "fairOdds": 2.007597769983472
-            },
-            {
-              "market": "totals",
-              "selection": "under",
-              "label": "Menos",
-              "line": 232.5,
-              "p": 0.5018922540403934,
-              "fairOdds": 1.99245952084273
-            }
-          ]
-        },
-        {
-          "group": "Puntos por equipo",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "SAC más de 115.5",
-              "line": 115.5,
-              "p": 0.48181494625967103,
-              "fairOdds": 2.075485635642894
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "SAC menos de 115.5",
-              "line": 115.5,
-              "p": 0.518185053740329,
-              "fairOdds": 1.92981251153785
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "NOP más de 117.5",
-              "line": 117.5,
-              "p": 0.5002668803485751,
-              "fairOdds": 1.998933048102688
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "NOP menos de 117.5",
-              "line": 117.5,
-              "p": 0.49973311965142486,
-              "fairOdds": 2.001068091499564
-            }
-          ]
-        }
-      ],
-      "factors": [
-        {
-          "key": "home_projection",
-          "label": "Local",
-          "value": "114.9 pts proyectados",
-          "detail": "22 partidos esta temporada"
-        },
-        {
-          "key": "away_projection",
-          "label": "Visitante",
-          "value": "117.5 pts proyectados",
-          "detail": "25 partidos esta temporada"
-        },
-        {
-          "key": "rest",
-          "label": "Descanso",
-          "value": "SAC: 6 días de descanso",
-          "detail": "NOP: 2 días de descanso"
-        }
-      ],
-      "steps": [
-        "Sincronizando NBA · corte 11 dic 2026, 04:07",
-        "Ataque y defensa actualizados partido a partido (2992 partidos)",
-        "Localía y altitud incluidas",
-        "Proyección 114.9 – 117.5 · margen -2.6",
-        "Simulando escenarios de margen y total",
-        "10 mercados listos"
-      ],
-      "inputsAsOf": "2026-12-11T04:07:51.886Z",
-      "publishedAt": "2026-12-11T04:07:51.886Z",
-      "source": "bzzoiro",
-      "picks": [
-        {
-          "profile": "intermedia",
-          "market": "h2h",
-          "selection": "away",
-          "label": "Pelicans gana",
-          "p": 0.5794176212744111,
-          "fairOdds": 1.7258708801443265
-        },
-        {
-          "profile": "arriesgada",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "SAC menos de 115.5 puntos",
-          "line": 115.5,
-          "p": 0.518185053740329,
-          "fairOdds": 1.92981251153785
-        }
-      ],
-      "confidence": {
-        "score": 45,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "insights": {
-        "why": [
-          "Pelicans gana en 58 % de los escenarios, por 2.6 puntos en promedio.",
-          "Se esperan 232.4 pts: 114.9 de Kings y 117.5 de Pelicans."
-        ]
-      }
-    },
     "nba-2026-12-15-phi-orl": {
       "game": "nba-2026-12-15-phi-orl",
       "model": {
@@ -8799,6 +8660,1527 @@
         "why": [
           "Hawks gana en 51 % de los escenarios, por 0.2 puntos en promedio.",
           "Se esperan 232.9 pts: 116.3 de Nuggets y 116.6 de Hawks."
+        ]
+      }
+    },
+    "nba-2026-12-19-okc-cha": {
+      "game": "nba-2026-12-19-okc-cha",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 104.97885372191385,
+        "away": 109.13418300946311,
+        "total": 214.11303673137695,
+        "margin": -4.1553292875492644
+      },
+      "x12": [
+        0.3746204179109699,
+        0,
+        0.6253795820890301
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Hornets gana",
+          "p": 0.3746204179109699,
+          "fairOdds": 2.66936865207826
+        },
+        {
+          "market": "h2h",
+          "selection": "Thunder gana",
+          "p": 0.6253795820890301,
+          "fairOdds": 1.5990288596560518
+        },
+        {
+          "market": "spreads",
+          "selection": "CHA cubre",
+          "line": 3.5,
+          "p": 0.4798977873133784,
+          "fairOdds": 2.0837770592740603
+        },
+        {
+          "market": "spreads",
+          "selection": "OKC cubre",
+          "line": -3.5,
+          "p": 0.5201022126866216,
+          "fairOdds": 1.9226989918663013
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 214.5,
+          "p": 0.4916559170923753,
+          "fairOdds": 2.0339427742758436
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 214.5,
+          "p": 0.5083440829076247,
+          "fairOdds": 1.9671715155612781
+        },
+        {
+          "market": "team_totals",
+          "selection": "CHA más de 105.5",
+          "line": 105.5,
+          "p": 0.48411088086674225,
+          "fairOdds": 2.065642478866867
+        },
+        {
+          "market": "team_totals",
+          "selection": "CHA menos de 105.5",
+          "line": 105.5,
+          "p": 0.5158891191332577,
+          "fairOdds": 1.938401030206053
+        },
+        {
+          "market": "team_totals",
+          "selection": "OKC más de 109.5",
+          "line": 109.5,
+          "p": 0.4888451788183732,
+          "fairOdds": 2.045637439684237
+        },
+        {
+          "market": "team_totals",
+          "selection": "OKC menos de 109.5",
+          "line": 109.5,
+          "p": 0.5111548211816268,
+          "fairOdds": 1.9563544322800657
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Hornets gana",
+              "p": 0.3746204179109699,
+              "fairOdds": 2.66936865207826
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Thunder gana",
+              "p": 0.6253795820890301,
+              "fairOdds": 1.5990288596560518
+            }
+          ]
+        },
+        {
+          "group": "Spread CHA +3.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "CHA cubre",
+              "line": 3.5,
+              "p": 0.4798977873133784,
+              "fairOdds": 2.0837770592740603
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "OKC cubre",
+              "line": -3.5,
+              "p": 0.5201022126866216,
+              "fairOdds": 1.9226989918663013
+            }
+          ]
+        },
+        {
+          "group": "Total 214.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 214.5,
+              "p": 0.4916559170923753,
+              "fairOdds": 2.0339427742758436
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 214.5,
+              "p": 0.5083440829076247,
+              "fairOdds": 1.9671715155612781
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "CHA más de 105.5",
+              "line": 105.5,
+              "p": 0.48411088086674225,
+              "fairOdds": 2.065642478866867
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "CHA menos de 105.5",
+              "line": 105.5,
+              "p": 0.5158891191332577,
+              "fairOdds": 1.938401030206053
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "OKC más de 109.5",
+              "line": 109.5,
+              "p": 0.4888451788183732,
+              "fairOdds": 2.045637439684237
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "OKC menos de 109.5",
+              "line": 109.5,
+              "p": 0.5111548211816268,
+              "fairOdds": 1.9563544322800657
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "105.0 pts proyectados",
+          "detail": "24 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "109.1 pts proyectados",
+          "detail": "25 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "CHA: 3 días de descanso",
+          "detail": "OKC: 5 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 16 dic 2026, 00:40",
+        "Ataque y defensa actualizados partido a partido (3023 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 105.0 – 109.1 · margen -4.2",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T00:40:49.471Z",
+      "publishedAt": "2026-12-16T00:40:49.471Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Thunder gana",
+          "p": 0.6253795820890301,
+          "fairOdds": 1.5990288596560518
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "CHA menos de 105.5 puntos",
+          "line": 105.5,
+          "p": 0.5158891191332577,
+          "fairOdds": 1.938401030206053
+        }
+      ],
+      "confidence": {
+        "score": 54,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Thunder gana en 63 % de los escenarios, por 4.2 puntos en promedio.",
+          "Se esperan 214.1 pts: 105.0 de Hornets y 109.1 de Thunder."
+        ]
+      }
+    },
+    "nba-2026-12-19-nyk-was": {
+      "game": "nba-2026-12-19-nyk-was",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 104.43738012953638,
+        "away": 114.25526912635691,
+        "total": 218.6926492558933,
+        "margin": -9.817888996820528
+      },
+      "x12": [
+        0.22505775368613967,
+        0,
+        0.7749422463138603
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Wizards gana",
+          "p": 0.22505775368613967,
+          "fairOdds": 4.443303923643425
+        },
+        {
+          "market": "h2h",
+          "selection": "Knicks gana",
+          "p": 0.7749422463138603,
+          "fairOdds": 1.29041874379241
+        },
+        {
+          "market": "spreads",
+          "selection": "WAS cubre",
+          "line": 9.5,
+          "p": 0.4902455894654461,
+          "fairOdds": 2.0397939756895718
+        },
+        {
+          "market": "spreads",
+          "selection": "NYK cubre",
+          "line": -9.5,
+          "p": 0.509754410534554,
+          "fairOdds": 1.9617289803365312
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 218.5,
+          "p": 0.50415432383439,
+          "fairOdds": 1.9835196342151986
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 218.5,
+          "p": 0.49584567616561004,
+          "fairOdds": 2.0167565193530193
+        },
+        {
+          "market": "team_totals",
+          "selection": "WAS más de 104.5",
+          "line": 104.5,
+          "p": 0.49809029361803403,
+          "fairOdds": 2.0076681132173615
+        },
+        {
+          "market": "team_totals",
+          "selection": "WAS menos de 104.5",
+          "line": 104.5,
+          "p": 0.501909706381966,
+          "fairOdds": 1.992390239289325
+        },
+        {
+          "market": "team_totals",
+          "selection": "NYK más de 114.5",
+          "line": 114.5,
+          "p": 0.49253690406226447,
+          "fairOdds": 2.0303047177833076
+        },
+        {
+          "market": "team_totals",
+          "selection": "NYK menos de 114.5",
+          "line": 114.5,
+          "p": 0.5074630959377355,
+          "fairOdds": 1.9705866456202314
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Wizards gana",
+              "p": 0.22505775368613967,
+              "fairOdds": 4.443303923643425
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Knicks gana",
+              "p": 0.7749422463138603,
+              "fairOdds": 1.29041874379241
+            }
+          ]
+        },
+        {
+          "group": "Spread WAS +9.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "WAS cubre",
+              "line": 9.5,
+              "p": 0.4902455894654461,
+              "fairOdds": 2.0397939756895718
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "NYK cubre",
+              "line": -9.5,
+              "p": 0.509754410534554,
+              "fairOdds": 1.9617289803365312
+            }
+          ]
+        },
+        {
+          "group": "Total 218.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 218.5,
+              "p": 0.50415432383439,
+              "fairOdds": 1.9835196342151986
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 218.5,
+              "p": 0.49584567616561004,
+              "fairOdds": 2.0167565193530193
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "WAS más de 104.5",
+              "line": 104.5,
+              "p": 0.49809029361803403,
+              "fairOdds": 2.0076681132173615
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "WAS menos de 104.5",
+              "line": 104.5,
+              "p": 0.501909706381966,
+              "fairOdds": 1.992390239289325
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "NYK más de 114.5",
+              "line": 114.5,
+              "p": 0.49253690406226447,
+              "fairOdds": 2.0303047177833076
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "NYK menos de 114.5",
+              "line": 114.5,
+              "p": 0.5074630959377355,
+              "fairOdds": 1.9705866456202314
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "104.4 pts proyectados",
+          "detail": "26 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "114.3 pts proyectados",
+          "detail": "26 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "WAS: 3 días de descanso",
+          "detail": "NYK: 3 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 16 dic 2026, 00:40",
+        "Ataque y defensa actualizados partido a partido (3023 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 104.4 – 114.3 · margen -9.8",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T00:40:49.471Z",
+      "publishedAt": "2026-12-16T00:40:49.471Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Knicks gana",
+          "p": 0.7749422463138603,
+          "fairOdds": 1.29041874379241
+        },
+        {
+          "profile": "arriesgada",
+          "market": "spreads",
+          "selection": "away",
+          "label": "NYK cubre",
+          "line": -9.5,
+          "p": 0.509754410534554,
+          "fairOdds": 1.9617289803365312
+        }
+      ],
+      "confidence": {
+        "score": 85,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Knicks gana en 77 % de los escenarios, por 9.8 puntos en promedio.",
+          "Se esperan 218.7 pts: 104.4 de Wizards y 114.3 de Knicks."
+        ]
+      }
+    },
+    "nba-2026-12-19-gsw-tor": {
+      "game": "nba-2026-12-19-gsw-tor",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 114.29434472978848,
+        "away": 111.0989385396214,
+        "total": 225.3932832694099,
+        "margin": 3.195406190167077
+      },
+      "x12": [
+        0.597081606319903,
+        0,
+        0.40291839368009696
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Raptors gana",
+          "p": 0.597081606319903,
+          "fairOdds": 1.6748129391616566
+        },
+        {
+          "market": "h2h",
+          "selection": "Warriors gana",
+          "p": 0.40291839368009696,
+          "fairOdds": 2.4818921540572925
+        },
+        {
+          "market": "spreads",
+          "selection": "TOR cubre",
+          "line": -3.5,
+          "p": 0.4906534748394962,
+          "fairOdds": 2.0380982735873268
+        },
+        {
+          "market": "spreads",
+          "selection": "GSW cubre",
+          "line": 3.5,
+          "p": 0.5093465251605038,
+          "fairOdds": 1.9632999355102754
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 225.5,
+          "p": 0.49769871107308084,
+          "fairOdds": 2.0092477190545956
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 225.5,
+          "p": 0.5023012889269192,
+          "fairOdds": 1.9908370176320451
+        },
+        {
+          "market": "team_totals",
+          "selection": "TOR más de 114.5",
+          "line": 114.5,
+          "p": 0.4937284102680136,
+          "fairOdds": 2.025405018635982
+        },
+        {
+          "market": "team_totals",
+          "selection": "TOR menos de 114.5",
+          "line": 114.5,
+          "p": 0.5062715897319864,
+          "fairOdds": 1.9752244057964758
+        },
+        {
+          "market": "team_totals",
+          "selection": "GSW más de 111.5",
+          "line": 111.5,
+          "p": 0.4877707965511018,
+          "fairOdds": 2.0501432375015796
+        },
+        {
+          "market": "team_totals",
+          "selection": "GSW menos de 111.5",
+          "line": 111.5,
+          "p": 0.5122292034488982,
+          "fairOdds": 1.952251049465522
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Raptors gana",
+              "p": 0.597081606319903,
+              "fairOdds": 1.6748129391616566
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Warriors gana",
+              "p": 0.40291839368009696,
+              "fairOdds": 2.4818921540572925
+            }
+          ]
+        },
+        {
+          "group": "Spread TOR -3.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "TOR cubre",
+              "line": -3.5,
+              "p": 0.4906534748394962,
+              "fairOdds": 2.0380982735873268
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "GSW cubre",
+              "line": 3.5,
+              "p": 0.5093465251605038,
+              "fairOdds": 1.9632999355102754
+            }
+          ]
+        },
+        {
+          "group": "Total 225.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 225.5,
+              "p": 0.49769871107308084,
+              "fairOdds": 2.0092477190545956
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 225.5,
+              "p": 0.5023012889269192,
+              "fairOdds": 1.9908370176320451
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "TOR más de 114.5",
+              "line": 114.5,
+              "p": 0.4937284102680136,
+              "fairOdds": 2.025405018635982
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "TOR menos de 114.5",
+              "line": 114.5,
+              "p": 0.5062715897319864,
+              "fairOdds": 1.9752244057964758
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "GSW más de 111.5",
+              "line": 111.5,
+              "p": 0.4877707965511018,
+              "fairOdds": 2.0501432375015796
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "GSW menos de 111.5",
+              "line": 111.5,
+              "p": 0.5122292034488982,
+              "fairOdds": 1.952251049465522
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "114.3 pts proyectados",
+          "detail": "25 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "111.1 pts proyectados",
+          "detail": "25 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "TOR: 3 días de descanso",
+          "detail": "GSW: 3 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 16 dic 2026, 00:40",
+        "Ataque y defensa actualizados partido a partido (3023 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 114.3 – 111.1 · margen +3.2",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T00:40:49.471Z",
+      "publishedAt": "2026-12-16T00:40:49.471Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Raptors gana",
+          "p": 0.597081606319903,
+          "fairOdds": 1.6748129391616566
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "GSW menos de 111.5 puntos",
+          "line": 111.5,
+          "p": 0.5122292034488982,
+          "fairOdds": 1.952251049465522
+        }
+      ],
+      "confidence": {
+        "score": 48,
+        "level": "media",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Raptors gana en 60 % de los escenarios, por 3.2 puntos en promedio.",
+          "Se esperan 225.4 pts: 114.3 de Raptors y 111.1 de Warriors."
+        ]
+      }
+    },
+    "nba-2026-12-19-uta-bos": {
+      "game": "nba-2026-12-19-uta-bos",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 116.04250423699065,
+        "away": 102.63873306347267,
+        "total": 218.68123730046332,
+        "margin": 13.403771173517981
+      },
+      "x12": [
+        0.8487434813388409,
+        0,
+        0.15125651866115908
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Celtics gana",
+          "p": 0.8487434813388409,
+          "fairOdds": 1.1782122890918245
+        },
+        {
+          "market": "h2h",
+          "selection": "Jazz gana",
+          "p": 0.15125651866115908,
+          "fairOdds": 6.611285310884181
+        },
+        {
+          "market": "spreads",
+          "selection": "BOS cubre",
+          "line": -13.5,
+          "p": 0.49704695154823825,
+          "fairOdds": 2.0118823722489934
+        },
+        {
+          "market": "spreads",
+          "selection": "UTA cubre",
+          "line": 13.5,
+          "p": 0.5029530484517617,
+          "fairOdds": 1.9882571605407222
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 218.5,
+          "p": 0.503908242653748,
+          "fairOdds": 1.9844882765434997
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 218.5,
+          "p": 0.496091757346252,
+          "fairOdds": 2.0157561281592518
+        },
+        {
+          "market": "team_totals",
+          "selection": "BOS más de 116.5",
+          "line": 116.5,
+          "p": 0.4860506581833981,
+          "fairOdds": 2.0573987158817446
+        },
+        {
+          "market": "team_totals",
+          "selection": "BOS menos de 116.5",
+          "line": 116.5,
+          "p": 0.5139493418166019,
+          "fairOdds": 1.945717055430807
+        },
+        {
+          "market": "team_totals",
+          "selection": "UTA más de 102.5",
+          "line": 102.5,
+          "p": 0.5042308505737987,
+          "fairOdds": 1.9832185969224845
+        },
+        {
+          "market": "team_totals",
+          "selection": "UTA menos de 102.5",
+          "line": 102.5,
+          "p": 0.4957691494262013,
+          "fairOdds": 2.01706782513069
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Celtics gana",
+              "p": 0.8487434813388409,
+              "fairOdds": 1.1782122890918245
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Jazz gana",
+              "p": 0.15125651866115908,
+              "fairOdds": 6.611285310884181
+            }
+          ]
+        },
+        {
+          "group": "Spread BOS -13.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "BOS cubre",
+              "line": -13.5,
+              "p": 0.49704695154823825,
+              "fairOdds": 2.0118823722489934
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "UTA cubre",
+              "line": 13.5,
+              "p": 0.5029530484517617,
+              "fairOdds": 1.9882571605407222
+            }
+          ]
+        },
+        {
+          "group": "Total 218.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 218.5,
+              "p": 0.503908242653748,
+              "fairOdds": 1.9844882765434997
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 218.5,
+              "p": 0.496091757346252,
+              "fairOdds": 2.0157561281592518
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "BOS más de 116.5",
+              "line": 116.5,
+              "p": 0.4860506581833981,
+              "fairOdds": 2.0573987158817446
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "BOS menos de 116.5",
+              "line": 116.5,
+              "p": 0.5139493418166019,
+              "fairOdds": 1.945717055430807
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "UTA más de 102.5",
+              "line": 102.5,
+              "p": 0.5042308505737987,
+              "fairOdds": 1.9832185969224845
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "UTA menos de 102.5",
+              "line": 102.5,
+              "p": 0.4957691494262013,
+              "fairOdds": 2.01706782513069
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "116.0 pts proyectados",
+          "detail": "27 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "102.6 pts proyectados",
+          "detail": "27 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "BOS: 3 días de descanso",
+          "detail": "UTA: 3 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 16 dic 2026, 00:40",
+        "Ataque y defensa actualizados partido a partido (3023 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 116.0 – 102.6 · margen +13.4",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T00:40:49.471Z",
+      "publishedAt": "2026-12-16T00:40:49.471Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Celtics gana",
+          "p": 0.8487434813388409,
+          "fairOdds": 1.1782122890918245
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "home_under",
+          "label": "BOS menos de 116.5 puntos",
+          "line": 116.5,
+          "p": 0.5139493418166019,
+          "fairOdds": 1.945717055430807
+        }
+      ],
+      "confidence": {
+        "score": 100,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Celtics gana en 85 % de los escenarios, por 13.4 puntos en promedio.",
+          "Se esperan 218.7 pts: 116.0 de Celtics y 102.6 de Jazz."
+        ]
+      }
+    },
+    "nba-2026-12-19-cle-det": {
+      "game": "nba-2026-12-19-cle-det",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 114.6936141252855,
+        "away": 106.03209125928247,
+        "total": 220.72570538456796,
+        "margin": 8.66152286600304
+      },
+      "x12": [
+        0.7473811180427551,
+        0,
+        0.2526188819572449
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Pistons gana",
+          "p": 0.7473811180427551,
+          "fairOdds": 1.3380054377327653
+        },
+        {
+          "market": "h2h",
+          "selection": "Cavaliers gana",
+          "p": 0.2526188819572449,
+          "fairOdds": 3.958532284887744
+        },
+        {
+          "market": "spreads",
+          "selection": "DET cubre",
+          "line": -8.5,
+          "p": 0.5049566928355071,
+          "fairOdds": 1.9803678497350987
+        },
+        {
+          "market": "spreads",
+          "selection": "CLE cubre",
+          "line": 8.5,
+          "p": 0.49504330716449285,
+          "fairOdds": 2.020025289762619
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 220.5,
+          "p": 0.5048671187919171,
+          "fairOdds": 1.9807192086362704
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 220.5,
+          "p": 0.49513288120808285,
+          "fairOdds": 2.0196598488068163
+        },
+        {
+          "market": "team_totals",
+          "selection": "DET más de 114.5",
+          "line": 114.5,
+          "p": 0.5059044153054095,
+          "fairOdds": 1.9766579807300353
+        },
+        {
+          "market": "team_totals",
+          "selection": "DET menos de 114.5",
+          "line": 114.5,
+          "p": 0.4940955846945905,
+          "fairOdds": 2.023899890985908
+        },
+        {
+          "market": "team_totals",
+          "selection": "CLE más de 106.5",
+          "line": 106.5,
+          "p": 0.48573329426705936,
+          "fairOdds": 2.058742959979584
+        },
+        {
+          "market": "team_totals",
+          "selection": "CLE menos de 106.5",
+          "line": 106.5,
+          "p": 0.5142667057329406,
+          "fairOdds": 1.9445163158575178
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Pistons gana",
+              "p": 0.7473811180427551,
+              "fairOdds": 1.3380054377327653
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Cavaliers gana",
+              "p": 0.2526188819572449,
+              "fairOdds": 3.958532284887744
+            }
+          ]
+        },
+        {
+          "group": "Spread DET -8.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "DET cubre",
+              "line": -8.5,
+              "p": 0.5049566928355071,
+              "fairOdds": 1.9803678497350987
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "CLE cubre",
+              "line": 8.5,
+              "p": 0.49504330716449285,
+              "fairOdds": 2.020025289762619
+            }
+          ]
+        },
+        {
+          "group": "Total 220.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 220.5,
+              "p": 0.5048671187919171,
+              "fairOdds": 1.9807192086362704
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 220.5,
+              "p": 0.49513288120808285,
+              "fairOdds": 2.0196598488068163
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "DET más de 114.5",
+              "line": 114.5,
+              "p": 0.5059044153054095,
+              "fairOdds": 1.9766579807300353
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "DET menos de 114.5",
+              "line": 114.5,
+              "p": 0.4940955846945905,
+              "fairOdds": 2.023899890985908
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "CLE más de 106.5",
+              "line": 106.5,
+              "p": 0.48573329426705936,
+              "fairOdds": 2.058742959979584
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "CLE menos de 106.5",
+              "line": 106.5,
+              "p": 0.5142667057329406,
+              "fairOdds": 1.9445163158575178
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "114.7 pts proyectados",
+          "detail": "25 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "106.0 pts proyectados",
+          "detail": "25 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "DET: 3 días de descanso",
+          "detail": "CLE: 5 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 16 dic 2026, 00:40",
+        "Ataque y defensa actualizados partido a partido (3023 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 114.7 – 106.0 · margen +8.7",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T00:40:49.471Z",
+      "publishedAt": "2026-12-16T00:40:49.471Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "conservadora",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Pistons gana",
+          "p": 0.7473811180427551,
+          "fairOdds": 1.3380054377327653
+        },
+        {
+          "profile": "arriesgada",
+          "market": "team_totals",
+          "selection": "away_under",
+          "label": "CLE menos de 106.5 puntos",
+          "line": 106.5,
+          "p": 0.5142667057329406,
+          "fairOdds": 1.9445163158575178
+        }
+      ],
+      "confidence": {
+        "score": 79,
+        "level": "alta",
+        "reasons": [
+          "Favorito claro",
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Pistons gana en 75 % de los escenarios, por 8.7 puntos en promedio.",
+          "Se esperan 220.7 pts: 114.7 de Pistons y 106.0 de Cavaliers."
+        ]
+      }
+    },
+    "nba-2026-12-19-orl-bkn": {
+      "game": "nba-2026-12-19-orl-bkn",
+      "model": {
+        "id": "pitchlab-ratings-nba",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 106.27960868924733,
+        "away": 112.17061690309917,
+        "total": 218.4502255923465,
+        "margin": -5.891008213851848
+      },
+      "x12": [
+        0.3252187734317199,
+        0,
+        0.6747812265682801
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Nets gana",
+          "p": 0.3252187734317199,
+          "fairOdds": 3.0748532424741812
+        },
+        {
+          "market": "h2h",
+          "selection": "Magic gana",
+          "p": 0.6747812265682801,
+          "fairOdds": 1.481961798323403
+        },
+        {
+          "market": "spreads",
+          "selection": "BKN cubre",
+          "line": 5.5,
+          "p": 0.4880025467107768,
+          "fairOdds": 2.049169633929528
+        },
+        {
+          "market": "spreads",
+          "selection": "ORL cubre",
+          "line": -5.5,
+          "p": 0.5119974532892232,
+          "fairOdds": 1.9531347149789593
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 218.5,
+          "p": 0.4989266364819389,
+          "fairOdds": 2.0043026907748587
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 218.5,
+          "p": 0.5010733635180611,
+          "fairOdds": 1.9957157430579628
+        },
+        {
+          "market": "team_totals",
+          "selection": "BKN más de 106.5",
+          "line": 106.5,
+          "p": 0.49327906685785616,
+          "fairOdds": 2.027250023743986
+        },
+        {
+          "market": "team_totals",
+          "selection": "BKN menos de 106.5",
+          "line": 106.5,
+          "p": 0.5067209331421438,
+          "fairOdds": 1.97347284194293
+        },
+        {
+          "market": "team_totals",
+          "selection": "ORL más de 112.5",
+          "line": 112.5,
+          "p": 0.4899559044545222,
+          "fairOdds": 2.0409999979759816
+        },
+        {
+          "market": "team_totals",
+          "selection": "ORL menos de 112.5",
+          "line": 112.5,
+          "p": 0.5100440955454778,
+          "fairOdds": 1.9606147953355448
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Nets gana",
+              "p": 0.3252187734317199,
+              "fairOdds": 3.0748532424741812
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Magic gana",
+              "p": 0.6747812265682801,
+              "fairOdds": 1.481961798323403
+            }
+          ]
+        },
+        {
+          "group": "Spread BKN +5.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "BKN cubre",
+              "line": 5.5,
+              "p": 0.4880025467107768,
+              "fairOdds": 2.049169633929528
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "ORL cubre",
+              "line": -5.5,
+              "p": 0.5119974532892232,
+              "fairOdds": 1.9531347149789593
+            }
+          ]
+        },
+        {
+          "group": "Total 218.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 218.5,
+              "p": 0.4989266364819389,
+              "fairOdds": 2.0043026907748587
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 218.5,
+              "p": 0.5010733635180611,
+              "fairOdds": 1.9957157430579628
+            }
+          ]
+        },
+        {
+          "group": "Puntos por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "BKN más de 106.5",
+              "line": 106.5,
+              "p": 0.49327906685785616,
+              "fairOdds": 2.027250023743986
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "BKN menos de 106.5",
+              "line": 106.5,
+              "p": 0.5067209331421438,
+              "fairOdds": 1.97347284194293
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "ORL más de 112.5",
+              "line": 112.5,
+              "p": 0.4899559044545222,
+              "fairOdds": 2.0409999979759816
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "ORL menos de 112.5",
+              "line": 112.5,
+              "p": 0.5100440955454778,
+              "fairOdds": 1.9606147953355448
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "106.3 pts proyectados",
+          "detail": "25 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "112.2 pts proyectados",
+          "detail": "24 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "BKN: 3 días de descanso",
+          "detail": "ORL: 3 días de descanso"
+        }
+      ],
+      "steps": [
+        "Sincronizando NBA · corte 16 dic 2026, 00:40",
+        "Ataque y defensa actualizados partido a partido (3023 partidos)",
+        "Localía y altitud incluidas",
+        "Proyección 106.3 – 112.2 · margen -5.9",
+        "Simulando escenarios de margen y total",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T00:40:49.471Z",
+      "publishedAt": "2026-12-16T00:40:49.471Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "away",
+          "label": "Magic gana",
+          "p": 0.6747812265682801,
+          "fairOdds": 1.481961798323403
+        },
+        {
+          "profile": "arriesgada",
+          "market": "spreads",
+          "selection": "away",
+          "label": "ORL cubre",
+          "line": -5.5,
+          "p": 0.5119974532892232,
+          "fairOdds": 1.9531347149789593
+        }
+      ],
+      "confidence": {
+        "score": 64,
+        "level": "alta",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Magic gana en 67 % de los escenarios, por 5.9 puntos en promedio.",
+          "Se esperan 218.5 pts: 106.3 de Nets y 112.2 de Magic."
         ]
       }
     }
