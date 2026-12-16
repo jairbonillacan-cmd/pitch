@@ -1,7 +1,7 @@
 # Mapa de rutas (`pitchlab.mx`)
 
 > **Propósito:** fuente única de verdad de las URLs implementadas en `apps/web/app/` (**`55/55` `page.tsx` productivos**, incluyendo `/verificacion`, `/app/alertas`, `/app/[league]/arbitros` y `/app/[league]/r/[refereeSlug]`). Todo enlace en UI, correos, SEO (`robots.ts` / `sitemap.ts`) y guardas (`club-route-guard.ts`) sigue este mapa.
-> **Actualizado:** 2026-11-21 · **Arquitectura:** Next.js App Router (`apps/web/app`), un solo origen (`https://pitchlab.mx`).
+> **Actualizado:** 2026-12-16 · **Arquitectura:** Next.js App Router (`apps/web/app`), un solo origen (`https://pitchlab.mx`).
 
 ## 1. Convenciones
 
@@ -72,7 +72,7 @@
 | `/app/alertas` | Alertas de mercado y Copiloto NL (`ADR-058`/`ADR-061`) | `5` triggers (`market_opened`, `sharp_steam`, `stale_line_ev`, `lineup_confirmed`, `schedule_change`), parser ES determinista, Copiloto NL ZDR opt-in (`FLAG_AI_ENABLED`) y `requireFullAccess: true` en `/api/alerts` y `/api/live/alerts` |
 | `/app/momios` | Comparador de momios | Matriz terminal multi-casa anclada a `Momio justo PitchLab` (`SpacetimeAnchoredQuote`), de-vig misma-casa y blindaje Anti-EV (`ADR-061`) |
 | `/app/comparar` | Comparador rápido H2H (`?modo=equipos\|jugadores&liga=&a=&b=`) | Equipos cara a cara (incl. `Ataque vs Defensa`), jugadores lado a lado y descarga 9:16 |
-| `/app/historial` | Resultados cerrados (`FT`) | Historial completo + `<CalibrationCurveChart>` (Brier, ECE y cubetas reales) |
+| `/app/historial` | Resultados cerrados (`FT`) | Historial completo + `<CalibrationCurveChart>` (Brier, ECE y cubetas reales); preserva el 100 % de los picks `FT` vía `preserveAllFinishedPicks` (`M-2`, `3,388` picks en `892` partidos, `ADR-070`) |
 | `/app/lab` | Mi Récord / Bitácora (`ADR-061`) | Picks y parlays sellados inmutables (`0025`/`0027`, tope `6` piernas) con `<LivePickProgressBar>`, filtros separados `Tipo`/`Estado`, CLV creíble unificado (`[-60, 25]` simple / `[-60, 50]` parlay, sin mutar `sealed_picks`) y CSV |
 | `/app/tech` | Motores dentro del Club | Validación y comparativa interna |
 | `/app/social` | Comunidad VIP | Feed (`Para ti · Siguiendo · Consenso · Ranking`), moderación y copiar a parlay |
@@ -91,6 +91,17 @@
 | `/app/[league]/teams/[teamId]` | Redirección permanente `308` -> `/app/[league]/t/[teamSlug]` | Preserva query string (ADR-042) |
 | `/app/[league]/teams/[teamId]/players/[playerSlug]` | Redirección permanente `308` -> `/app/[league]/t/[teamSlug]/p/[playerSlug]` | Preserva query string (ADR-042) |
 | `/app/u/[handle]` | Perfil de socio o tipster dentro del Club (`noindex`) | `404` si el handle no existe o es privado; insignias y recibo SHA-256 verificable en `/verificacion` |
+
+### Fronteras de error (`error.tsx`, `ADR-068`)
+
+Además de `global-error.tsx` y las `4` fronteras previas (`/error.tsx`, `/blog/error.tsx`, `/app/error.tsx`, `/app/[league]/error.tsx`), `W1-2a` (`45ccd381`) añadió **`6` fronteras de segmento** (`"use client"`, sin barrels, reutilizando `ErrorBoundaryCard`) para aislar fallos sin derribar el shell:
+
+- `apps/web/app/app/picks/error.tsx`
+- `apps/web/app/app/parlays/error.tsx`
+- `apps/web/app/app/social/error.tsx`
+- `apps/web/app/app/account/error.tsx`
+- `apps/web/app/app/admin/error.tsx`
+- `apps/web/app/app/[league]/g/[gameSlug]/error.tsx`
 
 ### Alias legados dentro de `/app/*` (`club-route-guard.ts`)
 

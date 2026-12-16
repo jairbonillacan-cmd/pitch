@@ -129,3 +129,9 @@ Se amplían los adaptadores de ingesta y los puentes de servidor bajo `BZZOIRO_U
   - **Compilación de producción (`pnpm build`):** **EN VERDE** — `11/11` paquetes compilados sin errores, `28/28` páginas estáticas/ISR generadas (`First Load JS shared by all: 103 kB`, `Middleware: 35.5 kB`, `/offline`: `1.01 kB` / `104 kB`).
   - **Storybook (`STORYBOOK_DISABLE_TELEMETRY=1 pnpm build-storybook`):** **EN VERDE** (`packages/ui/storybook-static`, `23.66 s`) tras mover los `@import` exclusivos de Storybook de HeroUI v3 (`card`/`chip`/`tabs`) a `packages/ui/.storybook/heroui-storybook.css` con `@reference "../../../apps/web/app/globals.css"` sin inflar el bundle de producción de `apps/web` (`ADR-051`).
   - **Pruebas E2E y accesibilidad WCAG 2.1 AA (`pnpm e2e`):** **EN VERDE — `60/60` aprobadas** (`11.1 m`, `desktop` `1440×900` + `mobile` `390×844`/`375×812`, oscuro y claro, incluyendo las `6` pruebas nuevas de `apps/web/e2e/adr055-picks-atomic-kit.spec.ts` en ambos proyectos), tras corregir `useSheetSwipeDismiss` (no capturar puntero sobre controles interactivos ni antes de `8 px` de arrastre), `.pl-toast-item` (`pointer-events: auto` para «Deshacer»/hover) y la inyección de la hoja modular `data-health.css` en `apps/web/e2e/salud-de-datos.spec.ts`.
+
+---
+
+## Enmienda (2026-12-16)
+
+- Complementada por **`ADR-070`**: `W1-3a` (`e991bc85`) añadió `preserveAllFinishedPicks?: boolean` (por defecto `false`, conservando el shell Etapa 1 `<= 480 KB`) y lo activó en `loadFinishedGames()`, corrigiendo `M-2` (`1,736 → 3,388` picks `FT`, `+1,652` restaurados en `853/892` partidos). `W1-3b` (`6b820343`) añadió caché L2 en `os.tmpdir()` estrictamente separada `m`/`v` (`Cero-Fuga`, validación estructural anti-manipulación) y `readShellCalendarIndexFast()` (`9.6 MB → 813 KB`), manteniendo intactas las `34` familias y los contratos públicos.

@@ -98,3 +98,9 @@ Se institucionaliza la **Arquitectura *Constraint-First*** de PitchLab, codifica
   - `no-unsafe-type-assertion`: **`73 → 0`** (`0` archivos).
   - `no-unsafe-number-cast`: **`333 → 0`** (`0` archivos).
 - **Reducción acumulada del *ratchet*:** el total en `scripts/lint-ratchet-baseline.json` descendió de **`7,237 → 6,761`** (**`-476`** en Ola 8 y **`-2,135`** acumulado desde la línea base inicial `8,896`); únicamente restan comentarios históricos en `no-prod-comments` (`6,783 → 6,761` en `350` archivos).
+
+---
+
+## Enmienda (2026-12-16)
+
+- Complementada por **`ADR-068`** y **`ADR-070`**: `W1-1` (`0ee68a0e`) añadió **`5` nuevas reglas permanentes** a `scripts/lint-codebase.mjs` (`no-layer-violation` con base `100` en `61` archivos, `no-import-cycle` con `1` SCC congelado en `auth.ts`, y `no-sofascore-symbol-in-public`, `no-window-in-usestate-init`, `no-unpinned-intl-datetime` bloqueadas en `0` global), llevando el *ratchet* total a `855` entradas en `72` archivos (`754` comentarios históricos en `10` archivos de `packages/spacetime/src/` + `100` de capas + `1` ciclo; `0` nuevas permitidas). `T1` (`194a265c`) incorporó `5` archivos nuevos `*.property.test.ts` sobre `fast-check@4.10.3`.

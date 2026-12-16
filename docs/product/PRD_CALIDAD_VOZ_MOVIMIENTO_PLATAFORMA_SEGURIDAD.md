@@ -1,8 +1,8 @@
 # PRD · Calidad de voz, movimiento, plataforma web y seguridad
 
-- **Estado:** En ejecución (versión 3, 2026-12-14)
+- **Estado:** En ejecución (versión 4, 2026-12-16)
 - **Dueño:** Fundador · Ingeniería web
-- **Decisiones:** `ADR-064` (voz), `ADR-065` (movimiento), `ADR-066` (plataforma web), `ADR-067` (seguridad)
+- **Decisiones:** `ADR-064` (voz), `ADR-065` (movimiento), `ADR-066` (plataforma web), `ADR-067` (seguridad), `ADR-068` (capas y aislamiento de fallos), `ADR-069` (carga en 3 niveles y CSS móvil), `ADR-070` (módulos profundos, rutas frías y *property tests*)
 - **Depende de:** `MVP_DEFINITION.md`. Este PRD no agrega alcance al MVP: solo ordena la deuda de calidad que le estorba.
 
 ## 1. Para qué sirve este documento
@@ -58,6 +58,10 @@ No bloquean nada. Se hacen en el mismo commit que ya esté cambiando ese archivo
 - **Buscador `Cmd/Ctrl+K`:** abre sin animación desde `8622d533`.
 - **Diálogos:** los 11 cierran al tocar fuera, con respaldo para Safari, desde `bcf36e83` (2026-12-09).
 - **Imágenes de la landing:** varios tamaños, dimensiones fijas y una sola imagen prioritaria.
+- **Reescritura modular Olas 0–2 (`perf/rewrite-modular-2026-12-15`, `27f65886..cfdfd9ae`, `ADR-068`–`070`):**
+  - *Correctitud e invariantes:* corregidos `R-01`–`R-17` (`B1`–`B4`, `B6`, `W1-3a`, `W1-6b2`), incl. `SofascoreCard` → `EditorialCard`, `pl_preview_spei_v1` en cierre de sesión, paginación social con cursor en microsegundos y `LIKE ESCAPE`, `timeZone`/`hourCycle: "h23"` en `12` archivos (`B4`), foco WCAG 2.4.7 `var(--focus-ring)` (`B6` `cfdfd9ae`), `M-2` (`+1,652` picks `FT` restaurados en `/app/historial`) y `5` suites `fast-check` nuevas (`T1` `194a265c`).
+  - *Gobernanza y resiliencia:* `5` nuevas reglas permanentes en `lint-codebase.mjs` (`W1-1` `0ee68a0e`), `PanelErrorBoundary` + `6` rutas `error.tsx` (`2 → 79` `<Suspense>` protegidos), `useJsonMutation`/`requestJson` (`21` `fetch` migrados) y `math-pure.ts` + DTOs canónicos (`0 B` runtime).
+  - *Rendimiento y CSS móvil:* `9/9` módulos JS estrictamente diferidos, `ReferralCard3D` sin doble subida 4K ni reflow en `rAF` (shader intacto), `/precio` LCP `−51.8 %` mismo día (`−87.0 %` cross-day), `/app/social` CLS móvil `0.0905 → 0`, `/api/picks/screener` frío `1,344.3 → 42.8 ms` (`31.4×`), retiro de `alerts-referees.css` (`189L`), `103 → 0` `:hover` sin guardia y `0` bytes de diff en `ZONA PROTEGIDA`. *(Pendiente fusionar/publicar: `main` sigue en `27f65886` sin `git push`; `P0.3` sigue por confirmar por el fundador.)*
 
 ## 4. Correcciones a versiones anteriores
 

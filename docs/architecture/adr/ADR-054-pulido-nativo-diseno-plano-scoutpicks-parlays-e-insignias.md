@@ -64,3 +64,9 @@ Tras consolidar la velocidad base y la física táctil móvil (`ADR-051`–`ADR-
 
 - **Positivas:** estética plana deportiva coherente en toda la app sin brillos artificiales, métricas negativas legibles al 100 %, picks con evidencia real verificable y sin redundancias, `/app/parlays` sin formularios duplicados ni muro de 57 ligas, parlays auditables pierna por pierna en «Mi récord», insignias limpias y animadas, y cobertura total de las 9 reglas de sensación nativa con `0 KB` de dependencias externas añadidas.
 - **Trade-offs:** las pruebas unitarias anteriores que verificaban la presencia de `Conf.` o de `PersonalParlayQuickBar` en `/app/parlays` se actualizaron para reflejar el nuevo contrato de producto.
+
+---
+
+## Enmienda (2026-12-16)
+
+- Complementada por **`ADR-068`** y **`ADR-069`**: la consolidación CSS de chips en `sofascore-kit.css` (`W2-3` `f2ecff77`) restauró las cifras tabulares `.num` en `/app/parlays` y en `/resultados` (`.pl-ed-league-btn.num`); las ranuras `<Suspense>` cliente pasaron de `2` a `79` aisladas con `PanelErrorBoundary` (`0` nodos DOM extra en estado sano); y `B1` (`7d91c05c`) corrigió el escalado `MAX_VALUE` en `computeStatBarWidths` y la guardia `scrollTop > 0` a mitad de gesto en `useSheetSwipeDismiss` (`R-10`).

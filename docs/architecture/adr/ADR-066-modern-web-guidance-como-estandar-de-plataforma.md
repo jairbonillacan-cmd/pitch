@@ -51,3 +51,9 @@ La primera versión de esta ADR decía que solo 3 de 11 diálogos cerraban al to
 - Hay una sola implementación base de diálogo, y los demás heredan cierre, foco y animación.
 - El respaldo por rectángulo no se puede quitar mientras Safari no soporte `closedby`.
 - Prueba de que lo pendiente terminó: 0 `role="switch"` fuera de la primitiva, 0 `AbortController` usados solo como tiempo de espera y `lib` en `ES2023`.
+
+---
+
+## Enmienda (2026-12-16)
+
+- Complementada por **`ADR-069`** (y **`ADR-070`**): en CSS fuera de `ZONA PROTEGIDA` se adoptan primitivas `:where()` `(0,0,0)` dentro de `@layer components`, acotado estricto de `:hover` bajo `@media (hover: hover) and (pointer: fine)` (`103 → 0` sin guardia, `104` acotadas), transiciones y feedback `:active` condicionados a `prefers-reduced-motion: no-preference`, barras animadas en GPU con `scaleX` y `transform-origin: left center` (`.pl-acct-progress-fill`), `touch-action: manipulation` y foco visible `--focus-ring` (`B6` `cfdfd9ae`). Además, `no-unpinned-intl-datetime` y `no-window-in-usestate-init` refuerzan `hourCycle: "h23"` y determinismo SSR (`B4` `abad2bbc`).
