@@ -5,55 +5,11 @@
   "season": "mls-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase",
-  "updatedAt": "2026-12-15T08:19:57.739Z",
+  "updatedAt": "2026-12-16T04:58:44.178Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "mls.nashville": {
-      "teamId": "mls.nashville",
-      "name": "Nashville SC",
-      "shortName": "Nashville",
-      "code": "NAS",
-      "forPerGame": 1.8181818181818181,
-      "againstPerGame": 0.7272727272727273,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.4559226061293684,
-      "adjustedAgainst": 0.8393273273622448
-    },
-    "mls.atlanta-united": {
-      "teamId": "mls.atlanta-united",
-      "name": "Atlanta United",
-      "shortName": "Atlanta United",
-      "code": "ATL",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.85,
-      "gamesPlayed": 20,
-      "adjustedFor": 1.3013534944849259,
-      "adjustedAgainst": 1.4979177342491645
-    },
-    "mls.la-galaxy": {
-      "teamId": "mls.la-galaxy",
-      "name": "LA Galaxy",
-      "shortName": "LA Galaxy",
-      "code": "LAG",
-      "forPerGame": 1.4736842105263157,
-      "againstPerGame": 1.8421052631578947,
-      "gamesPlayed": 19,
-      "adjustedFor": 1.3249441357273026,
-      "adjustedAgainst": 1.578109444463369
-    },
-    "mls.los-angeles": {
-      "teamId": "mls.los-angeles",
-      "name": "Los Angeles FC",
-      "shortName": "Los Angeles",
-      "code": "LOS",
-      "forPerGame": 1.5454545454545454,
-      "againstPerGame": 1.2727272727272727,
-      "gamesPlayed": 22,
-      "adjustedFor": 1.330453958176875,
-      "adjustedAgainst": 1.2144901407855127
-    },
     "mls.new-england-revolution": {
       "teamId": "mls.new-england-revolution",
       "name": "New England Revolution",
@@ -62,8 +18,8 @@
       "forPerGame": 1.64,
       "againstPerGame": 1.28,
       "gamesPlayed": 25,
-      "adjustedFor": 1.4243377693025274,
-      "adjustedAgainst": 1.1246031580843765
+      "adjustedFor": 1.4232319360726267,
+      "adjustedAgainst": 1.1223380825930638
     },
     "mls.toronto": {
       "teamId": "mls.toronto",
@@ -73,8 +29,8 @@
       "forPerGame": 1.5789473684210527,
       "againstPerGame": 2,
       "gamesPlayed": 19,
-      "adjustedFor": 1.453998381866648,
-      "adjustedAgainst": 1.5872697964967215
+      "adjustedFor": 1.449942264371759,
+      "adjustedAgainst": 1.5813969371851377
     },
     "mls.philadelphia-union": {
       "teamId": "mls.philadelphia-union",
@@ -84,8 +40,8 @@
       "forPerGame": 2.272727272727273,
       "againstPerGame": 1.1818181818181819,
       "gamesPlayed": 22,
-      "adjustedFor": 1.7879756415594636,
-      "adjustedAgainst": 1.1361747648229312
+      "adjustedFor": 1.7839003037912364,
+      "adjustedAgainst": 1.1339748380782964
     },
     "mls.new-york-red-bulls": {
       "teamId": "mls.new-york-red-bulls",
@@ -95,8 +51,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2053344026440511,
-      "adjustedAgainst": 1.3265845530658058
+      "adjustedFor": 1.1996816953653064,
+      "adjustedAgainst": 1.3229662919570067
     },
     "mls.columbus-crew": {
       "teamId": "mls.columbus-crew",
@@ -106,8 +62,8 @@
       "forPerGame": 1.9545454545454546,
       "againstPerGame": 1.4090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.6351244868310955,
-      "adjustedAgainst": 1.2278617211755427
+      "adjustedFor": 1.6333927160406874,
+      "adjustedAgainst": 1.226036665959364
     },
     "mls.new-york-city": {
       "teamId": "mls.new-york-city",
@@ -117,8 +73,8 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1896422805619367,
-      "adjustedAgainst": 1.1564188719617865
+      "adjustedFor": 1.1850637965046562,
+      "adjustedAgainst": 1.1540888592737415
     },
     "mls.cincinnati": {
       "teamId": "mls.cincinnati",
@@ -128,8 +84,8 @@
       "forPerGame": 1.608695652173913,
       "againstPerGame": 1.826086956521739,
       "gamesPlayed": 23,
-      "adjustedFor": 1.4977285990821203,
-      "adjustedAgainst": 1.450336646195362
+      "adjustedFor": 1.4917532270983653,
+      "adjustedAgainst": 1.4434437721577973
     },
     "mls.vancouver-whitecaps": {
       "teamId": "mls.vancouver-whitecaps",
@@ -139,8 +95,8 @@
       "forPerGame": 2.0416666666666665,
       "againstPerGame": 1,
       "gamesPlayed": 24,
-      "adjustedFor": 1.6443847733654389,
-      "adjustedAgainst": 1.0342199055748285
+      "adjustedFor": 1.641290721018399,
+      "adjustedAgainst": 1.033926890428494
     },
     "mls.inter-miami": {
       "teamId": "mls.inter-miami",
@@ -150,8 +106,8 @@
       "forPerGame": 1.9523809523809523,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 21,
-      "adjustedFor": 1.6108694298731665,
-      "adjustedAgainst": 1.4121429334300333
+      "adjustedFor": 1.6047894276201842,
+      "adjustedAgainst": 1.4070351416832592
     },
     "mls.chicago-fire": {
       "teamId": "mls.chicago-fire",
@@ -161,8 +117,8 @@
       "forPerGame": 1.7727272727272727,
       "againstPerGame": 1.9090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5893646313060394,
-      "adjustedAgainst": 1.4896608464029777
+      "adjustedFor": 1.585986385222557,
+      "adjustedAgainst": 1.4857891950998519
     },
     "mls.charlotte": {
       "teamId": "mls.charlotte",
@@ -172,8 +128,19 @@
       "forPerGame": 2.130434782608696,
       "againstPerGame": 1.434782608695652,
       "gamesPlayed": 23,
-      "adjustedFor": 1.7108994386636482,
-      "adjustedAgainst": 1.2478334002196492
+      "adjustedFor": 1.7077136062484202,
+      "adjustedAgainst": 1.2450637976118122
+    },
+    "mls.atlanta-united": {
+      "teamId": "mls.atlanta-united",
+      "name": "Atlanta United",
+      "shortName": "Atlanta United",
+      "code": "ATL",
+      "forPerGame": 1.5263157894736843,
+      "againstPerGame": 1.894736842105263,
+      "gamesPlayed": 19,
+      "adjustedFor": 1.3229004288315016,
+      "adjustedAgainst": 1.5252609080034885
     },
     "mls.houston-dynamo": {
       "teamId": "mls.houston-dynamo",
@@ -183,8 +150,8 @@
       "forPerGame": 1.2608695652173914,
       "againstPerGame": 1.173913043478261,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1037770737501689,
-      "adjustedAgainst": 1.1365295669923048
+      "adjustedFor": 1.1042910961353531,
+      "adjustedAgainst": 1.1341279343636808
     },
     "mls.dc-united": {
       "teamId": "mls.dc-united",
@@ -194,8 +161,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0160761139651993,
-      "adjustedAgainst": 1.523209205364963
+      "adjustedFor": 1.0132830191174198,
+      "adjustedAgainst": 1.5209544779208484
     },
     "mls.sporting-kansas-city": {
       "teamId": "mls.sporting-kansas-city",
@@ -205,8 +172,8 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 2.210526315789474,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2211645137918836,
-      "adjustedAgainst": 1.7665835677775792
+      "adjustedFor": 1.2159261310748213,
+      "adjustedAgainst": 1.7637055636152659
     },
     "mls.minnesota-united": {
       "teamId": "mls.minnesota-united",
@@ -216,8 +183,19 @@
       "forPerGame": 2,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.5982454786558786,
-      "adjustedAgainst": 1.6077423450076138
+      "adjustedFor": 1.595126253639866,
+      "adjustedAgainst": 1.6046348516994322
+    },
+    "mls.nashville": {
+      "teamId": "mls.nashville",
+      "name": "Nashville SC",
+      "shortName": "Nashville",
+      "code": "NAS",
+      "forPerGame": 1.8571428571428572,
+      "againstPerGame": 0.7619047619047619,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.4816611322779967,
+      "adjustedAgainst": 0.8602207762281677
     },
     "mls.montreal": {
       "teamId": "mls.montreal",
@@ -227,8 +205,8 @@
       "forPerGame": 0.7894736842105263,
       "againstPerGame": 2,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9370821849935143,
-      "adjustedAgainst": 1.5728410124945196
+      "adjustedFor": 0.9359036075955004,
+      "adjustedAgainst": 1.566447092272336
     },
     "mls.colorado-rapids": {
       "teamId": "mls.colorado-rapids",
@@ -238,8 +216,8 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 1.068196591103425,
-      "adjustedAgainst": 1.2966041747524697
+      "adjustedFor": 1.0673018328586155,
+      "adjustedAgainst": 1.294231381485412
     },
     "mls.san-diego": {
       "teamId": "mls.san-diego",
@@ -249,8 +227,8 @@
       "forPerGame": 1.4210526315789473,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2846127042021094,
-      "adjustedAgainst": 1.558112811828087
+      "adjustedFor": 1.2855421287307829,
+      "adjustedAgainst": 1.5534464359587687
     },
     "mls.austin": {
       "teamId": "mls.austin",
@@ -260,8 +238,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.171305614081098,
-      "adjustedAgainst": 1.5496161548114953
+      "adjustedFor": 1.169515385133437,
+      "adjustedAgainst": 1.5456525597034365
     },
     "mls.seattle-sounders": {
       "teamId": "mls.seattle-sounders",
@@ -271,8 +249,8 @@
       "forPerGame": 1.2857142857142858,
       "againstPerGame": 1.4761904761904763,
       "gamesPlayed": 21,
-      "adjustedFor": 1.1919356297592654,
-      "adjustedAgainst": 1.3328034937811923
+      "adjustedFor": 1.1905029083133858,
+      "adjustedAgainst": 1.3305474626843885
     },
     "mls.portland-timbers": {
       "teamId": "mls.portland-timbers",
@@ -282,8 +260,8 @@
       "forPerGame": 1.7619047619047619,
       "againstPerGame": 1.7619047619047619,
       "gamesPlayed": 21,
-      "adjustedFor": 1.4455580972447242,
-      "adjustedAgainst": 1.5215262221106338
+      "adjustedFor": 1.4426991898731598,
+      "adjustedAgainst": 1.5180169464298567
     },
     "mls.dallas": {
       "teamId": "mls.dallas",
@@ -293,8 +271,8 @@
       "forPerGame": 1.6818181818181819,
       "againstPerGame": 1.5,
       "gamesPlayed": 22,
-      "adjustedFor": 1.4054239137908628,
-      "adjustedAgainst": 1.3064165954940445
+      "adjustedFor": 1.4036109172414544,
+      "adjustedAgainst": 1.3040720813788658
     },
     "mls.san-jose-earthquakes": {
       "teamId": "mls.san-jose-earthquakes",
@@ -304,8 +282,8 @@
       "forPerGame": 1.391304347826087,
       "againstPerGame": 1.9565217391304348,
       "gamesPlayed": 23,
-      "adjustedFor": 1.3092958040870766,
-      "adjustedAgainst": 1.6682314499825068
+      "adjustedFor": 1.3080975121528695,
+      "adjustedAgainst": 1.6620787825941017
     },
     "mls.orlando-city": {
       "teamId": "mls.orlando-city",
@@ -315,8 +293,19 @@
       "forPerGame": 2.05,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.646307446608572,
-      "adjustedAgainst": 1.5211074144809673
+      "adjustedFor": 1.64268324320957,
+      "adjustedAgainst": 1.5175129912388916
+    },
+    "mls.la-galaxy": {
+      "teamId": "mls.la-galaxy",
+      "name": "LA Galaxy",
+      "shortName": "LA Galaxy",
+      "code": "LAG",
+      "forPerGame": 1.5555555555555556,
+      "againstPerGame": 1.7777777777777777,
+      "gamesPlayed": 18,
+      "adjustedFor": 1.3659083439693371,
+      "adjustedAgainst": 1.5333198223167623
     },
     "mls.st-louis-city": {
       "teamId": "mls.st-louis-city",
@@ -326,8 +315,19 @@
       "forPerGame": 1.9583333333333333,
       "againstPerGame": 1.4166666666666667,
       "gamesPlayed": 24,
-      "adjustedFor": 1.607347323019397,
-      "adjustedAgainst": 1.2871596632352678
+      "adjustedFor": 1.6032578058891003,
+      "adjustedAgainst": 1.2862110015459978
+    },
+    "mls.los-angeles": {
+      "teamId": "mls.los-angeles",
+      "name": "Los Angeles FC",
+      "shortName": "Los Angeles",
+      "code": "LOS",
+      "forPerGame": 1.4761904761904763,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 21,
+      "adjustedFor": 1.293229639935567,
+      "adjustedAgainst": 1.2512916544424872
     },
     "mls.real-salt-lake": {
       "teamId": "mls.real-salt-lake",
@@ -337,8 +337,8 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 1.608695652173913,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1817469128919873,
-      "adjustedAgainst": 1.346581855179418
+      "adjustedFor": 1.1803109317764755,
+      "adjustedAgainst": 1.3452037410249291
     }
   },
   "games": [
@@ -371,7 +371,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -404,7 +404,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -437,7 +437,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -470,7 +470,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -503,7 +503,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -536,7 +536,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +569,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +602,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +635,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -702,7 +702,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -736,7 +736,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -770,7 +770,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -804,7 +804,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -838,7 +838,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -872,7 +872,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1377,11 +1377,11 @@
         "referee": "Rosendo Mendoza",
         "refereeStats": {
           "country": "USA",
-          "matches": 74,
-          "avgYellow": 4.82,
-          "avgRed": 0.26,
-          "avgFouls": 26.3,
-          "avgGoals": 3.23
+          "matches": 76,
+          "avgYellow": 4.83,
+          "avgRed": 0.25,
+          "avgFouls": 26.2,
+          "avgGoals": 3.21
         },
         "weather": {
           "description": "cloudy",
@@ -2114,11 +2114,11 @@
         "referee": "Armando Villarrea",
         "refereeStats": {
           "country": "USA",
-          "matches": 48,
-          "avgYellow": 4.27,
-          "avgRed": 0.1,
+          "matches": 49,
+          "avgYellow": 4.31,
+          "avgRed": 0.12,
           "avgFouls": 23.5,
-          "avgGoals": 3.08
+          "avgGoals": 3.12
         },
         "weather": {
           "description": "clear",
@@ -2477,11 +2477,11 @@
         "referee": "Rubiel Vazquez",
         "refereeStats": {
           "country": "USA",
-          "matches": 78,
-          "avgYellow": 3.59,
+          "matches": 79,
+          "avgYellow": 3.61,
           "avgRed": 0.14,
-          "avgFouls": 22.7,
-          "avgGoals": 3.19
+          "avgFouls": 22.6,
+          "avgGoals": 3.18
         },
         "weather": {
           "description": "clear",
@@ -2980,11 +2980,11 @@
         "referee": "Pierre-Luc Lauziere",
         "refereeStats": {
           "country": "USA",
-          "matches": 67,
-          "avgYellow": 3.69,
-          "avgRed": 0.07,
+          "matches": 68,
+          "avgYellow": 3.68,
+          "avgRed": 0.09,
           "avgFouls": 23.7,
-          "avgGoals": 3.03
+          "avgGoals": 3.01
         },
         "weather": {
           "description": "cloudy",
@@ -3333,11 +3333,11 @@
         "referee": "Victor Rivas",
         "refereeStats": {
           "country": "USA",
-          "matches": 70,
-          "avgYellow": 4.73,
-          "avgRed": 0.26,
-          "avgFouls": 23.7,
-          "avgGoals": 3.2
+          "matches": 72,
+          "avgYellow": 4.67,
+          "avgRed": 0.25,
+          "avgFouls": 23.6,
+          "avgGoals": 3.18
         },
         "weather": {
           "description": "rain",
@@ -3700,11 +3700,11 @@
         "referee": "Jon Freemon",
         "refereeStats": {
           "country": "USA",
-          "matches": 67,
-          "avgYellow": 4.6,
-          "avgRed": 0.18,
-          "avgFouls": 24.6,
-          "avgGoals": 3.22
+          "matches": 69,
+          "avgYellow": 4.59,
+          "avgRed": 0.17,
+          "avgFouls": 24.7,
+          "avgGoals": 3.23
         },
         "weather": {
           "description": "cloudy",
@@ -4215,11 +4215,11 @@
         "referee": "Guido Gonzales Jr",
         "refereeStats": {
           "country": "USA",
-          "matches": 70,
-          "avgYellow": 4.57,
+          "matches": 71,
+          "avgYellow": 4.56,
           "avgRed": 0.21,
           "avgFouls": 24.1,
-          "avgGoals": 2.84
+          "avgGoals": 2.86
         },
         "weather": {
           "description": "clear",
@@ -4718,11 +4718,11 @@
         "referee": "Allen Chapman",
         "refereeStats": {
           "country": "USA",
-          "matches": 73,
-          "avgYellow": 3.29,
+          "matches": 74,
+          "avgYellow": 3.27,
           "avgRed": 0.14,
-          "avgFouls": 20.2,
-          "avgGoals": 3.19
+          "avgFouls": 20.1,
+          "avgGoals": 3.22
         },
         "weather": {
           "description": "clear",
@@ -5235,11 +5235,11 @@
         "referee": "Pierre-Luc Lauziere",
         "refereeStats": {
           "country": "USA",
-          "matches": 67,
-          "avgYellow": 3.69,
-          "avgRed": 0.07,
+          "matches": 68,
+          "avgYellow": 3.68,
+          "avgRed": 0.09,
           "avgFouls": 23.7,
-          "avgGoals": 3.03
+          "avgGoals": 3.01
         },
         "weather": {
           "description": "clear",
@@ -6225,11 +6225,11 @@
         "referee": "Rosendo Mendoza",
         "refereeStats": {
           "country": "USA",
-          "matches": 74,
-          "avgYellow": 4.82,
-          "avgRed": 0.26,
-          "avgFouls": 26.3,
-          "avgGoals": 3.23
+          "matches": 76,
+          "avgYellow": 4.83,
+          "avgRed": 0.25,
+          "avgFouls": 26.2,
+          "avgGoals": 3.21
         },
         "weather": {
           "description": "cloudy",
@@ -6720,11 +6720,11 @@
         "referee": "Drew Fischer",
         "refereeStats": {
           "country": "Canada",
-          "matches": 69,
-          "avgYellow": 3.84,
-          "avgRed": 0.12,
-          "avgFouls": 24.2,
-          "avgGoals": 3.06
+          "matches": 71,
+          "avgYellow": 3.85,
+          "avgRed": 0.11,
+          "avgFouls": 24.3,
+          "avgGoals": 3.07
         },
         "weather": {
           "description": "clear",
@@ -7204,11 +7204,11 @@
         "referee": "Rubiel Vazquez",
         "refereeStats": {
           "country": "USA",
-          "matches": 78,
-          "avgYellow": 3.59,
+          "matches": 79,
+          "avgYellow": 3.61,
           "avgRed": 0.14,
-          "avgFouls": 22.7,
-          "avgGoals": 3.19
+          "avgFouls": 22.6,
+          "avgGoals": 3.18
         },
         "weather": {
           "description": "cloudy",
@@ -7689,11 +7689,11 @@
         "referee": "Allen Chapman",
         "refereeStats": {
           "country": "USA",
-          "matches": 73,
-          "avgYellow": 3.29,
+          "matches": 74,
+          "avgYellow": 3.27,
           "avgRed": 0.14,
-          "avgFouls": 20.2,
-          "avgGoals": 3.19
+          "avgFouls": 20.1,
+          "avgGoals": 3.22
         },
         "weather": {
           "description": "cloudy",
@@ -8189,11 +8189,11 @@
         "referee": "Jon Freemon",
         "refereeStats": {
           "country": "USA",
-          "matches": 67,
-          "avgYellow": 4.6,
-          "avgRed": 0.18,
-          "avgFouls": 24.6,
-          "avgGoals": 3.22
+          "matches": 69,
+          "avgYellow": 4.59,
+          "avgRed": 0.17,
+          "avgFouls": 24.7,
+          "avgGoals": 3.23
         },
         "weather": {
           "description": "cloudy",
@@ -8741,26 +8741,6 @@
       ]
     },
     {
-      "teamId": "mls.nashville",
-      "name": "Nashville SC",
-      "shortName": "Nashville",
-      "code": "NAS",
-      "played": 22,
-      "won": 13,
-      "drawn": 5,
-      "lost": 4,
-      "goalsFor": 40,
-      "goalsAgainst": 16,
-      "points": 44,
-      "form": [
-        "D",
-        "W",
-        "W",
-        "L",
-        "L"
-      ]
-    },
-    {
       "teamId": "mls.st-louis-city",
       "name": "St.Louis City",
       "shortName": "St.Louis City",
@@ -8797,6 +8777,26 @@
         "W",
         "W",
         "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "mls.nashville",
+      "name": "Nashville SC",
+      "shortName": "Nashville",
+      "code": "NAS",
+      "played": 21,
+      "won": 12,
+      "drawn": 5,
+      "lost": 4,
+      "goalsFor": 39,
+      "goalsAgainst": 16,
+      "points": 41,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "L",
         "L"
       ]
     },
@@ -8981,26 +8981,6 @@
       ]
     },
     {
-      "teamId": "mls.los-angeles",
-      "name": "Los Angeles FC",
-      "shortName": "Los Angeles",
-      "code": "LOS",
-      "played": 22,
-      "won": 6,
-      "drawn": 8,
-      "lost": 8,
-      "goalsFor": 34,
-      "goalsAgainst": 28,
-      "points": 26,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "W",
-        "L"
-      ]
-    },
-    {
       "teamId": "mls.san-jose-earthquakes",
       "name": "San Jose Earthquakes",
       "shortName": "San Jose Earthquakes",
@@ -9025,12 +9005,12 @@
       "name": "LA Galaxy",
       "shortName": "LA Galaxy",
       "code": "LAG",
-      "played": 19,
+      "played": 18,
       "won": 6,
       "drawn": 6,
-      "lost": 7,
+      "lost": 6,
       "goalsFor": 28,
-      "goalsAgainst": 35,
+      "goalsAgainst": 32,
       "points": 24,
       "form": [
         "W",
@@ -9057,6 +9037,26 @@
         "L",
         "W",
         "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "mls.los-angeles",
+      "name": "Los Angeles FC",
+      "shortName": "Los Angeles",
+      "code": "LOS",
+      "played": 21,
+      "won": 5,
+      "drawn": 8,
+      "lost": 8,
+      "goalsFor": 31,
+      "goalsAgainst": 28,
+      "points": 23,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "W",
         "L"
       ]
     },
@@ -9125,12 +9125,12 @@
       "name": "Atlanta United",
       "shortName": "Atlanta United",
       "code": "ATL",
-      "played": 20,
+      "played": 19,
       "won": 6,
       "drawn": 4,
-      "lost": 10,
+      "lost": 9,
       "goalsFor": 29,
-      "goalsAgainst": 37,
+      "goalsAgainst": 36,
       "points": 22,
       "form": [
         "L",

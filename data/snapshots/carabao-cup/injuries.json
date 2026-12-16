@@ -1,109 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "carabao-cup",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-16T04:58:44.178Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "carabao-cup.liverpool",
-      "player": "Conor Bradley",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.liverpool",
-      "player": "Giovanni Leoni",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.liverpool",
-      "player": "Hugo Ekitiké",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.liverpool",
-      "player": "Ryan Gravenberch",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Heel Injury",
-      "injuryType": "Heel Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.liverpool",
-      "player": "Virgil van Dijk",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.tottenham-hotspur",
-      "player": "Mathys Tel",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.tottenham-hotspur",
-      "player": "Mykhailo Mudryk",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.tottenham-hotspur",
-      "player": "Richarlison",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "coach_decision",
-      "injuryType": "coach_decision",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.tottenham-hotspur",
-      "player": "Sávio",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.tottenham-hotspur",
-      "player": "Wilson Odobert",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.tottenham-hotspur",
-      "player": "Xavi Simons",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
     {
       "teamId": "carabao-cup.brentford",
       "player": "Aaron Hickey",
@@ -111,7 +12,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     },
     {
       "teamId": "carabao-cup.brentford",
@@ -120,7 +21,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     },
     {
       "teamId": "carabao-cup.brentford",
@@ -129,7 +30,16 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
+    },
+    {
+      "teamId": "carabao-cup.brentford",
+      "player": "Jannik Schuster",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     },
     {
       "teamId": "carabao-cup.brentford",
@@ -138,7 +48,7 @@
       "status": "Duda",
       "detail": "Illness",
       "injuryType": "Illness",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     },
     {
       "teamId": "carabao-cup.brentford",
@@ -147,7 +57,7 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     },
     {
       "teamId": "carabao-cup.brentford",
@@ -156,88 +66,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.ipswich-town",
-      "player": "Darnell Furlong",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.ipswich-town",
-      "player": "Exequiel Palacios",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.arsenal",
-      "player": "Bukayo Saka",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.everton",
-      "player": "Christian Nørgaard",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.wolverhampton",
-      "player": "Ghislain Konan",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.wolverhampton",
-      "player": "Jean-Ricner Bellegarde",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.wolverhampton",
-      "player": "Jordan James",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.wolverhampton",
-      "player": "Raúl Jiménez",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "carabao-cup.wolverhampton",
-      "player": "Yerson Mosquera",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     }
   ]
 }

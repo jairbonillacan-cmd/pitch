@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-16T01:34:14.065Z",
+  "updatedAtUtc": "2026-12-16T05:06:06.235Z",
   "openIncidents": {
     "stale::momios::liga-mx": {
       "incidentKey": "stale::momios::liga-mx",
@@ -9,11 +9,11 @@
       "targetLabel": "Liga MX · Momios",
       "league": "liga-mx",
       "dataType": "momios",
-      "message": "Última cuota de Liga MX capturada hace 48.5 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Liga MX capturada hace 52 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-15T13:29:43.807Z",
-      "lastSeenAtUtc": "2026-12-16T01:34:14.065Z",
+      "lastSeenAtUtc": "2026-12-16T05:06:06.235Z",
       "emailedAtUtc": null,
-      "occurrences": 7
+      "occurrences": 8
     },
     "stale::momios::ligue-1": {
       "incidentKey": "stale::momios::ligue-1",
@@ -22,11 +22,24 @@
       "targetLabel": "Ligue 1 · Momios",
       "league": "ligue-1",
       "dataType": "momios",
-      "message": "Última cuota de Ligue 1 capturada hace 59.9 h (límite alerta 36 h; caduca en app a las 72 h).",
+      "message": "Última cuota de Ligue 1 capturada hace 63.4 h (límite alerta 36 h; caduca en app a las 72 h).",
       "failingSinceUtc": "2026-12-15T08:27:20.980Z",
-      "lastSeenAtUtc": "2026-12-16T01:34:14.065Z",
+      "lastSeenAtUtc": "2026-12-16T05:06:06.235Z",
       "emailedAtUtc": null,
-      "occurrences": 9
+      "occurrences": 10
+    },
+    "stale::calendario::nhl": {
+      "incidentKey": "stale::calendario::nhl",
+      "kind": "stale_data",
+      "severity": "critical",
+      "targetLabel": "NHL · Calendario y resultados",
+      "league": "nhl",
+      "dataType": "calendario",
+      "message": "Partidos ya jugados siguen sin marcador final tras 0.1 h (umbral jornada: 12 h).",
+      "failingSinceUtc": "2026-12-16T05:06:06.235Z",
+      "lastSeenAtUtc": "2026-12-16T05:06:06.235Z",
+      "emailedAtUtc": null,
+      "occurrences": 1
     }
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "primera-a-colombia",
   "seasonLabel": "2026",
-  "observedAt": "2026-12-15T08:19:57.739Z",
+  "observedAt": "2026-12-16T04:58:44.178Z",
   "teams": [
     {
       "teamId": "primera-a-colombia.america-cali",
@@ -10,7 +10,7 @@
       "teamName": "América de Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.america-cali.adrian-ramos",
@@ -1204,7 +1204,7 @@
       "teamName": "Atlético Bucaramanga",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.atletico-bucaramanga.adrian-murillo",
@@ -2398,7 +2398,7 @@
       "teamName": "Atlético Nacional",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.atletico-nacional.alfredo-morelos",
@@ -2601,43 +2601,6 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:9503",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "primera-a-colombia.atletico-nacional.edimer-zea",
-          "slug": "edimer-zea",
-          "name": "Edimer Zea",
-          "shortName": "E. Zea",
-          "jersey": "44",
-          "positionGroup": "GK",
-          "positionLabel": "Portero",
-          "age": 19,
-          "birthDate": "2007-01-22",
-          "heightCm": 190,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Colombia",
-          "nationalityCode": null,
-          "photoKey": "pl-p:23283",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -3583,6 +3546,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "primera-a-colombia.atletico-nacional.yeicar-perlaza",
+          "slug": "yeicar-perlaza",
+          "name": "Yeicar Perlaza",
+          "shortName": "Y. Perlaza",
+          "jersey": "27",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 23,
+          "birthDate": "2003-01-24",
+          "heightCm": 180,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Colombia",
+          "nationalityCode": null,
+          "photoKey": "pl-p:36293",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -3592,7 +3592,7 @@
       "teamName": "Deportivo Cali",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.deportivo-cali.alejandro-rodriguez",
@@ -4786,7 +4786,7 @@
       "teamName": "Independiente Medellín",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.independiente-medellin.agustin-martegani",
@@ -5980,7 +5980,7 @@
       "teamName": "Independiente Santa Fe",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.independiente-santa-fe.alexis-zapata",
@@ -7145,8 +7145,8 @@
           "nationality": "Colombia",
           "nationalityCode": null,
           "photoKey": "pl-p:23853",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -7174,7 +7174,7 @@
       "teamName": "Millonarios",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.millonarios.alex-moreno",
@@ -8331,7 +8331,7 @@
       "teamName": "Once Caldas",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-15T08:19:57.739Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "primera-a-colombia.once-caldas.andres-colorado",
@@ -9374,7 +9374,7 @@
           "slug": "rafael-acuna",
           "name": "Rafael Acuna",
           "shortName": "R. Acuña",
-          "jersey": "36",
+          "jersey": null,
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
           "age": 20,

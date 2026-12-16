@@ -1,19 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "copa-colombia",
-  "observedAt": "2026-12-15T08:19:57.739Z",
+  "observedAt": "2026-12-16T04:58:44.178Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "copa-colombia.deportivo-cali",
-      "player": "Kalazan Suárez",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-15T08:19:57.739Z"
-    },
     {
       "teamId": "copa-colombia.america-cali",
       "player": "Jhon Murillo",
@@ -21,7 +12,25 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-15T08:19:57.739Z"
+      "reportedAt": "2026-12-16T04:58:44.178Z"
+    },
+    {
+      "teamId": "copa-colombia.independiente-medellin",
+      "player": "Diego Moreno",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-16T04:58:44.178Z"
+    },
+    {
+      "teamId": "copa-colombia.independiente-medellin",
+      "player": "Hayen Palacios",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-16T04:58:44.178Z"
     }
   ]
 }

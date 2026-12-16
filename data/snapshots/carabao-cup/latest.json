@@ -5,7 +5,7 @@
   "season": "carabao-cup-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 3",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-16T04:58:44.178Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -202,11 +202,11 @@
       "name": "Bradford City",
       "shortName": "Bradford City",
       "code": "BRA",
-      "forPerGame": 1.75,
-      "againstPerGame": 0.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.5699999999999998,
-      "adjustedAgainst": 0.97
+      "forPerGame": 1.4,
+      "againstPerGame": 1.2,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.4272727272727272,
+      "adjustedAgainst": 1.3363636363636362
     },
     "carabao-cup.crewe-alexandra": {
       "teamId": "carabao-cup.crewe-alexandra",
@@ -1016,48 +1016,14 @@
       "name": "Manchester City",
       "shortName": "Manchester City",
       "code": "MAN",
-      "forPerGame": 3.5,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.9625,
-      "adjustedAgainst": 1.3375
+      "forPerGame": 4,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 2.3,
+      "adjustedAgainst": 1.1888888888888889
     }
   },
   "games": [
-    {
-      "id": "carabao-cup-2026-09-15-liverpool-tottenham-hots-grryu7",
-      "league": "carabao-cup",
-      "season": "carabao-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2026-09-15T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "carabao-cup.liverpool",
-        "league": "carabao-cup",
-        "name": "Liverpool FC",
-        "shortName": "Liverpool",
-        "code": "LIV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1/?bg=transparent"
-      },
-      "away": {
-        "id": "carabao-cup.tottenham-hotspur",
-        "league": "carabao-cup",
-        "name": "Tottenham Hotspur",
-        "shortName": "Tottenham Hotspur",
-        "code": "TOT",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9/?bg=transparent"
-      },
-      "referee": "Andy Madley",
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "carabao-cup-2026-09-15-reading-brentford-xg8wrn",
       "league": "carabao-cup",
@@ -1088,7 +1054,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1122,7 +1088,7 @@
       "result": {
         "home": 2,
         "away": 4,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1156,7 +1122,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1190,7 +1156,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1224,7 +1190,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1258,7 +1224,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1292,7 +1258,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1326,7 +1292,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1360,7 +1326,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1394,7 +1360,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1428,7 +1394,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1462,7 +1428,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1496,7 +1462,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1530,7 +1496,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1564,7 +1530,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1576,7 +1542,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-12-15T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "carabao-cup.manchester-city",
         "league": "carabao-cup",
@@ -1593,7 +1559,14 @@
         "code": "BRA",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1416/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Adam Herczeg",
+      "neutralSite": false,
+      "result": {
+        "home": 5,
+        "away": 0,
+        "observedAt": "2026-12-16T04:58:44.178Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "carabao-cup-2026-12-16-crystal-palace-sunderland-3o5xz4",
@@ -1620,6 +1593,7 @@
         "code": "SUN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/7/?bg=transparent"
       },
+      "referee": "Thomas Bramall",
       "neutralSite": false
     },
     {
@@ -1647,6 +1621,7 @@
         "code": "BOU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/2/?bg=transparent"
       },
+      "referee": "Paul Tierney",
       "neutralSite": false
     },
     {
@@ -1674,454 +1649,11 @@
         "code": "EVE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/20/?bg=transparent"
       },
+      "referee": "Ruebyn Ricardo",
       "neutralSite": false
     }
   ],
   "analyses": {
-    "carabao-cup-2026-09-15-liverpool-tottenham-hots-grryu7": {
-      "game": "carabao-cup-2026-09-15-liverpool-tottenham-hots-grryu7",
-      "model": {
-        "id": "pitchlab-statistical-carabao-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7554328977303808,
-        "away": 1.5349042075256476,
-        "total": 3.2903371052560284,
-        "margin": 0.2205286902047332
-      },
-      "x12": [
-        0.43684512594635805,
-        0.21918320967820093,
-        0.34397166437544135
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Liverpool gana",
-          "p": 0.43684512594635805,
-          "fairOdds": 2.2891407975164038
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21918320967820093,
-          "fairOdds": 4.562393266656574
-        },
-        {
-          "market": "h2h",
-          "selection": "Tottenham Hotspur gana",
-          "p": 0.34397166437544135,
-          "fairOdds": 2.907216214497572
-        },
-        {
-          "market": "double_chance",
-          "selection": "Liverpool o empate",
-          "p": 0.656028335624559,
-          "fairOdds": 1.5243244013964268
-        },
-        {
-          "market": "double_chance",
-          "selection": "Tottenham Hotspur o empate",
-          "p": 0.5631548740536423,
-          "fairOdds": 1.7757104591884378
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7808167903217994,
-          "fairOdds": 1.280710164528952
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8352045915954607,
-          "fairOdds": 1.1973114253236283
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6386281121531767,
-          "fairOdds": 1.5658565305376773
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3613718878468233,
-          "fairOdds": 2.7672324096883694
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.41752438810931625,
-          "fairOdds": 2.395069673722101
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5824756118906838,
-          "fairOdds": 1.7168100768271741
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6439148945055103,
-          "fairOdds": 1.553000262197604
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3560851054944897,
-          "fairOdds": 2.80831740662479
-        },
-        {
-          "market": "team_totals",
-          "selection": "Liverpool más de 1.5",
-          "line": 1.5,
-          "p": 0.5237707234044297,
-          "fairOdds": 1.90923233261331
-        },
-        {
-          "market": "team_totals",
-          "selection": "Liverpool menos de 1.5",
-          "line": 1.5,
-          "p": 0.47622927659557035,
-          "fairOdds": 2.09982890415457
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tottenham Hotspur más de 1.5",
-          "line": 1.5,
-          "p": 0.45378776538575416,
-          "fairOdds": 2.2036733386805256
-        },
-        {
-          "market": "team_totals",
-          "selection": "Tottenham Hotspur menos de 1.5",
-          "line": 1.5,
-          "p": 0.5462122346142458,
-          "fairOdds": 1.8307901885541522
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.09532684895345282,
-          "fairOdds": 10.490224013260843
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08807362457361369,
-          "fairOdds": 11.354137005729566
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.07700925344674558,
-          "fairOdds": 12.98545246502789
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Liverpool gana",
-              "p": 0.43684512594635805,
-              "fairOdds": 2.2891407975164038
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21918320967820093,
-              "fairOdds": 4.562393266656574
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Tottenham Hotspur gana",
-              "p": 0.34397166437544135,
-              "fairOdds": 2.907216214497572
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Liverpool o empate",
-              "p": 0.656028335624559,
-              "fairOdds": 1.5243244013964268
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Tottenham Hotspur o empate",
-              "p": 0.5631548740536423,
-              "fairOdds": 1.7757104591884378
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7808167903217994,
-              "fairOdds": 1.280710164528952
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8352045915954607,
-              "fairOdds": 1.1973114253236283
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6386281121531767,
-              "fairOdds": 1.5658565305376773
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3613718878468233,
-              "fairOdds": 2.7672324096883694
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.41752438810931625,
-              "fairOdds": 2.395069673722101
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5824756118906838,
-              "fairOdds": 1.7168100768271741
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6439148945055103,
-              "fairOdds": 1.553000262197604
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3560851054944897,
-              "fairOdds": 2.80831740662479
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Liverpool más de 1.5",
-              "line": 1.5,
-              "p": 0.5237707234044297,
-              "fairOdds": 1.90923233261331
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Liverpool menos de 1.5",
-              "line": 1.5,
-              "p": 0.47622927659557035,
-              "fairOdds": 2.09982890415457
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Tottenham Hotspur más de 1.5",
-              "line": 1.5,
-              "p": 0.45378776538575416,
-              "fairOdds": 2.2036733386805256
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Tottenham Hotspur menos de 1.5",
-              "line": 1.5,
-              "p": 0.5462122346142458,
-              "fairOdds": 1.8307901885541522
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.09532684895345282,
-              "fairOdds": 10.490224013260843
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08807362457361369,
-              "fairOdds": 11.354137005729566
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.07700925344674558,
-              "fairOdds": 12.98545246502789
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09532684895345282
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.76 goles/partido",
-          "detail": "11 % más que la media · 2 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.59 concedidos/partido",
-          "detail": "9 % más que la media · 2 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.53 goles/partido",
-          "detail": "30 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.18 concedidos/partido",
-          "detail": "19 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.00",
-          "detail": "estimada de 84 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–6.2",
-          "detail": "local 13%–85% · 84 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "22.º · 4 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "28.º · 3 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G · 3 pts",
-          "detail": "5 goles a favor · 1 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Carabao Cup · corte 15 sep 2026, 12:00",
-        "Fuerza ajustada por rival · LIV 1.11 / 0.81 · TOT 1.30 / 1.09",
-        "Ponderando 71.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.76 – 1.53 · total 3.29",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-09-15T18:00:00.000Z",
-      "publishedAt": "2026-09-15T18:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08807362457361369
-      },
-      "insights": {
-        "why": [
-          "Liverpool gana en 44% de los escenarios; el empate, en 22%.",
-          "Tottenham Hotspur anota 30 % más que la media.",
-          "Liverpool concede 19 % menos que la media."
-        ],
-        "restDays": {
-          "away": 20
-        }
-      },
-      "matchContext": {
-        "referee": "Andy Madley",
-        "refereeStats": {
-          "country": "England",
-          "matches": 78,
-          "avgYellow": 3.76,
-          "avgRed": 0.12,
-          "avgFouls": 23,
-          "avgGoals": 3.14
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 14,
-          "windSpeedKmh": 25
-        },
-        "travelDistanceKm": 283,
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Round 3",
-        "venueCity": "Liverpool",
-        "venueCountry": "England",
-        "venueCapacity": 61276
-      }
-    },
     "carabao-cup-2026-09-15-reading-brentford-xg8wrn": {
       "game": "carabao-cup-2026-09-15-reading-brentford-xg8wrn",
       "model": {
@@ -2551,11 +2083,11 @@
         "referee": "Tom Nield",
         "refereeStats": {
           "country": "England",
-          "matches": 70,
-          "avgYellow": 3.77,
+          "matches": 73,
+          "avgYellow": 3.81,
           "avgRed": 0.07,
-          "avgFouls": 23.1,
-          "avgGoals": 2.8
+          "avgFouls": 23,
+          "avgGoals": 2.79
         },
         "weather": {
           "description": "cloudy",
@@ -3446,10 +2978,10 @@
         "referee": "Thomas Bramall",
         "refereeStats": {
           "country": "England",
-          "matches": 65,
-          "avgYellow": 3.95,
+          "matches": 67,
+          "avgYellow": 3.94,
           "avgRed": 0.18,
-          "avgFouls": 21.6,
+          "avgFouls": 21.7,
           "avgGoals": 2.63
         },
         "weather": {
@@ -3897,11 +3429,11 @@
         "referee": "Benjamin Speedie",
         "refereeStats": {
           "country": "England",
-          "matches": 94,
-          "avgYellow": 3.09,
-          "avgRed": 0.09,
+          "matches": 97,
+          "avgYellow": 3.2,
+          "avgRed": 0.08,
           "avgFouls": 23.3,
-          "avgGoals": 2.43
+          "avgGoals": 2.46
         },
         "weather": {
           "description": "rain",
@@ -4341,11 +3873,11 @@
         "referee": "Robert Jones",
         "refereeStats": {
           "country": "England",
-          "matches": 79,
-          "avgYellow": 4.27,
+          "matches": 81,
+          "avgYellow": 4.33,
           "avgRed": 0.11,
-          "avgFouls": 24.4,
-          "avgGoals": 2.82
+          "avgFouls": 24.3,
+          "avgGoals": 2.81
         },
         "weather": {
           "description": "cloudy",
@@ -5667,8 +5199,8 @@
         "referee": "Thomas Kirk",
         "refereeStats": {
           "country": "England",
-          "matches": 83,
-          "avgYellow": 4.6,
+          "matches": 85,
+          "avgYellow": 4.59,
           "avgRed": 0.13,
           "avgFouls": 22.7,
           "avgGoals": 2.81
@@ -6114,11 +5646,11 @@
         "referee": "Michael Salisbury",
         "refereeStats": {
           "country": "England",
-          "matches": 54,
-          "avgYellow": 3.7,
-          "avgRed": 0.19,
-          "avgFouls": 22.3,
-          "avgGoals": 3.28
+          "matches": 56,
+          "avgYellow": 3.71,
+          "avgRed": 0.2,
+          "avgFouls": 22.5,
+          "avgGoals": 3.36
         },
         "weather": {
           "description": "cloudy",
@@ -6564,11 +6096,11 @@
         "referee": "Andy Madley",
         "refereeStats": {
           "country": "England",
-          "matches": 78,
-          "avgYellow": 3.76,
-          "avgRed": 0.12,
+          "matches": 80,
+          "avgYellow": 3.69,
+          "avgRed": 0.11,
           "avgFouls": 23,
-          "avgGoals": 3.14
+          "avgGoals": 3.1
         },
         "weather": {
           "description": "cloudy",
@@ -7015,11 +6547,11 @@
         "referee": "Gavin Ward",
         "refereeStats": {
           "country": "England",
-          "matches": 75,
-          "avgYellow": 3.55,
+          "matches": 77,
+          "avgYellow": 3.51,
           "avgRed": 0.17,
-          "avgFouls": 21.3,
-          "avgGoals": 2.69
+          "avgFouls": 21.2,
+          "avgGoals": 2.73
         },
         "weather": {
           "description": "cloudy",
@@ -7462,11 +6994,11 @@
         "referee": "Simon Hooper",
         "refereeStats": {
           "country": "England",
-          "matches": 62,
-          "avgYellow": 4.5,
-          "avgRed": 0.13,
-          "avgFouls": 21.7,
-          "avgGoals": 3.13
+          "matches": 65,
+          "avgYellow": 4.51,
+          "avgRed": 0.12,
+          "avgFouls": 21.8,
+          "avgGoals": 3.11
         },
         "weather": {
           "description": "cloudy",
@@ -7909,11 +7441,11 @@
         "referee": "Tony Harrington",
         "refereeStats": {
           "country": "England",
-          "matches": 60,
-          "avgYellow": 3.95,
-          "avgRed": 0.15,
-          "avgFouls": 22.3,
-          "avgGoals": 2.95
+          "matches": 64,
+          "avgYellow": 4.03,
+          "avgRed": 0.14,
+          "avgFouls": 22.4,
+          "avgGoals": 2.94
         },
         "weather": {
           "description": "cloudy",
@@ -8356,11 +7888,11 @@
         "referee": "Darren England",
         "refereeStats": {
           "country": "England",
-          "matches": 71,
-          "avgYellow": 4.2,
+          "matches": 72,
+          "avgYellow": 4.18,
           "avgRed": 0.11,
           "avgFouls": 22.2,
-          "avgGoals": 2.63
+          "avgGoals": 2.67
         },
         "weather": {
           "description": "cloudy",
@@ -9288,12 +8820,25 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Adam Herczeg",
+        "refereeStats": {
+          "country": "England",
+          "matches": 82,
+          "avgYellow": 3.59,
+          "avgRed": 0.15,
+          "avgFouls": 23.8,
+          "avgGoals": 2.72
+        },
         "weather": {
           "description": "cloudy",
           "temperatureC": 4,
           "windSpeedKmh": 6
         },
         "travelDistanceKm": 46,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Quarterfinals",
         "venueCity": "Manchester",
         "venueCountry": "England",
@@ -9757,10 +9302,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Thomas Bramall",
+        "refereeStats": {
+          "country": "England",
+          "matches": 67,
+          "avgYellow": 3.94,
+          "avgRed": 0.18,
+          "avgFouls": 21.7,
+          "avgGoals": 2.63
+        },
         "weather": {
           "temperatureC": 6,
           "windSpeedKmh": 49
         },
+        "travelDistanceKm": 401,
         "stageName": "Quarterfinals",
         "venueCity": "London",
         "venueCountry": "England",
@@ -10225,10 +9780,20 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Paul Tierney",
+        "refereeStats": {
+          "country": "England",
+          "matches": 42,
+          "avgYellow": 3.74,
+          "avgRed": 0.1,
+          "avgFouls": 23.1,
+          "avgGoals": 2.67
+        },
         "weather": {
           "temperatureC": 7,
           "windSpeedKmh": 53
         },
+        "travelDistanceKm": 310,
         "stageName": "Quarterfinals",
         "venueCity": "Liverpool",
         "venueCountry": "England",
@@ -10695,6 +10260,15 @@
       },
       "picksAt": "2026-11-19T16:05:39.021Z",
       "matchContext": {
+        "referee": "Ruebyn Ricardo",
+        "refereeStats": {
+          "country": "England",
+          "matches": 68,
+          "avgYellow": 4.54,
+          "avgRed": 0.16,
+          "avgFouls": 21.9,
+          "avgGoals": 2.71
+        },
         "weather": {
           "description": "rain",
           "temperatureC": 6,
@@ -10708,25 +10282,6 @@
     }
   },
   "standings": [
-    {
-      "teamId": "carabao-cup.bradford-city",
-      "name": "Bradford City",
-      "shortName": "Bradford City",
-      "code": "BRA",
-      "played": 4,
-      "won": 3,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 1,
-      "points": 10,
-      "form": [
-        "W",
-        "D",
-        "W",
-        "W"
-      ]
-    },
     {
       "teamId": "carabao-cup.fleetwood-town",
       "name": "Fleetwood Town",
@@ -10747,6 +10302,26 @@
       ]
     },
     {
+      "teamId": "carabao-cup.bradford-city",
+      "name": "Bradford City",
+      "shortName": "Bradford City",
+      "code": "BRA",
+      "played": 5,
+      "won": 3,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 7,
+      "goalsAgainst": 6,
+      "points": 10,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "carabao-cup.everton",
       "name": "Everton",
       "shortName": "Everton",
@@ -10761,6 +10336,24 @@
       "form": [
         "W",
         "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "carabao-cup.manchester-city",
+      "name": "Manchester City",
+      "shortName": "Manchester City",
+      "code": "MAN",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 12,
+      "goalsAgainst": 2,
+      "points": 7,
+      "form": [
+        "W",
+        "D",
         "W"
       ]
     },
@@ -11028,23 +10621,6 @@
       "points": 5,
       "form": [
         "D",
-        "W",
-        "D"
-      ]
-    },
-    {
-      "teamId": "carabao-cup.manchester-city",
-      "name": "Manchester City",
-      "shortName": "Manchester City",
-      "code": "MAN",
-      "played": 2,
-      "won": 1,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 2,
-      "points": 4,
-      "form": [
         "W",
         "D"
       ]

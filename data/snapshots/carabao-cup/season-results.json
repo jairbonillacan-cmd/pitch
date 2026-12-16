@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "season": "2026/27",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-16T04:58:44.178Z",
   "matches": [
     {
       "id": "carabao-cup-2026-08-01-tranmere-rover-rochdale-8fb9bb",
@@ -926,6 +926,17 @@
       "awayTeam": "carabao-cup.newcastle-united",
       "homeScore": 3,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "carabao-cup-2026-12-15-manchester-cit-bradford-city-mvtroj",
+      "date": "2026-12-15",
+      "startTime": "2026-12-15T20:00:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "carabao-cup.manchester-city",
+      "awayTeam": "carabao-cup.bradford-city",
+      "homeScore": 5,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

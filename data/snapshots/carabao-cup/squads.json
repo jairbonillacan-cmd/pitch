@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-16T04:58:44.178Z",
   "teams": [
     {
       "teamId": "carabao-cup.arsenal",
@@ -982,7 +982,7 @@
       "teamName": "Brentford",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "carabao-cup.brentford.aaron-hickey",
@@ -1481,8 +1481,8 @@
           "nationality": "Austria",
           "nationalityCode": null,
           "photoKey": "pl-p:3051",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Knock Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5129,7 +5129,7 @@
       "teamName": "Reading",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-16T04:58:44.178Z",
       "players": [
         {
           "id": "carabao-cup.reading.andy-rinomhota",
@@ -5961,6 +5961,43 @@
           "nationality": "Canada",
           "nationalityCode": null,
           "photoKey": "pl-p:29008",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
+          "id": "carabao-cup.reading.matt-rowley",
+          "slug": "matt-rowley",
+          "name": "Matt Rowley",
+          "shortName": "M. Rowley",
+          "jersey": "25",
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 22,
+          "birthDate": "2004-07-30",
+          "heightCm": 182,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:29025",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,

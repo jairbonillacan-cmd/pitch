@@ -5,7 +5,7 @@
   "season": "copa-colombia-2026",
   "seasonLabel": "2026",
   "periodLabel": "Round of 16",
-  "updatedAt": "2026-12-15T08:19:57.739Z",
+  "updatedAt": "2026-12-16T04:58:44.178Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -125,11 +125,11 @@
       "name": "Once Caldas",
       "shortName": "Once Caldas",
       "code": "ONC",
-      "forPerGame": 2,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.7249999999999999,
-      "adjustedAgainst": 0.975
+      "forPerGame": 1.7142857142857142,
+      "againstPerGame": 0.5714285714285714,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.5923076923076922,
+      "adjustedAgainst": 0.9769230769230769
     },
     "copa-colombia.envigado": {
       "teamId": "copa-colombia.envigado",
@@ -147,11 +147,11 @@
       "name": "América de Cali",
       "shortName": "América de Cali",
       "code": "AME",
-      "forPerGame": 2.3333333333333335,
-      "againstPerGame": 0.8333333333333334,
-      "gamesPlayed": 6,
-      "adjustedFor": 1.8916666666666666,
-      "adjustedAgainst": 1.1416666666666666
+      "forPerGame": 2.142857142857143,
+      "againstPerGame": 0.7142857142857143,
+      "gamesPlayed": 7,
+      "adjustedFor": 1.823076923076923,
+      "adjustedAgainst": 1.0538461538461539
     },
     "copa-colombia.real-cartagena": {
       "teamId": "copa-colombia.real-cartagena",
@@ -277,39 +277,6 @@
   },
   "games": [
     {
-      "id": "copa-colombia-2026-09-08-atletico-nacio-deportivo-cali-k2tv8u",
-      "league": "copa-colombia",
-      "season": "copa-colombia-2026",
-      "week": 5,
-      "round": "Round of 16",
-      "phase": "Round of 16",
-      "startTime": "2026-09-08T01:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "copa-colombia.atletico-nacional",
-        "league": "copa-colombia",
-        "name": "Atlético Nacional",
-        "shortName": "Nacional",
-        "code": "ATL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/766/?bg=transparent"
-      },
-      "away": {
-        "id": "copa-colombia.deportivo-cali",
-        "league": "copa-colombia",
-        "name": "Deportivo Cali",
-        "shortName": "Cali",
-        "code": "DEP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/3733/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 3,
-        "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "copa-colombia-2026-09-09-real-cundinama-internacional--lczf5c",
       "league": "copa-colombia",
       "season": "copa-colombia-2026",
@@ -338,7 +305,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -371,7 +338,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -404,7 +371,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -437,7 +404,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -470,7 +437,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -503,7 +470,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -536,7 +503,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +536,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +569,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +602,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +635,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -701,7 +668,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -734,7 +701,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -767,7 +734,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -800,7 +767,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-15T08:19:57.739Z",
+        "observedAt": "2026-12-16T04:58:44.178Z",
         "source": "pitchlab-feed"
       }
     },
@@ -812,7 +779,7 @@
       "round": "Final",
       "phase": "Final",
       "startTime": "2026-12-16T00:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "copa-colombia.america-cali",
         "league": "copa-colombia",
@@ -829,7 +796,13 @@
         "code": "ONC",
         "logoUrl": "https://sports.bzzoiro.com/img/team/3891/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-16T04:58:44.178Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "copa-colombia-2026-12-19-once-caldas-america-cali-qxtffe",
@@ -860,432 +833,6 @@
     }
   ],
   "analyses": {
-    "copa-colombia-2026-09-08-atletico-nacio-deportivo-cali-k2tv8u": {
-      "game": "copa-colombia-2026-09-08-atletico-nacio-deportivo-cali-k2tv8u",
-      "model": {
-        "id": "pitchlab-statistical-copa-colombia",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.217282945634724,
-        "away": 0.9289899019313583,
-        "total": 3.146272847566082,
-        "margin": 1.2882930437033655
-      },
-      "x12": [
-        0.648339776256275,
-        0.224581807465883,
-        0.1270784162778414
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Nacional gana",
-          "p": 0.648339776256275,
-          "fairOdds": 1.5424011245682405
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.224581807465883,
-          "fairOdds": 4.452720419715713
-        },
-        {
-          "market": "h2h",
-          "selection": "Cali gana",
-          "p": 0.1270784162778414,
-          "fairOdds": 7.869156929164292
-        },
-        {
-          "market": "double_chance",
-          "selection": "Nacional o empate",
-          "p": 0.872921583722158,
-          "fairOdds": 1.145578272604942
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cali o empate",
-          "p": 0.3516602237437244,
-          "fairOdds": 2.843653994626242
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7754181925341164,
-          "fairOdds": 1.2896266938642953
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8393760845365806,
-          "fairOdds": 1.1913610816682962
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.608762317465745,
-          "fairOdds": 1.6426772342988687
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.39123768253425495,
-          "fairOdds": 2.555991011710496
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.38548830122312006,
-          "fairOdds": 2.5941124460251817
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6145116987768799,
-          "fairOdds": 1.627308319744593
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5568736297638783,
-          "fairOdds": 1.7957395476313236
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.44312637023612167,
-          "fairOdds": 2.256692598698529
-        },
-        {
-          "market": "team_totals",
-          "selection": "Nacional más de 1.5",
-          "line": 1.5,
-          "p": 0.6496156251583178,
-          "fairOdds": 1.5393718397033476
-        },
-        {
-          "market": "team_totals",
-          "selection": "Nacional menos de 1.5",
-          "line": 1.5,
-          "p": 0.35038437484168217,
-          "fairOdds": 2.854008545477636
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cali más de 1.5",
-          "line": 1.5,
-          "p": 0.2381407092280522,
-          "fairOdds": 4.1991980423740305
-        },
-        {
-          "market": "team_totals",
-          "selection": "Cali menos de 1.5",
-          "line": 1.5,
-          "p": 0.7618592907719478,
-          "fairOdds": 1.3125783358062852
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10631967585103717,
-          "fairOdds": 9.40559677214483
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.10573347978981193,
-          "fairOdds": 9.457742259007313
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09822533502079865,
-          "fairOdds": 10.180672835457937
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Nacional gana",
-              "p": 0.648339776256275,
-              "fairOdds": 1.5424011245682405
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.224581807465883,
-              "fairOdds": 4.452720419715713
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cali gana",
-              "p": 0.1270784162778414,
-              "fairOdds": 7.869156929164292
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Nacional o empate",
-              "p": 0.872921583722158,
-              "fairOdds": 1.145578272604942
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cali o empate",
-              "p": 0.3516602237437244,
-              "fairOdds": 2.843653994626242
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7754181925341164,
-              "fairOdds": 1.2896266938642953
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8393760845365806,
-              "fairOdds": 1.1913610816682962
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.608762317465745,
-              "fairOdds": 1.6426772342988687
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.39123768253425495,
-              "fairOdds": 2.555991011710496
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.38548830122312006,
-              "fairOdds": 2.5941124460251817
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6145116987768799,
-              "fairOdds": 1.627308319744593
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5568736297638783,
-              "fairOdds": 1.7957395476313236
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.44312637023612167,
-              "fairOdds": 2.256692598698529
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Nacional más de 1.5",
-              "line": 1.5,
-              "p": 0.6496156251583178,
-              "fairOdds": 1.5393718397033476
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Nacional menos de 1.5",
-              "line": 1.5,
-              "p": 0.35038437484168217,
-              "fairOdds": 2.854008545477636
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Cali más de 1.5",
-              "line": 1.5,
-              "p": 0.2381407092280522,
-              "fairOdds": 4.1991980423740305
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Cali menos de 1.5",
-              "line": 1.5,
-              "p": 0.7618592907719478,
-              "fairOdds": 1.3125783358062852
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10631967585103717,
-              "fairOdds": 9.40559677214483
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.10573347978981193,
-              "fairOdds": 9.457742259007313
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09822533502079865,
-              "fairOdds": 10.180672835457937
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10631967585103717
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.18 goles/partido",
-          "detail": "37 % más que la media · 6 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.59 concedidos/partido",
-          "detail": "13 % más que la media · 1 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "0.93 goles/partido",
-          "detail": "13 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.07 concedidos/partido",
-          "detail": "24 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.02",
-          "detail": "estimada de 32 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.8–6.2",
-          "detail": "local 26%–95% · 32 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "3.º · 14 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "22.º · 0 pts",
-          "detail": "de 24 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G · 6 pts",
-          "detail": "4 goles a favor · 0 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Copa Colombia · corte 7 sep 2026, 18:15",
-        "Fuerza ajustada por rival · ATL 1.37 / 0.76 · DEP 0.87 / 1.13",
-        "Ponderando 27.8 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.22 – 0.93 · total 3.15",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-09-08T00:15:00.000Z",
-      "publishedAt": "2026-09-08T00:15:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.09822533502079865
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.1 goles: 2.2 de Nacional y 0.9 de Cali.",
-          "Nacional anota 37 % más que la media.",
-          "Nacional concede 24 % menos que la media."
-        ]
-      },
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Round of 16",
-        "venueCity": "Medellin",
-        "venueCountry": "Colombia",
-        "venueCapacity": 44739
-      }
-    },
     "copa-colombia-2026-09-09-real-cundinama-internacional--lczf5c": {
       "game": "copa-colombia-2026-09-09-real-cundinama-internacional--lczf5c",
       "model": {
@@ -8036,6 +7583,10 @@
       "publishedAt": "2026-12-12T03:58:59.689Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Final"
       }
     },
@@ -8325,39 +7876,19 @@
       "name": "América de Cali",
       "shortName": "América de Cali",
       "code": "AME",
-      "played": 6,
-      "won": 4,
+      "played": 7,
+      "won": 5,
       "drawn": 2,
       "lost": 0,
-      "goalsFor": 14,
+      "goalsFor": 15,
       "goalsAgainst": 5,
-      "points": 14,
-      "form": [
-        "D",
-        "W",
-        "W",
-        "W",
-        "D"
-      ]
-    },
-    {
-      "teamId": "copa-colombia.once-caldas",
-      "name": "Once Caldas",
-      "shortName": "Once Caldas",
-      "code": "ONC",
-      "played": 6,
-      "won": 4,
-      "drawn": 2,
-      "lost": 0,
-      "goalsFor": 12,
-      "goalsAgainst": 3,
-      "points": 14,
+      "points": 17,
       "form": [
         "W",
         "W",
         "W",
         "D",
-        "D"
+        "W"
       ]
     },
     {
@@ -8378,6 +7909,26 @@
         "W",
         "D",
         "D"
+      ]
+    },
+    {
+      "teamId": "copa-colombia.once-caldas",
+      "name": "Once Caldas",
+      "shortName": "Once Caldas",
+      "code": "ONC",
+      "played": 7,
+      "won": 4,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 12,
+      "goalsAgainst": 4,
+      "points": 14,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "D",
+        "L"
       ]
     },
     {

@@ -5,7 +5,7 @@
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "14 dic – 18 dic",
-  "updatedAt": "2026-12-16T01:33:37.299Z",
+  "updatedAt": "2026-12-16T04:57:21.778Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -64,11 +64,11 @@
       "shortName": "Spurs",
       "code": "SAS",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent",
-      "forPerGame": 115.96296296296296,
-      "againstPerGame": 106.25925925925925,
-      "gamesPlayed": 27,
-      "adjustedFor": 115.96296296296296,
-      "adjustedAgainst": 106.25925925925925
+      "forPerGame": 116,
+      "againstPerGame": 106.5,
+      "gamesPlayed": 28,
+      "adjustedFor": 116,
+      "adjustedAgainst": 106.5
     },
     "nba.oklahoma-city-thunder": {
       "teamId": "nba.oklahoma-city-thunder",
@@ -352,11 +352,11 @@
       "shortName": "Cavaliers",
       "code": "CLE",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/11/?bg=transparent",
-      "forPerGame": 114.88,
-      "againstPerGame": 117.92,
-      "gamesPlayed": 25,
-      "adjustedFor": 114.88,
-      "adjustedAgainst": 117.92
+      "forPerGame": 114.8076923076923,
+      "againstPerGame": 117.88461538461539,
+      "gamesPlayed": 26,
+      "adjustedFor": 114.8076923076923,
+      "adjustedAgainst": 117.88461538461539
     },
     "nba.denver-nuggets": {
       "teamId": "nba.denver-nuggets",
@@ -398,7 +398,7 @@
       "result": {
         "home": 133,
         "away": 101,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -428,7 +428,7 @@
       "result": {
         "home": 106,
         "away": 108,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -458,7 +458,7 @@
       "result": {
         "home": 110,
         "away": 99,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 134,
         "away": 103,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -518,7 +518,7 @@
       "result": {
         "home": 135,
         "away": 129,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -548,7 +548,7 @@
       "result": {
         "home": 119,
         "away": 104,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 120,
         "away": 125,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -608,7 +608,7 @@
       "result": {
         "home": 107,
         "away": 113,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -638,7 +638,7 @@
       "result": {
         "home": 115,
         "away": 119,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -668,7 +668,7 @@
       "result": {
         "home": 124,
         "away": 106,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -698,7 +698,7 @@
       "result": {
         "home": 111,
         "away": 103,
-        "observedAt": "2026-12-16T01:32:30.868Z",
+        "observedAt": "2026-12-16T04:56:19.391Z",
         "source": "bzzoiro"
       }
     },
@@ -707,7 +707,7 @@
       "league": "nba",
       "season": "nba-2026-27",
       "startTime": "2026-12-16T01:00:00.000Z",
-      "status": "in_progress",
+      "status": "final",
       "home": {
         "id": "nba.cleveland-cavaliers",
         "league": "nba",
@@ -724,14 +724,20 @@
         "code": "SAS",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 113,
+        "away": 117,
+        "observedAt": "2026-12-16T04:56:19.391Z",
+        "source": "bzzoiro"
+      }
     },
     {
       "id": "nba-2026-12-16-den-por",
       "league": "nba",
       "season": "nba-2026-27",
       "startTime": "2026-12-16T04:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nba.portland-trail-blazers",
         "league": "nba",
@@ -748,6 +754,7 @@
         "code": "DEN",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/1/?bg=transparent"
       },
+      "referee": "Zach Zarba",
       "neutralSite": false
     },
     {
@@ -4744,6 +4751,9 @@
           "Trail Blazers gana en 65 % de los escenarios, por 4.8 puntos en promedio.",
           "Se esperan 227.4 pts: 116.1 de Trail Blazers y 111.3 de Nuggets."
         ]
+      },
+      "matchContext": {
+        "referee": "Zach Zarba"
       }
     },
     "nba-2026-12-17-gsw-ind": {
@@ -11866,23 +11876,23 @@
       "shortName": "Spurs",
       "code": "SAS",
       "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/7/?bg=transparent",
-      "played": 26,
-      "won": 21,
+      "played": 27,
+      "won": 22,
       "drawn": 0,
       "lost": 5,
-      "goalsFor": 3047,
-      "goalsAgainst": 2775,
-      "points": 42,
+      "goalsFor": 3164,
+      "goalsAgainst": 2888,
+      "points": 44,
       "conference": "Oeste",
       "division": "Suroeste",
-      "winPct": 0.808,
+      "winPct": 0.815,
       "gamesBehind": "-",
       "seed": 1,
       "form": [
         "W",
         "W",
-        "W",
         "L",
+        "W",
         "W"
       ]
     },
@@ -11902,7 +11912,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.76,
-      "gamesBehind": "1.5",
+      "gamesBehind": "2",
       "seed": 2,
       "form": [
         "L",
@@ -11928,7 +11938,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.741,
-      "gamesBehind": "1.5",
+      "gamesBehind": "2",
       "seed": 3,
       "form": [
         "W",
@@ -11954,7 +11964,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.731,
-      "gamesBehind": "2",
+      "gamesBehind": "2.5",
       "seed": 4,
       "form": [
         "W",
@@ -12032,7 +12042,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.667,
-      "gamesBehind": "3.5",
+      "gamesBehind": "4",
       "seed": 5,
       "form": [
         "L",
@@ -12110,7 +12120,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.6,
-      "gamesBehind": "5.5",
+      "gamesBehind": "6",
       "seed": 6,
       "form": [
         "L",
@@ -12162,7 +12172,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.583,
-      "gamesBehind": "6",
+      "gamesBehind": "6.5",
       "seed": 7,
       "form": [
         "L",
@@ -12188,7 +12198,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.565,
-      "gamesBehind": "6.5",
+      "gamesBehind": "7",
       "seed": 8,
       "form": [
         "L",
@@ -12214,7 +12224,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.56,
-      "gamesBehind": "6.5",
+      "gamesBehind": "7",
       "seed": 9,
       "form": [
         "L",
@@ -12292,7 +12302,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.52,
-      "gamesBehind": "7.5",
+      "gamesBehind": "8",
       "seed": 10,
       "form": [
         "W",
@@ -12318,7 +12328,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.44,
-      "gamesBehind": "9.5",
+      "gamesBehind": "10",
       "seed": 11,
       "form": [
         "W",
@@ -12371,39 +12381,13 @@
       "division": "Central",
       "winPct": 0.4,
       "gamesBehind": "7.5",
-      "seed": 11,
+      "seed": 10,
       "form": [
         "W",
         "W",
         "W",
         "L",
         "W"
-      ]
-    },
-    {
-      "teamId": "nba.cleveland-cavaliers",
-      "name": "Cleveland Cavaliers",
-      "shortName": "Cavaliers",
-      "code": "CLE",
-      "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/11/?bg=transparent",
-      "played": 25,
-      "won": 10,
-      "drawn": 0,
-      "lost": 15,
-      "goalsFor": 2872,
-      "goalsAgainst": 2948,
-      "points": 20,
-      "conference": "Este",
-      "division": "Central",
-      "winPct": 0.4,
-      "gamesBehind": "7.5",
-      "seed": 9,
-      "form": [
-        "L",
-        "W",
-        "L",
-        "L",
-        "L"
       ]
     },
     {
@@ -12423,12 +12407,38 @@
       "division": "Central",
       "winPct": 0.4,
       "gamesBehind": "7.5",
-      "seed": 10,
+      "seed": 9,
       "form": [
         "L",
         "L",
         "W",
         "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "nba.cleveland-cavaliers",
+      "name": "Cleveland Cavaliers",
+      "shortName": "Cavaliers",
+      "code": "CLE",
+      "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/11/?bg=transparent",
+      "played": 26,
+      "won": 10,
+      "drawn": 0,
+      "lost": 16,
+      "goalsFor": 2985,
+      "goalsAgainst": 3065,
+      "points": 20,
+      "conference": "Este",
+      "division": "Central",
+      "winPct": 0.385,
+      "gamesBehind": "8",
+      "seed": 11,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
         "L"
       ]
     },
@@ -12500,7 +12510,7 @@
       "conference": "Oeste",
       "division": "Suroeste",
       "winPct": 0.296,
-      "gamesBehind": "13.5",
+      "gamesBehind": "14",
       "seed": 12,
       "form": [
         "L",
@@ -12552,7 +12562,7 @@
       "conference": "Oeste",
       "division": "Noroeste",
       "winPct": 0.259,
-      "gamesBehind": "14.5",
+      "gamesBehind": "15",
       "seed": 13,
       "form": [
         "L",
@@ -12578,7 +12588,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.208,
-      "gamesBehind": "15",
+      "gamesBehind": "15.5",
       "seed": 14,
       "form": [
         "W",
@@ -12630,7 +12640,7 @@
       "conference": "Oeste",
       "division": "Pacífico",
       "winPct": 0.125,
-      "gamesBehind": "17",
+      "gamesBehind": "17.5",
       "seed": 15,
       "form": [
         "L",

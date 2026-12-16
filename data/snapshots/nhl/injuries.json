@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-16T01:33:37.299Z",
+  "observedAt": "2026-12-16T04:57:21.778Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -94,6 +94,16 @@
       "injuryType": "Lower Body",
       "returnDate": "2026-12-20",
       "reportedAt": "2026-10-13T20:51:00.000Z"
+    },
+    {
+      "teamId": "nhl.calgary-flames",
+      "player": "Jonathan Huberdeau",
+      "position": "LW",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-16T03:14:00.000Z"
     },
     {
       "teamId": "nhl.calgary-flames",
@@ -719,11 +729,11 @@
       "teamId": "nhl.tampa-bay-lightning",
       "player": "Andrei Vasilevskiy",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-16T01:29:00.000Z"
+      "reportedAt": "2026-12-16T03:29:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
@@ -952,7 +962,7 @@
       "status": "Baja",
       "detail": "Arm",
       "injuryType": "Arm",
-      "returnDate": "2027-01-02",
+      "returnDate": "2027-01-07",
       "reportedAt": "2026-12-15T19:06:00.000Z"
     },
     {
