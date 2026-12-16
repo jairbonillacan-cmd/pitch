@@ -10412,6 +10412,84 @@
     },
     "laliga-2026-27-md17-barcelona-real-sociedad": {
       "game": "laliga-2026-27-md17-barcelona-real-sociedad",
+      "cortex": {
+        "headline": "El Barcelona recibe a una Real Sociedad con menos descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Barcelona llega como líder con 48 puntos y una diferencia de 50, además de un día más de descanso que su rival. La Real Sociedad es sexta con 25 puntos y diferencia de -6, así que llega con menos margen para sostener el ritmo en campo ajeno.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es de 5.11 goles, con 88 % de probabilidad de superar los 2.5 y 67 % de que ambos anoten. El Barcelona aporta 3.97 y la Real Sociedad 1.14, así que el peso ofensivo se concentra en el local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 3.97,
+                "away": 1.14
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "67 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "88 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los tiros de esquina suman 11.2, con 6.8 del Barcelona y 4.3 de la Real Sociedad: el local empuja más. Las faltas llegan a 21.6, con 11.8 del visitante, señal de un partido cortado por el lado que defiende.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.8,
+                "away": 4.3
+              },
+              {
+                "label": "Faltas",
+                "home": 9.8,
+                "away": 11.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2.4
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Barcelona es primero con 48 puntos en 17 partidos y diferencia de 50; la Real Sociedad es sexta con 25 y diferencia de -6. El descanso favorece al local: 7 días por 6 del visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 48,
+                "away": 25
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo, el criterio del árbitro define cuánto se corta el juego con faltas, y el primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "e6d6cfd84fc997f8",
+        "generatedAt": "2026-12-16T01:34:30.915Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.85,

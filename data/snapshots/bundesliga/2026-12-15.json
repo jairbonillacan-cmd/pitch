@@ -10358,6 +10358,84 @@
     },
     "bundesliga-2026-27-md14-mainz-koln": {
       "game": "bundesliga-2026-27-md14-mainz-koln",
+      "cortex": {
+        "headline": "Mainz con la localía y más peso ofensivo ante un Köln igualado en puntos",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Mainz llega con la probabilidad más alta, 50 %, y una proyección de 1.78 a 1.44, aunque ambos suman 16 puntos en 13 jornadas. Köln descansa un día más, 7 por 6, y eso puede pesar en el tramo final.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido abierto: 3.22 goles en total, 62 % de pasar de 2.5 y 63 % de que ambos anoten. Mainz aporta la mayor cuota ofensiva con 1.78 esperados frente a 1.44 del Köln.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.78,
+                "away": 1.44
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "63 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "62 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Mainz empuja más desde las bandas con 6.3 córners por 4.3 del Köln, 10.6 en total. Las faltas suman 20.0, con 11.0 del local, así que el juego se corta y el árbitro tendrá trabajo.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.3,
+                "away": 4.3
+              },
+              {
+                "label": "Faltas",
+                "home": 11,
+                "away": 9
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.1,
+                "away": 1.8
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Mainz es 12º con 16 puntos y diferencia de -3; Köln es 11º con 16 puntos y +2. La tabla los iguala, pero el descanso favorece al visitante: 7 días por 6 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 16,
+                "away": 16
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones de última hora, el criterio del árbitro con las faltas y quién anota primero pueden mover la lectura. Un gol temprano del Köln obligaría a Mainz a estirarse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "52edb797577b63fc",
+        "generatedAt": "2026-12-16T01:34:50.666Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.27,

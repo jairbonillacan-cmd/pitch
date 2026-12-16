@@ -10292,6 +10292,84 @@
     },
     "serie-a-2026-27-md16-milan-como": {
       "game": "serie-a-2026-27-md16-milan-como",
+      "cortex": {
+        "headline": "Milan en casa con ventaja mínima sobre un Como sólido",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Milan llega con 43 % de probabilidad y una posición ligeramente mejor en la tabla, aunque el Como viene cerca con 31 % y solo dos puntos menos. La localía inclina la balanza, pero la diferencia entre ambos es estrecha en todo el registro.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.53 goles totales, con 46 % de probabilidad de superar los 2.5 y 51 % de que ambos anoten. El Milan aporta 1.31 y el Como 1.22, así que el reparto ofensivo es casi parejo.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.31,
+                "away": 1.22
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "51 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "46 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Como empuja un poco más en córners con 4.5 frente a 4.1 del Milan, y también comete más faltas: 10.1 contra 9.6. El total de 19.7 faltas sugiere un juego cortado, con 3.2 amarillas esperadas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.1,
+                "away": 4.5
+              },
+              {
+                "label": "Faltas",
+                "home": 9.6,
+                "away": 10.1
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.5,
+                "away": 1.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Milan es tercero con 34 puntos en 15 partidos y diferencia de 16; el Como es quinto con 32 puntos y diferencia de 12. En descanso, el Como llega con 7 días y el Milan con 6.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 34,
+                "away": 32
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "La lectura no incluye árbitro ni alineaciones confirmadas. Una baja importante del favorito o una expulsión temprana pueden cambiarla.",
+            "origin": "plantilla"
+          }
+        ],
+        "fingerprint": "49f3daceeeee8f8d",
+        "generatedAt": "2026-12-16T01:34:38.215Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.1,
@@ -10948,6 +11026,84 @@
     },
     "serie-a-2026-27-md16-roma-juventus": {
       "game": "serie-a-2026-27-md16-roma-juventus",
+      "cortex": {
+        "headline": "Roma con más peso ofensivo y mejor tabla que la Juventus",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "La Roma llega mejor: cuarta con 33 puntos y diferencia de 27, frente a la séptima plaza y 24 puntos de la Juventus. El descanso juega al revés, con 13 días para la visitante y solo 6 para la local.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.85 goles en total y un 77 % de superar 1.5. La Roma aporta más con 1.78 esperados por 1.07 de la Juventus, y el 54 % de ambos anotan deja la puerta abierta al visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.78,
+                "away": 1.07
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "54 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "54 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "La Roma empuja con 5.3 tiros de esquina por 4.6 de la Juventus, en un total de 9.9. Las faltas suman 20.3, con la visitante algo más dura (10.4), así que el juego se corta y las amarillas rondan 3.1.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.3,
+                "away": 4.6
+              },
+              {
+                "label": "Faltas",
+                "home": 9.8,
+                "away": 10.4
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.6,
+                "away": 1.4
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "La Roma es cuarta con 33 puntos en 15 partidos y diferencia de 27. La Juventus es séptima con 24 puntos y diferencia de 7. El descanso favorece a la visitante: 13 días por 6 de la local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 33,
+                "away": 24
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con faltas. El primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "70b21452314d2ad4",
+        "generatedAt": "2026-12-16T01:34:42.338Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.33,

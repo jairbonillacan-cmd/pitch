@@ -10844,6 +10844,84 @@
     },
     "pl-2026-27-md16-liverpool-tottenham-hotspur": {
       "game": "pl-2026-27-md16-liverpool-tottenham-hotspur",
+      "cortex": {
+        "headline": "Liverpool manda en casa y el Tottenham llega con más descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Liverpool llega mejor: 59 por ciento de probabilidad y cuarto lugar con 26 puntos, contra el 19 por ciento y la duodécima plaza con 20 puntos del Tottenham. El descanso favorece al visitante, con 13 días por 7 del local, aunque juega fuera.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve un partido de 2.50 goles esperados, con Liverpool cargando el peso: 1.54 por 0.96. El más de 2.5 queda en 47 por ciento y ambos anotan en 48 por ciento, así que el margen es corto.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.54,
+                "away": 0.96
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "48 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "47 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Liverpool empuja más desde las bandas con 6.0 tiros de esquina por 4.5 del Tottenham, 10.4 en total. Las faltas están parejas, 12.8 y 13.1, con 25.9 en conjunto: juego trabado y con amarillas para el visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6,
+                "away": 4.5
+              },
+              {
+                "label": "Faltas",
+                "home": 12.8,
+                "away": 13.1
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 2.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Liverpool es cuarto con 26 puntos y diferencia de 6 en 15 jornadas. Tottenham es duodécimo con 20 puntos y diferencia de 1. El descanso se inclina al visitante: 13 días contra 7 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 26,
+                "away": 20
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El árbitro define qué tan cortado se juega con ese volumen de faltas. El primer gol cambia el guion: si Liverpool anota temprano, el Tottenham se estira.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "ba58197562227565",
+        "generatedAt": "2026-12-16T01:34:27.234Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.99,

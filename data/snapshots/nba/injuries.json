@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-16T00:41:55.990Z",
+  "observedAt": "2026-12-16T01:33:37.299Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -134,16 +134,6 @@
       "injuryType": "Hand",
       "returnDate": "2026-12-21",
       "reportedAt": "2026-12-10T16:41:00.000Z"
-    },
-    {
-      "teamId": "nba.cleveland-cavaliers",
-      "player": "Evan Mobley",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-15",
-      "reportedAt": "2026-12-15T17:49:00.000Z"
     },
     {
       "teamId": "nba.cleveland-cavaliers",
@@ -763,7 +753,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-16T00:01:00.000Z"
+      "reportedAt": "2026-12-16T01:01:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",

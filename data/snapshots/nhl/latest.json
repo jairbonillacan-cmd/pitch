@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "14 dic – 18 dic",
-  "updatedAt": "2026-12-16T00:41:55.990Z",
+  "updatedAt": "2026-12-16T01:33:37.299Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-16T00:40:49.471Z",
+        "observedAt": "2026-12-16T01:32:30.868Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 4,
         "away": 3,
-        "observedAt": "2026-12-16T00:40:49.471Z",
+        "observedAt": "2026-12-16T01:32:30.868Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-16T00:40:49.471Z",
+        "observedAt": "2026-12-16T01:32:30.868Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-16T00:40:49.471Z",
+        "observedAt": "2026-12-16T01:32:30.868Z",
         "source": "bzzoiro"
       }
     },
@@ -500,7 +500,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-16T00:40:49.471Z",
+        "observedAt": "2026-12-16T01:32:30.868Z",
         "source": "bzzoiro"
       }
     },
@@ -641,7 +641,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-16T01:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.minnesota-wild",
         "league": "nhl",
@@ -663,7 +663,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-16T01:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.st-louis-blues",
         "league": "nhl",
@@ -685,7 +685,7 @@
       "league": "nhl",
       "season": "nhl-2026-27",
       "startTime": "2026-12-16T01:00:00.000Z",
-      "status": "scheduled",
+      "status": "in_progress",
       "home": {
         "id": "nhl.nashville-predators",
         "league": "nhl",
@@ -1117,6 +1117,28 @@
         "name": "Montréal Canadiens",
         "shortName": "Canadiens",
         "code": "MTL"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-19-ana-min",
+      "league": "nhl",
+      "season": "nhl-2026-27",
+      "startTime": "2026-12-19T01:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nhl.minnesota-wild",
+        "league": "nhl",
+        "name": "Minnesota Wild",
+        "shortName": "Wild",
+        "code": "MIN"
+      },
+      "away": {
+        "id": "nhl.anaheim-ducks",
+        "league": "nhl",
+        "name": "Anaheim Ducks",
+        "shortName": "Ducks",
+        "code": "ANA"
       },
       "neutralSite": false
     }
@@ -9857,6 +9879,265 @@
         "why": [
           "Sabres gana en 52 % de los escenarios.",
           "Se esperan 5.71 goles: 2.93 de Sabres y 2.78 de Canadiens."
+        ]
+      }
+    },
+    "nhl-2026-12-19-ana-min": {
+      "game": "nhl-2026-12-19-ana-min",
+      "model": {
+        "id": "pitchlab-ratings-nhl",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 4.201124388820604,
+        "away": 3.0403839881475445,
+        "total": 7.241508376968149,
+        "margin": 1.1607404006730597
+      },
+      "x12": [
+        0.6641429361707463,
+        0,
+        0.33585706382925373
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Wild gana",
+          "p": 0.6641429361707463,
+          "fairOdds": 1.5056999714033055
+        },
+        {
+          "market": "h2h",
+          "selection": "Ducks gana",
+          "p": 0.33585706382925373,
+          "fairOdds": 2.9774571021331555
+        },
+        {
+          "market": "spreads",
+          "selection": "MIN cubre",
+          "line": -1.5,
+          "p": 0.44398069783197874,
+          "fairOdds": 2.2523501694626433
+        },
+        {
+          "market": "spreads",
+          "selection": "ANA cubre",
+          "line": 1.5,
+          "p": 0.5560193021680213,
+          "fairOdds": 1.7984987141648077
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 6.5,
+          "p": 0.6266297614556292,
+          "fairOdds": 1.5958386618552087
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 6.5,
+          "p": 0.3733702385443708,
+          "fairOdds": 2.6783066692691455
+        },
+        {
+          "market": "team_totals",
+          "selection": "MIN más de 3.5",
+          "line": 3.5,
+          "p": 0.6250920543908849,
+          "fairOdds": 1.5997643754637718
+        },
+        {
+          "market": "team_totals",
+          "selection": "MIN menos de 3.5",
+          "line": 3.5,
+          "p": 0.3749079456091151,
+          "fairOdds": 2.6673214364003255
+        },
+        {
+          "market": "team_totals",
+          "selection": "ANA más de 2.5",
+          "line": 2.5,
+          "p": 0.6001317209948689,
+          "fairOdds": 1.6663008553226433
+        },
+        {
+          "market": "team_totals",
+          "selection": "ANA menos de 2.5",
+          "line": 2.5,
+          "p": 0.3998682790051311,
+          "fairOdds": 2.500823527407554
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador (incluye tiempo extra)",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Wild gana",
+              "p": 0.6641429361707463,
+              "fairOdds": 1.5056999714033055
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Ducks gana",
+              "p": 0.33585706382925373,
+              "fairOdds": 2.9774571021331555
+            }
+          ]
+        },
+        {
+          "group": "Puck line MIN -1.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "MIN cubre",
+              "line": -1.5,
+              "p": 0.44398069783197874,
+              "fairOdds": 2.2523501694626433
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "ANA cubre",
+              "line": 1.5,
+              "p": 0.5560193021680213,
+              "fairOdds": 1.7984987141648077
+            }
+          ]
+        },
+        {
+          "group": "Total 6.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 6.5,
+              "p": 0.6266297614556292,
+              "fairOdds": 1.5958386618552087
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 6.5,
+              "p": 0.3733702385443708,
+              "fairOdds": 2.6783066692691455
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "MIN más de 3.5",
+              "line": 3.5,
+              "p": 0.6250920543908849,
+              "fairOdds": 1.5997643754637718
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "MIN menos de 3.5",
+              "line": 3.5,
+              "p": 0.3749079456091151,
+              "fairOdds": 2.6673214364003255
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "ANA más de 2.5",
+              "line": 2.5,
+              "p": 0.6001317209948689,
+              "fairOdds": 1.6663008553226433
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "ANA menos de 2.5",
+              "line": 2.5,
+              "p": 0.3998682790051311,
+              "fairOdds": 2.500823527407554
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "4.20 goles proyectados",
+          "detail": "35 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "3.04 goles proyectados",
+          "detail": "35 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "MIN: 6 días de descanso",
+          "detail": "ANA: 4 días de descanso"
+        },
+        {
+          "key": "overtime",
+          "label": "Tiempo extra",
+          "value": "14 % de llegar empatados al final",
+          "detail": "se define en tiempo extra o penales"
+        }
+      ],
+      "steps": [
+        "Sincronizando NHL · corte 16 dic 2026, 01:32",
+        "Ataque y defensa actualizados partido a partido (1929 partidos)",
+        "Goles de tiempo regular separados del tiempo extra",
+        "Proyección 4.20 – 3.04 · margen +1.16",
+        "Simulando marcadores y tiempo extra",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-16T01:32:30.868Z",
+      "publishedAt": "2026-12-16T01:32:30.868Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "h2h",
+          "selection": "home",
+          "label": "Wild gana",
+          "p": 0.6641429361707463,
+          "fairOdds": 1.5056999714033055
+        },
+        {
+          "profile": "arriesgada",
+          "market": "spreads",
+          "selection": "home",
+          "label": "MIN cubre",
+          "line": -1.5,
+          "p": 0.44398069783197874,
+          "fairOdds": 2.2523501694626433
+        }
+      ],
+      "confidence": {
+        "score": 62,
+        "level": "alta",
+        "reasons": [
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Wild gana en 66 % de los escenarios.",
+          "Se esperan 7.24 goles: 4.20 de Wild y 3.04 de Ducks."
         ]
       }
     }
