@@ -11846,6 +11846,84 @@
     },
     "serie-a-2026-27-md16-fiorentina-bologna": {
       "game": "serie-a-2026-27-md16-fiorentina-bologna",
+      "cortex": {
+        "headline": "Bologna llega mejor y manda en las probabilidades",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Bologna es el favorito con 40 % y sostiene esa etiqueta en la tabla: octavo con 22 puntos y diferencia de más dos. La Fiorentina, decimosexta con 12 puntos y menos once, llega con 34 % y necesita que su casa pese más que su arranque de temporada.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.73 goles, con el Bologna aportando 1.44 frente a 1.28 de la Fiorentina. El 51 % de más de 2.5 y el 55 % de ambos anotan dejan la puerta abierta para los dos, con leve ventaja visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.28,
+                "away": 1.44
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "55 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "51 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "La Fiorentina empuja más desde el córner con 5.1 por 4.2 del Bologna, en un total de 9.3. Las faltas vienen parejas, 14.2 contra 13.8 y 28.0 en conjunto: un partido con contacto pero sin exceso de cortes.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.1,
+                "away": 4.2
+              },
+              {
+                "label": "Faltas",
+                "home": 14.2,
+                "away": 13.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 1.9
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "La Fiorentina es decimosexta con 12 puntos en 15 jornadas y diferencia de menos once. El Bologna es octavo con 22 puntos y más dos. El descanso es casi igual: 7 días para el local y 8 para el visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 12,
+                "away": 22
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Con un margen así de corto, el primer gol pesa mucho. La lectura no incluye árbitro ni alineaciones confirmadas: una baja de última hora puede moverla.",
+            "origin": "plantilla"
+          }
+        ],
+        "fingerprint": "da60006ce286cdc8",
+        "generatedAt": "2026-12-16T15:38:11.796Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.12,
@@ -13157,6 +13235,84 @@
     },
     "serie-a-2026-27-md16-torino-cagliari": {
       "game": "serie-a-2026-27-md16-torino-cagliari",
+      "cortex": {
+        "headline": "Torino en casa con más peso ofensivo que el Cagliari",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Torino llega con 50 % de probabilidad y una diferencia de -4, mientras el Cagliari suma 17 puntos por 16 del local pero con -10. El descanso es casi igual, 7 días contra 8, así que la ventaja del Torino viene de jugar en casa y de su proyección goleadora.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido de 2.54 goles, con 72 % de superar 1.5 y 47 % de pasar 2.5. El Torino aporta 1.47 y el Cagliari 1.06; ambos anotan aparece en 50 %, así que el local empuja más pero el visitante no se queda sin respuesta.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.47,
+                "away": 1.06
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "50 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "47 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Torino genera 5.3 tiros de esquina por 4.2 del Cagliari, 9.5 en total: el local empuja hacia el área. Las faltas suman 21.6, con 11.3 del visitante, y 2.7 amarillas, un partido cortado pero no desbordado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.3,
+                "away": 4.2
+              },
+              {
+                "label": "Faltas",
+                "home": 10.3,
+                "away": 11.3
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.2,
+                "away": 1.5
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Cagliari es 12 con 17 puntos y diferencia de -10; el Torino es 13 con 16 puntos y -4, ambos con 15 jugados. El descanso favorece apenas al visitante: 8 días contra 7 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 16,
+                "away": 17
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones confirmadas, el criterio del árbitro con las faltas y quién anota primero pueden mover la lectura: un gol temprano del Torino lo inclina, uno del Cagliari abre el partido.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "731e4b8141f25575",
+        "generatedAt": "2026-12-16T15:38:17.776Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.25,

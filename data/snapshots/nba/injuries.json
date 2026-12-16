@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-16T04:57:21.778Z",
+  "observedAt": "2026-12-16T15:36:57.153Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -267,6 +267,16 @@
     },
     {
       "teamId": "nba.golden-state-warriors",
+      "player": "Stephen Curry",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Elbow",
+      "injuryType": "Elbow",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-16T15:07:00.000Z"
+    },
+    {
+      "teamId": "nba.golden-state-warriors",
       "player": "Draymond Green",
       "position": "F",
       "status": "Duda",
@@ -363,7 +373,7 @@
       "detail": "Toe",
       "injuryType": "Toe",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-15T21:59:00.000Z"
+      "reportedAt": "2026-12-15T22:05:00.000Z"
     },
     {
       "teamId": "nba.los-angeles-clippers",
@@ -422,7 +432,7 @@
       "status": "Duda",
       "detail": "Toe",
       "injuryType": "Toe",
-      "returnDate": "2026-12-15",
+      "returnDate": "2026-12-27",
       "reportedAt": "2026-12-15T15:22:00.000Z"
     },
     {
@@ -474,6 +484,16 @@
       "injuryType": "Elbow",
       "returnDate": "2026-12-16",
       "reportedAt": "2026-12-15T23:08:00.000Z"
+    },
+    {
+      "teamId": "nba.milwaukee-bucks",
+      "player": "Kasparas Jakucionis",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Not Injury Related",
+      "injuryType": "Not Injury Related",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-16T15:17:00.000Z"
     },
     {
       "teamId": "nba.milwaukee-bucks",
@@ -753,7 +773,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-16T04:01:00.000Z"
+      "reportedAt": "2026-12-16T15:17:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -857,23 +877,23 @@
     },
     {
       "teamId": "nba.san-antonio-spurs",
-      "player": "Dylan Harper",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T23:38:00.000Z"
-    },
-    {
-      "teamId": "nba.san-antonio-spurs",
       "player": "Luke Kornet",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Personal",
       "injuryType": "Personal",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-14T22:28:00.000Z"
+      "reportedAt": "2026-12-16T15:02:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Dylan Harper",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-16T15:02:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",

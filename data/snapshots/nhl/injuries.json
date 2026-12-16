@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-16T04:57:21.778Z",
+  "observedAt": "2026-12-16T15:36:57.153Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -229,21 +229,21 @@
       "teamId": "nhl.detroit-red-wings",
       "player": "John Gibson",
       "position": "G",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-15T17:04:00.000Z"
+      "reportedAt": "2026-12-16T14:26:00.000Z"
     },
     {
       "teamId": "nhl.detroit-red-wings",
       "player": "Michael Rasmussen",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-07T17:30:00.000Z"
+      "reportedAt": "2026-12-16T14:26:00.000Z"
     },
     {
       "teamId": "nhl.detroit-red-wings",
@@ -319,11 +319,11 @@
       "teamId": "nhl.florida-panthers",
       "player": "Matthew Tkachuk",
       "position": "LW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-14T17:34:00.000Z"
+      "reportedAt": "2026-12-16T14:26:00.000Z"
     },
     {
       "teamId": "nhl.florida-panthers",
@@ -689,11 +689,11 @@
       "teamId": "nhl.st-louis-blues",
       "player": "Robert Thomas",
       "position": "C",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-15T17:28:00.000Z"
+      "reportedAt": "2026-12-16T14:26:00.000Z"
     },
     {
       "teamId": "nhl.st-louis-blues",
@@ -727,6 +727,16 @@
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
+      "player": "Nikita Kucherov",
+      "position": "RW",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-16T14:26:00.000Z"
+    },
+    {
+      "teamId": "nhl.tampa-bay-lightning",
       "player": "Andrei Vasilevskiy",
       "position": "G",
       "status": "Duda",
@@ -734,16 +744,6 @@
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-17",
       "reportedAt": "2026-12-16T03:29:00.000Z"
-    },
-    {
-      "teamId": "nhl.tampa-bay-lightning",
-      "player": "Nikita Kucherov",
-      "position": "RW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-15T15:58:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",

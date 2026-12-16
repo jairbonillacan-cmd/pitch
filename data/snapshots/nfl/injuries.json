@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-12-16T05:06:06.235Z",
+  "observedAt": "2026-12-16T15:37:37.990Z",
   "source": "espn-public-nfl",
   "coverageStatus": "ok",
   "entries": [
@@ -1303,7 +1303,7 @@
       "detail": "Protocolo de conmoción",
       "injuryType": "Concussion",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T04:01:00.000Z"
+      "reportedAt": "2026-12-16T15:01:00.000Z"
     },
     {
       "teamId": "nfl.new-orleans-saints",
@@ -1817,6 +1817,16 @@
     },
     {
       "teamId": "nfl.tampa-bay-buccaneers",
+      "player": "Bucky Irving",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-16T13:52:00.000Z"
+    },
+    {
+      "teamId": "nfl.tampa-bay-buccaneers",
       "player": "Antoine Winfield Jr.",
       "position": "S",
       "status": "Duda",
@@ -1854,16 +1864,6 @@
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-20",
       "reportedAt": "2026-12-14T20:04:00.000Z"
-    },
-    {
-      "teamId": "nfl.tampa-bay-buccaneers",
-      "player": "Kenny Gainwell",
-      "position": "RB",
-      "status": "Baja",
-      "detail": "Hombro",
-      "injuryType": "Shoulder",
-      "returnDate": "2027-01-03",
-      "reportedAt": "2026-12-02T21:06:00.000Z"
     },
     {
       "teamId": "nfl.tennessee-titans",

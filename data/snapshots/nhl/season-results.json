@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nhl",
   "season": "nhl-2026-27",
-  "updatedAt": "2026-12-16T04:57:21.778Z",
+  "updatedAt": "2026-12-16T15:36:57.153Z",
   "matches": [
     {
       "id": "nhl-2026-09-29-florida-panthers-carolina-hurricanes",
@@ -247,6 +247,17 @@
       "neutralSite": false
     },
     {
+      "id": "nhl-2026-10-03-seattle-kraken-edmonton-oilers",
+      "date": "2026-10-03",
+      "startTime": "2026-10-03T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.edmonton-oilers",
+      "awayTeam": "nhl.seattle-kraken",
+      "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
       "id": "nhl-2026-10-03-ottawa-senators-toronto-maple-leafs",
       "date": "2026-10-03",
       "startTime": "2026-10-03T23:00:00.000Z",
@@ -258,12 +269,12 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-03-seattle-kraken-edmonton-oilers",
+      "id": "nhl-2026-10-03-washington-capitals-tampa-bay-lightning",
       "date": "2026-10-03",
       "startTime": "2026-10-03T23:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.edmonton-oilers",
-      "awayTeam": "nhl.seattle-kraken",
+      "homeTeam": "nhl.tampa-bay-lightning",
+      "awayTeam": "nhl.washington-capitals",
       "homeScore": 3,
       "awayScore": 1,
       "neutralSite": false
@@ -277,17 +288,6 @@
       "awayTeam": "nhl.utah-mammoth",
       "homeScore": 1,
       "awayScore": 4,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-10-03-washington-capitals-tampa-bay-lightning",
-      "date": "2026-10-03",
-      "startTime": "2026-10-03T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.tampa-bay-lightning",
-      "awayTeam": "nhl.washington-capitals",
-      "homeScore": 3,
-      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -489,6 +489,17 @@
       "neutralSite": false
     },
     {
+      "id": "nhl-2026-10-06-utah-mammoth-new-jersey-devils",
+      "date": "2026-10-06",
+      "startTime": "2026-10-06T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.new-jersey-devils",
+      "awayTeam": "nhl.utah-mammoth",
+      "homeScore": 3,
+      "awayScore": 5,
+      "neutralSite": false
+    },
+    {
       "id": "nhl-2026-10-06-minnesota-wild-buffalo-sabres",
       "date": "2026-10-06",
       "startTime": "2026-10-06T23:00:00.000Z",
@@ -508,17 +519,6 @@
       "awayTeam": "nhl.ottawa-senators",
       "homeScore": 5,
       "awayScore": 3,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-10-06-utah-mammoth-new-jersey-devils",
-      "date": "2026-10-06",
-      "startTime": "2026-10-06T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.new-jersey-devils",
-      "awayTeam": "nhl.utah-mammoth",
-      "homeScore": 3,
-      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -643,17 +643,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-08-dallas-stars-buffalo-sabres",
-      "date": "2026-10-08",
-      "startTime": "2026-10-08T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.buffalo-sabres",
-      "awayTeam": "nhl.dallas-stars",
-      "homeScore": 0,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-08-utah-mammoth-boston-bruins",
       "date": "2026-10-08",
       "startTime": "2026-10-08T23:00:00.000Z",
@@ -662,6 +651,17 @@
       "awayTeam": "nhl.utah-mammoth",
       "homeScore": 6,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-08-dallas-stars-buffalo-sabres",
+      "date": "2026-10-08",
+      "startTime": "2026-10-08T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.buffalo-sabres",
+      "awayTeam": "nhl.dallas-stars",
+      "homeScore": 0,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -830,17 +830,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-10-dallas-stars-pittsburgh-penguins",
-      "date": "2026-10-10",
-      "startTime": "2026-10-10T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.pittsburgh-penguins",
-      "awayTeam": "nhl.dallas-stars",
-      "homeScore": 2,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-10-toronto-maple-leafs-colorado-avalanche",
       "date": "2026-10-10",
       "startTime": "2026-10-10T23:00:00.000Z",
@@ -863,14 +852,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-10-detroit-red-wings-montreal-canadiens",
+      "id": "nhl-2026-10-10-dallas-stars-pittsburgh-penguins",
       "date": "2026-10-10",
       "startTime": "2026-10-10T23:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.montreal-canadiens",
-      "awayTeam": "nhl.detroit-red-wings",
-      "homeScore": 1,
-      "awayScore": 0,
+      "homeTeam": "nhl.pittsburgh-penguins",
+      "awayTeam": "nhl.dallas-stars",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -882,6 +871,17 @@
       "awayTeam": "nhl.columbus-blue-jackets",
       "homeScore": 5,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-10-detroit-red-wings-montreal-canadiens",
+      "date": "2026-10-10",
+      "startTime": "2026-10-10T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.montreal-canadiens",
+      "awayTeam": "nhl.detroit-red-wings",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -1182,17 +1182,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-15-new-york-islanders-ottawa-senators",
-      "date": "2026-10-15",
-      "startTime": "2026-10-15T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.new-york-islanders",
-      "homeScore": 2,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-15-new-york-rangers-new-jersey-devils",
       "date": "2026-10-15",
       "startTime": "2026-10-15T23:00:00.000Z",
@@ -1204,14 +1193,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-15-vancouver-canucks-florida-panthers",
+      "id": "nhl-2026-10-15-new-york-islanders-ottawa-senators",
       "date": "2026-10-15",
       "startTime": "2026-10-15T23:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.florida-panthers",
-      "awayTeam": "nhl.vancouver-canucks",
-      "homeScore": 3,
-      "awayScore": 2,
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.new-york-islanders",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -1223,6 +1212,17 @@
       "awayTeam": "nhl.seattle-kraken",
       "homeScore": 4,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-15-vancouver-canucks-florida-panthers",
+      "date": "2026-10-15",
+      "startTime": "2026-10-15T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.florida-panthers",
+      "awayTeam": "nhl.vancouver-canucks",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -1259,17 +1259,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-16-winnipeg-jets-chicago-blackhawks",
-      "date": "2026-10-16",
-      "startTime": "2026-10-16T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.chicago-blackhawks",
-      "awayTeam": "nhl.winnipeg-jets",
-      "homeScore": 4,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-16-san-jose-sharks-nashville-predators",
       "date": "2026-10-16",
       "startTime": "2026-10-16T00:00:00.000Z",
@@ -1277,6 +1266,17 @@
       "homeTeam": "nhl.nashville-predators",
       "awayTeam": "nhl.san-jose-sharks",
       "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-16-winnipeg-jets-chicago-blackhawks",
+      "date": "2026-10-16",
+      "startTime": "2026-10-16T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.chicago-blackhawks",
+      "awayTeam": "nhl.winnipeg-jets",
+      "homeScore": 4,
       "awayScore": 3,
       "neutralSite": false
     },
@@ -1391,6 +1391,17 @@
       "neutralSite": false
     },
     {
+      "id": "nhl-2026-10-17-new-york-rangers-columbus-blue-jackets",
+      "date": "2026-10-17",
+      "startTime": "2026-10-17T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.columbus-blue-jackets",
+      "awayTeam": "nhl.new-york-rangers",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
       "id": "nhl-2026-10-17-buffalo-sabres-montreal-canadiens",
       "date": "2026-10-17",
       "startTime": "2026-10-17T23:00:00.000Z",
@@ -1424,17 +1435,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-17-new-york-rangers-columbus-blue-jackets",
-      "date": "2026-10-17",
-      "startTime": "2026-10-17T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.columbus-blue-jackets",
-      "awayTeam": "nhl.new-york-rangers",
-      "homeScore": 1,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-18-st-louis-blues-nashville-predators",
       "date": "2026-10-18",
       "startTime": "2026-10-18T00:00:00.000Z",
@@ -1457,17 +1457,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-18-edmonton-oilers-utah-mammoth",
-      "date": "2026-10-18",
-      "startTime": "2026-10-18T02:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.utah-mammoth",
-      "awayTeam": "nhl.edmonton-oilers",
-      "homeScore": 2,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-18-pittsburgh-penguins-vegas-golden-knights",
       "date": "2026-10-18",
       "startTime": "2026-10-18T02:00:00.000Z",
@@ -1476,6 +1465,17 @@
       "awayTeam": "nhl.pittsburgh-penguins",
       "homeScore": 6,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-18-edmonton-oilers-utah-mammoth",
+      "date": "2026-10-18",
+      "startTime": "2026-10-18T02:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.utah-mammoth",
+      "awayTeam": "nhl.edmonton-oilers",
+      "homeScore": 2,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -1688,17 +1688,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-22-san-jose-sharks-ottawa-senators",
-      "date": "2026-10-22",
-      "startTime": "2026-10-22T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.san-jose-sharks",
-      "homeScore": 2,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-22-anaheim-ducks-new-jersey-devils",
       "date": "2026-10-22",
       "startTime": "2026-10-22T23:00:00.000Z",
@@ -1707,6 +1696,17 @@
       "awayTeam": "nhl.anaheim-ducks",
       "homeScore": 4,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-22-san-jose-sharks-ottawa-senators",
+      "date": "2026-10-22",
+      "startTime": "2026-10-22T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.san-jose-sharks",
+      "homeScore": 2,
+      "awayScore": 6,
       "neutralSite": false
     },
     {
@@ -1875,14 +1875,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-24-new-york-rangers-ottawa-senators",
+      "id": "nhl-2026-10-24-vegas-golden-knights-columbus-blue-jackets",
       "date": "2026-10-24",
       "startTime": "2026-10-24T23:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.new-york-rangers",
-      "homeScore": 7,
-      "awayScore": 4,
+      "homeTeam": "nhl.columbus-blue-jackets",
+      "awayTeam": "nhl.vegas-golden-knights",
+      "homeScore": 2,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -1897,14 +1897,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-24-vegas-golden-knights-columbus-blue-jackets",
+      "id": "nhl-2026-10-24-new-york-rangers-ottawa-senators",
       "date": "2026-10-24",
       "startTime": "2026-10-24T23:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.columbus-blue-jackets",
-      "awayTeam": "nhl.vegas-golden-knights",
-      "homeScore": 2,
-      "awayScore": 1,
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.new-york-rangers",
+      "homeScore": 7,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -2238,17 +2238,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-29-utah-mammoth-pittsburgh-penguins",
-      "date": "2026-10-29",
-      "startTime": "2026-10-29T23:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.pittsburgh-penguins",
-      "awayTeam": "nhl.utah-mammoth",
-      "homeScore": 3,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-29-winnipeg-jets-tampa-bay-lightning",
       "date": "2026-10-29",
       "startTime": "2026-10-29T23:00:00.000Z",
@@ -2256,6 +2245,17 @@
       "homeTeam": "nhl.tampa-bay-lightning",
       "awayTeam": "nhl.winnipeg-jets",
       "homeScore": 6,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-29-utah-mammoth-pittsburgh-penguins",
+      "date": "2026-10-29",
+      "startTime": "2026-10-29T23:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.pittsburgh-penguins",
+      "awayTeam": "nhl.utah-mammoth",
+      "homeScore": 3,
       "awayScore": 4,
       "neutralSite": false
     },
@@ -2381,17 +2381,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-10-31-chicago-blackhawks-boston-bruins",
-      "date": "2026-10-31",
-      "startTime": "2026-10-31T17:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.boston-bruins",
-      "awayTeam": "nhl.chicago-blackhawks",
-      "homeScore": 5,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-10-31-st-louis-blues-detroit-red-wings",
       "date": "2026-10-31",
       "startTime": "2026-10-31T17:00:00.000Z",
@@ -2400,6 +2389,17 @@
       "awayTeam": "nhl.st-louis-blues",
       "homeScore": 4,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-10-31-chicago-blackhawks-boston-bruins",
+      "date": "2026-10-31",
+      "startTime": "2026-10-31T17:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.boston-bruins",
+      "awayTeam": "nhl.chicago-blackhawks",
+      "homeScore": 5,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -2590,6 +2590,17 @@
       "neutralSite": false
     },
     {
+      "id": "nhl-2026-11-04-vegas-golden-knights-pittsburgh-penguins",
+      "date": "2026-11-04",
+      "startTime": "2026-11-04T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.pittsburgh-penguins",
+      "awayTeam": "nhl.vegas-golden-knights",
+      "homeScore": 2,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
       "id": "nhl-2026-11-04-minnesota-wild-philadelphia-flyers",
       "date": "2026-11-04",
       "startTime": "2026-11-04T00:00:00.000Z",
@@ -2601,12 +2612,34 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-04-vegas-golden-knights-pittsburgh-penguins",
+      "id": "nhl-2026-11-04-colorado-avalanche-columbus-blue-jackets",
       "date": "2026-11-04",
       "startTime": "2026-11-04T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.pittsburgh-penguins",
-      "awayTeam": "nhl.vegas-golden-knights",
+      "homeTeam": "nhl.columbus-blue-jackets",
+      "awayTeam": "nhl.colorado-avalanche",
+      "homeScore": 7,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-04-detroit-red-wings-tampa-bay-lightning",
+      "date": "2026-11-04",
+      "startTime": "2026-11-04T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.tampa-bay-lightning",
+      "awayTeam": "nhl.detroit-red-wings",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-04-utah-mammoth-toronto-maple-leafs",
+      "date": "2026-11-04",
+      "startTime": "2026-11-04T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.toronto-maple-leafs",
+      "awayTeam": "nhl.utah-mammoth",
       "homeScore": 2,
       "awayScore": 3,
       "neutralSite": false
@@ -2623,36 +2656,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-04-colorado-avalanche-columbus-blue-jackets",
+      "id": "nhl-2026-11-04-st-louis-blues-new-york-rangers",
       "date": "2026-11-04",
       "startTime": "2026-11-04T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.columbus-blue-jackets",
-      "awayTeam": "nhl.colorado-avalanche",
-      "homeScore": 7,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-04-utah-mammoth-toronto-maple-leafs",
-      "date": "2026-11-04",
-      "startTime": "2026-11-04T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.toronto-maple-leafs",
-      "awayTeam": "nhl.utah-mammoth",
-      "homeScore": 2,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-04-detroit-red-wings-tampa-bay-lightning",
-      "date": "2026-11-04",
-      "startTime": "2026-11-04T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.tampa-bay-lightning",
-      "awayTeam": "nhl.detroit-red-wings",
-      "homeScore": 4,
-      "awayScore": 2,
+      "homeTeam": "nhl.new-york-rangers",
+      "awayTeam": "nhl.st-louis-blues",
+      "homeScore": 3,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -2664,17 +2675,6 @@
       "awayTeam": "nhl.winnipeg-jets",
       "homeScore": 4,
       "awayScore": 5,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-04-st-louis-blues-new-york-rangers",
-      "date": "2026-11-04",
-      "startTime": "2026-11-04T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.new-york-rangers",
-      "awayTeam": "nhl.st-louis-blues",
-      "homeScore": 3,
-      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -2766,17 +2766,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-06-st-louis-blues-new-jersey-devils",
-      "date": "2026-11-06",
-      "startTime": "2026-11-06T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.new-jersey-devils",
-      "awayTeam": "nhl.st-louis-blues",
-      "homeScore": 5,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-06-vegas-golden-knights-detroit-red-wings",
       "date": "2026-11-06",
       "startTime": "2026-11-06T00:00:00.000Z",
@@ -2788,13 +2777,24 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-06-dallas-stars-columbus-blue-jackets",
+      "id": "nhl-2026-11-06-st-louis-blues-new-jersey-devils",
       "date": "2026-11-06",
       "startTime": "2026-11-06T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.columbus-blue-jackets",
-      "awayTeam": "nhl.dallas-stars",
-      "homeScore": 2,
+      "homeTeam": "nhl.new-jersey-devils",
+      "awayTeam": "nhl.st-louis-blues",
+      "homeScore": 5,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-06-chicago-blackhawks-tampa-bay-lightning",
+      "date": "2026-11-06",
+      "startTime": "2026-11-06T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.tampa-bay-lightning",
+      "awayTeam": "nhl.chicago-blackhawks",
+      "homeScore": 4,
       "awayScore": 1,
       "neutralSite": false
     },
@@ -2810,14 +2810,25 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-06-chicago-blackhawks-tampa-bay-lightning",
+      "id": "nhl-2026-11-06-dallas-stars-columbus-blue-jackets",
       "date": "2026-11-06",
       "startTime": "2026-11-06T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.tampa-bay-lightning",
-      "awayTeam": "nhl.chicago-blackhawks",
-      "homeScore": 4,
+      "homeTeam": "nhl.columbus-blue-jackets",
+      "awayTeam": "nhl.dallas-stars",
+      "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-06-philadelphia-flyers-new-york-rangers",
+      "date": "2026-11-06",
+      "startTime": "2026-11-06T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.new-york-rangers",
+      "awayTeam": "nhl.philadelphia-flyers",
+      "homeScore": 3,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -2840,17 +2851,6 @@
       "awayTeam": "nhl.boston-bruins",
       "homeScore": 2,
       "awayScore": 6,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-06-philadelphia-flyers-new-york-rangers",
-      "date": "2026-11-06",
-      "startTime": "2026-11-06T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.new-york-rangers",
-      "awayTeam": "nhl.philadelphia-flyers",
-      "homeScore": 3,
-      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -2942,17 +2942,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-08-utah-mammoth-ottawa-senators",
-      "date": "2026-11-08",
-      "startTime": "2026-11-08T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.utah-mammoth",
-      "homeScore": 4,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-08-new-jersey-devils-new-york-islanders",
       "date": "2026-11-08",
       "startTime": "2026-11-08T00:00:00.000Z",
@@ -2961,6 +2950,17 @@
       "awayTeam": "nhl.new-jersey-devils",
       "homeScore": 4,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-08-utah-mammoth-ottawa-senators",
+      "date": "2026-11-08",
+      "startTime": "2026-11-08T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.utah-mammoth",
+      "homeScore": 4,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -3140,6 +3140,17 @@
       "neutralSite": false
     },
     {
+      "id": "nhl-2026-11-11-new-jersey-devils-winnipeg-jets",
+      "date": "2026-11-11",
+      "startTime": "2026-11-11T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.winnipeg-jets",
+      "awayTeam": "nhl.new-jersey-devils",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "nhl-2026-11-11-minnesota-wild-montreal-canadiens",
       "date": "2026-11-11",
       "startTime": "2026-11-11T00:00:00.000Z",
@@ -3159,17 +3170,6 @@
       "awayTeam": "nhl.washington-capitals",
       "homeScore": 2,
       "awayScore": 3,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-11-new-jersey-devils-winnipeg-jets",
-      "date": "2026-11-11",
-      "startTime": "2026-11-11T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.winnipeg-jets",
-      "awayTeam": "nhl.new-jersey-devils",
-      "homeScore": 4,
-      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -3294,6 +3294,17 @@
       "neutralSite": false
     },
     {
+      "id": "nhl-2026-11-13-washington-capitals-new-jersey-devils",
+      "date": "2026-11-13",
+      "startTime": "2026-11-13T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.new-jersey-devils",
+      "awayTeam": "nhl.washington-capitals",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
       "id": "nhl-2026-11-13-minnesota-wild-toronto-maple-leafs",
       "date": "2026-11-13",
       "startTime": "2026-11-13T00:00:00.000Z",
@@ -3313,17 +3324,6 @@
       "awayTeam": "nhl.colorado-avalanche",
       "homeScore": 4,
       "awayScore": 3,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-13-washington-capitals-new-jersey-devils",
-      "date": "2026-11-13",
-      "startTime": "2026-11-13T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.new-jersey-devils",
-      "awayTeam": "nhl.washington-capitals",
-      "homeScore": 5,
-      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -3448,28 +3448,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-15-minnesota-wild-boston-bruins",
-      "date": "2026-11-15",
-      "startTime": "2026-11-15T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.boston-bruins",
-      "awayTeam": "nhl.minnesota-wild",
-      "homeScore": 2,
-      "awayScore": 6,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-11-15-ottawa-senators-pittsburgh-penguins",
-      "date": "2026-11-15",
-      "startTime": "2026-11-15T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.pittsburgh-penguins",
-      "awayTeam": "nhl.ottawa-senators",
-      "homeScore": 1,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-15-edmonton-oilers-toronto-maple-leafs",
       "date": "2026-11-15",
       "startTime": "2026-11-15T00:00:00.000Z",
@@ -3492,12 +3470,23 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-15-florida-panthers-st-louis-blues",
+      "id": "nhl-2026-11-15-minnesota-wild-boston-bruins",
       "date": "2026-11-15",
       "startTime": "2026-11-15T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.st-louis-blues",
-      "awayTeam": "nhl.florida-panthers",
+      "homeTeam": "nhl.boston-bruins",
+      "awayTeam": "nhl.minnesota-wild",
+      "homeScore": 2,
+      "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-15-ottawa-senators-pittsburgh-penguins",
+      "date": "2026-11-15",
+      "startTime": "2026-11-15T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.pittsburgh-penguins",
+      "awayTeam": "nhl.ottawa-senators",
       "homeScore": 1,
       "awayScore": 4,
       "neutralSite": false
@@ -3522,6 +3511,17 @@
       "awayTeam": "nhl.detroit-red-wings",
       "homeScore": 0,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-15-florida-panthers-st-louis-blues",
+      "date": "2026-11-15",
+      "startTime": "2026-11-15T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.st-louis-blues",
+      "awayTeam": "nhl.florida-panthers",
+      "homeScore": 1,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -3657,17 +3657,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-18-ottawa-senators-winnipeg-jets",
-      "date": "2026-11-18",
-      "startTime": "2026-11-18T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.winnipeg-jets",
-      "awayTeam": "nhl.ottawa-senators",
-      "homeScore": 1,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-18-edmonton-oilers-florida-panthers",
       "date": "2026-11-18",
       "startTime": "2026-11-18T00:00:00.000Z",
@@ -3679,14 +3668,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-18-los-angeles-kings-boston-bruins",
+      "id": "nhl-2026-11-18-ottawa-senators-winnipeg-jets",
       "date": "2026-11-18",
       "startTime": "2026-11-18T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.boston-bruins",
-      "awayTeam": "nhl.los-angeles-kings",
-      "homeScore": 0,
-      "awayScore": 3,
+      "homeTeam": "nhl.winnipeg-jets",
+      "awayTeam": "nhl.ottawa-senators",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -3698,6 +3687,17 @@
       "awayTeam": "nhl.columbus-blue-jackets",
       "homeScore": 5,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-18-los-angeles-kings-boston-bruins",
+      "date": "2026-11-18",
+      "startTime": "2026-11-18T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.boston-bruins",
+      "awayTeam": "nhl.los-angeles-kings",
+      "homeScore": 0,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -3833,17 +3833,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-20-new-york-islanders-winnipeg-jets",
-      "date": "2026-11-20",
-      "startTime": "2026-11-20T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.winnipeg-jets",
-      "awayTeam": "nhl.new-york-islanders",
-      "homeScore": 4,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-20-st-louis-blues-pittsburgh-penguins",
       "date": "2026-11-20",
       "startTime": "2026-11-20T00:00:00.000Z",
@@ -3852,6 +3841,17 @@
       "awayTeam": "nhl.st-louis-blues",
       "homeScore": 2,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-20-new-york-islanders-winnipeg-jets",
+      "date": "2026-11-20",
+      "startTime": "2026-11-20T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.winnipeg-jets",
+      "awayTeam": "nhl.new-york-islanders",
+      "homeScore": 4,
+      "awayScore": 3,
       "neutralSite": false
     },
     {
@@ -3987,14 +3987,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-22-los-angeles-kings-ottawa-senators",
+      "id": "nhl-2026-11-22-vegas-golden-knights-winnipeg-jets",
       "date": "2026-11-22",
       "startTime": "2026-11-22T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.los-angeles-kings",
+      "homeTeam": "nhl.winnipeg-jets",
+      "awayTeam": "nhl.vegas-golden-knights",
       "homeScore": 4,
-      "awayScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -4009,14 +4009,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-22-vegas-golden-knights-winnipeg-jets",
+      "id": "nhl-2026-11-22-los-angeles-kings-ottawa-senators",
       "date": "2026-11-22",
       "startTime": "2026-11-22T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.winnipeg-jets",
-      "awayTeam": "nhl.vegas-golden-knights",
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.los-angeles-kings",
       "homeScore": 4,
-      "awayScore": 5,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -4031,17 +4031,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-22-washington-capitals-boston-bruins",
-      "date": "2026-11-22",
-      "startTime": "2026-11-22T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.boston-bruins",
-      "awayTeam": "nhl.washington-capitals",
-      "homeScore": 7,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-22-new-york-islanders-detroit-red-wings",
       "date": "2026-11-22",
       "startTime": "2026-11-22T00:00:00.000Z",
@@ -4050,6 +4039,17 @@
       "awayTeam": "nhl.new-york-islanders",
       "homeScore": 2,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-22-washington-capitals-boston-bruins",
+      "date": "2026-11-22",
+      "startTime": "2026-11-22T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.boston-bruins",
+      "awayTeam": "nhl.washington-capitals",
+      "homeScore": 7,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -4251,17 +4251,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-26-ottawa-senators-florida-panthers",
-      "date": "2026-11-26",
-      "startTime": "2026-11-26T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.florida-panthers",
-      "awayTeam": "nhl.ottawa-senators",
-      "homeScore": 5,
-      "awayScore": 3,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-26-new-jersey-devils-columbus-blue-jackets",
       "date": "2026-11-26",
       "startTime": "2026-11-26T00:00:00.000Z",
@@ -4273,14 +4262,25 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-26-winnipeg-jets-boston-bruins",
+      "id": "nhl-2026-11-26-ottawa-senators-florida-panthers",
       "date": "2026-11-26",
       "startTime": "2026-11-26T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.boston-bruins",
-      "awayTeam": "nhl.winnipeg-jets",
-      "homeScore": 2,
-      "awayScore": 4,
+      "homeTeam": "nhl.florida-panthers",
+      "awayTeam": "nhl.ottawa-senators",
+      "homeScore": 5,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-26-new-york-rangers-buffalo-sabres",
+      "date": "2026-11-26",
+      "startTime": "2026-11-26T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.buffalo-sabres",
+      "awayTeam": "nhl.new-york-rangers",
+      "homeScore": 5,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -4295,14 +4295,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-26-new-york-rangers-buffalo-sabres",
+      "id": "nhl-2026-11-26-winnipeg-jets-boston-bruins",
       "date": "2026-11-26",
       "startTime": "2026-11-26T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.buffalo-sabres",
-      "awayTeam": "nhl.new-york-rangers",
-      "homeScore": 5,
-      "awayScore": 1,
+      "homeTeam": "nhl.boston-bruins",
+      "awayTeam": "nhl.winnipeg-jets",
+      "homeScore": 2,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -4460,17 +4460,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-27-detroit-red-wings-columbus-blue-jackets",
-      "date": "2026-11-27",
-      "startTime": "2026-11-27T20:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.columbus-blue-jackets",
-      "awayTeam": "nhl.detroit-red-wings",
-      "homeScore": 0,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-27-vancouver-canucks-philadelphia-flyers",
       "date": "2026-11-27",
       "startTime": "2026-11-27T20:00:00.000Z",
@@ -4482,14 +4471,14 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-27-colorado-avalanche-minnesota-wild",
+      "id": "nhl-2026-11-27-detroit-red-wings-columbus-blue-jackets",
       "date": "2026-11-27",
-      "startTime": "2026-11-27T21:00:00.000Z",
+      "startTime": "2026-11-27T20:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.minnesota-wild",
-      "awayTeam": "nhl.colorado-avalanche",
-      "homeScore": 3,
-      "awayScore": 4,
+      "homeTeam": "nhl.columbus-blue-jackets",
+      "awayTeam": "nhl.detroit-red-wings",
+      "homeScore": 0,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -4501,6 +4490,17 @@
       "awayTeam": "nhl.vegas-golden-knights",
       "homeScore": 4,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-27-colorado-avalanche-minnesota-wild",
+      "date": "2026-11-27",
+      "startTime": "2026-11-27T21:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.minnesota-wild",
+      "awayTeam": "nhl.colorado-avalanche",
+      "homeScore": 3,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -4614,17 +4614,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-11-29-washington-capitals-st-louis-blues",
-      "date": "2026-11-29",
-      "startTime": "2026-11-29T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.st-louis-blues",
-      "awayTeam": "nhl.washington-capitals",
-      "homeScore": 1,
-      "awayScore": 4,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-11-29-calgary-flames-new-york-rangers",
       "date": "2026-11-29",
       "startTime": "2026-11-29T00:00:00.000Z",
@@ -4633,6 +4622,17 @@
       "awayTeam": "nhl.calgary-flames",
       "homeScore": 1,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-11-29-washington-capitals-st-louis-blues",
+      "date": "2026-11-29",
+      "startTime": "2026-11-29T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.st-louis-blues",
+      "awayTeam": "nhl.washington-capitals",
+      "homeScore": 1,
+      "awayScore": 4,
       "neutralSite": false
     },
     {
@@ -4867,17 +4867,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-02-minnesota-wild-anaheim-ducks",
-      "date": "2026-12-02",
-      "startTime": "2026-12-02T03:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.anaheim-ducks",
-      "awayTeam": "nhl.minnesota-wild",
-      "homeScore": 4,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-02-vegas-golden-knights-los-angeles-kings",
       "date": "2026-12-02",
       "startTime": "2026-12-02T03:00:00.000Z",
@@ -4886,6 +4875,17 @@
       "awayTeam": "nhl.vegas-golden-knights",
       "homeScore": 4,
       "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-02-minnesota-wild-anaheim-ducks",
+      "date": "2026-12-02",
+      "startTime": "2026-12-02T03:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.anaheim-ducks",
+      "awayTeam": "nhl.minnesota-wild",
+      "homeScore": 4,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -4944,17 +4944,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-04-florida-panthers-toronto-maple-leafs",
-      "date": "2026-12-04",
-      "startTime": "2026-12-04T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.toronto-maple-leafs",
-      "awayTeam": "nhl.florida-panthers",
-      "homeScore": 1,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-04-colorado-avalanche-detroit-red-wings",
       "date": "2026-12-04",
       "startTime": "2026-12-04T00:00:00.000Z",
@@ -4963,6 +4952,17 @@
       "awayTeam": "nhl.colorado-avalanche",
       "homeScore": 0,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-04-florida-panthers-toronto-maple-leafs",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.toronto-maple-leafs",
+      "awayTeam": "nhl.florida-panthers",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -5021,17 +5021,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-04-minnesota-wild-los-angeles-kings",
-      "date": "2026-12-04",
-      "startTime": "2026-12-04T03:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.los-angeles-kings",
-      "awayTeam": "nhl.minnesota-wild",
-      "homeScore": 3,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-04-utah-mammoth-vegas-golden-knights",
       "date": "2026-12-04",
       "startTime": "2026-12-04T03:00:00.000Z",
@@ -5040,6 +5029,17 @@
       "awayTeam": "nhl.utah-mammoth",
       "homeScore": 6,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-04-minnesota-wild-los-angeles-kings",
+      "date": "2026-12-04",
+      "startTime": "2026-12-04T03:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.los-angeles-kings",
+      "awayTeam": "nhl.minnesota-wild",
+      "homeScore": 3,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -5167,17 +5167,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-06-tampa-bay-lightning-ottawa-senators",
-      "date": "2026-12-06",
-      "startTime": "2026-12-06T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.tampa-bay-lightning",
-      "homeScore": 4,
-      "awayScore": 0,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-06-winnipeg-jets-vegas-golden-knights",
       "date": "2026-12-06",
       "startTime": "2026-12-06T00:00:00.000Z",
@@ -5186,6 +5175,17 @@
       "awayTeam": "nhl.winnipeg-jets",
       "homeScore": 3,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-06-tampa-bay-lightning-ottawa-senators",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.tampa-bay-lightning",
+      "homeScore": 4,
+      "awayScore": 0,
       "neutralSite": false
     },
     {
@@ -5211,17 +5211,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-06-dallas-stars-vancouver-canucks",
-      "date": "2026-12-06",
-      "startTime": "2026-12-06T03:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.vancouver-canucks",
-      "awayTeam": "nhl.dallas-stars",
-      "homeScore": 2,
-      "awayScore": 5,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-06-utah-mammoth-los-angeles-kings",
       "date": "2026-12-06",
       "startTime": "2026-12-06T03:00:00.000Z",
@@ -5230,6 +5219,17 @@
       "awayTeam": "nhl.utah-mammoth",
       "homeScore": 4,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-06-dallas-stars-vancouver-canucks",
+      "date": "2026-12-06",
+      "startTime": "2026-12-06T03:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.vancouver-canucks",
+      "awayTeam": "nhl.dallas-stars",
+      "homeScore": 2,
+      "awayScore": 5,
       "neutralSite": false
     },
     {
@@ -5255,17 +5255,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-07-ottawa-senators-montreal-canadiens",
-      "date": "2026-12-07",
-      "startTime": "2026-12-07T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.montreal-canadiens",
-      "awayTeam": "nhl.ottawa-senators",
-      "homeScore": 1,
-      "awayScore": 2,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-07-edmonton-oilers-chicago-blackhawks",
       "date": "2026-12-07",
       "startTime": "2026-12-07T00:00:00.000Z",
@@ -5274,6 +5263,17 @@
       "awayTeam": "nhl.edmonton-oilers",
       "homeScore": 2,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-07-ottawa-senators-montreal-canadiens",
+      "date": "2026-12-07",
+      "startTime": "2026-12-07T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.montreal-canadiens",
+      "awayTeam": "nhl.ottawa-senators",
+      "homeScore": 1,
+      "awayScore": 2,
       "neutralSite": false
     },
     {
@@ -5354,17 +5354,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-09-anaheim-ducks-ottawa-senators",
-      "date": "2026-12-09",
-      "startTime": "2026-12-09T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.anaheim-ducks",
-      "homeScore": 6,
-      "awayScore": 1,
-      "neutralSite": false
-    },
-    {
       "id": "nhl-2026-12-09-vegas-golden-knights-montreal-canadiens",
       "date": "2026-12-09",
       "startTime": "2026-12-09T00:00:00.000Z",
@@ -5373,6 +5362,17 @@
       "awayTeam": "nhl.vegas-golden-knights",
       "homeScore": 3,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-09-anaheim-ducks-ottawa-senators",
+      "date": "2026-12-09",
+      "startTime": "2026-12-09T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.anaheim-ducks",
+      "homeScore": 6,
+      "awayScore": 1,
       "neutralSite": false
     },
     {
@@ -5486,20 +5486,6 @@
       "neutralSite": false
     },
     {
-      "id": "nhl-2026-12-11-minnesota-wild-columbus-blue-jackets",
-      "date": "2026-12-11",
-      "startTime": "2026-12-11T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.columbus-blue-jackets",
-      "awayTeam": "nhl.minnesota-wild",
-      "homeScore": 7,
-      "awayScore": 4,
-      "neutralSite": false,
-      "aliases": [
-        "nhl-2026-12-11-min-cbj"
-      ]
-    },
-    {
       "id": "nhl-2026-12-11-vegas-golden-knights-ottawa-senators",
       "date": "2026-12-11",
       "startTime": "2026-12-11T00:00:00.000Z",
@@ -5528,17 +5514,17 @@
       ]
     },
     {
-      "id": "nhl-2026-12-11-pittsburgh-penguins-florida-panthers",
+      "id": "nhl-2026-12-11-minnesota-wild-columbus-blue-jackets",
       "date": "2026-12-11",
       "startTime": "2026-12-11T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.florida-panthers",
-      "awayTeam": "nhl.pittsburgh-penguins",
-      "homeScore": 2,
-      "awayScore": 0,
+      "homeTeam": "nhl.columbus-blue-jackets",
+      "awayTeam": "nhl.minnesota-wild",
+      "homeScore": 7,
+      "awayScore": 4,
       "neutralSite": false,
       "aliases": [
-        "nhl-2026-12-11-pit-fla"
+        "nhl-2026-12-11-min-cbj"
       ]
     },
     {
@@ -5556,17 +5542,17 @@
       ]
     },
     {
-      "id": "nhl-2026-12-11-chicago-blackhawks-winnipeg-jets",
+      "id": "nhl-2026-12-11-pittsburgh-penguins-florida-panthers",
       "date": "2026-12-11",
       "startTime": "2026-12-11T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.winnipeg-jets",
-      "awayTeam": "nhl.chicago-blackhawks",
-      "homeScore": 5,
-      "awayScore": 2,
+      "homeTeam": "nhl.florida-panthers",
+      "awayTeam": "nhl.pittsburgh-penguins",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false,
       "aliases": [
-        "nhl-2026-12-11-chi-wpg"
+        "nhl-2026-12-11-pit-fla"
       ]
     },
     {
@@ -5595,6 +5581,20 @@
       "neutralSite": false,
       "aliases": [
         "nhl-2026-12-11-cgy-nyi"
+      ]
+    },
+    {
+      "id": "nhl-2026-12-11-chicago-blackhawks-winnipeg-jets",
+      "date": "2026-12-11",
+      "startTime": "2026-12-11T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.winnipeg-jets",
+      "awayTeam": "nhl.chicago-blackhawks",
+      "homeScore": 5,
+      "awayScore": 2,
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-11-chi-wpg"
       ]
     },
     {
@@ -5752,20 +5752,6 @@
       ]
     },
     {
-      "id": "nhl-2026-12-13-edmonton-oilers-ottawa-senators",
-      "date": "2026-12-13",
-      "startTime": "2026-12-13T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.ottawa-senators",
-      "awayTeam": "nhl.edmonton-oilers",
-      "homeScore": 0,
-      "awayScore": 1,
-      "neutralSite": false,
-      "aliases": [
-        "nhl-2026-12-13-edm-ott"
-      ]
-    },
-    {
       "id": "nhl-2026-12-13-vegas-golden-knights-toronto-maple-leafs",
       "date": "2026-12-13",
       "startTime": "2026-12-13T00:00:00.000Z",
@@ -5780,17 +5766,17 @@
       ]
     },
     {
-      "id": "nhl-2026-12-13-florida-panthers-detroit-red-wings",
+      "id": "nhl-2026-12-13-edmonton-oilers-ottawa-senators",
       "date": "2026-12-13",
       "startTime": "2026-12-13T00:00:00.000Z",
       "round": "Temporada regular",
-      "homeTeam": "nhl.detroit-red-wings",
-      "awayTeam": "nhl.florida-panthers",
-      "homeScore": 4,
-      "awayScore": 5,
+      "homeTeam": "nhl.ottawa-senators",
+      "awayTeam": "nhl.edmonton-oilers",
+      "homeScore": 0,
+      "awayScore": 1,
       "neutralSite": false,
       "aliases": [
-        "nhl-2026-12-13-fla-det"
+        "nhl-2026-12-13-edm-ott"
       ]
     },
     {
@@ -5805,6 +5791,20 @@
       "neutralSite": false,
       "aliases": [
         "nhl-2026-12-13-uta-chi"
+      ]
+    },
+    {
+      "id": "nhl-2026-12-13-florida-panthers-detroit-red-wings",
+      "date": "2026-12-13",
+      "startTime": "2026-12-13T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.detroit-red-wings",
+      "awayTeam": "nhl.florida-panthers",
+      "homeScore": 4,
+      "awayScore": 5,
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-13-fla-det"
       ]
     },
     {
@@ -6032,20 +6032,6 @@
       ]
     },
     {
-      "id": "nhl-2026-12-16-florida-panthers-boston-bruins",
-      "date": "2026-12-16",
-      "startTime": "2026-12-16T00:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.boston-bruins",
-      "awayTeam": "nhl.florida-panthers",
-      "homeScore": 4,
-      "awayScore": 3,
-      "neutralSite": false,
-      "aliases": [
-        "nhl-2026-12-16-fla-bos"
-      ]
-    },
-    {
       "id": "nhl-2026-12-16-tampa-bay-lightning-pittsburgh-penguins",
       "date": "2026-12-16",
       "startTime": "2026-12-16T00:00:00.000Z",
@@ -6057,6 +6043,20 @@
       "neutralSite": false,
       "aliases": [
         "nhl-2026-12-16-tbl-pit"
+      ]
+    },
+    {
+      "id": "nhl-2026-12-16-florida-panthers-boston-bruins",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T00:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.boston-bruins",
+      "awayTeam": "nhl.florida-panthers",
+      "homeScore": 4,
+      "awayScore": 3,
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-16-fla-bos"
       ]
     },
     {
@@ -6096,18 +6096,10 @@
       "awayTeam": "nhl.toronto-maple-leafs",
       "homeScore": 3,
       "awayScore": 2,
-      "neutralSite": false
-    },
-    {
-      "id": "nhl-2026-12-16-winnipeg-jets-st-louis-blues",
-      "date": "2026-12-16",
-      "startTime": "2026-12-16T01:00:00.000Z",
-      "round": "Temporada regular",
-      "homeTeam": "nhl.st-louis-blues",
-      "awayTeam": "nhl.winnipeg-jets",
-      "homeScore": 1,
-      "awayScore": 2,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-16-tor-min"
+      ]
     },
     {
       "id": "nhl-2026-12-16-seattle-kraken-nashville-predators",
@@ -6118,7 +6110,24 @@
       "awayTeam": "nhl.seattle-kraken",
       "homeScore": 2,
       "awayScore": 8,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-16-sea-nsh"
+      ]
+    },
+    {
+      "id": "nhl-2026-12-16-winnipeg-jets-st-louis-blues",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T01:00:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.st-louis-blues",
+      "awayTeam": "nhl.winnipeg-jets",
+      "homeScore": 1,
+      "awayScore": 2,
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-16-wpg-stl"
+      ]
     },
     {
       "id": "nhl-2026-12-16-new-york-islanders-utah-mammoth",
@@ -6129,7 +6138,24 @@
       "awayTeam": "nhl.new-york-islanders",
       "homeScore": 2,
       "awayScore": 3,
-      "neutralSite": false
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-16-nyi-uta"
+      ]
+    },
+    {
+      "id": "nhl-2026-12-16-washington-capitals-dallas-stars",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T02:30:00.000Z",
+      "round": "Temporada regular",
+      "homeTeam": "nhl.dallas-stars",
+      "awayTeam": "nhl.washington-capitals",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false,
+      "aliases": [
+        "nhl-2026-12-16-wsh-dal"
+      ]
     }
   ]
 }
