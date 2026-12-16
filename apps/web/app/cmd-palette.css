@@ -90,9 +90,11 @@
     color 120ms ease;
 }
 
-.pl-cmd-clear:hover {
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-cmd-clear:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-cmd-close {
@@ -119,10 +121,12 @@
     transform 100ms ease;
 }
 
-.pl-cmd-close:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-cmd-close:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-border-strong);
+    color: var(--pl-text);
+  }
 }
 
 .pl-cmd-close:active {
@@ -164,8 +168,10 @@
     border-radius: 999px;
   }
 
-  .pl-cmd-results::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-thumb-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-cmd-results::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
   }
 }
 
@@ -229,7 +235,13 @@
     border-color 110ms ease;
 }
 
-.pl-cmd-row:hover,
+@media (hover: hover) and (pointer: fine) {
+  .pl-cmd-row:hover {
+    background: var(--pl-surface-elevated);
+    border-color: var(--pl-border);
+  }
+}
+
 .pl-cmd-row.is-active,
 .pl-cmd-row[data-active="true"] {
   background: var(--pl-surface-elevated);
@@ -253,7 +265,13 @@
     color 120ms ease;
 }
 
-.pl-cmd-row:hover .pl-cmd-row-arrow,
+@media (hover: hover) and (pointer: fine) {
+  .pl-cmd-row:hover .pl-cmd-row-arrow {
+    color: var(--pl-text);
+    transform: translateX(2px);
+  }
+}
+
 .pl-cmd-row.is-active .pl-cmd-row-arrow,
 .pl-cmd-row[data-active="true"] .pl-cmd-row-arrow {
   color: var(--pl-text);
@@ -290,7 +308,13 @@
     border-color 120ms ease;
 }
 
-.pl-cmd-league-tile:hover,
+@media (hover: hover) and (pointer: fine) {
+  .pl-cmd-league-tile:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-border-strong);
+  }
+}
+
 .pl-cmd-league-tile.is-active,
 .pl-cmd-league-tile[data-active="true"] {
   background: var(--pl-surface-hover);
@@ -339,6 +363,14 @@
     width: 100%;
     justify-content: space-between;
     padding-left: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-cmd-row:active:not(:disabled),
+  .pl-cmd-league-tile:active:not(:disabled),
+  .pl-cmd-clear:active:not(:disabled) {
+    transform: scale(0.985);
   }
 }
 

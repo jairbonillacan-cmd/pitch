@@ -209,9 +209,11 @@
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.pl-prof-badges-btn:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-badges-btn:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-bm-section {
@@ -506,8 +508,10 @@
   transition: color 150ms ease, border-color 150ms ease;
 }
 
-.pl-utab:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-utab:hover {
+    color: var(--pl-text);
+  }
 }
 
 .pl-utab[aria-selected="true"] {
@@ -678,10 +682,12 @@
   text-decoration: none;
 }
 
-.pl-profile-x-link:hover {
-  color: var(--pl-brand);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .pl-profile-x-link:hover {
+    color: var(--pl-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 }
 
 .pl-prof-bio {
@@ -749,9 +755,11 @@ button.pl-prof-badges-btn {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-button.pl-prof-badges-btn:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  button.pl-prof-badges-btn:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-badges {
@@ -795,10 +803,12 @@ button.pl-prof-badges-btn:hover {
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
-.pl-prof-rank-link:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-rank-link:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-prof-receipt-card {
@@ -923,9 +933,11 @@ button.pl-prof-badges-btn:hover {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pl-prof-shortcut:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-shortcut:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prof-shortcut--weekly {
@@ -1015,9 +1027,11 @@ button.pl-prof-badges-btn:hover {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.pl-prof-chip:hover {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-chip:hover {
+    color: var(--pl-text);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prof-chip[aria-pressed="true"] {

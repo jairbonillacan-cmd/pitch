@@ -183,7 +183,12 @@
     cursor: pointer;
   }
 
-  .pl-sf-tr.is-clickable:hover .pl-sf-td,
+  @media (hover: hover) and (pointer: fine) {
+    .pl-sf-tr.is-clickable:hover .pl-sf-td {
+      background: var(--pl-surface-hover);
+    }
+  }
+
   .pl-sf-tr.is-clickable:focus-visible .pl-sf-td {
     background: var(--pl-surface-hover);
   }
@@ -431,9 +436,11 @@
       opacity var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-sf-tab:hover:not(:disabled) {
-    color: var(--pl-text);
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-sf-tab:hover:not(:disabled) {
+      color: var(--pl-text);
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-sf-tab:disabled {
@@ -559,9 +566,11 @@
       color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-sf-search-clear:hover {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-sf-search-clear:hover {
+      background: var(--pl-surface-hover);
+      color: var(--pl-text);
+    }
   }
 
   .pl-sf-search-clear:focus-visible {
@@ -686,8 +695,10 @@
     touch-action: manipulation;
   }
 
-  .pl-sf-settings-row.is-interactive:hover {
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-sf-settings-row.is-interactive:hover {
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-sf-settings-row.is-interactive:focus-visible {
@@ -1182,20 +1193,22 @@
     }
   }
 
-  .pl-pb-league-chip:hover,
-  .pl-pb-chip:hover:not(:disabled),
-  .pl-pb-win-btn:hover:not(:disabled),
-  .pl-scr-potd-toggle:hover,
-  .pl-scr-preset-pill:hover,
-  .pl-scr-seg-btn:hover,
-  .pl-scr-band-btn:hover,
-  .pl-acct-league-pill:hover,
-  .pl-acct-chip-btn:hover,
-  .pl-rec-chip:hover,
-  .pl-mc-chip-btn:hover,
-  .pl-ed-league-btn:hover {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-league-chip:hover,
+    .pl-pb-chip:hover:not(:disabled),
+    .pl-pb-win-btn:hover:not(:disabled),
+    .pl-scr-potd-toggle:hover,
+    .pl-scr-preset-pill:hover,
+    .pl-scr-seg-btn:hover,
+    .pl-scr-band-btn:hover,
+    .pl-acct-league-pill:hover,
+    .pl-acct-chip-btn:hover,
+    .pl-rec-chip:hover,
+    .pl-mc-chip-btn:hover,
+    .pl-ed-league-btn:hover {
+      background: var(--pl-surface-hover);
+      color: var(--pl-text);
+    }
   }
 
   .pl-pb-win-btn.is-on,
@@ -1228,6 +1241,31 @@
     background: var(--pl-surface-active);
     color: var(--pl-brand);
     font-weight: 750;
+  }
+
+  :where(
+    .pl-sf-control,
+    .pl-sf-tabs [role="tab"],
+    .pl-sf-card summary,
+    .pl-sf-card [role="menuitem"],
+    .pl-sf-card [role="option"],
+    .pl-sf-card [role="switch"],
+    .pl-sf-settings-card summary,
+    .pl-sf-settings-card [role="switch"],
+    .pl-sf-filter-bar [role="menuitem"],
+    .pl-sf-filter-bar [role="option"],
+    .pl-sf-filter-bar [role="switch"],
+    .pl-sf-table-wrap summary
+  ) {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pl-sf-tab:active:not(:disabled),
+    .pl-sf-search-clear:active:not(:disabled),
+    .pl-sf-settings-row:active:not(:disabled) {
+      transform: scale(0.985);
+    }
   }
 }
 
@@ -1263,8 +1301,10 @@
     color 140ms ease;
 }
 
-.pl-mdp-switcher-btn:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-mdp-switcher-btn:hover {
+    color: var(--pl-text);
+  }
 }
 
 .pl-mdp-switcher-btn.is-active {

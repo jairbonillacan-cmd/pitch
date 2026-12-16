@@ -14,8 +14,10 @@
     border-color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-mobile-filter-btn:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-mobile-filter-btn:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -356,10 +358,12 @@
     transform var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-potd-cta:hover {
-  background: var(--pl-btn-accent-hover);
-  border-color: var(--pl-btn-accent-hover);
-  color: var(--pl-btn-accent-fg);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-potd-cta:hover {
+    background: var(--pl-btn-accent-hover);
+    border-color: var(--pl-btn-accent-hover);
+    color: var(--pl-btn-accent-fg);
+  }
 }
 
 .pl-scr-potd-cta:active {
@@ -613,8 +617,10 @@
   display: none;
 }
 
-.pl-scr-adv-summary:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-adv-summary:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-scr-adv-summary::before {
@@ -708,8 +714,10 @@
   transition: border-color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-toggle-row:hover {
-  border-color: var(--pl-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-toggle-row:hover {
+    border-color: var(--pl-border-strong);
+  }
 }
 
 .pl-scr-toggle-copy {
@@ -772,8 +780,10 @@
   display: none;
 }
 
-.pl-scr-acc-summary:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-acc-summary:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-scr-acc-summary::before {
@@ -852,8 +862,10 @@
   text-decoration: none;
 }
 
-.pl-scr-rail-prefs-link:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-rail-prefs-link:hover {
+    text-decoration: underline;
+  }
 }
 
 .pl-scr-reset-btn {
@@ -877,10 +889,12 @@
     color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-reset-btn:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
-  color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-reset-btn:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+    color: var(--pl-brand);
+  }
 }
 
 .pl-scr-rail-saved {
@@ -1027,10 +1041,12 @@
     color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-group-count-btn:hover {
-  border-color: var(--pl-border);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-group-count-btn:hover {
+    border-color: var(--pl-border);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-scr-group-count {
@@ -1068,10 +1084,12 @@
     background-color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-group-ficha:hover {
-  border-color: var(--pl-border-strong);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-group-ficha:hover {
+    border-color: var(--pl-border-strong);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 @container screener (width <= 480px) {
@@ -1257,8 +1275,10 @@
   cursor: pointer;
 }
 
-.pl-scr-row.is-clickable:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-row.is-clickable:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-scr-td {
@@ -1360,8 +1380,10 @@
   transition: color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-pick-open-btn:hover .pl-scr-pick-title {
-  color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-pick-open-btn:hover .pl-scr-pick-title {
+    color: var(--pl-brand);
+  }
 }
 
 .pl-scr-bet-icon {
@@ -1547,10 +1569,12 @@
   white-space: nowrap;
 }
 
-.pl-scr-row-action:hover {
-  border-color: var(--pl-border-strong);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-row-action:hover {
+    border-color: var(--pl-border-strong);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-scr-row-action.is-on {
@@ -1606,8 +1630,10 @@
   transition: background-color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-load-more-game:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-load-more-game:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-scr-more-matches {
@@ -1767,9 +1793,11 @@
     background-color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-view-chip:hover {
-  border-color: var(--pl-border-strong);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-view-chip:hover {
+    border-color: var(--pl-border-strong);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-scr-view-chip.is-on {
@@ -1820,8 +1848,10 @@
   transition: color var(--time-fast, 120ms) ease;
 }
 
-.pl-scr-view-del:hover {
-  color: var(--pl-danger);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-view-del:hover {
+    color: var(--pl-danger);
+  }
 }
 
 .pl-scr-save-trigger {
@@ -1835,10 +1865,12 @@
   scroll-snap-align: start;
 }
 
-.pl-scr-save-trigger:hover:not(:disabled) {
-  border-color: var(--pl-brand);
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-save-trigger:hover:not(:disabled) {
+    border-color: var(--pl-brand);
+    color: var(--pl-text);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-scr-save-trigger:disabled {
@@ -1905,10 +1937,12 @@
   border: 1px solid var(--pl-border);
 }
 
-.pl-scr-book-chip:hover,
-.pl-nlos-preset-btn:hover {
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-scr-book-chip:hover,
+  .pl-nlos-preset-btn:hover {
+    border-color: var(--pl-border-strong);
+    color: var(--pl-text);
+  }
 }
 
 .pl-scr-book-chip.is-on {
@@ -2516,8 +2550,10 @@
   touch-action: manipulation;
 }
 
-.pl-atom-disclosure summary:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-atom-disclosure summary:hover {
+    color: var(--pl-text);
+  }
 }
 
 @media (max-width: 767px), (pointer: coarse) {

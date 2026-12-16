@@ -105,10 +105,12 @@
     overflow-wrap: break-word;
   }
 
-  .pl-al-example-chip:hover {
-    background: var(--pl-surface-hover);
-    border-color: var(--pl-border-strong);
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-al-example-chip:hover {
+      background: var(--pl-surface-hover);
+      border-color: var(--pl-border-strong);
+      color: var(--pl-text);
+    }
   }
 
   .pl-al-source-pill,

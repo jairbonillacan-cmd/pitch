@@ -390,8 +390,10 @@
     transition: background-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-pb-stepper-btn:hover:not(:disabled) {
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-stepper-btn:hover:not(:disabled) {
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-pb-stepper-btn:disabled {

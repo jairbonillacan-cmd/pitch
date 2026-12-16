@@ -50,10 +50,12 @@
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.pl-support-chip:hover {
-  border-color: var(--pl-border-strong);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-support-chip:hover {
+    border-color: var(--pl-border-strong);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-support-chip.is-on {
@@ -317,10 +319,12 @@
   transition: color 150ms ease;
 }
 
-.pl-acct-handle-link:hover {
-  color: var(--pl-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .pl-acct-handle-link:hover {
+    color: var(--pl-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .pl-acct-handle-link:focus-visible {
@@ -779,9 +783,11 @@ html[data-theme="light"] .pl-acct-card-stage .pl-referral-card-fallback-inner {
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.pl-acct-code-pill:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-acct-code-pill:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-acct-ambassador-card {
@@ -877,10 +883,17 @@ html[data-theme="light"] .pl-acct-card-stage .pl-referral-card-fallback-inner {
 
 .pl-acct-progress-fill {
   display: block;
+  inline-size: 100%;
   height: 100%;
   border-radius: 999px;
   background: var(--pl-brand);
-  transition: width 240ms ease;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pl-acct-progress-fill {
+    transition: transform 240ms ease;
+  }
 }
 
 .pl-acct-progress-copy {
@@ -1247,8 +1260,10 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-.pl-acct-cycle-opt:hover {
-  border-color: var(--pl-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .pl-acct-cycle-opt:hover {
+    border-color: var(--pl-border-strong);
+  }
 }
 
 .pl-acct-cycle-opt[aria-pressed="true"] {
@@ -1510,9 +1525,11 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-acct-prefs-nav-link:hover {
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-acct-prefs-nav-link:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-acct-prefs-nav-link.is-active {
@@ -1639,8 +1656,10 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
   transition: color 140ms ease;
 }
 
-.pl-prefs-sport-tab:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prefs-sport-tab:hover {
+    color: var(--pl-text);
+  }
 }
 
 .pl-prefs-sport-tab[aria-selected="true"] {
@@ -1747,8 +1766,10 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
   display: none;
 }
 
-.pl-prefs-country-row:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prefs-country-row:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prefs-country-row:focus-visible {
@@ -1917,9 +1938,11 @@ dialog.pl-native-dialog.pl-prefs-modal[open] {
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-prefs-modal-close:hover {
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prefs-modal-close:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-prefs-modal-body {
@@ -1989,8 +2012,10 @@ dialog.pl-native-dialog.pl-prefs-modal[open] {
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-prefs-tz-auto-btn:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prefs-tz-auto-btn:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prefs-tz-auto-btn[aria-pressed="true"] {
@@ -2030,8 +2055,10 @@ dialog.pl-native-dialog.pl-prefs-modal[open] {
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-prefs-tz-option:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prefs-tz-option:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prefs-tz-option[aria-checked="true"] {
@@ -2201,8 +2228,10 @@ dialog.pl-native-dialog.pl-prefs-modal[open] {
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-acct-seg-btn:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-acct-seg-btn:hover {
+    color: var(--pl-text);
+  }
 }
 
 .pl-acct-seg-btn[aria-pressed="true"] {
@@ -2237,8 +2266,10 @@ html[data-theme="light"] .pl-acct-seg-btn[aria-pressed="true"] {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pl-acct-risk-card:hover {
-  border-color: var(--pl-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .pl-acct-risk-card:hover {
+    border-color: var(--pl-border-strong);
+  }
 }
 
 .pl-acct-risk-card[aria-pressed="true"] {

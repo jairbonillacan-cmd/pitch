@@ -173,10 +173,12 @@
       color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-rec-verify-link:hover {
-    background: color-mix(in srgb, var(--pl-brand) 10%, transparent);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  @media (hover: hover) and (pointer: fine) {
+    .pl-rec-verify-link:hover {
+      background: color-mix(in srgb, var(--pl-brand) 10%, transparent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   }
 
   .pl-rec-hero-actions {
@@ -294,9 +296,11 @@
     white-space: nowrap;
   }
 
-  .pl-rec-seg-btn:hover {
-    color: var(--pl-text);
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-rec-seg-btn:hover {
+      color: var(--pl-text);
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-rec-seg-btn[aria-pressed="true"] {
@@ -448,8 +452,10 @@
     display: none;
   }
 
-  .pl-rec-watch-summary:hover {
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-rec-watch-summary:hover {
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-rec-watch-chevron {
@@ -1017,9 +1023,11 @@
       color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-rec-disclosure:hover {
-    color: var(--pl-text);
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-rec-disclosure:hover {
+      color: var(--pl-text);
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-rec-priv-fields {
@@ -1207,8 +1215,10 @@
     transition: color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-hist-status-tab:hover {
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-hist-status-tab:hover {
+      color: var(--pl-text);
+    }
   }
 
   .pl-hist-status-tab[aria-pressed="true"] {
@@ -1322,9 +1332,11 @@
     transition: background-color 120ms ease, color 120ms ease;
   }
 
-  .pl-hist-day-nav-btn:hover:not(:disabled) {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-hist-day-nav-btn:hover:not(:disabled) {
+      background: var(--pl-surface-hover);
+      color: var(--pl-text);
+    }
   }
 
   .pl-hist-day-nav-btn:disabled {
@@ -1370,8 +1382,10 @@
     display: none;
   }
 
-  .pl-hist-parlay-summary:hover {
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-hist-parlay-summary:hover {
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-hist-parlay-summary:focus-visible {
@@ -1504,8 +1518,10 @@
     transition: background-color 120ms ease;
   }
 
-  .pl-hist-breakdown-row.is-interactive:hover {
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-hist-breakdown-row.is-interactive:hover {
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-hist-breakdown-row.is-interactive[aria-pressed="true"] {
@@ -1593,8 +1609,10 @@
     min-inline-size: 0;
   }
 
-  .pl-hist-ed-match-link:hover {
-    color: var(--pl-brand);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-hist-ed-match-link:hover {
+      color: var(--pl-brand);
+    }
   }
 
   .pl-hist-ed-meta {
@@ -1624,10 +1642,12 @@
       color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-rec-leg-toggle:hover {
-    background: var(--pl-surface-hover);
-    border-color: var(--pl-border-strong);
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-rec-leg-toggle:hover {
+      background: var(--pl-surface-hover);
+      border-color: var(--pl-border-strong);
+      color: var(--pl-text);
+    }
   }
 
   .pl-rec-parlay-progress {
@@ -1688,8 +1708,10 @@
     transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-ticket-card:hover {
-    border-color: var(--pl-border-strong);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-ticket-card:hover {
+      border-color: var(--pl-border-strong);
+    }
   }
 
   .pl-ticket-card.is-featured {
@@ -1717,8 +1739,10 @@
     transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  a.pl-live-pick-tile:hover {
-    border-color: var(--pl-border-strong);
+  @media (hover: hover) and (pointer: fine) {
+    a.pl-live-pick-tile:hover {
+      border-color: var(--pl-border-strong);
+    }
   }
 
   progress.pl-live-progress {

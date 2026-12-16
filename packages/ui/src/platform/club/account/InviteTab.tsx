@@ -677,7 +677,9 @@ export function InviteTab({
               >
                 <span
                   className="pl-acct-progress-fill"
-                  style={{ width: `${Math.min(100, Math.round((paidCount / threshold) * 100))}%` }}
+                  style={{
+                    transform: `scaleX(${Math.min(100, Math.round((paidCount / threshold) * 100)) / 100})`,
+                  }}
                 />
               </div>
 

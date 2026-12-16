@@ -150,7 +150,6 @@
   display: block;
   width: 100%;
   border-radius: 6px 6px 2px 2px;
-  transition: height 180ms ease-out;
 }
 
 .pl-prop-bar-fill.is-hit {
@@ -355,8 +354,10 @@
     transition: color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  a.pl-pb-player-name:hover {
-    color: var(--pl-brand);
+  @media (hover: hover) and (pointer: fine) {
+    a.pl-pb-player-name:hover {
+      color: var(--pl-brand);
+    }
   }
 
   .pl-pb-player-sub {
@@ -979,9 +980,11 @@
       border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-pb-teammate-link:hover {
-    background: var(--pl-surface-hover);
-    border-color: var(--pl-border-strong);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-teammate-link:hover {
+      background: var(--pl-surface-hover);
+      border-color: var(--pl-border-strong);
+    }
   }
 
   .pl-pb-teammate-person {
@@ -1009,8 +1012,10 @@
     text-decoration: none;
   }
 
-  .pl-pb-inline-link:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-inline-link:hover {
+      text-decoration: underline;
+    }
   }
 
   .pl-pb-inline-link:focus-visible {
