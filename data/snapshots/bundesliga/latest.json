@@ -5,7 +5,7 @@
   "season": "bundesliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 14",
-  "updatedAt": "2026-12-16T05:06:06.235Z",
+  "updatedAt": "2026-12-16T20:18:27.225Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -257,7 +257,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -290,7 +290,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -323,7 +323,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -356,7 +356,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -389,7 +389,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -422,7 +422,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -455,7 +455,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -521,7 +521,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -8250,6 +8250,84 @@
     },
     "bundesliga-2026-27-md14-elversberg-hamburger": {
       "game": "bundesliga-2026-27-md14-elversberg-hamburger",
+      "cortex": {
+        "headline": "Elversberg llega mejor y el partido se inclina de su lado",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Elversberg es octavo con 19 puntos y una diferencia de menos uno; Hamburger SV es decimocuarto con 16 y una diferencia de menos quince. La probabilidad de 59 por ciento frente al 20 por ciento del visitante confirma esa distancia en la cancha.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se esperan 3.73 goles en total, con 71 por ciento de pasar de 2.5 y 67 por ciento de que ambos anoten. Elversberg aporta 2.46 y Hamburger SV 1.27, así que el peso ofensivo se carga del lado local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.46,
+                "away": 1.27
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "67 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "71 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Elversberg empuja con 5.9 tiros de esquina por 4.5 del visitante, 10.4 en total. Las faltas suman 25.4, con 13.4 de Hamburger SV y 12.0 del local: partido con contacto y cortes frecuentes.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.9,
+                "away": 4.5
+              },
+              {
+                "label": "Faltas",
+                "home": 12,
+                "away": 13.4
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Elversberg está en la posición 8 con 19 puntos tras 13 jornadas y llega con 7 días de descanso. Hamburger SV es 14 con 16 puntos y 8 días, con una diferencia de menos quince.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 19,
+                "away": 16
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones confirmadas, el criterio del árbitro y quién anota primero pueden mover la lectura. Un gol temprano del visitante obligaría a Elversberg a sostener más el balón.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "23b4435bc17ff41f",
+        "generatedAt": "2026-12-16T20:20:05.518Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.91,
@@ -11840,6 +11918,84 @@
     },
     "bundesliga-2026-27-md14-freiburg-stuttgart": {
       "game": "bundesliga-2026-27-md14-freiburg-stuttgart",
+      "cortex": {
+        "headline": "Freiburg en casa manda en la previa, Stuttgart llega con dudas",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Freiburg llega mejor: 48 % de probabilidad y tercero con 27 puntos y diferencia de 14. Stuttgart es décimo con 17 puntos y diferencia de -2, aunque descansa un día más.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: 3.37 goles esperados en total, con 64 % de más de 2.5 y 65 % de ambos anotan. Freiburg aporta más, con 2.02 esperados frente a 1.35 del Stuttgart.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.02,
+                "away": 1.35
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "65 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "64 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Freiburg empuja con 5.0 tiros de esquina por 4.4 del Stuttgart, 9.4 en total. Las faltas suman 21.7, con Stuttgart algo más duro, y 3.6 amarillas anticipan un juego cortado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5,
+                "away": 4.4
+              },
+              {
+                "label": "Faltas",
+                "home": 10,
+                "away": 11.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.8,
+                "away": 1.8
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Freiburg es tercero con 27 puntos en 13 partidos y llega con 7 días de descanso. Stuttgart es décimo con 17 puntos y tuvo 8 días.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 27,
+                "away": 17
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones, el criterio del árbitro y quién anota primero pueden mover la lectura: si Stuttgart golpea temprano, el partido se abre y el favoritismo de Freiburg pierde peso.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "c05d64e73765a0b4",
+        "generatedAt": "2026-12-16T20:20:08.141Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.04,

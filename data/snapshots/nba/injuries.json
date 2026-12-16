@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-16T15:36:57.153Z",
+  "observedAt": "2026-12-16T20:09:53.282Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nba.atlanta-hawks",
+      "player": "Mouhamed Gueye",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Pie",
+      "injuryType": "Foot",
+      "returnDate": "2027-01-07",
+      "reportedAt": "2026-12-16T15:46:00.000Z"
+    },
     {
       "teamId": "nba.atlanta-hawks",
       "player": "CJ McCollum",
@@ -24,16 +34,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-26",
       "reportedAt": "2026-12-14T23:24:00.000Z"
-    },
-    {
-      "teamId": "nba.atlanta-hawks",
-      "player": "Mouhamed Gueye",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Pie",
-      "injuryType": "Foot",
-      "returnDate": "2027-01-07",
-      "reportedAt": "2026-12-11T20:12:00.000Z"
     },
     {
       "teamId": "nba.atlanta-hawks",
@@ -57,33 +57,13 @@
     },
     {
       "teamId": "nba.boston-celtics",
-      "player": "Payton Pritchard",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Personal",
-      "injuryType": "Personal",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T20:10:00.000Z"
-    },
-    {
-      "teamId": "nba.boston-celtics",
       "player": "Derrick White",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Rest",
       "injuryType": "Rest",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T20:03:00.000Z"
-    },
-    {
-      "teamId": "nba.brooklyn-nets",
-      "player": "Day'Ron Sharpe",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T23:58:00.000Z"
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-16T17:52:00.000Z"
     },
     {
       "teamId": "nba.brooklyn-nets",
@@ -117,23 +97,13 @@
     },
     {
       "teamId": "nba.chicago-bulls",
-      "player": "Leonard Miller",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T20:21:00.000Z"
-    },
-    {
-      "teamId": "nba.chicago-bulls",
       "player": "Caleb Wilson",
       "position": "F",
       "status": "Baja",
       "detail": "Hand",
       "injuryType": "Hand",
       "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-10T16:41:00.000Z"
+      "reportedAt": "2026-12-16T18:57:00.000Z"
     },
     {
       "teamId": "nba.cleveland-cavaliers",
@@ -147,43 +117,33 @@
     },
     {
       "teamId": "nba.dallas-mavericks",
+      "player": "Jett Howard",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-16T17:46:00.000Z"
+    },
+    {
+      "teamId": "nba.dallas-mavericks",
       "player": "Sergio de Larrea",
       "position": "F",
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T22:37:00.000Z"
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-16T17:41:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
       "player": "P.J. Washington",
       "position": "F",
-      "status": "Duda",
-      "detail": "Hand",
-      "injuryType": "Hand",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T21:38:00.000Z"
-    },
-    {
-      "teamId": "nba.dallas-mavericks",
-      "player": "Kyrie Irving",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Thumb",
-      "injuryType": "Thumb",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T21:36:00.000Z"
-    },
-    {
-      "teamId": "nba.dallas-mavericks",
-      "player": "Jett Howard",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-13T16:32:00.000Z"
+      "status": "Baja",
+      "detail": "Finger",
+      "injuryType": "Finger",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-16T17:36:00.000Z"
     },
     {
       "teamId": "nba.dallas-mavericks",
@@ -212,8 +172,18 @@
       "status": "Baja",
       "detail": "Thumb",
       "injuryType": "Thumb",
-      "returnDate": "2026-12-17",
+      "returnDate": "2026-12-21",
       "reportedAt": "2026-12-02T22:45:00.000Z"
+    },
+    {
+      "teamId": "nba.detroit-pistons",
+      "player": "Isaiah Joe",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-16T18:05:00.000Z"
     },
     {
       "teamId": "nba.detroit-pistons",
@@ -333,7 +303,7 @@
       "detail": "Rodilla",
       "injuryType": "Knee",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-15T22:28:00.000Z"
+      "reportedAt": "2026-12-16T16:24:00.000Z"
     },
     {
       "teamId": "nba.indiana-pacers",
@@ -373,7 +343,7 @@
       "detail": "Toe",
       "injuryType": "Toe",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-15T22:05:00.000Z"
+      "reportedAt": "2026-12-16T15:57:00.000Z"
     },
     {
       "teamId": "nba.los-angeles-clippers",
@@ -476,14 +446,24 @@
       "reportedAt": "2026-11-07T17:24:00.000Z"
     },
     {
-      "teamId": "nba.miami-heat",
-      "player": "Nikola Jovic",
+      "teamId": "nba.milwaukee-bucks",
+      "player": "Nate Ament",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-16T18:26:00.000Z"
+    },
+    {
+      "teamId": "nba.milwaukee-bucks",
+      "player": "Kyle Kuzma",
       "position": "F",
       "status": "Duda",
-      "detail": "Elbow",
-      "injuryType": "Elbow",
+      "detail": "Ingle",
+      "injuryType": "Groin",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T23:08:00.000Z"
+      "reportedAt": "2026-12-16T18:22:00.000Z"
     },
     {
       "teamId": "nba.milwaukee-bucks",
@@ -497,16 +477,6 @@
     },
     {
       "teamId": "nba.milwaukee-bucks",
-      "player": "Nate Ament",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Espalda",
-      "injuryType": "Back",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T22:21:00.000Z"
-    },
-    {
-      "teamId": "nba.milwaukee-bucks",
       "player": "Jaime Jaquez Jr.",
       "position": "F",
       "status": "Baja",
@@ -514,16 +484,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-18",
       "reportedAt": "2026-12-15T22:10:00.000Z"
-    },
-    {
-      "teamId": "nba.milwaukee-bucks",
-      "player": "Kyle Kuzma",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Ingle",
-      "injuryType": "Groin",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T22:08:00.000Z"
     },
     {
       "teamId": "nba.milwaukee-bucks",
@@ -539,11 +499,31 @@
       "teamId": "nba.minnesota-timberwolves",
       "player": "Terrence Shannon Jr.",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Muñeca",
       "injuryType": "Wrist",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-16T19:21:00.000Z"
+    },
+    {
+      "teamId": "nba.minnesota-timberwolves",
+      "player": "Bones Hyland",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Lower Leg",
+      "injuryType": "Lower Leg",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T23:12:00.000Z"
+      "reportedAt": "2026-12-16T19:20:00.000Z"
+    },
+    {
+      "teamId": "nba.minnesota-timberwolves",
+      "player": "Joan Beringer",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-25",
+      "reportedAt": "2026-12-16T17:45:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -554,16 +534,6 @@
       "injuryType": "Hamstring",
       "returnDate": "2026-12-16",
       "reportedAt": "2026-12-15T23:10:00.000Z"
-    },
-    {
-      "teamId": "nba.minnesota-timberwolves",
-      "player": "Joan Beringer",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T23:08:00.000Z"
     },
     {
       "teamId": "nba.minnesota-timberwolves",
@@ -584,6 +554,16 @@
       "injuryType": "Knee",
       "returnDate": "2026-12-21",
       "reportedAt": "2026-10-29T18:33:00.000Z"
+    },
+    {
+      "teamId": "nba.new-orleans-pelicans",
+      "player": "AJ Johnson",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-16T17:28:00.000Z"
     },
     {
       "teamId": "nba.new-orleans-pelicans",
@@ -737,23 +717,23 @@
     },
     {
       "teamId": "nba.philadelphia-76ers",
+      "player": "Labaron Philon Jr.",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-16T18:18:00.000Z"
+    },
+    {
+      "teamId": "nba.philadelphia-76ers",
       "player": "Jaylen Brown",
       "position": "G",
       "status": "Baja",
       "detail": "Isquiotibiales",
       "injuryType": "Hamstring",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-14T20:35:00.000Z"
-    },
-    {
-      "teamId": "nba.philadelphia-76ers",
-      "player": "Dean Wade",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Isquiotibiales",
-      "injuryType": "Hamstring",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-13T22:13:00.000Z"
+      "reportedAt": "2026-12-16T17:59:00.000Z"
     },
     {
       "teamId": "nba.philadelphia-76ers",
@@ -773,7 +753,7 @@
       "detail": "Espalda",
       "injuryType": "Back",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-16T15:17:00.000Z"
+      "reportedAt": "2026-12-16T20:01:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",
@@ -857,16 +837,6 @@
     },
     {
       "teamId": "nba.sacramento-kings",
-      "player": "Keegan Murray",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T22:28:00.000Z"
-    },
-    {
-      "teamId": "nba.sacramento-kings",
       "player": "Ben Simmons",
       "position": "G",
       "status": "Baja",
@@ -879,11 +849,21 @@
       "teamId": "nba.san-antonio-spurs",
       "player": "Luke Kornet",
       "position": "C",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Personal",
       "injuryType": "Personal",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-16T15:02:00.000Z"
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-16T18:50:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Tobias Harris",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Gemelo",
+      "injuryType": "Calf",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-16T18:48:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",
@@ -893,7 +873,17 @@
       "detail": "Tobillo",
       "injuryType": "Ankle",
       "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-16T15:02:00.000Z"
+      "reportedAt": "2026-12-16T18:34:00.000Z"
+    },
+    {
+      "teamId": "nba.san-antonio-spurs",
+      "player": "Victor Wembanyama",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-16T18:31:00.000Z"
     },
     {
       "teamId": "nba.san-antonio-spurs",
@@ -924,6 +914,16 @@
       "injuryType": "Hamstring",
       "returnDate": "2027-01-01",
       "reportedAt": "2026-12-10T16:22:00.000Z"
+    },
+    {
+      "teamId": "nba.toronto-raptors",
+      "player": "Jamison Battle",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Espalda",
+      "injuryType": "Back",
+      "returnDate": "2026-12-16",
+      "reportedAt": "2026-12-16T18:15:00.000Z"
     },
     {
       "teamId": "nba.toronto-raptors",
@@ -974,16 +974,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-23",
       "reportedAt": "2026-12-05T21:34:00.000Z"
-    },
-    {
-      "teamId": "nba.washington-wizards",
-      "player": "Alex Sarr",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Pie",
-      "injuryType": "Foot",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T21:48:00.000Z"
     },
     {
       "teamId": "nba.washington-wizards",

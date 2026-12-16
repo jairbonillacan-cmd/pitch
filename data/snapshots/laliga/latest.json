@@ -5,7 +5,7 @@
   "season": "laliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 17",
-  "updatedAt": "2026-12-16T05:06:06.235Z",
+  "updatedAt": "2026-12-16T20:18:27.225Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 0,
         "away": 6,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -3106,10 +3106,10 @@
         "referee": "Javier Alberola Rojas",
         "refereeStats": {
           "country": "Spain",
-          "matches": 81,
-          "avgYellow": 3.81,
-          "avgRed": 0.25,
-          "avgFouls": 26.4,
+          "matches": 82,
+          "avgYellow": 3.82,
+          "avgRed": 0.24,
+          "avgFouls": 26.6,
           "avgGoals": 2.95
         }
       }
@@ -4576,8 +4576,8 @@
         "referee": "Miguel Angel Ortiz Arias",
         "refereeStats": {
           "country": "Spain",
-          "matches": 60,
-          "avgYellow": 3.68,
+          "matches": 61,
+          "avgYellow": 3.67,
           "avgRed": 0.23,
           "avgFouls": 21,
           "avgGoals": 2.93
@@ -11166,6 +11166,84 @@
     },
     "laliga-2026-27-md17-rayo-vallecano-malaga": {
       "game": "laliga-2026-27-md17-rayo-vallecano-malaga",
+      "cortex": {
+        "headline": "Rayo en casa ante un Málaga que llega último",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Rayo Vallecano parte adelante: gana en 60 % de los escenarios, contra 18 % de Málaga CF; el empate se queda en 22 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve un partido con goles: el total esperado es 2.95, con 80 % de más de 1.5 y 57 % de más de 2.5. El Rayo aporta 1.93 y el Málaga 1.01; ambos anotan aparece con 55 %.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.93,
+                "away": 1.01
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "55 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "57 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Rayo empuja más desde los costados con 6.1 tiros de esquina por 4.8 del Málaga, 10.9 en total. Las faltas están parejas, 11.8 y 12.1 para un total de 23.9, con 4.6 amarillas: juego cortado pero sin un lado dominante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.1,
+                "away": 4.8
+              },
+              {
+                "label": "Faltas",
+                "home": 11.8,
+                "away": 12.1
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.4,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Rayo es decimocuarto con 18 puntos y diferencia de -12 tras 16 partidos. El Málaga es último con 5 puntos y -27. Ambos llegan con 8 días de descanso, así que el desgaste se iguala.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 18,
+                "away": 5
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del Rayo o la resistencia del Málaga. El criterio del árbitro influye en un partido de 23.9 faltas. El primer gol define si el Málaga se cierra o se abre.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "c2a625f498851c40",
+        "generatedAt": "2026-12-16T20:19:35.741Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.07,
@@ -13821,6 +13899,84 @@
     },
     "laliga-2026-27-md17-deportivo-la-coruna-real-madrid": {
       "game": "laliga-2026-27-md17-deportivo-la-coruna-real-madrid",
+      "cortex": {
+        "headline": "Real Madrid favorito claro; el Deportivo sostiene su campo",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Real Madrid parte adelante: gana en 65 % de los escenarios, contra 15 % de Deportivo de La Coruña; el empate se queda en 21 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: 2.92 goles esperados en total, con 57 % de que pasen de 2.5 y 53 % de que anoten ambos. El Real Madrid aporta 1.98 y el Deportivo 0.95, así que el peso anotador cae del lado visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 0.95,
+                "away": 1.98
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "53 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "57 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Deportivo empuja menos (4.9 córners por 5.7 del Madrid, 10.6 en total) pero corta más: 14.2 faltas contra 9.3, 23.5 en conjunto. Partido con roces del local y asedio visitante por bandas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.9,
+                "away": 5.7
+              },
+              {
+                "label": "Faltas",
+                "home": 14.2,
+                "away": 9.3
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.5,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Deportivo es onceavo con 19 puntos y -4; el Real Madrid es segundo con 40 y +30. Ambos llegan con 7 días de descanso, así que el desgaste no explica la diferencia.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 19,
+                "away": 40
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden cambiar cuánto empuja cada lado. El criterio del árbitro define si las 23.5 faltas se cortan o se multiplican. El primer gol decide si el Deportivo se estira o se encierra.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "d4d8fc2db96c945d",
+        "generatedAt": "2026-12-16T20:19:50.921Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.94,

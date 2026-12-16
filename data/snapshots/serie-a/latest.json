@@ -5,7 +5,7 @@
   "season": "serie-a-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 16",
-  "updatedAt": "2026-12-16T05:06:06.235Z",
+  "updatedAt": "2026-12-16T20:18:27.225Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -12589,6 +12589,84 @@
     },
     "serie-a-2026-27-md16-venezia-monza": {
       "game": "serie-a-2026-27-md16-venezia-monza",
+      "cortex": {
+        "headline": "Venezia favorito leve en casa, pero Monza llega mejor en tabla y descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Monza llega mejor: es 14º con 16 puntos y una diferencia de -6, frente al 19º de Venezia con 11 puntos y -16. Además acumula 15 días de descanso contra los 8 del local, que juega en casa con la probabilidad más alta del partido, 38 %.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve un partido de 2.77 goles esperados, con 52 % de superar los 2.5 y 56 % de que anoten ambos. Monza aporta más en la proyección, 1.49 por 1.29 de Venezia, así que el peso ofensivo se inclina al visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.29,
+                "away": 1.49
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "56 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "52 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners suman 9.0, con Venezia al frente 4.8 por 4.2: el local empuja más por banda. Las faltas son casi idénticas, 11.1 y 11.0 para un total de 22.1, con 3.2 amarillas: juego cortado y parejo en infracciones.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.8,
+                "away": 4.2
+              },
+              {
+                "label": "Faltas",
+                "home": 11.1,
+                "away": 11
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.6,
+                "away": 1.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Venezia es 19º con 11 puntos en 15 partidos y diferencia de -16, con 8 días de descanso. Monza es 14º con 16 puntos, -6 y 15 días sin jugar: llega más entero y mejor ubicado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 11,
+                "away": 16
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta un partido de faltas parejas. El primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "6bad344204952af8",
+        "generatedAt": "2026-12-16T20:19:54.794Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.84,
@@ -14638,6 +14716,84 @@
     },
     "serie-a-2026-27-md16-atalanta-bc-napoli": {
       "game": "serie-a-2026-27-md16-atalanta-bc-napoli",
+      "cortex": {
+        "headline": "Atalanta en casa con favoritismo mínimo ante un Napoli parejo",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "La Atalanta llega con 22 puntos y el 40 % de probabilidad, sostenida por el local. El Napoli suma 20 puntos, tiene mejor diferencia de goles y un día más de descanso, así que la ventaja es fina.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se proyecta un partido de 2.72 goles esperados, con 51 % de pasar de 2.5 y 55 % de que ambos anoten. El reparto es casi simétrico: 1.38 para la Atalanta y 1.34 para el Napoli, sin un aportante claro.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.38,
+                "away": 1.34
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "55 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "51 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Napoli genera más tiros de esquina, 5.2 por 4.7, para un total de 9.9: empuja por los costados. Las faltas suman 17.4, con 9.1 de la Atalanta, un partido cortado sin exceso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4.7,
+                "away": 5.2
+              },
+              {
+                "label": "Faltas",
+                "home": 9.1,
+                "away": 8.3
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.4,
+                "away": 1.3
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "La Atalanta es novena con 22 puntos en 15 partidos y diferencia de 1. El Napoli es décimo con 20 puntos, diferencia de 4, y llega con 7 días de descanso por 6 del local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 22,
+                "away": 20
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden inclinar el mediocampo, y el criterio del árbitro pesa en un partido con faltas repartidas. El primer gol definiría si la Atalanta sostiene el control o el Napoli estira el ritmo.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "8238059d18fdfc2d",
+        "generatedAt": "2026-12-16T20:20:02.846Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 4.71,

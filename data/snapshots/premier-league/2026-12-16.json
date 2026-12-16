@@ -5,7 +5,7 @@
   "season": "premier-league-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 16",
-  "updatedAt": "2026-12-16T05:06:06.235Z",
+  "updatedAt": "2026-12-16T20:18:27.225Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 0,
         "away": 6,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -545,12 +545,12 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
     {
-      "id": "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951",
+      "id": "pl-2026-27-md15-hull-city-tottenham-hotspur",
       "league": "premier-league",
       "season": "premier-league-2026-27",
       "week": 15,
@@ -578,7 +578,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-16T05:06:06.235Z",
+        "observedAt": "2026-12-16T20:18:27.225Z",
         "source": "bzzoiro"
       }
     },
@@ -7437,8 +7437,8 @@
         }
       }
     },
-    "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951": {
-      "game": "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951",
+    "pl-2026-27-md15-hull-city-tottenham-hotspur": {
+      "game": "pl-2026-27-md15-hull-city-tottenham-hotspur",
       "counts": {
         "corners": {
           "home": 4.89,
@@ -11587,6 +11587,84 @@
     },
     "pl-2026-27-md16-sunderland-crystal-palace": {
       "game": "pl-2026-27-md16-sunderland-crystal-palace",
+      "cortex": {
+        "headline": "Sunderland empuja en casa y el Palace espera el error",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Sunderland parte adelante: gana en 45 % de los escenarios, contra 29 % de Crystal Palace; el empate se queda en 26 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: 2.91 goles esperados en total, con 79 % de más de 1.5 y 55 % de más de 2.5. El Sunderland aporta más con 1.65 esperados frente a 1.25 del Palace, y el 58 % de ambos anotan sostiene la idea de ida y vuelta.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.65,
+                "away": 1.25
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "58 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "55 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Sunderland empuja con 5.2 tiros de esquina por 4.0 del Palace, 9.2 en total. Las faltas suman 22.9, con el Palace más duro en 12.2 y 2.3 amarillas: partido cortado y con pocas pausas limpias.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.2,
+                "away": 4
+              },
+              {
+                "label": "Faltas",
+                "home": 10.7,
+                "away": 12.2
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.7,
+                "away": 2.3
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Sunderland es 17 con 13 puntos y diferencia de menos 11. El Palace es 20 con 11 puntos y menos 16. Ambos llegan con 7 días de descanso, así que el desgaste no separa a ninguno.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 13,
+                "away": 11
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden quitarle peso al ataque del Sunderland. El criterio del árbitro define qué tan cortado se juega con tantas faltas. El primer gol cambia el guion: si el Palace anota, se mete atrás y el local pierde espacios.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "f15facfc0f515aaf",
+        "generatedAt": "2026-12-16T20:19:21.643Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.21,
@@ -12916,6 +12994,84 @@
     },
     "pl-2026-27-md16-brighton-hove-albion-ipswich-town": {
       "game": "pl-2026-27-md16-brighton-hove-albion-ipswich-town",
+      "cortex": {
+        "headline": "Brighton manda en casa ante un Ipswich que casi no marca",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Brighton llega tercero con 27 puntos y una diferencia de 17, sostenido por 76 % de probabilidad de quedarse con el partido en casa. El Ipswich es decimoctavo con 12 puntos y diferencia de -13, y su visita se sostiene en un 9 % de probabilidad.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve abierto: el total esperado es 3.24 y el 64 % apunta a más de 2.5 goles. El Brighton concentra el aporte con 2.41 esperados frente a 0.83 del Ipswich, y el 51 % de ambos anotan deja margen al visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.41,
+                "away": 0.83
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "51 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "64 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Brighton empuja con 5.9 tiros de esquina por 3.6 del Ipswich, 9.5 en total. Las faltas suman 23.1, con 12.3 del local y 10.8 del visitante: partido con contacto, cortado en tramos y con el local sosteniendo el ataque.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.9,
+                "away": 3.6
+              },
+              {
+                "label": "Faltas",
+                "home": 12.3,
+                "away": 10.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 2,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Brighton es tercero con 27 puntos en 15 partidos y llega con 7 días de descanso. El Ipswich es decimoctavo con 12 puntos en 15 partidos y tuvo 8 días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 27,
+                "away": 12
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del Brighton. El criterio del árbitro define cuánto se corta el juego con 23.1 faltas. Un primer gol temprano del Ipswich obliga al local a estirarse y abre el ritmo.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "8c2eda2220276ce0",
+        "generatedAt": "2026-12-16T20:19:28.428Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.9,
@@ -13558,6 +13714,84 @@
     },
     "pl-2026-27-md16-arsenal-manchester-united": {
       "game": "pl-2026-27-md16-arsenal-manchester-united",
+      "cortex": {
+        "headline": "Arsenal líder con 34 puntos ante un United penúltimo",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Arsenal parte adelante: gana en 72 % de los escenarios, contra 11 % de Man. United; el empate se queda en 17 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 3.14 goles: el Arsenal aporta 2.27 y el United 0.87. El 62 % de más de 2.5 y el 52 % de ambos anotan hablan de un marcador abierto, con el peso ofensivo cargado al local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.27,
+                "away": 0.87
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "52 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "62 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Arsenal empuja con 5.8 tiros de esquina por 3.7 del United, 9.5 en total. Las faltas suman 24.6, con el visitante más duro en 13.7, y 4.3 amarillas anticipan un juego cortado y con pocas pausas limpias.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.8,
+                "away": 3.7
+              },
+              {
+                "label": "Faltas",
+                "home": 10.9,
+                "away": 13.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.6,
+                "away": 2.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Arsenal está primero con 34 puntos en 15 partidos y diferencia de 13. El Manchester United es penúltimo con 11 puntos y diferencia de -13. Los dos llegan con siete días de descanso.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 34,
+                "away": 11
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del local o la contención del visitante. El criterio del árbitro define cuánto se corta el ritmo, y el primer gol decide si el United se abre o se repliega.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "ba346881071ba170",
+        "generatedAt": "2026-12-16T20:19:31.694Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.75,
