@@ -328,7 +328,7 @@
 }
 
 .pl-acct-handle-link:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -424,7 +424,7 @@
 
 .pl-acct-input:focus-visible,
 .pl-acct-unit-input:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-color: var(--pl-brand);
 }
@@ -619,7 +619,7 @@ html[data-theme="light"] .pl-acct-card-stage .pl-referral-card-fallback-inner {
 .pl-prefs-tz-auto-btn:focus-visible,
 .pl-acct-seg-btn:focus-visible,
 .pl-acct-risk-card:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -1676,7 +1676,7 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
 }
 
 .pl-prefs-sport-tab:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
   border-radius: 6px;
 }
@@ -1773,7 +1773,7 @@ html[data-theme="light"] .pl-acct-status-pill--warn {
 }
 
 .pl-prefs-country-row:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
   border-radius: 11px;
 }
@@ -2068,7 +2068,7 @@ dialog.pl-native-dialog.pl-prefs-modal[open] {
 }
 
 .pl-prefs-tz-option:focus-visible {
-  outline: 2px solid var(--pl-focus-ring);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 
