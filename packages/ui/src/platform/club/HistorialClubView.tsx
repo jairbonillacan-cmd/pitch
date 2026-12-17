@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, lazy, useCallback, useId, useMemo, useState } from "react";
-import { canonicalGameHref } from "@pitchlab/contracts";
+import { canonicalGameHref } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
