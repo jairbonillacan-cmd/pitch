@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga",
-  "observedAt": "2026-12-17T17:14:31.032Z",
+  "observedAt": "2026-12-17T21:29:14.148Z",
   "entries": [
     {
       "gameId": "bundesliga-2026-27-md13-borussia-dortmund-augsburg",
@@ -214,7 +214,7 @@
       "gameId": "bundesliga-2026-27-md14-augsburg-paderborn",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
@@ -237,7 +237,7 @@
       "gameId": "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
@@ -260,22 +260,22 @@
       "gameId": "bundesliga-2026-27-md14-bayern-munchen-werder-bremen",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 19433.866903,
-          "price": 0.695
+          "volume": 29182.58159,
+          "price": 0.725
         },
         {
           "side": "draw",
-          "volume": 682.566983,
-          "price": 0.165
+          "volume": 1994.690511,
+          "price": 0.155
         },
         {
           "side": "away",
-          "volume": 15419.736862,
-          "price": 0.135
+          "volume": 15640.540216,
+          "price": 0.125
         }
       ]
     },
@@ -283,7 +283,7 @@
       "gameId": "bundesliga-2026-27-md14-elversberg-hamburger",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
@@ -292,12 +292,12 @@
         },
         {
           "side": "draw",
-          "volume": 0,
+          "volume": 2.5974,
           "price": 0.235
         },
         {
           "side": "away",
-          "volume": 8.333334,
+          "volume": 50.000001,
           "price": 0.235
         }
       ]
@@ -306,7 +306,7 @@
       "gameId": "bundesliga-2026-27-md14-freiburg-stuttgart",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
@@ -329,17 +329,17 @@
       "gameId": "bundesliga-2026-27-md14-mainz-koln",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
-          "volume": 88.7,
-          "price": 0.495
+          "volume": 141.529998,
+          "price": 0.485
         },
         {
           "side": "draw",
           "volume": 40.166667,
-          "price": 0.24
+          "price": 0.245
         },
         {
           "side": "away",
@@ -352,7 +352,7 @@
       "gameId": "bundesliga-2026-27-md14-rb-leipzig-borussia-dortmund",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
@@ -361,7 +361,7 @@
         },
         {
           "side": "draw",
-          "volume": 14.757827,
+          "volume": 17.355227,
           "price": 0.235
         },
         {
@@ -375,7 +375,7 @@
       "gameId": "bundesliga-2026-27-md14-schalke-borussia-monchengladbach",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
@@ -398,12 +398,12 @@
       "gameId": "bundesliga-2026-27-md14-union-berlin-hoffenheim",
       "source": "polymarket",
       "unit": "usd",
-      "observedAt": "2026-12-17T17:14:31.032Z",
+      "observedAt": "2026-12-17T21:29:14.148Z",
       "outcomes": [
         {
           "side": "home",
           "volume": 0,
-          "price": 0.245
+          "price": 0.255
         },
         {
           "side": "draw",
@@ -413,7 +413,7 @@
         {
           "side": "away",
           "volume": 529.523159,
-          "price": 0.545
+          "price": 0.535
         }
       ]
     }

@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "16 dic – 20 dic",
-  "updatedAt": "2026-12-17T17:04:56.516Z",
+  "updatedAt": "2026-12-17T21:28:33.729Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -388,7 +388,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-17T17:03:50.047Z",
+        "observedAt": "2026-12-17T21:28:12.463Z",
         "source": "bzzoiro"
       }
     },
@@ -416,7 +416,7 @@
       "result": {
         "home": 5,
         "away": 3,
-        "observedAt": "2026-12-17T17:03:50.047Z",
+        "observedAt": "2026-12-17T21:28:12.463Z",
         "source": "bzzoiro"
       }
     },
@@ -444,7 +444,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-17T17:03:50.047Z",
+        "observedAt": "2026-12-17T21:28:12.463Z",
         "source": "bzzoiro"
       }
     },
@@ -472,7 +472,7 @@
       "result": {
         "home": 3,
         "away": 4,
-        "observedAt": "2026-12-17T17:03:50.047Z",
+        "observedAt": "2026-12-17T21:28:12.463Z",
         "source": "bzzoiro"
       }
     },
@@ -1045,6 +1045,28 @@
         "name": "Ottawa Senators",
         "shortName": "Senators",
         "code": "OTT"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "nhl-2026-12-20-phi-bos",
+      "league": "nhl",
+      "season": "nhl-2026-27",
+      "startTime": "2026-12-20T18:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "nhl.boston-bruins",
+        "league": "nhl",
+        "name": "Boston Bruins",
+        "shortName": "Bruins",
+        "code": "BOS"
+      },
+      "away": {
+        "id": "nhl.philadelphia-flyers",
+        "league": "nhl",
+        "name": "Philadelphia Flyers",
+        "shortName": "Flyers",
+        "code": "PHI"
       },
       "neutralSite": false
     }
@@ -8958,6 +8980,267 @@
         "why": [
           "Senators gana en 75 % de los escenarios.",
           "Se esperan 5.87 goles: 2.12 de Blackhawks y 3.75 de Senators."
+        ]
+      }
+    },
+    "nhl-2026-12-20-phi-bos": {
+      "game": "nhl-2026-12-20-phi-bos",
+      "model": {
+        "id": "pitchlab-ratings-nhl",
+        "version": "1.0.0",
+        "status": "candidate",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 3.149268143411573,
+        "away": 2.7199379200737663,
+        "total": 5.86920606348534,
+        "margin": 0.4293302233378067
+      },
+      "x12": [
+        0.5688098236595267,
+        0,
+        0.4311901763404733
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Bruins gana",
+          "p": 0.5688098236595267,
+          "fairOdds": 1.758056837989091
+        },
+        {
+          "market": "h2h",
+          "selection": "Flyers gana",
+          "p": 0.4311901763404733,
+          "fairOdds": 2.319162297450829
+        },
+        {
+          "market": "spreads",
+          "selection": "BOS cubre",
+          "line": -1.5,
+          "p": 0.32295614418559293,
+          "fairOdds": 3.096395650009157
+        },
+        {
+          "market": "spreads",
+          "selection": "PHI cubre",
+          "line": 1.5,
+          "p": 0.6770438558144071,
+          "fairOdds": 1.4770091943262866
+        },
+        {
+          "market": "totals",
+          "selection": "Más",
+          "line": 5.5,
+          "p": 0.5330573892592263,
+          "fairOdds": 1.8759706180786082
+        },
+        {
+          "market": "totals",
+          "selection": "Menos",
+          "line": 5.5,
+          "p": 0.4669426107407737,
+          "fairOdds": 2.141590801519625
+        },
+        {
+          "market": "team_totals",
+          "selection": "BOS más de 2.5",
+          "line": 2.5,
+          "p": 0.6352888542121039,
+          "fairOdds": 1.5740871154432845
+        },
+        {
+          "market": "team_totals",
+          "selection": "BOS menos de 2.5",
+          "line": 2.5,
+          "p": 0.3647111457878961,
+          "fairOdds": 2.741895912831704
+        },
+        {
+          "market": "team_totals",
+          "selection": "PHI más de 2.5",
+          "line": 2.5,
+          "p": 0.5371384730103486,
+          "fairOdds": 1.8617173229010797
+        },
+        {
+          "market": "team_totals",
+          "selection": "PHI menos de 2.5",
+          "line": 2.5,
+          "p": 0.46286152698965144,
+          "fairOdds": 2.1604733633918074
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Ganador (incluye tiempo extra)",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Bruins gana",
+              "p": 0.5688098236595267,
+              "fairOdds": 1.758056837989091
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Flyers gana",
+              "p": 0.4311901763404733,
+              "fairOdds": 2.319162297450829
+            }
+          ]
+        },
+        {
+          "group": "Puck line BOS -1.5",
+          "rows": [
+            {
+              "market": "spreads",
+              "selection": "home",
+              "label": "BOS cubre",
+              "line": -1.5,
+              "p": 0.32295614418559293,
+              "fairOdds": 3.096395650009157
+            },
+            {
+              "market": "spreads",
+              "selection": "away",
+              "label": "PHI cubre",
+              "line": 1.5,
+              "p": 0.6770438558144071,
+              "fairOdds": 1.4770091943262866
+            }
+          ]
+        },
+        {
+          "group": "Total 5.5",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over",
+              "label": "Más",
+              "line": 5.5,
+              "p": 0.5330573892592263,
+              "fairOdds": 1.8759706180786082
+            },
+            {
+              "market": "totals",
+              "selection": "under",
+              "label": "Menos",
+              "line": 5.5,
+              "p": 0.4669426107407737,
+              "fairOdds": 2.141590801519625
+            }
+          ]
+        },
+        {
+          "group": "Goles por equipo",
+          "rows": [
+            {
+              "market": "team_totals",
+              "selection": "home_over",
+              "label": "BOS más de 2.5",
+              "line": 2.5,
+              "p": 0.6352888542121039,
+              "fairOdds": 1.5740871154432845
+            },
+            {
+              "market": "team_totals",
+              "selection": "home_under",
+              "label": "BOS menos de 2.5",
+              "line": 2.5,
+              "p": 0.3647111457878961,
+              "fairOdds": 2.741895912831704
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_over",
+              "label": "PHI más de 2.5",
+              "line": 2.5,
+              "p": 0.5371384730103486,
+              "fairOdds": 1.8617173229010797
+            },
+            {
+              "market": "team_totals",
+              "selection": "away_under",
+              "label": "PHI menos de 2.5",
+              "line": 2.5,
+              "p": 0.46286152698965144,
+              "fairOdds": 2.1604733633918074
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "key": "home_projection",
+          "label": "Local",
+          "value": "3.15 goles proyectados",
+          "detail": "33 partidos esta temporada"
+        },
+        {
+          "key": "away_projection",
+          "label": "Visitante",
+          "value": "2.72 goles proyectados",
+          "detail": "36 partidos esta temporada"
+        },
+        {
+          "key": "rest",
+          "label": "Descanso",
+          "value": "BOS: 3 días de descanso",
+          "detail": "PHI: 2 días de descanso"
+        },
+        {
+          "key": "overtime",
+          "label": "Tiempo extra",
+          "value": "17 % de llegar empatados al final",
+          "detail": "se define en tiempo extra o penales"
+        }
+      ],
+      "steps": [
+        "Sincronizando NHL · corte 17 dic 2026, 21:28",
+        "Ataque y defensa actualizados partido a partido (1944 partidos)",
+        "Goles de tiempo regular separados del tiempo extra",
+        "Proyección 3.15 – 2.72 · margen +0.43",
+        "Simulando marcadores y tiempo extra",
+        "10 mercados listos"
+      ],
+      "inputsAsOf": "2026-12-17T21:28:12.463Z",
+      "publishedAt": "2026-12-17T21:28:12.463Z",
+      "source": "bzzoiro",
+      "picks": [
+        {
+          "profile": "intermedia",
+          "market": "spreads",
+          "selection": "away",
+          "label": "PHI cubre",
+          "line": 1.5,
+          "p": 0.6770438558144071,
+          "fairOdds": 1.4770091943262866
+        },
+        {
+          "profile": "arriesgada",
+          "market": "totals",
+          "selection": "under",
+          "label": "Menos de 5.5 goles",
+          "line": 5.5,
+          "p": 0.4669426107407737,
+          "fairOdds": 2.141590801519625
+        }
+      ],
+      "confidence": {
+        "score": 43,
+        "level": "baja",
+        "reasons": [
+          "Partido parejo",
+          "Muestra suficiente"
+        ]
+      },
+      "insights": {
+        "why": [
+          "Bruins gana en 57 % de los escenarios.",
+          "Se esperan 5.87 goles: 3.15 de Bruins y 2.72 de Flyers."
         ]
       }
     }
