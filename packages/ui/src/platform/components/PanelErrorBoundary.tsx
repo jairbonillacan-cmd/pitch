@@ -10,6 +10,7 @@ export interface PanelErrorBoundaryProps {
   readonly resetKeys?: readonly unknown[];
   readonly onClose?: () => void;
   readonly onRetry?: () => void;
+  readonly fallback?: React.ReactNode;
   readonly children: React.ReactNode;
 }
 
@@ -128,6 +129,10 @@ export class PanelErrorBoundary extends React.Component<
           {this.props.children}
         </React.Fragment>
       );
+    }
+
+    if (this.props.fallback !== undefined) {
+      return this.props.fallback;
     }
 
     const variant: PanelErrorBoundaryVariant = this.props.variant ?? "panel";

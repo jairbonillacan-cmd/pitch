@@ -1,11 +1,8 @@
 "use client";
 
-import React, { Suspense, lazy, useState } from "react";
+import React, { useState } from "react";
 import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
-
-const LazyPublicReferralCard3D = lazy(() =>
-  import("./ReferralCard3D").then((m) => ({ default: m.ReferralCard3D })),
-);
+import { ReferralCard3D } from "./ReferralCard3D";
 
 export function UltraPassCardStageIsland(): React.JSX.Element {
   const [flipped, setFlipped] = useState(false);
@@ -24,18 +21,16 @@ export function UltraPassCardStageIsland(): React.JSX.Element {
           }
           onClick={() => setFlipped((prev) => !prev)}
         >
-          <Suspense fallback={<div className="pl-referral-card-fallback" aria-hidden="true" />}>
-            <LazyPublicReferralCard3D
-              code="ACCESO TOTAL"
-              tierLabel="ULTRA"
-              bottomLeftLabel="Pase Ultra"
-              backSubtitle="Pase PitchLab Ultra · Sin niveles"
-              flipped={flipped}
-              onFlipChange={setFlipped}
-              asDecorativeChild
-              autoRotate
-            />
-          </Suspense>
+          <ReferralCard3D
+            code="ACCESO TOTAL"
+            tierLabel="ULTRA"
+            bottomLeftLabel="Pase Ultra"
+            backSubtitle="Pase PitchLab Ultra · Sin niveles"
+            flipped={flipped}
+            onFlipChange={setFlipped}
+            asDecorativeChild
+            autoRotate
+          />
         </button>
       </PanelErrorBoundary>
     </div>
