@@ -82,6 +82,22 @@ const loadCommandPalette = () => {
   return import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
 };
 const LazyCommandPaletteModal = lazy(loadCommandPalette);
+const CMDK_IDLE_DELAY_MS = 600;
+const CMDK_IDLE_TIMEOUT_MS = 2_500;
+const CMDK_IDLE_FALLBACK_MS = 1_500;
+function canIdlePrefetchCommandPalette(): boolean {
+  if (typeof navigator === "undefined" || !("connection" in navigator)) return true;
+  const connection: unknown = navigator.connection;
+  if (typeof connection !== "object" || connection === null) return true;
+  if ("saveData" in connection && connection.saveData === true) return false;
+  if (
+    "effectiveType" in connection &&
+    (connection.effectiveType === "2g" || connection.effectiveType === "slow-2g")
+  ) {
+    return false;
+  }
+  return true;
+}
 let cmdkPreloaded = false;
 function prepareCommandPalette() {
   ensureLazyCss("cmd-palette");
@@ -191,6 +207,64 @@ function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Eleme
   const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useModalOverlayState();
   const { requestFullShell } = usePlatformActions();
   const [cmdkMounted, setCmdkMounted] = useState(false);
+
+  useSafeEffect(() => {
+    if (!inClubApp || typeof window === "undefined") return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        prepareCommandPalette();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [inClubApp]);
+
+  useSafeEffect(() => {
+    if (!inClubApp || cmdkPreloaded || typeof window === "undefined") return undefined;
+    if (!canIdlePrefetchCommandPalette()) return undefined;
+    let cancelled = false;
+    let delayTimer: number | null = null;
+    let idleHandle: number | null = null;
+    let fallbackTimer: number | null = null;
+    const run = () => {
+      if (!cancelled && !cmdkPreloaded && canIdlePrefetchCommandPalette()) {
+        prepareCommandPalette();
+      }
+    };
+    const scheduleIdle = () => {
+      if (cancelled || cmdkPreloaded) return;
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(run, { timeout: CMDK_IDLE_TIMEOUT_MS });
+      } else {
+        fallbackTimer = window.setTimeout(run, CMDK_IDLE_FALLBACK_MS);
+      }
+    };
+    const armDelay = () => {
+      if (cancelled || cmdkPreloaded || delayTimer !== null) return;
+      delayTimer = window.setTimeout(scheduleIdle, CMDK_IDLE_DELAY_MS);
+    };
+    const waitForLoad = typeof document !== "undefined" && document.readyState !== "complete";
+    if (waitForLoad) {
+      window.addEventListener("load", armDelay, { once: true });
+    } else {
+      armDelay();
+    }
+    return () => {
+      cancelled = true;
+      if (waitForLoad) {
+        window.removeEventListener("load", armDelay);
+      }
+      if (delayTimer !== null) {
+        window.clearTimeout(delayTimer);
+      }
+      if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+  }, [inClubApp]);
 
   useSafeEffect(() => {
     if (!inClubApp || !cmdkOpen || typeof window === "undefined") return;

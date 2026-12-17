@@ -5,6 +5,7 @@ import React, {
   lazy,
   startTransition,
   useCallback,
+  useDeferredValue,
   useId,
   useMemo,
   useRef,
@@ -174,6 +175,14 @@ function getServerVisibilitySnapshot(): boolean {
   return true;
 }
 
+function hasHorizontalOverflow(el: HTMLElement): boolean {
+  const parent = el.parentElement;
+  if (!parent) return false;
+  if (parent.scrollWidth > parent.clientWidth + 1) return true;
+  const grandParent = parent.parentElement;
+  return Boolean(grandParent && grandParent.scrollWidth > grandParent.clientWidth + 1);
+}
+
 function areGameListsStructurallySame(
   prev: readonly PlatformGame[],
   next: readonly PlatformGame[],
@@ -305,6 +314,7 @@ export function PicksFinderClubView({
   );
 
   const [timing, setTiming] = useState<TimingMode>("upcoming");
+  const deferredTiming = useDeferredValue(timing);
   const [groupMode, setGroupMode] = useState<GroupMode>("match");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sport, setSport] = useState<ScreenerSportFilter>("all");
@@ -658,7 +668,7 @@ export function PicksFinderClubView({
     [stableDatasetGames],
   );
   const liveBoard = useLiveScoreboard(
-    viewerRole !== "visitor" && (timing === "live" || hasDatasetLiveGames) && isPageVisible,
+    viewerRole !== "visitor" && (deferredTiming === "live" || hasDatasetLiveGames) && isPageVisible,
   );
 
   const liveTrackedByPickId = useMemo(() => {
@@ -724,7 +734,13 @@ export function PicksFinderClubView({
     () => cachedLivePickProgressFn,
   );
   useSafeEffect(() => {
-    if (timing !== "live" || livePickProgressFn) return;
+    if (
+      deferredTiming !== "live" ||
+      livePickProgressFn ||
+      (!hasDatasetLiveGames && liveTrackedItems.length === 0)
+    ) {
+      return;
+    }
     let active = true;
     void loadLivePickProgress().then((fn) => {
       if (active) {
@@ -736,7 +752,7 @@ export function PicksFinderClubView({
     return () => {
       active = false;
     };
-  }, [timing, livePickProgressFn]);
+  }, [deferredTiming, hasDatasetLiveGames, livePickProgressFn, liveTrackedItems.length]);
 
   const all = useMemo<ScreenerItem[]>(() => buildAllScreenerItems({
     screenerGames,
@@ -915,48 +931,48 @@ export function PicksFinderClubView({
         setVisibleGamesCount(INITIAL_GAMES_SHOWN);
         setPerMatchVisibleCounts({});
         setFlatShown(INITIAL_FLAT_PICKS);
+      });
 
-        if (activePresetId === presetId) {
-          setTiming("upcoming");
-          setSort("recomendados");
-          setBand("all");
-          setFamily("all");
-          setPickTypeFilter("all");
-          setOnlyPositiveEdge(false);
-          setOnlyRecommended(true);
-          return;
-        }
-
-        if (presetId === "en-vivo") {
-          setTiming("live");
-          return;
-        }
-
+      if (activePresetId === presetId) {
         setTiming("upcoming");
+        setSort("recomendados");
         setBand("all");
         setFamily("all");
         setPickTypeFilter("all");
         setOnlyPositiveEdge(false);
         setOnlyRecommended(true);
-        setSort("recomendados");
+        return;
+      }
 
-        if (presetId === "mejor-valor") {
-          setOnlyPositiveEdge(true);
-          setSort("ev");
-        } else if (presetId === "alta-prob") {
-          setBand("alta");
-          setOnlyRecommended(false);
-          setSort("p");
-        } else if (presetId === "goles") {
-          setFamily("goles");
-        } else if (presetId === "principales") {
-          setFamily("resultado");
-          setPickTypeFilter("team_match");
-        } else if (presetId === "props") {
-          setFamily("props");
-          setOnlyRecommended(false);
-        }
-      });
+      if (presetId === "en-vivo") {
+        setTiming("live");
+        return;
+      }
+
+      setTiming("upcoming");
+      setBand("all");
+      setFamily("all");
+      setPickTypeFilter("all");
+      setOnlyPositiveEdge(false);
+      setOnlyRecommended(true);
+      setSort("recomendados");
+
+      if (presetId === "mejor-valor") {
+        setOnlyPositiveEdge(true);
+        setSort("ev");
+      } else if (presetId === "alta-prob") {
+        setBand("alta");
+        setOnlyRecommended(false);
+        setSort("p");
+      } else if (presetId === "goles") {
+        setFamily("goles");
+      } else if (presetId === "principales") {
+        setFamily("resultado");
+        setPickTypeFilter("team_match");
+      } else if (presetId === "props") {
+        setFamily("props");
+        setOnlyRecommended(false);
+      }
     },
     [activePresetId],
   );
@@ -1032,31 +1048,59 @@ export function PicksFinderClubView({
     [positionFilter],
   );
 
+  const filterSnapshot = useMemo(
+    () => ({
+      band,
+      directionFilter,
+      effectiveIncludeTrivial,
+      family,
+      groupMode,
+      league,
+      matchesOddsRange,
+      matchesPosition,
+      matchesWindow,
+      normalizedSearch,
+      onlyPositiveEdge,
+      onlyRecommended,
+      periodFilter,
+      pickTypeFilter,
+      sort,
+      sport,
+      teamFilter,
+      timing,
+    }),
+    [
+      band, directionFilter, effectiveIncludeTrivial, family, groupMode, league,
+      matchesOddsRange, matchesPosition, matchesWindow, normalizedSearch, onlyPositiveEdge,
+      onlyRecommended, periodFilter, pickTypeFilter, sort, sport, teamFilter, timing,
+    ],
+  );
+  const deferredFilters = useDeferredValue(filterSnapshot);
+  const deferredGroupMode = deferredFilters.groupMode;
+  const deferredListTiming = deferredFilters.timing;
+  const isFilterListPending = deferredFilters !== filterSnapshot;
+
   const singlePassEvaluation = useMemo(() => evaluateScreenerSinglePass({
     all,
-    band,
-    directionFilter,
-    effectiveIncludeTrivial,
-    family,
-    league,
+    band: deferredFilters.band,
+    directionFilter: deferredFilters.directionFilter,
+    effectiveIncludeTrivial: deferredFilters.effectiveIncludeTrivial,
+    family: deferredFilters.family,
+    league: deferredFilters.league,
     liveTrackedItems,
-    matchesOddsRange,
-    matchesPosition,
-    matchesWindow,
-    normalizedSearch,
-    onlyPositiveEdge,
-    onlyRecommended,
-    periodFilter,
-    pickTypeFilter,
-    sort,
-    sport,
-    teamFilter,
-    timing,
-  }), [
-    all, band, directionFilter, effectiveIncludeTrivial, family, league, liveTrackedItems,
-    matchesOddsRange, matchesPosition, matchesWindow, normalizedSearch, onlyPositiveEdge,
-    onlyRecommended, periodFilter, pickTypeFilter, sort, sport, teamFilter, timing,
-  ]);
+    matchesOddsRange: deferredFilters.matchesOddsRange,
+    matchesPosition: deferredFilters.matchesPosition,
+    matchesWindow: deferredFilters.matchesWindow,
+    normalizedSearch: deferredFilters.normalizedSearch,
+    onlyPositiveEdge: deferredFilters.onlyPositiveEdge,
+    onlyRecommended: deferredFilters.onlyRecommended,
+    periodFilter: deferredFilters.periodFilter,
+    pickTypeFilter: deferredFilters.pickTypeFilter,
+    sort: deferredFilters.sort,
+    sport: deferredFilters.sport,
+    teamFilter: deferredFilters.teamFilter,
+    timing: deferredFilters.timing,
+  }), [all, deferredFilters, liveTrackedItems]);
 
   const { rows, counts, localTimingCounts, localLeagues, teams } = singlePassEvaluation;
 
@@ -1144,6 +1188,7 @@ export function PicksFinderClubView({
   const visibleFlatRows = useMemo(() => rows.slice(0, flatShown), [flatShown, rows]);
 
   const groupedByMarket = useMemo(() => {
+    if (deferredGroupMode !== "market") return [];
     const map = new Map<Exclude<LegacyFamilyGroup, "all">, ScreenerItem[]>();
     for (const item of visibleFlatRows) {
       const arr = map.get(item.family) ?? [];
@@ -1155,7 +1200,7 @@ export function PicksFinderClubView({
       label: MARKET_FAMILY_SHORT_LABELS[key],
       items,
     }));
-  }, [visibleFlatRows]);
+  }, [deferredGroupMode, visibleFlatRows]);
 
   const activeLabItem = useMemo<ScreenerItem | null>(() => {
     if (!activeLabPickId) return null;
@@ -1362,8 +1407,8 @@ export function PicksFinderClubView({
   }, []);
 
   const handleSelectTiming = useCallback((nextTiming: TimingMode) => {
+    setTiming(nextTiming);
     startTransition(() => {
-      setTiming(nextTiming);
       setVisibleGamesCount(INITIAL_GAMES_SHOWN);
       setFlatShown(INITIAL_FLAT_PICKS);
     });
@@ -1559,7 +1604,9 @@ export function PicksFinderClubView({
                         onPointerEnter={() => {
                           if (tabItem.id === "live") {
                             void loadPicksLiveTrackerSection();
-                            void loadLivePickProgress();
+                            if (hasDatasetLiveGames || liveTrackedItems.length > 0) {
+                              void loadLivePickProgress();
+                            }
                           } else if (tabItem.id === "settled") {
                             void loadPicksSettledKpiSection();
                           }
@@ -1567,7 +1614,9 @@ export function PicksFinderClubView({
                         onFocus={() => {
                           if (tabItem.id === "live") {
                             void loadPicksLiveTrackerSection();
-                            void loadLivePickProgress();
+                            if (hasDatasetLiveGames || liveTrackedItems.length > 0) {
+                              void loadLivePickProgress();
+                            }
                           } else if (tabItem.id === "settled") {
                             void loadPicksSettledKpiSection();
                           }
@@ -1579,11 +1628,13 @@ export function PicksFinderClubView({
                           }
                           if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
                             window.requestAnimationFrame(() => {
-                              targetBtn.scrollIntoView({
-                                behavior: "auto",
-                                inline: "nearest",
-                                block: "nearest",
-                              });
+                              if (hasHorizontalOverflow(targetBtn)) {
+                                targetBtn.scrollIntoView({
+                                  behavior: "auto",
+                                  inline: "nearest",
+                                  block: "nearest",
+                                });
+                              }
                             });
                           }
                         }}
@@ -1609,11 +1660,13 @@ export function PicksFinderClubView({
                           }
                           if (btn && typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
                             window.requestAnimationFrame(() => {
-                              btn.scrollIntoView({
-                                behavior: "auto",
-                                inline: "nearest",
-                                block: "nearest",
-                              });
+                              if (hasHorizontalOverflow(btn)) {
+                                btn.scrollIntoView({
+                                  behavior: "auto",
+                                  inline: "nearest",
+                                  block: "nearest",
+                                });
+                              }
                             });
                           }
                         }}
@@ -1637,8 +1690,10 @@ export function PicksFinderClubView({
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
-                    setVisibleGamesCount(INITIAL_GAMES_SHOWN);
-                    setFlatShown(INITIAL_FLAT_PICKS);
+                    startTransition(() => {
+                      setVisibleGamesCount(INITIAL_GAMES_SHOWN);
+                      setFlatShown(INITIAL_FLAT_PICKS);
+                    });
                   }}
                   placeholder="Buscar equipo, mercado o jugador…"
                   className="pl-scr-search-input"
@@ -1677,7 +1732,7 @@ export function PicksFinderClubView({
             </div>
           </header>
 
-          {timing === "upcoming" && featuredPotd ? (
+          {deferredListTiming === "upcoming" && featuredPotd ? (
             <ScreenerPotdSection
               featuredPotd={featuredPotd}
               secondaryPotds={secondaryPotds}
@@ -1695,6 +1750,7 @@ export function PicksFinderClubView({
               className="pl-scr-main"
               role="tabpanel"
               aria-labelledby={`${tabsUid}-tab-${timing}`}
+              aria-busy={isFilterListPending || undefined}
               data-picks-main=""
             >
               <div
@@ -1729,10 +1785,10 @@ export function PicksFinderClubView({
                 })}
               </div>
 
-              {timing === "live" ? (
+              {deferredListTiming === "live" ? (
                 <PanelErrorBoundary
                   title="No pudimos cargar el seguimiento en vivo"
-                  resetKeys={[timing, liveTrackedItems.length]}
+                  resetKeys={[deferredListTiming, liveTrackedItems.length]}
                 >
                   <Suspense fallback={null}>
                     <LazyPicksLiveTrackerSection
@@ -1745,13 +1801,13 @@ export function PicksFinderClubView({
                 </PanelErrorBoundary>
               ) : null}
 
-              {timing === "settled" ? (
+              {deferredListTiming === "settled" ? (
                 <PanelErrorBoundary
                   title="No pudimos cargar el resumen liquidado"
-                  resetKeys={[timing, rows.length]}
+                  resetKeys={[deferredListTiming, rows.length]}
                 >
                   <Suspense fallback={null}>
-                    <LazyPicksSettledKpiSection rows={rows} timing={timing} />
+                    <LazyPicksSettledKpiSection rows={rows} timing={deferredListTiming} />
                   </Suspense>
                 </PanelErrorBoundary>
               ) : null}
@@ -1760,48 +1816,48 @@ export function PicksFinderClubView({
                 <div data-screener-empty="">
                   <SofascoreEmptyState
                     title={
-                      timing === "live"
+                      deferredListTiming === "live"
                         ? "No hay partidos en vivo con picks activos en este momento"
-                        : timing === "settled"
+                        : deferredListTiming === "settled"
                           ? "No hay picks liquidados FT con estos filtros"
                           : "No hay picks que coincidan con los criterios seleccionados"
                     }
                     description={
-                      timing === "live"
+                      deferredListTiming === "live"
                         ? "Revisa los picks recomendados de los próximos partidos o los de partidos terminados."
                         : "Ajusta los filtros del panel derecho o incluye cuotas menores a 1.25 para ampliar resultados."
                     }
                     actionLabel={
                       activeAdvancedCount > 0
                         ? "Restablecer criterios"
-                        : timing === "upcoming" && onlyRecommended
+                        : deferredListTiming === "upcoming" && deferredFilters.onlyRecommended
                           ? "Mostrar todos los picks"
-                          : timing !== "upcoming"
+                          : deferredListTiming !== "upcoming"
                             ? "Ver recomendados"
                             : undefined
                     }
                     onAction={
                       activeAdvancedCount > 0
                         ? resetAllFilters
-                        : timing === "upcoming" && onlyRecommended
+                        : deferredListTiming === "upcoming" && deferredFilters.onlyRecommended
                           ? () => {
                               startTransition(() => {
                                 setOnlyRecommended(false);
                                 setIncludeTrivialOdds(true);
                               });
                             }
-                          : timing !== "upcoming"
+                          : deferredListTiming !== "upcoming"
                             ? () => handleSelectTiming("upcoming")
                             : undefined
                     }
                   />
                 </div>
-              ) : groupMode === "match" ? (
+              ) : deferredGroupMode === "match" ? (
                 <div
-                  key={`match:${timing}`}
+                  key={`match:${deferredListTiming}`}
                   className="pl-scr-groups pl-soft-reveal pl-soft-busy"
                   data-screener-view="match"
-                  data-loading-soft={screenerPageFetch.loading ? "true" : undefined}
+                  data-loading-soft={screenerPageFetch.loading || isFilterListPending ? "true" : undefined}
                 >
                   {visibleMatchGroups.map(({ game, liveEntry, items }) => {
                     const isCollapsed = collapsedGroups.has(`m:${game.id}`);
@@ -1832,7 +1888,7 @@ export function PicksFinderClubView({
                               caption={`Picks de ${game.home.name} vs ${game.away.name}`}
                               showMatchMeta={false}
                               tableKey={`m-${game.id}`}
-                              timing={timing}
+                              timing={deferredListTiming}
                               viewerRole={viewerRole}
                               oddsFormat={oddsFormat}
                               manualOddsByPick={manualOddsByPick}
@@ -1882,12 +1938,12 @@ export function PicksFinderClubView({
                     </div>
                   ) : null}
                 </div>
-              ) : groupMode === "market" ? (
+              ) : deferredGroupMode === "market" ? (
                 <div
-                  key={`market:${timing}`}
+                  key={`market:${deferredListTiming}`}
                   className="pl-scr-groups pl-soft-reveal pl-soft-busy"
                   data-screener-view="market"
-                  data-loading-soft={screenerPageFetch.loading ? "true" : undefined}
+                  data-loading-soft={screenerPageFetch.loading || isFilterListPending ? "true" : undefined}
                 >
                   {groupedByMarket.map((grp) => {
                     const isCollapsed = collapsedGroups.has(`k:${grp.key}`);
@@ -1912,7 +1968,7 @@ export function PicksFinderClubView({
                             caption={`Picks de ${grp.label}`}
                             showMatchMeta
                             tableKey={`k-${grp.key}`}
-                            timing={timing}
+                            timing={deferredListTiming}
                             viewerRole={viewerRole}
                             oddsFormat={oddsFormat}
                             manualOddsByPick={manualOddsByPick}
@@ -1951,7 +2007,7 @@ export function PicksFinderClubView({
                       caption={`${rows.length} picks filtrados`}
                       showMatchMeta
                       tableKey="flat"
-                      timing={timing}
+                      timing={deferredListTiming}
                       viewerRole={viewerRole}
                       oddsFormat={oddsFormat}
                       manualOddsByPick={manualOddsByPick}

@@ -1,6 +1,15 @@
 "use client";
 
-import React, { Suspense, lazy, useCallback, useId, useMemo, useRef, useState } from "react";
+import React, {
+  Suspense,
+  lazy,
+  useCallback,
+  useDeferredValue,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   canonicalGameHref,
   canonicalPlayerHref,
@@ -102,10 +111,27 @@ const loadStandingsBracketsSection = () => {
   }));
 };
 const LazyStandingsBracketsSection = lazy(loadStandingsBracketsSection);
+let standingsBracketsPrefetched = false;
+function canIdlePrefetchStandings(): boolean {
+  if (typeof navigator === "undefined" || !("connection" in navigator)) return true;
+  const connection: unknown = navigator.connection;
+  if (typeof connection !== "object" || connection === null) return true;
+  if ("saveData" in connection && connection.saveData === true) return false;
+  if (
+    "effectiveType" in connection &&
+    (connection.effectiveType === "2g" || connection.effectiveType === "slow-2g")
+  ) {
+    return false;
+  }
+  return true;
+}
 function prefetchStandingsBracketsSection(): void {
   ensureLazyCss("standings-brackets");
+  if (standingsBracketsPrefetched) return;
+  standingsBracketsPrefetched = true;
   void loadStandingsBracketsSection().catch((err) => {
     void err;
+    standingsBracketsPrefetched = false;
   });
 }
 const LazyMatchInjuriesPanel = lazy(() =>
@@ -1335,6 +1361,41 @@ export function HomeMatchDetailPanel({
   const activeTab: DetailTabKey = availableTabs.some((t) => t.id === requestedTab)
     ? requestedTab
     : "picks";
+  const deferredTab = useDeferredValue(activeTab);
+  const renderedTab: DetailTabKey = availableTabs.some((t) => t.id === deferredTab)
+    ? deferredTab
+    : "picks";
+
+  useSafeEffect(() => {
+    if (
+      parsedStandings === null ||
+      standingsBracketsPrefetched ||
+      typeof window === "undefined" ||
+      !canIdlePrefetchStandings()
+    ) {
+      return undefined;
+    }
+    let cancelled = false;
+    const run = () => {
+      if (!cancelled && !standingsBracketsPrefetched && canIdlePrefetchStandings()) {
+        prefetchStandingsBracketsSection();
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(run, { timeout: 2_000 });
+      return () => {
+        cancelled = true;
+        if (typeof window.cancelIdleCallback === "function") {
+          window.cancelIdleCallback(idleId);
+        }
+      };
+    }
+    const timerId = window.setTimeout(run, 500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [parsedStandings]);
 
   const selectTab = useCallback(
     (nextTab: DetailTabKey, focusButton = false) => {
@@ -1385,7 +1446,7 @@ export function HomeMatchDetailPanel({
       : null;
   const hasMetaStripContent = Boolean(venueName || refereeName || supportsReferees);
 
-  const activeTabId = `${uid}-tab-${activeTab}`;
+  const renderedTabId = `${uid}-tab-${renderedTab}`;
 
   return (
     <section
@@ -1649,6 +1710,7 @@ export function HomeMatchDetailPanel({
               onClick={() => selectTab(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
               onPointerEnter={tab.id === "standings" ? prefetchStandingsBracketsSection : undefined}
+              onTouchStart={tab.id === "standings" ? prefetchStandingsBracketsSection : undefined}
               onFocus={tab.id === "standings" ? prefetchStandingsBracketsSection : undefined}
               {...(selected
                 ? ({ focusgroupstart: "" } as React.ButtonHTMLAttributes<HTMLButtonElement>)
@@ -1664,11 +1726,11 @@ export function HomeMatchDetailPanel({
       </div>
 
       <div
-        key={`${game.id}:${activeTab}`}
+        key={`${game.id}:${renderedTab}`}
         role="tabpanel"
-        aria-labelledby={activeTabId}
+        aria-labelledby={renderedTabId}
         className="pl-home-md-tabpanel pl-home-md-pane-reveal"
-        data-home-detail-tabpanel={activeTab}
+        data-home-detail-tabpanel={renderedTab}
       >
         {previewError && !isPreviewLoading ? (
           <div className="pl-home-md-error" role="alert">
@@ -1683,7 +1745,7 @@ export function HomeMatchDetailPanel({
           </div>
         ) : null}
 
-        {activeTab === "picks" ? (
+        {renderedTab === "picks" ? (
           <div className="pl-home-md-picks-pane">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div
@@ -1720,7 +1782,7 @@ export function HomeMatchDetailPanel({
             {activePicksMode === "jugadores" ? (
               <PanelErrorBoundary
                 title="No pudimos cargar los picks de jugadores"
-                resetKeys={[game.id, activeTab, activePicksMode]}
+                resetKeys={[game.id, renderedTab, activePicksMode]}
               >
                 <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando picks de jugadores" />}>
                   <LazyMatchPlayerPicksBoard
@@ -1981,7 +2043,7 @@ export function HomeMatchDetailPanel({
           </div>
         ) : null}
 
-        {activeTab === "stats" ? (
+        {renderedTab === "stats" ? (
           <div className="pl-home-md-stats-pane">
             {statBlocks.length > 0 ? (
               <div className="pl-home-md-stats-grid">
@@ -2032,12 +2094,12 @@ export function HomeMatchDetailPanel({
           </div>
         ) : null}
 
-        {activeTab === "timeline" ? (
+        {renderedTab === "timeline" ? (
           <div className="pl-home-md-timeline-pane">
             {momentumPoints.length > 0 ? (
               <PanelErrorBoundary
                 title="No pudimos cargar la gráfica de momento"
-                resetKeys={[game.id, activeTab, momentumPoints.length]}
+                resetKeys={[game.id, renderedTab, momentumPoints.length]}
               >
                 <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando gráfica de momento" />}>
                   <LazyMomentumChart
@@ -2054,7 +2116,7 @@ export function HomeMatchDetailPanel({
             {shotItems.length > 0 ? (
               <PanelErrorBoundary
                 title="No pudimos cargar el mapa de tiros"
-                resetKeys={[game.id, activeTab, shotItems.length]}
+                resetKeys={[game.id, renderedTab, shotItems.length]}
               >
                 <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando mapa de tiros" />}>
                   <LazyAtomicShotmapPitch
@@ -2097,11 +2159,11 @@ export function HomeMatchDetailPanel({
           </div>
         ) : null}
 
-        {activeTab === "lineups" ? (
+        {renderedTab === "lineups" ? (
           enrichedLineups ? (
             <PanelErrorBoundary
               title="No pudimos cargar las alineaciones"
-              resetKeys={[game.id, activeTab, "enriched"]}
+              resetKeys={[game.id, renderedTab, "enriched"]}
             >
               <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando alineaciones" />}>
                 <LazyMatchLineupsPanel
@@ -2117,7 +2179,7 @@ export function HomeMatchDetailPanel({
             <div className="pl-home-md-lineups-pane">
               <PanelErrorBoundary
                 title="No pudimos cargar el esquema táctico"
-                resetKeys={[game.id, activeTab, "pitch"]}
+                resetKeys={[game.id, renderedTab, "pitch"]}
               >
                 <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando esquema táctico" />}>
                   <LazyAtomicLineupPitch
@@ -2140,10 +2202,10 @@ export function HomeMatchDetailPanel({
           ) : null
         ) : null}
 
-        {activeTab === "enfrentamientos" ? (
+        {renderedTab === "enfrentamientos" ? (
           <PanelErrorBoundary
             title="No pudimos cargar los enfrentamientos"
-            resetKeys={[game.id, activeTab]}
+            resetKeys={[game.id, renderedTab]}
           >
             <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando enfrentamientos" />}>
               <LazyMatchEnfrentamientosPanel
@@ -2161,11 +2223,11 @@ export function HomeMatchDetailPanel({
           </PanelErrorBoundary>
         ) : null}
 
-        {activeTab === "standings" && parsedStandings ? (
+        {renderedTab === "standings" && parsedStandings ? (
           <div className="pl-home-md-standings-pane">
             <PanelErrorBoundary
               title="No pudimos cargar la clasificación"
-              resetKeys={[game.id, activeTab, game.league]}
+              resetKeys={[game.id, renderedTab, game.league]}
             >
               <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando clasificación" />}>
                 <LazyStandingsBracketsSection
@@ -2180,10 +2242,10 @@ export function HomeMatchDetailPanel({
           </div>
         ) : null}
 
-        {activeTab === "injuries" ? (
+        {renderedTab === "injuries" ? (
           <PanelErrorBoundary
             title="No pudimos cargar el parte médico"
-            resetKeys={[game.id, activeTab]}
+            resetKeys={[game.id, renderedTab]}
           >
             <Suspense fallback={<HomeMatchSubpanelFallback label="Cargando parte médico" />}>
               <LazyMatchInjuriesPanel

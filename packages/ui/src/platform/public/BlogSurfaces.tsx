@@ -114,7 +114,7 @@ export function BlogIndexSurface({
   const showFeatured = !activeCategory && featured !== undefined;
   const gridPosts = showFeatured ? rest : posts;
   return (
-    <PublicSiteShell hasSession={hasSession}>
+    <PublicSiteShell hasSession={hasSession} className="pl-lp--blog">
       <section className="pl-lp-section pl-lp-section--top pl-blog-hero">
         <div className="pl-lp-wrap pl-blog-hero-inner">
           {activeCategory ? (
@@ -171,7 +171,7 @@ export function BlogPostSurface({
 }): React.JSX.Element {
   const showToc = post.toc.length >= 3;
   return (
-    <PublicSiteShell hasSession={hasSession}>
+    <PublicSiteShell hasSession={hasSession} className={isPreview ? undefined : "pl-lp--blog"}>
       <article className="pl-blog-article" aria-labelledby="pl-blog-title">
         <header className="pl-lp-section pl-lp-section--top pl-blog-hero">
           <div className="pl-lp-wrap pl-blog-hero-inner pl-blog-hero-inner--post">

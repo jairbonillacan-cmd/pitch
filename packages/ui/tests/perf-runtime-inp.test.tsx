@@ -98,6 +98,10 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(src).toContain("enabled: shouldFetchScreenerPage");
     expect(src).toContain("handleSelectTiming");
     expect(src).toContain("startTransition");
+    expect(src).toContain("useDeferredValue");
+    expect(src).toContain("deferredGroupMode !== \"market\"");
+    expect(src).toContain("hasHorizontalOverflow");
+    expect(src).toContain("!hasDatasetLiveGames && liveTrackedItems.length === 0");
     expect(src).toContain("window.requestAnimationFrame");
     expect(src).not.toMatch(/\buse(?:Layout)?Effect\s*\(/);
 
@@ -110,7 +114,7 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(html).toContain("data-screener-timing");
   });
 
-  it("elimina forced reflow de TopLayerModalDialog y reduce delay de desmontaje de CommandPaletteModal a 120 ms", () => {
+  it("elimina forced reflow de TopLayerModalDialog y mantiene desmontaje de CommandPaletteModal en 15_000 ms con secundario en rAF #2", () => {
     const dialogSrc = readRepoFile("packages/ui/src/platform/components/TopLayerModalDialog.tsx");
     const cmdkSrc = readRepoFile("packages/ui/src/platform/components/CommandPaletteModal.tsx");
 
@@ -122,8 +126,10 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
 
     expect(supportsTopLayerExit()).toBe(false);
 
-    expect(cmdkSrc).toContain("setRendered(false), 120");
+    expect(cmdkSrc).toContain("setRendered(false), 15_000");
+    expect(cmdkSrc).not.toContain("setRendered(false), 120");
     expect(cmdkSrc).not.toContain("setRendered(false), 240");
+    expect(cmdkSrc).toContain("frame2 = window.requestAnimationFrame");
     expect(cmdkSrc).toContain("startTransition");
   });
 
@@ -285,6 +291,7 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(shouldEmitPublicSpeculationRules("/motores")).toBe(true);
     expect(shouldEmitPublicSpeculationRules("/resultados")).toBe(true);
     expect(shouldEmitPublicSpeculationRules(undefined, "pl-lp--legal")).toBe(true);
+    expect(shouldEmitPublicSpeculationRules(undefined, "pl-lp--blog")).toBe(true);
 
     expect(shouldEmitPublicSpeculationRules("/precio", "pl-lp--precio")).toBe(false);
     expect(shouldEmitPublicSpeculationRules(undefined)).toBe(false);
@@ -314,6 +321,14 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
       "/login/*",
       "/signup",
       "/signup/*",
+      "/checkout",
+      "/checkout/*",
+      "/pricing/referral",
+      "/pricing/referral/*",
+      "/i",
+      "/i/*",
+      "/precio",
+      "/precio/*",
       "[rel~=nofollow]",
     ]) {
       expect(serialized).toContain(excluded);
@@ -334,12 +349,18 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(dynamicPublicHtml).not.toContain("speculationrules");
   });
 
-  it("Ola 2 · precarga CommandPalette solo bajo intención, difiere requestFullShell tras paint y aísla ProfileMenuControl sin reflow en click", () => {
+  it("Ola 2 · precarga CommandPalette en idle post-load con guardia de red y en Ctrl+K, difiere requestFullShell tras paint y aísla ProfileMenuControl sin reflow en click", () => {
     const shellSrc = readRepoFile("packages/ui/src/platform/components/ShellChrome.tsx");
     const cmdkSrc = readRepoFile("packages/ui/src/platform/components/CommandPaletteModal.tsx");
+    const detailSrc = readRepoFile("packages/ui/src/platform/club/home/HomeMatchDetailPanel.tsx");
 
     expect(shellSrc).toContain("let cmdkPreloaded = false;");
-    expect(shellSrc).not.toContain("window.requestIdleCallback(preload");
+    expect(shellSrc).toContain("canIdlePrefetchCommandPalette");
+    expect(shellSrc).toContain("connection.saveData === true");
+    expect(shellSrc).toContain('"slow-2g"');
+    expect(shellSrc).toContain('document.readyState !== "complete"');
+    expect(shellSrc).toContain("window.requestIdleCallback(run");
+    expect(shellSrc).toContain('window.addEventListener("keydown", onKeyDown, true)');
     expect(shellSrc).toContain("onPointerEnter={prepareCommandPalette}");
     expect(shellSrc).toContain("onPointerDown={prepareCommandPalette}");
     expect(shellSrc).toContain("onFocus={prepareCommandPalette}");
@@ -353,6 +374,11 @@ describe("Frente C · Perf runtime, hidratación, INP, animaciones y navegación
     expect(cmdkSrc).toContain("needsSearchIndex");
     expect(cmdkSrc).toContain('from "../../sports-badges"');
     expect(cmdkSrc).not.toContain('from "../../sports"');
+
+    expect(detailSrc).toContain("canIdlePrefetchStandings");
+    expect(detailSrc).toContain("connection.saveData === true");
+    expect(detailSrc).toContain("onTouchStart={tab.id === \"standings\" ? prefetchStandingsBracketsSection : undefined}");
+    expect(detailSrc).toContain("const deferredTab = useDeferredValue(activeTab);");
   });
 
   it("Ola 2 · blinda CLS en /app móvil (P1 intacto) y /app/parlays y recorta trabajo síncrono/DOM móvil en /app/picks", () => {
