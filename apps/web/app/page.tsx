@@ -4,7 +4,6 @@ import React from "react";
 import type { Metadata } from "next";
 import { LandingSurface } from "@pitchlab/ui/landing";
 import { buildHomePageJsonLd, JsonLd } from "../src/server/json-ld";
-import { loadLandingViewProps } from "../src/server/public-site-data";
 import { getSiteUrl } from "../src/server/site-url";
 
 export const revalidate = 300;
@@ -33,6 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage(): Promise<React.JSX.Element> {
+  const { loadLandingViewProps } = await import("../src/server/public-site-data");
   const props = await loadLandingViewProps();
   return (
     <>

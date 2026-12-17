@@ -71,7 +71,19 @@ import { buildSpacetimeSignals, resolveLiveOutlooksFilePath } from "./spacetime"
 import { buildMatchDetailV5 } from "./spacetime-v5";
 import { resolveServerFrozenMainPick } from "./frozen-picks";
 import { applyOutlook, outlookDetailFor } from "./outlook";
-import { BoundedStampCache, mxDayId } from "./perf-cache";
+import {
+  BoundedStampCache,
+  getCachedFileMtimeGeneration,
+  getCachedFileMtimeMsWithTtl,
+  getEffectiveStampTtlMs,
+  mxDayId,
+} from "./perf-cache";
+import {
+  clearShellExtendDiskCache,
+  getShellExtendDiskPath,
+  readShellExtendDiskCache,
+  writeShellExtendDiskCache,
+} from "./shell-extend-disk-cache";
 import {
   buildDerivedFootballFallbackRows,
   buildDerivedUsSportRows,
@@ -353,36 +365,106 @@ function toProductLeagueKey(raw: string): ProductLeague | null {
 }
 
 const UTF8_ENCODER = new TextEncoder();
+const UTF8_DECODER = new TextDecoder();
 
 function encodeUtf8Bytes(text: string): Uint8Array<ArrayBuffer> {
   return UTF8_ENCODER.encode(text);
 }
 
+const MAX_PLATFORM_STAMP_ENTRIES = 64;
+const MAX_SIDECAR_PATH_ROOTS = 16;
+
+interface PlatformStampCacheEntry {
+  readonly snapStamp: string;
+  readonly mtimeGen: number;
+  readonly expiresAtMs: number;
+  readonly stamp: string;
+}
+
+interface LeagueSidecarPaths {
+  readonly dir: string;
+  readonly lines: string;
+  readonly squads: string;
+  readonly sr: string;
+}
+
+const platformDataStampCache = new Map<string, PlatformStampCacheEntry>();
+const leagueSidecarPathsByRoot = new Map<string, Map<ProductLeague, LeagueSidecarPaths>>();
+
+function getLeagueSidecarPaths(root: string, leagueKey: ProductLeague): LeagueSidecarPaths {
+  let byLeague = leagueSidecarPathsByRoot.get(root);
+  if (!byLeague) {
+    if (leagueSidecarPathsByRoot.size >= MAX_SIDECAR_PATH_ROOTS) {
+      leagueSidecarPathsByRoot.clear();
+    }
+    byLeague = new Map<ProductLeague, LeagueSidecarPaths>();
+    leagueSidecarPathsByRoot.set(root, byLeague);
+  }
+  const existing = byLeague.get(leagueKey);
+  if (existing) return existing;
+  const dir = path.join(root, leagueKey);
+  const created: LeagueSidecarPaths = {
+    dir,
+    lines: path.join(dir, "market-lines.json"),
+    squads: path.join(dir, "squads.json"),
+    sr: path.join(dir, "season-results.json"),
+  };
+  byLeague.set(leagueKey, created);
+  return created;
+}
+
 export function getPlatformDataFilesStamp(
   leagues: readonly ProductLeague[] = PRODUCT_LEAGUES,
 ): string {
+  const ttlMs = getEffectiveStampTtlMs();
   const nowMs = Date.now();
   const root = resolveSnapshotsRoot();
   const snapStamp = getSnapshotsRootStamp(leagues);
-  const quotesMtime = getCachedQuotesMtimeMs(nowMs);
-  const outlooksMtime = getCachedLiveOutlooksMtimeMs(nowMs);
+  const mtimeGen = getCachedFileMtimeGeneration();
+  const cacheKey = `${root}|${leagues === PRODUCT_LEAGUES ? "__ALL__" : leagues.join(",")}`;
+  if (ttlMs > 0) {
+    const cached = platformDataStampCache.get(cacheKey);
+    if (
+      cached &&
+      cached.snapStamp === snapStamp &&
+      cached.mtimeGen === mtimeGen &&
+      nowMs < cached.expiresAtMs
+    ) {
+      return cached.stamp;
+    }
+  }
+  const quotesMtime = getCachedQuotesMtimeMs(nowMs, ttlMs);
+  const outlooksMtime = getCachedLiveOutlooksMtimeMs(nowMs, ttlMs);
   const includeNbaProps = leagues === PRODUCT_LEAGUES || leagues.includes("nba");
-  const nbaPropsMtime = includeNbaProps ? getCachedNbaPlayerPropsMtimeMs(nowMs) : 0;
+  const nbaPropsMtime = includeNbaProps ? getCachedNbaPlayerPropsMtimeMs(nowMs, ttlMs) : 0;
   const sidecarParts: string[] = [];
   for (const leagueKey of leagues) {
-    const dir = path.join(root, leagueKey);
-    if (getCachedFileMtimeMs(dir, nowMs) <= 0) {
+    const sidecars = getLeagueSidecarPaths(root, leagueKey);
+    if (getCachedFileMtimeMsWithTtl(sidecars.dir, nowMs, ttlMs) <= 0) {
       continue;
     }
-    const linesM = getCachedFileMtimeMs(path.join(dir, "market-lines.json"), nowMs);
-    const squadsM = getCachedFileMtimeMs(path.join(dir, "squads.json"), nowMs);
-    const srM = getCachedFileMtimeMs(path.join(dir, "season-results.json"), nowMs);
+    const linesM = getCachedFileMtimeMsWithTtl(sidecars.lines, nowMs, ttlMs);
+    const squadsM = getCachedFileMtimeMsWithTtl(sidecars.squads, nowMs, ttlMs);
+    const srM = getCachedFileMtimeMsWithTtl(sidecars.sr, nowMs, ttlMs);
     sidecarParts.push(`${leagueKey}:${linesM}:${squadsM}:${srM}`);
   }
-  return `${snapStamp}|q:${quotesMtime}|o:${outlooksMtime}|np:${nbaPropsMtime}|sc:${sidecarParts.join(",")}`;
+  const stamp = `${snapStamp}|q:${quotesMtime}|o:${outlooksMtime}|np:${nbaPropsMtime}|sc:${sidecarParts.join(",")}`;
+  if (ttlMs > 0) {
+    if (platformDataStampCache.size >= MAX_PLATFORM_STAMP_ENTRIES) {
+      platformDataStampCache.clear();
+    }
+    platformDataStampCache.set(cacheKey, {
+      snapStamp,
+      mtimeGen,
+      expiresAtMs: nowMs + ttlMs,
+      stamp,
+    });
+  }
+  return stamp;
 }
 
 export function invalidatePlatformDataStampCache(): void {
+  platformDataStampCache.clear();
   invalidateSnapshotsStampCache();
 }
 
@@ -431,21 +513,32 @@ function buildSingleLeagueInput(envData: NonNullable<SnapshotEnvelope["data"]>, 
   };
 }
 
-function getCachedQuotesMtimeMs(nowMs: number = Date.now()): number {
-  return getCachedFileMtimeMs(
+function getCachedQuotesMtimeMs(
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): number {
+  return getCachedFileMtimeMsWithTtl(
     path.resolve(resolveSnapshotsRoot(), "..", "odds_timeseries", "quotes_latest.json"),
     nowMs,
+    ttlMs,
   );
 }
 
-function getCachedLiveOutlooksMtimeMs(nowMs: number = Date.now()): number {
-  return getCachedFileMtimeMs(resolveLiveOutlooksFilePath(), nowMs);
+function getCachedLiveOutlooksMtimeMs(
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): number {
+  return getCachedFileMtimeMsWithTtl(resolveLiveOutlooksFilePath(), nowMs, ttlMs);
 }
 
-function getCachedNbaPlayerPropsMtimeMs(nowMs: number = Date.now()): number {
-  return getCachedFileMtimeMs(
+function getCachedNbaPlayerPropsMtimeMs(
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): number {
+  return getCachedFileMtimeMsWithTtl(
     path.join(resolveSnapshotsRoot(), "nba", "player-props.json"),
     nowMs,
+    ttlMs,
   );
 }
 
@@ -1192,8 +1285,11 @@ function scheduleBackgroundFullDatasetWarmup(): void {
 
 export function clearPlatformDataCachesForTests(options?: {
   readonly preserveCompactCatalogDiskCache?: boolean;
+  readonly preserveShellExtendDiskCache?: boolean;
 }): void {
   datasetMemo = null;
+  platformDataStampCache.clear();
+  preBundleExtendCache.clear();
   screenerSelectiveBundleMemo = null;
   screenerApiFastBundleCache.clear();
   screenerSelectedLeaguesCache.clear();
@@ -1228,6 +1324,9 @@ export function clearPlatformDataCachesForTests(options?: {
       }
     }
     touchedCompactCatalogRoots.clear();
+  }
+  if (!options?.preserveShellExtendDiskCache) {
+    clearShellExtendDiskCache(resolveSnapshotsRoot());
   }
   publicPreviewSelectiveCache.clear();
   previewStaticCache.clear();
@@ -2144,36 +2243,136 @@ function getExtendedShellJsonForBundle(
   ));
 }
 
+interface PreBundleExtendEntry {
+  readonly key: string;
+  readonly bytes: Uint8Array<ArrayBuffer>;
+  json: string | null;
+}
+
+const preBundleExtendCache = new Map<string, PreBundleExtendEntry>();
+
+export function getShellExtendDiskPathForTests(
+  fullAccess: boolean,
+  scope: ShellExtendScope = "base",
+): string {
+  return getShellExtendDiskPath(resolveSnapshotsRoot(), fullAccess, scope);
+}
+
+function readPreBundleExtendEntry(
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+  stamp: string,
+  mxDay: string,
+): PreBundleExtendEntry | null {
+  const root = resolveSnapshotsRoot();
+  const diskStamp = diskStampWithoutSealVersions(stamp);
+  const slotKey = `${fullAccess ? "m" : "v"}:${scope}`;
+  const entryKey = `${root}|${diskStamp}|${mxDay}`;
+  const existing = preBundleExtendCache.get(slotKey);
+  if (existing && existing.key === entryKey) {
+    return existing;
+  }
+  const diskBytes = readShellExtendDiskCache({
+    root,
+    fullAccess,
+    scope,
+    stamp: diskStamp,
+    mxDay,
+  });
+  if (!diskBytes) {
+    return null;
+  }
+  const entry: PreBundleExtendEntry = { key: entryKey, bytes: diskBytes, json: null };
+  preBundleExtendCache.set(slotKey, entry);
+  return entry;
+}
+
+function persistExtendedShellToDisk(
+  bundle: DatasetMemoBundle,
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+  payloadBytes: Uint8Array<ArrayBuffer>,
+): void {
+  writeShellExtendDiskCache({
+    root: resolveSnapshotsRoot(),
+    fullAccess,
+    scope,
+    stamp: diskStampWithoutSealVersions(bundle.stamp),
+    mxDay: bundle.mxDay,
+    payloadBytes,
+  });
+}
+
+function getExtendedShellBytesForBundle(
+  bundle: DatasetMemoBundle,
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+): Uint8Array<ArrayBuffer> {
+  if (scope === "parlays") {
+    if (fullAccess) {
+      if (bundle.slimMemberShellBytes) return bundle.slimMemberShellBytes;
+      const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, true, scope));
+      bundle.slimMemberShellBytes = bytes;
+      persistExtendedShellToDisk(bundle, true, scope, bytes);
+      return bytes;
+    }
+    if (bundle.slimVisitorShellBytes) return bundle.slimVisitorShellBytes;
+    const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, false, scope));
+    bundle.slimVisitorShellBytes = bytes;
+    persistExtendedShellToDisk(bundle, false, scope, bytes);
+    return bytes;
+  }
+  if (fullAccess) {
+    if (bundle.extendBaseMemberBytes) return bundle.extendBaseMemberBytes;
+    const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, true, scope));
+    bundle.extendBaseMemberBytes = bytes;
+    persistExtendedShellToDisk(bundle, true, scope, bytes);
+    return bytes;
+  }
+  if (bundle.extendBaseVisitorBytes) return bundle.extendBaseVisitorBytes;
+  const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, false, scope));
+  bundle.extendBaseVisitorBytes = bytes;
+  persistExtendedShellToDisk(bundle, false, scope, bytes);
+  return bytes;
+}
+
 export function loadExtendedShellSerializedJson(
   fullAccess: boolean,
   scope: ShellExtendScope = "base",
 ): string {
-  return getExtendedShellJsonForBundle(getDatasetMemoBundle(), fullAccess, scope);
+  const now = Date.now();
+  const stamp = getPlatformDataFilesStamp();
+  const mxDay = mxDayId(now);
+  if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
+    const json = getExtendedShellJsonForBundle(datasetMemo, fullAccess, scope);
+    getExtendedShellBytesForBundle(datasetMemo, fullAccess, scope);
+    return json;
+  }
+  const pre = readPreBundleExtendEntry(fullAccess, scope, stamp, mxDay);
+  if (pre) {
+    return (pre.json ??= UTF8_DECODER.decode(pre.bytes));
+  }
+  const bundle = getDatasetMemoBundle();
+  const json = getExtendedShellJsonForBundle(bundle, fullAccess, scope);
+  getExtendedShellBytesForBundle(bundle, fullAccess, scope);
+  return json;
 }
 
 export function loadExtendedShellSerializedBuffer(
   fullAccess: boolean,
   scope: ShellExtendScope = "base",
 ): Uint8Array<ArrayBuffer> {
-  const bundle = getDatasetMemoBundle();
-  if (scope === "parlays") {
-    if (fullAccess) {
-      return (bundle.slimMemberShellBytes ??= encodeUtf8Bytes(
-        getExtendedShellJsonForBundle(bundle, true, scope),
-      ));
-    }
-    return (bundle.slimVisitorShellBytes ??= encodeUtf8Bytes(
-      getExtendedShellJsonForBundle(bundle, false, scope),
-    ));
+  const now = Date.now();
+  const stamp = getPlatformDataFilesStamp();
+  const mxDay = mxDayId(now);
+  if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
+    return getExtendedShellBytesForBundle(datasetMemo, fullAccess, scope);
   }
-  if (fullAccess) {
-    return (bundle.extendBaseMemberBytes ??= encodeUtf8Bytes(
-      getExtendedShellJsonForBundle(bundle, true, scope),
-    ));
+  const pre = readPreBundleExtendEntry(fullAccess, scope, stamp, mxDay);
+  if (pre) {
+    return pre.bytes;
   }
-  return (bundle.extendBaseVisitorBytes ??= encodeUtf8Bytes(
-    getExtendedShellJsonForBundle(bundle, false, scope),
-  ));
+  return getExtendedShellBytesForBundle(getDatasetMemoBundle(), fullAccess, scope);
 }
 
 export const buildServerRawPlatformDataset = cache(function buildServerRawPlatformDatasetCached(): PlatformDataset {

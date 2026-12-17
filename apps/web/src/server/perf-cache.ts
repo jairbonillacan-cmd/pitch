@@ -67,8 +67,9 @@ export function safeStatMtimeMs(filePath: string): number {
 }
 
 const DEFAULT_RUNTIME_STAMP_TTL_MS = 5_000;
-const MAX_MTIME_TTL_ENTRIES = 1024;
+const MAX_MTIME_TTL_ENTRIES = 4096;
 let stampTtlOverrideMs: number | null = null;
+let mtimeCacheGeneration = 0;
 const fileMtimeTtlCache = new Map<
   string,
   { readonly mtimeMs: number; readonly expiresAtMs: number }
@@ -84,12 +85,18 @@ export function getEffectiveStampTtlMs(): number {
   return DEFAULT_RUNTIME_STAMP_TTL_MS;
 }
 
+export function getCachedFileMtimeGeneration(): number {
+  return mtimeCacheGeneration;
+}
+
 export function setStampTtlOverrideMs(ttlMs: number | null): void {
   stampTtlOverrideMs = ttlMs;
+  mtimeCacheGeneration += 1;
   fileMtimeTtlCache.clear();
 }
 
 export function clearCachedFileMtimeCache(): void {
+  mtimeCacheGeneration += 1;
   fileMtimeTtlCache.clear();
 }
 
@@ -100,8 +107,11 @@ export function setCachedFileMtimeMs(filePath: string, mtimeMs: number, expiresA
   fileMtimeTtlCache.set(filePath, { mtimeMs, expiresAtMs });
 }
 
-export function getCachedFileMtimeMs(filePath: string, nowMs: number = Date.now()): number {
-  const ttlMs = getEffectiveStampTtlMs();
+export function getCachedFileMtimeMsWithTtl(
+  filePath: string,
+  nowMs: number,
+  ttlMs: number,
+): number {
   if (ttlMs > 0) {
     const cached = fileMtimeTtlCache.get(filePath);
     if (cached && nowMs < cached.expiresAtMs) {
@@ -113,6 +123,10 @@ export function getCachedFileMtimeMs(filePath: string, nowMs: number = Date.now(
     setCachedFileMtimeMs(filePath, mtimeMs, nowMs + ttlMs);
   }
   return mtimeMs;
+}
+
+export function getCachedFileMtimeMs(filePath: string, nowMs: number = Date.now()): number {
+  return getCachedFileMtimeMsWithTtl(filePath, nowMs, getEffectiveStampTtlMs());
 }
 
 export interface EntityLookupIndex<T> {
