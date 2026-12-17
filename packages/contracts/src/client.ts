@@ -23,6 +23,7 @@ export type * from "./standings-contracts.js";
 export type {
   AnalysisConfidence,
   AnalysisMarketGroup,
+  AnalysisMarketRow,
   AnalysisPick,
   CountProjection,
   LeagueSnapshot,
@@ -37,10 +38,18 @@ export type {
 export type { GameDTO, Season, SportConfig, Team } from "./sports/index";
 export type {
   LiveAveragePosition,
+  LiveCommentaryItem,
+  LiveInPlayWinProb,
   LiveIncident,
   LiveMatchDetail,
+  LiveMomentumPoint,
+  LivePlayerStatRow,
   LiveScoreboard,
   LiveScoreboardEntry,
+  LiveShot,
+  LiveShotmapSummary,
   LiveSide,
+  LiveTeamStats,
+  LiveXgPoint,
 } from "./live";
 export type { LeagueSquadsFile, TeamSquadEntry } from "./squads";

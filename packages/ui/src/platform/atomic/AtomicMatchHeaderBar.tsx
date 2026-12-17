@@ -1,8 +1,12 @@
 "use client";
 
 import React from "react";
-import type { LeagueId, LivePhase } from "@pitchlab/contracts";
-import { LIVE_PHASE_LABEL_ES, isLivePhaseActive } from "@pitchlab/contracts";
+import {
+  LIVE_PHASE_LABEL_ES,
+  isLivePhaseActive,
+  type LeagueId,
+  type LivePhase,
+} from "@pitchlab/contracts/client";
 import { TeamBadge } from "../../sports-badges";
 import { SportEventIcon, type SportEventIconKind } from "../components/SportEventIcons";
 

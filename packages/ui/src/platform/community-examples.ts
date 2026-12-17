@@ -1,4 +1,4 @@
-import { parseStrictFiniteNumber, type LeagueId } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber, type LeagueId } from "@pitchlab/contracts/client";
 import type { LeaderboardAnalyst } from "./profile-stats";
 import { TIPSTER_CREATORS } from "./spacetime-catalog";
 import { formatOddsValue } from "./access-guard";

@@ -1,5 +1,5 @@
 import React from "react";
-import { formatOddsCaptureEs } from "@pitchlab/contracts";
+import { formatOddsCaptureEs } from "@pitchlab/contracts/client";
 import { PBar } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
 import type { MatchOutlookSummary } from "../types";

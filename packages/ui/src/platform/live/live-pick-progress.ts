@@ -4,7 +4,7 @@ import {
   parseStrictFiniteNumber,
   type LiveMatchDetail,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import type { LiveAsianPickState } from "../atomic";
 import type { JournalEntry, PlatformGame } from "../types";
 

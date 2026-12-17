@@ -10,7 +10,7 @@ import {
   type LiveMatchDetail,
   type LiveScoreboard,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import {
   AtomicAveragePositionsPitch,

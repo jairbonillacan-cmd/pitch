@@ -9,7 +9,7 @@ import {
   type MatchAnalysis,
   type PlatformSport,
   type StandingRow,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { decimalToAmericanInt } from "./access-guard";
 import { publicEngineLabel } from "./engine-label";
 import { isConservativeChalkPick, isPlayableValueOdds } from "./pick-quality-ranker";

@@ -3,7 +3,7 @@ import {
   isTier1League,
   parseStrictFiniteNumber,
   type LeagueId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { decimalToAmericanInt, isPickUnlocked, pickReferenceDecimal } from "./access-guard";
 import type {
   MatchPick,

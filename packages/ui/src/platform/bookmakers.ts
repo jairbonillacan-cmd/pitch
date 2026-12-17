@@ -2,7 +2,7 @@ import {
   isBlockedMarketQuoteBook,
   isPermittedMarketQuoteBook,
   parseStrictFiniteNumber,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import type { BookQuoteItem } from "./types";
 export interface BookmakerOption {
   readonly id: string;
