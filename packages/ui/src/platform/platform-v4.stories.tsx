@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { asLeagueId, asMarketKey, type LiveScoreboardEntry, type MatchAnalysis } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey, type LiveScoreboardEntry, type MatchAnalysis } from "@pitchlab/contracts/client";
 import { STORY_DATASET, makeStoryMatch } from "./story-fixtures";
 import { redactDatasetForVisitor } from "./access-guard";
 import {

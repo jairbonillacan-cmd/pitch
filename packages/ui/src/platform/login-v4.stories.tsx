@@ -1,5 +1,5 @@
 import React from "react";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { buildPlatformDataset } from "./match-picks-engine";
 import { PlatformProvider } from "./platform-provider";
 import { AuthSurfaceV4 } from "./public/AuthAndOnboardingSurfaces";

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { asLeagueId, type LeagueId } from "@pitchlab/contracts";
+import { asLeagueId, type LeagueId } from "@pitchlab/contracts/client";
 import { MaestroIcon } from "./components/MaestroPrimitives";
 import { PlLeagueSelect, PlSelect, type PlSelectOption } from "./components/PlSelect";
 import { LeagueBadge } from "../sports";

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { SofascoreCard } from "../../../components/ui/primitives";
 import { PBar } from "../../../sports";
 import type { MatchIntelligenceV5View, PlatformGame } from "../../types";

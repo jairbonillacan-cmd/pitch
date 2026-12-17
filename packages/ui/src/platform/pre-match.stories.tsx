@@ -1,5 +1,5 @@
 import React from "react";
-import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts/client";
 import { MatchStudioClubView } from "./club/CoreMatchViews";
 import { PreMatchModule } from "./club/match/PreMatchModule";
 import { buildPlatformDataset } from "./match-picks-engine";

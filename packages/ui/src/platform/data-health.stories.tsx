@@ -6,7 +6,7 @@ import {
   LINEUP_ENRICHMENT_FRESHNESS_HOURS,
   type DataHealthReport,
   type LeagueDataHealthRow,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { AdminDataHealthSection } from "./club/AdminDataHealthSection";
 import {
   AdminSecurityAbuseSection,

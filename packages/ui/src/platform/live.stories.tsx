@@ -1,6 +1,10 @@
 import React from "react";
-import type { LiveMatchDetail, LiveScoreboard, LiveScoreboardEntry } from "@pitchlab/contracts";
-import { asLeagueId } from "@pitchlab/contracts";
+import {
+  asLeagueId,
+  type LiveMatchDetail,
+  type LiveScoreboard,
+  type LiveScoreboardEntry,
+} from "@pitchlab/contracts/client";
 import { FollowControl, LiveMatchPanelView, LiveScoreboardView } from "./live/LiveMatchCenter";
 import { LiveScoreTelemetry } from "./live/LiveScoreTelemetry";
 import {

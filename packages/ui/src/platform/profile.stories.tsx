@@ -1,5 +1,5 @@
 import type { Meta } from "@storybook/react-vite";
-import { avatarPresetRef, type PublicMemberProfile } from "@pitchlab/contracts";
+import { avatarPresetRef, type PublicMemberProfile } from "@pitchlab/contracts/client";
 import { badgeFactsFromEntries, computeBadges, publicBadges } from "./badges";
 import { AnalystProfileClubView } from "./club/AnalystProfileClubView";
 import { EditProfileDialog } from "./club/EditProfileDialog";

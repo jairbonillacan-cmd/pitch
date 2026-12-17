@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts/client";
 import { CortexAnalysisCard } from "./club/match/CortexAnalysisCard";
 import { MatchCommunityPoll } from "./club/match/MatchCommunityPoll";
 import { MatchContextPanel } from "./club/match/MatchContextPanel";
