@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useState } from "react";
-import { isSafePublicLabel } from "@pitchlab/contracts";
-import type {
-  LeagueRefereeRankingItem as LeagueRefereeRankingItemData,
-  LeagueRefereeRankingResponse as LeagueRefereeRankingData,
-  RefereeBookablePlayer as RefereeBookablePlayerData,
-  RefereeCompetitionBreakdownItem as RefereeCompetitionBreakdownData,
-  RefereeLastMatchSummary as RefereeLastMatchSummaryData,
-  RefereeLeagueLinkOption,
-  RefereeNextAssignment as RefereeNextAssignmentData,
-  RefereeProfilePayload as RefereeProfileData,
-  RefereeProfileTier,
+import {
+  isSafePublicLabel,
+  type LeagueRefereeRankingItem as LeagueRefereeRankingItemData,
+  type LeagueRefereeRankingResponse as LeagueRefereeRankingData,
+  type RefereeBookablePlayer as RefereeBookablePlayerData,
+  type RefereeCompetitionBreakdownItem as RefereeCompetitionBreakdownData,
+  type RefereeLastMatchSummary as RefereeLastMatchSummaryData,
+  type RefereeLeagueLinkOption,
+  type RefereeNextAssignment as RefereeNextAssignmentData,
+  type RefereeProfilePayload as RefereeProfileData,
+  type RefereeProfileTier,
 } from "@pitchlab/contracts/client";
 import {
   Button,

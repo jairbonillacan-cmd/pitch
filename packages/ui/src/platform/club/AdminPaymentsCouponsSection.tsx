@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,

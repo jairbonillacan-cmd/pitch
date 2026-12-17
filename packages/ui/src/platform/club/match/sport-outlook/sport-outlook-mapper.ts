@@ -1,4 +1,4 @@
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import type {
   PlatformGame,
   PlatformGameDetail,

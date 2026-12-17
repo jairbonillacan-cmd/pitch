@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useState } from "react";
-import { sportHasDraw } from "@pitchlab/contracts";
+import { sportHasDraw } from "@pitchlab/contracts/client";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { requestJson, useJsonMutation, useSafeEffect } from "../../hooks";
 import { usePlatformCore } from "../../platform-provider";

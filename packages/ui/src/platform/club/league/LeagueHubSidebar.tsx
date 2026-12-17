@@ -7,7 +7,7 @@ import {
   canonicalTeamHref,
   type LiveScoreboardEntry,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   SofascoreCard,
   SofascoreTabs,

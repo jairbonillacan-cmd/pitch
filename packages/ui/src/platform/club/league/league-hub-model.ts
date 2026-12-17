@@ -6,13 +6,11 @@ import {
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
   parseStrictFiniteNumber,
+  type LeagueAttackDefensePayload as LeagueAttackDefenseTableData,
+  type LeagueKnockoutBracketPayload as LeagueKnockoutBracketData,
+  type LeagueRefereeRankingResponse as LeagueRefereeRankingData,
+  type LeagueStandingsSplitsPayload as LeagueStandingsSplitsData,
   type PlatformSport,
-} from "@pitchlab/contracts";
-import type {
-  LeagueAttackDefensePayload as LeagueAttackDefenseTableData,
-  LeagueKnockoutBracketPayload as LeagueKnockoutBracketData,
-  LeagueRefereeRankingResponse as LeagueRefereeRankingData,
-  LeagueStandingsSplitsPayload as LeagueStandingsSplitsData,
 } from "@pitchlab/contracts/client";
 import { isPreGameIntelUnlocked } from "../../access-guard";
 import { normalizeBookKey, resolvePreferredBookQuote } from "../../bookmakers";

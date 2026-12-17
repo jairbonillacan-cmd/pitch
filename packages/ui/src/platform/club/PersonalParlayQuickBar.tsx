@@ -6,7 +6,7 @@ import {
   sportScoringUnit,
   type LeagueId,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { Button, SofascoreCard } from "../../components/ui/primitives";
 import { formatOddsValue } from "../access-guard";
 import { MaestroIcon } from "../components/MaestroPrimitives";

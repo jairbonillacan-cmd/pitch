@@ -4,7 +4,7 @@ import {
   parseStrictFiniteNumber,
   type LeagueId,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { formatKickoffByTimezone } from "../account/account-helpers";
 import type { PlatformGame, RiskBand } from "../../types";
 import { addDays, dayNumber, shortWeekday } from "./home-model";

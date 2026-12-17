@@ -1,4 +1,4 @@
-import { isSafePublicLabel } from "@pitchlab/contracts";
+import { isSafePublicLabel } from "@pitchlab/contracts/client";
 import type {
   ConfirmationKind,
   ConfirmationStatus,

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, memo, useCallback, useId, useMemo, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import { Button, SofascoreCard, SofascoreEmptyState } from "../../components/ui/primitives";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";

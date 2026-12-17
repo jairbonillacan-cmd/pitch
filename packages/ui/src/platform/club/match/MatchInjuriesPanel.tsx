@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { canonicalPlayerHref, type LeagueId } from "@pitchlab/contracts";
+import { canonicalPlayerHref, type LeagueId } from "@pitchlab/contracts/client";
 import { TeamBadge } from "../../../sports-badges";
 import { useOptionalPlatformActions } from "../../platform-provider";
 import type { MatchInjuryItem } from "../../types";

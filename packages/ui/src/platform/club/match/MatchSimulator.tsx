@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
-import { parseStrictFiniteNumber, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts/client";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { useSafeEffect } from "../../hooks";
 import { normalCdf } from "../../spacetime-markets";
