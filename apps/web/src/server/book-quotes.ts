@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import fs, { existsSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -729,6 +729,205 @@ let ledgerCache: {
   byLeague: Map<string, ParsedEventQuotes[]>;
 } | null = null;
 
+interface QuotesByLeagueManifestEntry {
+  readonly file: string;
+  readonly ticks: number;
+  readonly bytes: number;
+}
+
+interface QuotesByLeagueManifest {
+  readonly sourceSize: number;
+  readonly sourceUpdatedAt: string;
+  readonly leagues: Readonly<Record<string, QuotesByLeagueManifestEntry>>;
+}
+
+let quotesManifestCache: {
+  readonly quotesPath: string;
+  readonly stamp: string;
+  readonly manifest: QuotesByLeagueManifest | null;
+} | null = null;
+
+const QUOTES_SHARD_CACHE_MAX = 64;
+const quotesShardCache = new Map<
+  string,
+  {
+    readonly quotesPath: string;
+    readonly stamp: string;
+    readonly hourBucket: number;
+    readonly events: ParsedEventQuotes[];
+  }
+>();
+
+const QUOTES_UPDATED_AT_RE = /"updated_at_utc"\s*:\s*"([^"]+)"/;
+
+function isPlainRecordObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function readQuotesUpdatedAtHeader(quotesPath: string): string | null {
+  let fd = -1;
+  try {
+    fd = fs.openSync(quotesPath, "r");
+    const buf = Buffer.allocUnsafe(256);
+    const bytesRead = fs.readSync(fd, buf, 0, 256, 0);
+    if (bytesRead <= 0) return null;
+    const match = QUOTES_UPDATED_AT_RE.exec(buf.toString("utf8", 0, bytesRead));
+    return match?.[1] ?? null;
+  } catch (err) {
+    void err;
+    return null;
+  } finally {
+    if (fd >= 0) {
+      try {
+        fs.closeSync(fd);
+      } catch (closeErr) {
+        void closeErr;
+      }
+    }
+  }
+}
+
+function loadValidQuotesManifest(
+  quotesPath: string,
+  stamp: string,
+): QuotesByLeagueManifest | null {
+  if (
+    quotesManifestCache &&
+    quotesManifestCache.quotesPath === quotesPath &&
+    quotesManifestCache.stamp === stamp
+  ) {
+    return quotesManifestCache.manifest;
+  }
+  let manifest: QuotesByLeagueManifest | null = null;
+  try {
+    const sourceSize = fs.statSync(quotesPath).size;
+    const manifestPath = path.join(path.dirname(quotesPath), "by-league", "manifest.json");
+    const raw: unknown = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    if (
+      isPlainRecordObject(raw) &&
+      raw.schemaVersion === 1 &&
+      raw.sourceSize === sourceSize &&
+      typeof raw.sourceUpdatedAt === "string" &&
+      isPlainRecordObject(raw.leagues)
+    ) {
+      const updatedAtOk =
+        raw.sourceUpdatedAt.length === 0 ||
+        readQuotesUpdatedAtHeader(quotesPath) === raw.sourceUpdatedAt;
+      if (updatedAtOk) {
+        const leagues: Record<string, QuotesByLeagueManifestEntry> = {};
+        let allEntriesValid = true;
+        for (const [leagueKey, entry] of Object.entries(raw.leagues)) {
+          if (
+            !isPlainRecordObject(entry) ||
+            typeof entry.file !== "string" ||
+            entry.file.length === 0 ||
+            entry.file.includes("/") ||
+            entry.file.includes("\\") ||
+            entry.file.includes("..") ||
+            typeof entry.ticks !== "number" ||
+            !Number.isInteger(entry.ticks) ||
+            entry.ticks < 0 ||
+            typeof entry.bytes !== "number" ||
+            !Number.isInteger(entry.bytes) ||
+            entry.bytes <= 0
+          ) {
+            allEntriesValid = false;
+            break;
+          }
+          leagues[leagueKey] = {
+            file: entry.file,
+            ticks: entry.ticks,
+            bytes: entry.bytes,
+          };
+        }
+        if (allEntriesValid) {
+          manifest = {
+            sourceSize,
+            sourceUpdatedAt: raw.sourceUpdatedAt,
+            leagues,
+          };
+        }
+      }
+    }
+  } catch (err) {
+    void err;
+  }
+  quotesManifestCache = { quotesPath, stamp, manifest };
+  return manifest;
+}
+
+function loadQuotesFromByLeagueShards(
+  quotesPath: string,
+  stamp: string,
+  nowMs: number,
+  hourBucket: number,
+  requestedLeagues: readonly string[],
+): Map<string, ParsedEventQuotes[]> | null {
+  const manifest = loadValidQuotesManifest(quotesPath, stamp);
+  if (!manifest) return null;
+  const byLeagueDir = path.join(path.dirname(quotesPath), "by-league");
+  const result = new Map<string, ParsedEventQuotes[]>();
+  for (let i = 0; i < requestedLeagues.length; i += 1) {
+    const league = requestedLeagues[i]!;
+    const entry = manifest.leagues[league];
+    if (!entry) continue;
+    const cached = quotesShardCache.get(league);
+    if (
+      cached &&
+      cached.quotesPath === quotesPath &&
+      cached.stamp === stamp &&
+      cached.hourBucket === hourBucket
+    ) {
+      if (cached.events.length > 0) {
+        result.set(league, cached.events);
+      }
+      continue;
+    }
+    try {
+      const shardPath = path.join(byLeagueDir, entry.file);
+      const rawText = fs.readFileSync(shardPath, "utf8");
+      if (Buffer.byteLength(rawText, "utf8") !== entry.bytes) {
+        return null;
+      }
+      const raw: unknown = JSON.parse(rawText);
+      if (
+        !isPlainRecordObject(raw) ||
+        raw.schemaVersion !== 1 ||
+        raw.league !== league ||
+        !Array.isArray(raw.ticks) ||
+        raw.ticks.length !== entry.ticks
+      ) {
+        return null;
+      }
+      const parsed = parseQuotesLedgerTicks(raw.ticks as readonly RawQuoteTick[], nowMs);
+      const events = parsed.get(league) ?? [];
+      if (quotesShardCache.size >= QUOTES_SHARD_CACHE_MAX) {
+        const oldest = quotesShardCache.keys().next().value;
+        if (oldest !== undefined) {
+          quotesShardCache.delete(oldest);
+        }
+      }
+      quotesShardCache.set(league, { quotesPath, stamp, hourBucket, events });
+      if (events.length > 0) {
+        result.set(league, events);
+      }
+    } catch (err) {
+      void err;
+      return null;
+    }
+  }
+  return result;
+}
+
+export function resetBookQuotesCachesForTests(): void {
+  cachedQuotesPathEntry = null;
+  cachedLedgerPresentLeagues = null;
+  ledgerCache = null;
+  quotesManifestCache = null;
+  quotesShardCache.clear();
+  perLeagueSnapshotLinesCache.clear();
+}
+
 function resolveFileStamp(filePath: string, nowMs: number): string {
   if (process.env.VITEST === "true" || process.env.NODE_ENV === "test") {
     try {
@@ -1084,13 +1283,23 @@ function getParsedLedgerQuotesByLeague(
   }
   const hasFilter = Boolean(requestedLeagues && requestedLeagues.length > 0);
   if (hasFilter && requestedLeagues) {
+    const fromShards = loadQuotesFromByLeagueShards(
+      quotesPath,
+      stamp,
+      nowMs,
+      hourBucket,
+      requestedLeagues,
+    );
+    if (fromShards !== null) {
+      return fromShards;
+    }
     const knownPresent = readLedgerPresentLeaguesFromDisk(quotesPath, stamp);
     if (knownPresent && !requestedLeagues.some((lg) => knownPresent.has(lg))) {
       return null;
     }
   }
   try {
-    const rawText = readFileSync(quotesPath, "utf8");
+    const rawText = fs.readFileSync(quotesPath, "utf8");
     if (
       hasFilter &&
       requestedLeagues &&

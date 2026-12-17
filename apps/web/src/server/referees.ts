@@ -35,8 +35,9 @@ import {
   getCachedFileMtimeMs,
   getSnapshotsRootStamp,
   LEAGUE_LABELS,
+  peekWarmShellIndexEntry,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
+  readShellLeagueIndexMetaFast,
   resolveSnapshotsRoot,
   type ProductLeague,
 } from "./snapshots";
@@ -1092,7 +1093,8 @@ function hasRefereeDataForLeagueFast(
   root: string,
   league: ProductLeague,
   nowMs: number,
-  shellIndex: ReturnType<typeof readShellIndexEntryFast>,
+  shellIndex: ReturnType<typeof peekWarmShellIndexEntry>,
+  leagueMeta: ReturnType<typeof readShellLeagueIndexMetaFast>,
 ): boolean {
   if (
     directoryCache &&
@@ -1114,19 +1116,28 @@ function hasRefereeDataForLeagueFast(
     return (cachedLeague.data?.ranking.referees.length ?? 0) > 0;
   }
   const latestPath = path.join(root, league, "latest.json");
+  const latestMtime = getCachedFileMtimeMs(latestPath);
+  let checkedLatest = false;
   const shellEnv = shellIndex?.root === root ? shellIndex.leagues[league] : undefined;
   const shellData = shellEnv?.data;
-  if (shellData && getCachedFileMtimeMs(latestPath) <= (shellIndex?.mtime ?? 0)) {
+  if (shellData && shellIndex && latestMtime <= shellIndex.mtime) {
     for (const g of shellData.games) {
       if (isValidRefereeName(g.referee ?? g.matchContext?.referee ?? "")) {
         return true;
       }
     }
+    checkedLatest = true;
+  } else if (leagueMeta && leagueMeta.root === root && latestMtime <= leagueMeta.mtime) {
+    const meta = leagueMeta.leagues[league];
+    if (meta && typeof meta.hasReferee === "boolean") {
+      if (meta.hasReferee) return true;
+      checkedLatest = true;
+    }
   }
   const files = listLeagueSnapshotFiles(root, league);
   for (let i = files.length - 1; i >= 0; i -= 1) {
     const filePath = files[i]!;
-    if (filePath === latestPath && shellData && getCachedFileMtimeMs(latestPath) <= (shellIndex?.mtime ?? 0)) {
+    if (filePath === latestPath && checkedLatest) {
       continue;
     }
     if (snapshotFileHasRefereeFast(filePath)) return true;
@@ -1215,11 +1226,12 @@ export function listAvailableRefereeLeaguesCached(): readonly AvailableRefereeLe
     availableRefereeLeaguesCache = { key, builtAtMs: nowMs, options };
     return options;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = peekWarmShellIndexEntry();
+  const leagueMeta = shellIndex ? null : readShellLeagueIndexMetaFast();
   const leagueIds: ProductLeague[] = [];
   for (const league of PRODUCT_LEAGUES) {
     if (!isFootballRefereeLeague(league)) continue;
-    if (hasRefereeDataForLeagueFast(root, league, nowMs, shellIndex)) {
+    if (hasRefereeDataForLeagueFast(root, league, nowMs, shellIndex, leagueMeta)) {
       leagueIds.push(league);
     }
   }
