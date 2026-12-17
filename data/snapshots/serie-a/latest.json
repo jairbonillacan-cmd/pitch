@@ -5,7 +5,7 @@
   "season": "serie-a-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 16",
-  "updatedAt": "2026-12-17T11:14:42.402Z",
+  "updatedAt": "2026-12-17T17:12:26.042Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -1600,11 +1600,11 @@
         "referee": "Andrea Calzavara",
         "refereeStats": {
           "country": "Italy",
-          "matches": 45,
-          "avgYellow": 4.69,
+          "matches": 46,
+          "avgYellow": 4.72,
           "avgRed": 0.2,
           "avgFouls": 30.2,
-          "avgGoals": 2.2
+          "avgGoals": 2.17
         }
       }
     },
@@ -3099,11 +3099,11 @@
         "referee": "Maurizio Mariani",
         "refereeStats": {
           "country": "Italy",
-          "matches": 92,
-          "avgYellow": 3.7,
+          "matches": 93,
+          "avgYellow": 3.71,
           "avgRed": 0.16,
           "avgFouls": 24.2,
-          "avgGoals": 2.54
+          "avgGoals": 2.56
         }
       }
     },
@@ -7495,11 +7495,11 @@
         "referee": "Luca Pairetto",
         "refereeStats": {
           "country": "Italy",
-          "matches": 61,
-          "avgYellow": 4.75,
-          "avgRed": 0.28,
-          "avgFouls": 25.9,
-          "avgGoals": 2.59
+          "matches": 62,
+          "avgYellow": 4.74,
+          "avgRed": 0.27,
+          "avgFouls": 25.8,
+          "avgGoals": 2.6
         }
       }
     },
@@ -8882,7 +8882,18 @@
           "away": 5
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Simone Sozza",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 88,
+          "avgYellow": 3.97,
+          "avgRed": 0.17,
+          "avgFouls": 24.6,
+          "avgGoals": 2.97
+        }
+      }
     },
     "serie-a-2026-27-md16-lecce-internazionale-milano": {
       "game": "serie-a-2026-27-md16-lecce-internazionale-milano",
@@ -9624,7 +9635,18 @@
           "away": 5
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Juan Luca Sacchi",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 50,
+          "avgYellow": 3.92,
+          "avgRed": 0.16,
+          "avgFouls": 26.8,
+          "avgGoals": 2.7
+        }
+      }
     },
     "serie-a-2026-27-md16-sassuolo-parma": {
       "game": "serie-a-2026-27-md16-sassuolo-parma",
@@ -10366,7 +10388,18 @@
           "away": 6
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Rosario Abisso",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 41,
+          "avgYellow": 4.07,
+          "avgRed": 0.37,
+          "avgFouls": 26.6,
+          "avgGoals": 2.54
+        }
+      }
     },
     "serie-a-2026-27-md16-milan-como": {
       "game": "serie-a-2026-27-md16-milan-como",
@@ -11100,7 +11133,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Livio Marinelli",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 56,
+          "avgYellow": 3.7,
+          "avgRed": 0.29,
+          "avgFouls": 26.7,
+          "avgGoals": 2.52
+        }
+      }
     },
     "serie-a-2026-27-md16-roma-juventus": {
       "game": "serie-a-2026-27-md16-roma-juventus",
@@ -11842,7 +11886,18 @@
           "away": 13
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Andrea Colombo",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 77,
+          "avgYellow": 4.53,
+          "avgRed": 0.3,
+          "avgFouls": 27.1,
+          "avgGoals": 2.73
+        }
+      }
     },
     "serie-a-2026-27-md16-fiorentina-bologna": {
       "game": "serie-a-2026-27-md16-fiorentina-bologna",
@@ -12585,7 +12640,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Daniele Chiffi",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 57,
+          "avgYellow": 3.37,
+          "avgRed": 0.19,
+          "avgFouls": 22.9,
+          "avgGoals": 2.65
+        }
+      }
     },
     "serie-a-2026-27-md16-venezia-monza": {
       "game": "serie-a-2026-27-md16-venezia-monza",
@@ -13309,7 +13375,18 @@
           "away": 15
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Michael Fabbri",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 52,
+          "avgYellow": 4.15,
+          "avgRed": 0.37,
+          "avgFouls": 25.3,
+          "avgGoals": 2.1
+        }
+      }
     },
     "serie-a-2026-27-md16-torino-cagliari": {
       "game": "serie-a-2026-27-md16-torino-cagliari",
@@ -14049,7 +14126,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Davide Di Marco",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 42,
+          "avgYellow": 3.93,
+          "avgRed": 0.17,
+          "avgFouls": 26.2,
+          "avgGoals": 2.93
+        }
+      }
     },
     "serie-a-2026-27-md16-genoa-cfc-udinese": {
       "game": "serie-a-2026-27-md16-genoa-cfc-udinese",
@@ -14712,7 +14800,18 @@
           "away": 9
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Daniele Doveri",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 56,
+          "avgYellow": 3.27,
+          "avgRed": 0.16,
+          "avgFouls": 23.5,
+          "avgGoals": 2.32
+        }
+      }
     },
     "serie-a-2026-27-md16-atalanta-bc-napoli": {
       "game": "serie-a-2026-27-md16-atalanta-bc-napoli",
@@ -15454,7 +15553,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T21:30:38.764Z"
+      "picksAt": "2026-12-14T21:30:38.764Z",
+      "matchContext": {
+        "referee": "Maurizio Mariani",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 93,
+          "avgYellow": 3.71,
+          "avgRed": 0.16,
+          "avgFouls": 24.2,
+          "avgGoals": 2.56
+        }
+      }
     }
   },
   "standings": [

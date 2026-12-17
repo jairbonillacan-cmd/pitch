@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "copa-america",
   "seasonLabel": "2024",
-  "observedAt": "2026-12-14T02:29:13.732Z",
+  "observedAt": "2026-12-17T17:13:50.538Z",
   "teams": [
     {
       "teamId": "copa-america.argentina",
@@ -25,7 +25,7 @@
           "winPct": 79.1
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "219713",
@@ -1298,7 +1298,7 @@
       "teamSlug": "bolivia",
       "teamName": "Bolivia",
       "coachName": null,
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "254427",
@@ -2216,7 +2216,7 @@
           "winPct": 48.7
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "234715",
@@ -2311,7 +2311,7 @@
           "jersey": "11",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 29,
+          "age": 30,
           "birthDate": "1996-12-14",
           "heightCm": 175,
           "weightKg": 63,
@@ -3407,7 +3407,7 @@
           "winPct": 47.2
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "273499",
@@ -4627,7 +4627,7 @@
           "winPct": 25.8
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "113574",
@@ -4711,11 +4711,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.59,
+              "projectionMean": 0.6,
               "projectionSd": 0.71,
-              "p": 0.554,
-              "fairDecimal": 1.81,
-              "fairAmerican": -123,
+              "p": 0.559,
+              "fairDecimal": 1.79,
+              "fairAmerican": -127,
               "rationale": "2 remates totales en 3 partidos (0.67 p/p)."
             }
           ]
@@ -5679,7 +5679,7 @@
           "winPct": 51.2
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "82816",
@@ -5762,12 +5762,12 @@
           "name": "Jhon Córdoba",
           "shortName": "J. Córdoba",
           "jersey": "24",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 33,
+          "positionGroup": "MID",
+          "positionLabel": "Mediocampista",
+          "age": 26,
           "birthDate": "1993-05-11",
-          "heightCm": 188,
-          "weightKg": 84,
+          "heightCm": 183,
+          "weightKg": 66,
           "preferredFoot": "R",
           "nationality": "Colombia",
           "nationalityCode": "COL",
@@ -6971,7 +6971,7 @@
           "winPct": 25
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "159195",
@@ -7894,7 +7894,7 @@
           "winPct": 25
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "292062",
@@ -7980,6 +7980,94 @@
               "p": 0.211,
               "fairDecimal": 4.74,
               "fairAmerican": 374,
+              "rationale": "1 goles en 4 apariciones (0.25 por partido)."
+            }
+          ]
+        },
+        {
+          "id": "281316",
+          "slug": "kevin-rodriguez",
+          "name": "Kevin Rodríguez",
+          "shortName": "K. Rodríguez",
+          "jersey": "11",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 21,
+          "birthDate": "2000-03-04",
+          "heightCm": 168,
+          "weightKg": 63,
+          "preferredFoot": "R",
+          "nationality": "Uruguay",
+          "nationalityCode": "URU",
+          "photoKey": "pl-p:3755",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/281316.png",
+          "stats": {
+            "appearances": 4,
+            "subIns": 2,
+            "goals": 1,
+            "assists": 0,
+            "shots": 5,
+            "shotsOnTarget": 1,
+            "foulsCommitted": 4,
+            "foulsSuffered": 7,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 2,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 3
+          },
+          "candidatePicks": [
+            {
+              "id": "kevin-rodriguez-sot-0.5",
+              "marketKey": "player_sot",
+              "marketLabel": "Tiros a puerta",
+              "selectionLabel": "Más de 0.5 tiros a puerta",
+              "line": 0.5,
+              "projectionMean": 0.19,
+              "projectionSd": 0.48,
+              "p": 0.251,
+              "fairDecimal": 3.98,
+              "fairAmerican": 298,
+              "rationale": "1 tiros a puerta en 4 partidos (0.25 p/p)."
+            },
+            {
+              "id": "kevin-rodriguez-shots-0.5",
+              "marketKey": "player_shots",
+              "marketLabel": "Tiros totales",
+              "selectionLabel": "Más de 0.5 tiros",
+              "line": 0.5,
+              "projectionMean": 0.97,
+              "projectionSd": 0.91,
+              "p": 0.707,
+              "fairDecimal": 1.41,
+              "fairAmerican": -244,
+              "rationale": "5 remates totales en 4 partidos (1.25 p/p)."
+            },
+            {
+              "id": "kevin-rodriguez-ga-05",
+              "marketKey": "player_goal_or_assist",
+              "marketLabel": "Anota o asiste",
+              "selectionLabel": "Anota o asiste: Sí",
+              "line": 0.5,
+              "projectionMean": 0.19,
+              "projectionSd": 0.65,
+              "p": 0.195,
+              "fairDecimal": 5.13,
+              "fairAmerican": 413,
+              "rationale": "1 goles y 0 asistencias en 4 apariciones (25 % de producción por partido)."
+            },
+            {
+              "id": "kevin-rodriguez-goal-05",
+              "marketKey": "player_goal",
+              "marketLabel": "Anotador",
+              "selectionLabel": "Anota en cualquier momento: Sí",
+              "line": 0.5,
+              "projectionMean": 0.19,
+              "projectionSd": 0.55,
+              "p": 0.18,
+              "fairDecimal": 5.56,
+              "fairAmerican": 456,
               "rationale": "1 goles en 4 apariciones (0.25 por partido)."
             }
           ]
@@ -8349,94 +8437,6 @@
               "p": 0.211,
               "fairDecimal": 4.74,
               "fairAmerican": 374,
-              "rationale": "1 goles en 4 apariciones (0.25 por partido)."
-            }
-          ]
-        },
-        {
-          "id": "281316",
-          "slug": "kevin-rodriguez",
-          "name": "Kevin Rodríguez",
-          "shortName": "K. Rodríguez",
-          "jersey": "11",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 26,
-          "birthDate": "2000-03-04",
-          "heightCm": 191,
-          "weightKg": 83,
-          "preferredFoot": "R",
-          "nationality": "Ecuador",
-          "nationalityCode": "ECU",
-          "photoKey": "pl-p:3755",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/281316.png",
-          "stats": {
-            "appearances": 4,
-            "subIns": 2,
-            "goals": 1,
-            "assists": 0,
-            "shots": 5,
-            "shotsOnTarget": 1,
-            "foulsCommitted": 4,
-            "foulsSuffered": 7,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 2,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 3
-          },
-          "candidatePicks": [
-            {
-              "id": "kevin-rodriguez-sot-0.5",
-              "marketKey": "player_sot",
-              "marketLabel": "Tiros a puerta",
-              "selectionLabel": "Más de 0.5 tiros a puerta",
-              "line": 0.5,
-              "projectionMean": 0.19,
-              "projectionSd": 0.48,
-              "p": 0.251,
-              "fairDecimal": 3.98,
-              "fairAmerican": 298,
-              "rationale": "1 tiros a puerta en 4 partidos (0.25 p/p)."
-            },
-            {
-              "id": "kevin-rodriguez-shots-0.5",
-              "marketKey": "player_shots",
-              "marketLabel": "Tiros totales",
-              "selectionLabel": "Más de 0.5 tiros",
-              "line": 0.5,
-              "projectionMean": 0.97,
-              "projectionSd": 0.91,
-              "p": 0.707,
-              "fairDecimal": 1.41,
-              "fairAmerican": -244,
-              "rationale": "5 remates totales en 4 partidos (1.25 p/p)."
-            },
-            {
-              "id": "kevin-rodriguez-ga-05",
-              "marketKey": "player_goal_or_assist",
-              "marketLabel": "Anota o asiste",
-              "selectionLabel": "Anota o asiste: Sí",
-              "line": 0.5,
-              "projectionMean": 0.19,
-              "projectionSd": 0.65,
-              "p": 0.195,
-              "fairDecimal": 5.13,
-              "fairAmerican": 413,
-              "rationale": "1 goles y 0 asistencias en 4 apariciones (25 % de producción por partido)."
-            },
-            {
-              "id": "kevin-rodriguez-goal-05",
-              "marketKey": "player_goal",
-              "marketLabel": "Anotador",
-              "selectionLabel": "Anota en cualquier momento: Sí",
-              "line": 0.5,
-              "projectionMean": 0.19,
-              "projectionSd": 0.55,
-              "p": 0.18,
-              "fairDecimal": 5.56,
-              "fairAmerican": 456,
               "rationale": "1 goles en 4 apariciones (0.25 por partido)."
             }
           ]
@@ -9229,7 +9229,7 @@
           "winPct": 57.9
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "225607",
@@ -11193,7 +11193,7 @@
           "winPct": 50
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "129737",
@@ -13165,7 +13165,7 @@
           "winPct": 27.8
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "245848",
@@ -14363,7 +14363,7 @@
           "winPct": 44.7
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "267996",
@@ -14859,41 +14859,6 @@
           ]
         },
         {
-          "id": "286667",
-          "slug": "jose-cordoba",
-          "name": "José Córdoba",
-          "shortName": "J. Córdoba",
-          "jersey": "3",
-          "positionGroup": "DEF",
-          "positionLabel": "Defensa",
-          "age": 25,
-          "birthDate": "2001-06-03",
-          "heightCm": 188,
-          "weightKg": 87,
-          "preferredFoot": "L",
-          "nationality": "Panamá",
-          "nationalityCode": "PAN",
-          "photoKey": "pl-p:6393",
-          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/286667.png",
-          "stats": {
-            "appearances": 4,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 1,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 2,
-            "foulsSuffered": 2,
-            "yellowCards": 1,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 2,
-            "shotsFaced": 0,
-            "goalsConceded": 10
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "328402",
           "slug": "edgardo-farina",
           "name": "Edgardo Fariña",
@@ -14997,6 +14962,41 @@
               "rationale": "5 remates totales en 4 partidos (1.25 p/p)."
             }
           ]
+        },
+        {
+          "id": "286667",
+          "slug": "jose-cordoba",
+          "name": "José Córdoba",
+          "shortName": "J. Córdoba",
+          "jersey": "3",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 28,
+          "birthDate": "2001-06-03",
+          "heightCm": 188,
+          "weightKg": 87,
+          "preferredFoot": "L",
+          "nationality": "Costa Rica",
+          "nationalityCode": "CRC",
+          "photoKey": "pl-p:6393",
+          "fallbackPhotoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/286667.png",
+          "stats": {
+            "appearances": 4,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 1,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 2,
+            "foulsSuffered": 2,
+            "yellowCards": 1,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 2,
+            "shotsFaced": 0,
+            "goalsConceded": 10
+          },
+          "candidatePicks": []
         },
         {
           "id": "260346",
@@ -15596,7 +15596,7 @@
           "winPct": 38.9
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "301653",
@@ -16175,16 +16175,16 @@
         {
           "id": "270587",
           "slug": "matias-espinoza",
-          "name": "Matias Espínoza",
-          "shortName": "M. Espínoza",
+          "name": "Matías Espinoza",
+          "shortName": "M. Espinoza",
           "jersey": "4",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 18,
-          "heightCm": 185,
-          "weightKg": 76,
-          "nationality": "Bolivia",
-          "nationalityCode": "BOL",
+          "age": 29,
+          "heightCm": 178,
+          "weightKg": 84,
+          "nationality": "Paraguay",
+          "nationalityCode": "PAR",
           "photoKey": "https://a.espncdn.com/i/headshots/soccer/players/full/270587.png",
           "stats": {
             "appearances": 2,
@@ -16658,7 +16658,7 @@
           "winPct": 14.7
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "150334",
@@ -16999,11 +16999,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 0.5 tiros",
               "line": 0.5,
-              "projectionMean": 0.43,
-              "projectionSd": 0.6,
-              "p": 0.451,
-              "fairDecimal": 2.22,
-              "fairAmerican": 122,
+              "projectionMean": 0.44,
+              "projectionSd": 0.61,
+              "p": 0.458,
+              "fairDecimal": 2.18,
+              "fairAmerican": 118,
               "rationale": "2 remates totales en 3 partidos (0.67 p/p)."
             }
           ]
@@ -17061,9 +17061,9 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 1.5 tiros",
               "line": 1.5,
-              "projectionMean": 2.03,
+              "projectionMean": 2.04,
               "projectionSd": 1.31,
-              "p": 0.666,
+              "p": 0.668,
               "fairDecimal": 1.5,
               "fairAmerican": -200,
               "rationale": "8 remates totales en 3 partidos (2.67 p/p)."
@@ -17652,7 +17652,7 @@
           "winPct": 62.5
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "287025",
@@ -18017,11 +18017,11 @@
               "marketLabel": "Tiros totales",
               "selectionLabel": "Más de 2.5 tiros",
               "line": 2.5,
-              "projectionMean": 2.46,
+              "projectionMean": 2.45,
               "projectionSd": 1.44,
-              "p": 0.488,
-              "fairDecimal": 2.05,
-              "fairAmerican": 105,
+              "p": 0.485,
+              "fairDecimal": 2.06,
+              "fairAmerican": 106,
               "rationale": "14 remates totales en 6 partidos (2.33 p/p)."
             }
           ]
@@ -18991,7 +18991,7 @@
           "winPct": 28.6
         }
       },
-      "updatedAt": "2026-12-14T02:29:13.732Z",
+      "updatedAt": "2026-12-17T17:13:50.538Z",
       "players": [
         {
           "id": "127570",

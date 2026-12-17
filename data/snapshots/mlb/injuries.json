@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "mlb",
-  "observedAt": "2026-12-17T11:14:09.038Z",
+  "observedAt": "2026-12-17T17:04:56.516Z",
   "source": "espn-public-mlb",
   "coverageStatus": "ok",
   "entries": [
@@ -984,6 +984,16 @@
       "injuryType": "Concussion",
       "returnDate": "2027-02-01",
       "reportedAt": "2026-10-23T20:56:00.000Z"
+    },
+    {
+      "teamId": "mlb.new-york-yankees",
+      "player": "Luis Garcia Jr.",
+      "position": "1B",
+      "status": "Duda",
+      "detail": "Hand",
+      "injuryType": "Hand",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-17T14:20:00.000Z"
     },
     {
       "teamId": "mlb.new-york-yankees",

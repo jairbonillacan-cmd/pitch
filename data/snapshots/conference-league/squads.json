@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "conference-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-16T04:58:44.178Z",
+  "observedAt": "2026-12-17T17:05:03.386Z",
   "teams": [
     {
       "teamId": "conference-league.monaco",
@@ -1130,7 +1130,7 @@
       "teamName": "Atalanta",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.atalanta.charles-de-ketelaere",
@@ -3222,7 +3222,7 @@
       "teamName": "FK Jablonec",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.jablonec.antonin-rusek",
@@ -9831,7 +9831,7 @@
       "teamName": "Panathinaikos FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.panathinaikos.adriano-jagusic",
@@ -11025,7 +11025,7 @@
       "teamName": "Riga FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.riga.abdulrahman-taiwo",
@@ -12182,7 +12182,7 @@
       "teamName": "SC Freiburg",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.freiburg.anthony-jung",
@@ -12266,7 +12266,7 @@
           "jersey": "43",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 20,
+          "age": 21,
           "birthDate": "2005-12-17",
           "heightCm": 188,
           "weightKg": null,
@@ -12496,8 +12496,8 @@
           "nationality": "Croatia",
           "nationalityCode": null,
           "photoKey": "pl-p:1183",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Knock Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -13228,7 +13228,7 @@
       "teamName": "SK Brann",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.brann.andreas-wilhelmsen",
@@ -14422,7 +14422,7 @@
       "teamName": "Sporting Braga",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.sporting-braga.adrian-bajrami",
@@ -14884,8 +14884,8 @@
           "nationality": "Sweden",
           "nationalityCode": null,
           "photoKey": "pl-p:884",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -15106,8 +15106,8 @@
           "nationality": "Denmark",
           "nationalityCode": null,
           "photoKey": "pl-p:3908",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -15402,8 +15402,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:758",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Unknown",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -15505,7 +15505,7 @@
       "teamName": "Trabzonspor",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T04:58:44.178Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "conference-league.trabzonspor.ahmet-cemil-guren",
@@ -16152,8 +16152,8 @@
           "nationality": "Brazil",
           "nationalityCode": null,
           "photoKey": "pl-p:8156",
-          "availability": "suspended",
-          "injuryDetail": "yellow_card_accumulation_suspension",
+          "availability": "injured",
+          "injuryDetail": "Thigh Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -16374,8 +16374,8 @@
           "nationality": "Egypt",
           "nationalityCode": null,
           "photoKey": "pl-p:333",
-          "availability": "doubtful",
-          "injuryDetail": "Groin Injury",
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,

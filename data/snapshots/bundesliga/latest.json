@@ -5,7 +5,7 @@
   "season": "bundesliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 14",
-  "updatedAt": "2026-12-17T11:14:42.402Z",
+  "updatedAt": "2026-12-17T17:12:26.042Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -257,7 +257,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -290,7 +290,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -323,7 +323,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -356,7 +356,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -389,7 +389,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -422,7 +422,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -455,7 +455,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -521,7 +521,7 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-17T11:14:42.402Z",
+        "observedAt": "2026-12-17T17:12:26.042Z",
         "source": "bzzoiro"
       }
     },
@@ -3735,11 +3735,11 @@
         "referee": "Bastian Dankert",
         "refereeStats": {
           "country": "Germany",
-          "matches": 52,
-          "avgYellow": 3.38,
+          "matches": 53,
+          "avgYellow": 3.42,
           "avgRed": 0.13,
-          "avgFouls": 21.8,
-          "avgGoals": 3.25
+          "avgFouls": 21.9,
+          "avgGoals": 3.28
         }
       }
     },
@@ -5993,11 +5993,11 @@
         "referee": "Sascha Stegemann",
         "refereeStats": {
           "country": "Germany",
-          "matches": 82,
-          "avgYellow": 4.21,
-          "avgRed": 0.24,
+          "matches": 83,
+          "avgYellow": 4.25,
+          "avgRed": 0.27,
           "avgFouls": 22.6,
-          "avgGoals": 2.93
+          "avgGoals": 2.92
         }
       }
     },
@@ -8246,7 +8246,18 @@
           "away": 5
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Timo Gerach",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 44,
+          "avgYellow": 4.39,
+          "avgRed": 0.2,
+          "avgFouls": 20.5,
+          "avgGoals": 3.39
+        }
+      }
     },
     "bundesliga-2026-27-md14-elversberg-hamburger": {
       "game": "bundesliga-2026-27-md14-elversberg-hamburger",
@@ -8954,7 +8965,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Daniel Schlager",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 73,
+          "avgYellow": 4.27,
+          "avgRed": 0.22,
+          "avgFouls": 21.4,
+          "avgGoals": 3.14
+        }
+      }
     },
     "bundesliga-2026-27-md14-augsburg-paderborn": {
       "game": "bundesliga-2026-27-md14-augsburg-paderborn",
@@ -9689,7 +9711,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Harm Osmers",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 88,
+          "avgYellow": 4.3,
+          "avgRed": 0.19,
+          "avgFouls": 21.8,
+          "avgGoals": 2.82
+        }
+      }
     },
     "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt": {
       "game": "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt",
@@ -10432,7 +10465,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Daniel Siebert",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 99,
+          "avgYellow": 4.56,
+          "avgRed": 0.2,
+          "avgFouls": 22.8,
+          "avgGoals": 3.03
+        }
+      }
     },
     "bundesliga-2026-27-md14-mainz-koln": {
       "game": "bundesliga-2026-27-md14-mainz-koln",
@@ -11171,7 +11215,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Max Burda",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 44,
+          "avgYellow": 4.8,
+          "avgRed": 0.07,
+          "avgFouls": 23.3,
+          "avgGoals": 3.39
+        }
+      }
     },
     "bundesliga-2026-27-md14-rb-leipzig-borussia-dortmund": {
       "game": "bundesliga-2026-27-md14-rb-leipzig-borussia-dortmund",
@@ -11914,7 +11969,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Robert Schröder",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 44,
+          "avgYellow": 4.18,
+          "avgRed": 0.14,
+          "avgFouls": 23.7,
+          "avgGoals": 3.18
+        }
+      }
     },
     "bundesliga-2026-27-md14-freiburg-stuttgart": {
       "game": "bundesliga-2026-27-md14-freiburg-stuttgart",
@@ -12655,7 +12721,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Sven Jablonski",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 97,
+          "avgYellow": 3.57,
+          "avgRed": 0.14,
+          "avgFouls": 20.5,
+          "avgGoals": 3.19
+        }
+      }
     },
     "bundesliga-2026-27-md14-union-berlin-hoffenheim": {
       "game": "bundesliga-2026-27-md14-union-berlin-hoffenheim",
@@ -13397,7 +13474,18 @@
           "away": 7
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Florian Exner",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 55,
+          "avgYellow": 4.87,
+          "avgRed": 0.29,
+          "avgFouls": 23.1,
+          "avgGoals": 3.58
+        }
+      }
     },
     "bundesliga-2026-27-md14-schalke-borussia-monchengladbach": {
       "game": "bundesliga-2026-27-md14-schalke-borussia-monchengladbach",
@@ -14140,7 +14228,18 @@
           "away": 8
         }
       },
-      "picksAt": "2026-12-14T01:24:11.761Z"
+      "picksAt": "2026-12-14T01:24:11.761Z",
+      "matchContext": {
+        "referee": "Benjamin Brand",
+        "refereeStats": {
+          "country": "Germany",
+          "matches": 50,
+          "avgYellow": 4.04,
+          "avgRed": 0.26,
+          "avgFouls": 21.4,
+          "avgGoals": 3.3
+        }
+      }
     }
   },
   "standings": [

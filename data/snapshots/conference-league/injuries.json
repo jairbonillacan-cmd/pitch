@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "conference-league",
-  "observedAt": "2026-12-16T04:58:44.178Z",
+  "observedAt": "2026-12-17T17:05:03.386Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,25 +12,25 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.trabzonspor",
       "player": "Fabinho",
       "position": "Mediocampista",
       "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.trabzonspor",
       "player": "Mohamed Salah",
       "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.trabzonspor",
@@ -39,7 +39,7 @@
       "status": "Baja",
       "detail": "Knee Surgery",
       "injuryType": "Knee Surgery",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.jablonec",
@@ -48,7 +48,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.brann",
@@ -57,7 +57,7 @@
       "status": "Baja",
       "detail": "Head Injury",
       "injuryType": "Head Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.brann",
@@ -66,7 +66,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.brann",
@@ -75,7 +75,7 @@
       "status": "Baja",
       "detail": "Knee Surgery",
       "injuryType": "Knee Surgery",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.brann",
@@ -84,7 +84,7 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.brann",
@@ -93,7 +93,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.brann",
@@ -102,7 +102,34 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "conference-league.sporting-braga",
+      "player": "Gustaf Lagerbielke",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "conference-league.sporting-braga",
+      "player": "Jonas Wind",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "conference-league.sporting-braga",
+      "player": "Tomás Marqués",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.freiburg",
@@ -111,7 +138,7 @@
       "status": "Baja",
       "detail": "Toe Injury",
       "injuryType": "Toe Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.freiburg",
@@ -120,7 +147,16 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "conference-league.freiburg",
+      "player": "Igor Matanović",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Knock Injury",
+      "injuryType": "Knock Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.panathinaikos",
@@ -129,7 +165,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.panathinaikos",
@@ -138,7 +174,7 @@
       "status": "Baja",
       "detail": "Anterior Cruciate Ligament",
       "injuryType": "Anterior Cruciate Ligament",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.panathinaikos",
@@ -147,7 +183,7 @@
       "status": "Baja",
       "detail": "Pulled Muscle",
       "injuryType": "Pulled Muscle",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.panathinaikos",
@@ -156,7 +192,7 @@
       "status": "Baja",
       "detail": "Leg Injury",
       "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.riga",
@@ -165,7 +201,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.atalanta",
@@ -174,7 +210,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.atalanta",
@@ -183,7 +219,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "conference-league.atalanta",
@@ -192,7 +228,7 @@
       "status": "Baja",
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-12-16T04:58:44.178Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     }
   ]
 }

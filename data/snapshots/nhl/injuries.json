@@ -1,10 +1,20 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-16T20:09:53.282Z",
+  "observedAt": "2026-12-17T17:04:56.516Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nhl.anaheim-ducks",
+      "player": "Jeff Malott",
+      "position": "LW",
+      "status": "Duda",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-17T05:15:00.000Z"
+    },
     {
       "teamId": "nhl.anaheim-ducks",
       "player": "Troy Terry",
@@ -27,6 +37,16 @@
     },
     {
       "teamId": "nhl.boston-bruins",
+      "player": "David Pastrnak",
+      "position": "RW",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-17",
+      "reportedAt": "2026-12-17T16:05:00.000Z"
+    },
+    {
+      "teamId": "nhl.boston-bruins",
       "player": "Hampus Lindholm",
       "position": "D",
       "status": "Baja",
@@ -44,16 +64,6 @@
       "injuryType": "Forearm",
       "returnDate": "2027-02-13",
       "reportedAt": "2026-12-12T22:18:00.000Z"
-    },
-    {
-      "teamId": "nhl.boston-bruins",
-      "player": "David Pastrnak",
-      "position": "RW",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-09T21:36:00.000Z"
     },
     {
       "teamId": "nhl.boston-bruins",
@@ -84,16 +94,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2027-01-02",
       "reportedAt": "2026-11-28T04:27:00.000Z"
-    },
-    {
-      "teamId": "nhl.buffalo-sabres",
-      "player": "Matt Grzelcyk",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-10-13T20:51:00.000Z"
     },
     {
       "teamId": "nhl.calgary-flames",
@@ -157,6 +157,26 @@
     },
     {
       "teamId": "nhl.colorado-avalanche",
+      "player": "Mackenzie Blackwood",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "injuryType": "Ankle",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-17T14:35:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
+      "player": "Trent Miner",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2027-09-15",
+      "reportedAt": "2026-12-17T02:01:00.000Z"
+    },
+    {
+      "teamId": "nhl.colorado-avalanche",
       "player": "Logan O'Connor",
       "position": "RW",
       "status": "Baja",
@@ -184,16 +204,6 @@
       "injuryType": "Ankle",
       "returnDate": "2026-12-27",
       "reportedAt": "2026-12-09T01:59:00.000Z"
-    },
-    {
-      "teamId": "nhl.colorado-avalanche",
-      "player": "Mackenzie Blackwood",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-05T22:05:00.000Z"
     },
     {
       "teamId": "nhl.dallas-stars",
@@ -237,21 +247,31 @@
     },
     {
       "teamId": "nhl.detroit-red-wings",
-      "player": "John Gibson",
+      "player": "Sam Montembeault",
       "position": "G",
-      "status": "Duda",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-16T14:26:00.000Z"
+      "status": "Baja",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T14:30:00.000Z"
     },
     {
       "teamId": "nhl.detroit-red-wings",
       "player": "Michael Rasmussen",
       "position": "C",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T13:57:00.000Z"
+    },
+    {
+      "teamId": "nhl.detroit-red-wings",
+      "player": "John Gibson",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
       "returnDate": "2026-12-17",
       "reportedAt": "2026-12-16T14:26:00.000Z"
     },
@@ -266,14 +286,14 @@
       "reportedAt": "2026-12-05T03:26:00.000Z"
     },
     {
-      "teamId": "nhl.detroit-red-wings",
-      "player": "Sam Montembeault",
+      "teamId": "nhl.edmonton-oilers",
+      "player": "Frederik Andersen",
       "position": "G",
       "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-11-23T02:02:00.000Z"
+      "detail": "Rodilla",
+      "injuryType": "Knee",
+      "returnDate": "2027-01-30",
+      "reportedAt": "2026-12-16T23:07:00.000Z"
     },
     {
       "teamId": "nhl.edmonton-oilers",
@@ -312,18 +332,8 @@
       "status": "Baja",
       "detail": "Rodilla",
       "injuryType": "Knee",
-      "returnDate": "2026-12-17",
+      "returnDate": "2026-12-28",
       "reportedAt": "2026-11-28T22:36:00.000Z"
-    },
-    {
-      "teamId": "nhl.edmonton-oilers",
-      "player": "Frederik Andersen",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2027-01-30",
-      "reportedAt": "2026-09-29T17:53:00.000Z"
     },
     {
       "teamId": "nhl.florida-panthers",
@@ -334,16 +344,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-19",
       "reportedAt": "2026-12-16T14:26:00.000Z"
-    },
-    {
-      "teamId": "nhl.florida-panthers",
-      "player": "Jonah Gadjovich",
-      "position": "LW",
-      "status": "Baja",
-      "detail": "Cuello",
-      "injuryType": "Neck",
-      "returnDate": "2027-01-24",
-      "reportedAt": "2026-11-19T16:20:00.000Z"
     },
     {
       "teamId": "nhl.minnesota-wild",
@@ -369,11 +369,11 @@
       "teamId": "nhl.montreal-canadiens",
       "player": "Ivan Demidov",
       "position": "RW",
-      "status": "Baja",
+      "status": "Duda",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-15T00:17:00.000Z"
+      "reportedAt": "2026-12-17T14:37:00.000Z"
     },
     {
       "teamId": "nhl.montreal-canadiens",
@@ -456,16 +456,6 @@
       "reportedAt": "2026-11-27T15:49:00.000Z"
     },
     {
-      "teamId": "nhl.new-york-islanders",
-      "player": "Alexander Romanov",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2027-04-08",
-      "reportedAt": "2026-10-19T13:56:00.000Z"
-    },
-    {
       "teamId": "nhl.new-york-rangers",
       "player": "Eeli Tolvanen",
       "position": "RW",
@@ -497,16 +487,6 @@
     },
     {
       "teamId": "nhl.new-york-rangers",
-      "player": "Oliver Bjorkstrand",
-      "position": "RW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2027-01-30",
-      "reportedAt": "2026-11-21T16:33:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-york-rangers",
       "player": "Alberts Smits",
       "position": "D",
       "status": "Baja",
@@ -514,26 +494,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2027-01-30",
       "reportedAt": "2026-11-21T16:18:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-york-rangers",
-      "player": "Joe Veleno",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-27",
-      "reportedAt": "2026-11-20T16:23:00.000Z"
-    },
-    {
-      "teamId": "nhl.new-york-rangers",
-      "player": "Igor Shesterkin",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2027-09-15",
-      "reportedAt": "2026-10-11T21:06:00.000Z"
     },
     {
       "teamId": "nhl.new-york-rangers",
@@ -577,16 +537,6 @@
     },
     {
       "teamId": "nhl.philadelphia-flyers",
-      "player": "Porter Martone",
-      "position": "RW",
-      "status": "Duda",
-      "detail": "Enfermedad",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-16T18:16:00.000Z"
-    },
-    {
-      "teamId": "nhl.philadelphia-flyers",
       "player": "Dan Vladar",
       "position": "G",
       "status": "Baja",
@@ -596,14 +546,14 @@
       "reportedAt": "2026-12-07T16:44:00.000Z"
     },
     {
-      "teamId": "nhl.philadelphia-flyers",
-      "player": "Nikita Grebenkin",
-      "position": "RW",
+      "teamId": "nhl.pittsburgh-penguins",
+      "player": "Blake Lizotte",
+      "position": "C",
       "status": "Baja",
-      "detail": "Espalda",
-      "injuryType": "Back",
-      "returnDate": "2027-02-13",
-      "reportedAt": "2026-10-10T16:58:00.000Z"
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-17T16:18:00.000Z"
     },
     {
       "teamId": "nhl.pittsburgh-penguins",
@@ -632,7 +582,7 @@
       "status": "Baja",
       "detail": "Upper Body",
       "injuryType": "Upper Body",
-      "returnDate": "2026-12-17",
+      "returnDate": "2026-12-22",
       "reportedAt": "2026-12-14T21:58:00.000Z"
     },
     {
@@ -644,16 +594,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-18",
       "reportedAt": "2026-12-04T16:08:00.000Z"
-    },
-    {
-      "teamId": "nhl.pittsburgh-penguins",
-      "player": "Ryan Graves",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
-      "returnDate": "2027-01-01",
-      "reportedAt": "2026-09-27T15:21:00.000Z"
     },
     {
       "teamId": "nhl.san-jose-sharks",
@@ -696,16 +636,6 @@
       "reportedAt": "2026-12-02T19:01:00.000Z"
     },
     {
-      "teamId": "nhl.seattle-kraken",
-      "player": "Jared McCann",
-      "position": "LW",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2027-01-02",
-      "reportedAt": "2026-10-25T17:08:00.000Z"
-    },
-    {
       "teamId": "nhl.st-louis-blues",
       "player": "Robert Thomas",
       "position": "C",
@@ -736,16 +666,6 @@
       "reportedAt": "2026-12-07T18:05:00.000Z"
     },
     {
-      "teamId": "nhl.st-louis-blues",
-      "player": "Torey Krug",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Tobillo",
-      "injuryType": "Ankle",
-      "returnDate": "2027-07-01",
-      "reportedAt": "2026-10-13T01:42:00.000Z"
-    },
-    {
       "teamId": "nhl.tampa-bay-lightning",
       "player": "Nikita Kucherov",
       "position": "RW",
@@ -753,17 +673,17 @@
       "detail": "Upper Body",
       "injuryType": "Upper Body",
       "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-16T14:26:00.000Z"
+      "reportedAt": "2026-12-17T16:10:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
       "player": "Andrei Vasilevskiy",
       "position": "G",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-16T03:29:00.000Z"
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-17T16:00:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
@@ -782,7 +702,7 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-17",
+      "returnDate": "2026-12-20",
       "reportedAt": "2026-12-05T16:12:00.000Z"
     },
     {
@@ -817,16 +737,6 @@
     },
     {
       "teamId": "nhl.toronto-maple-leafs",
-      "player": "Miles Wood",
-      "position": "LW",
-      "status": "Baja",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-30",
-      "reportedAt": "2026-10-29T00:11:00.000Z"
-    },
-    {
-      "teamId": "nhl.toronto-maple-leafs",
       "player": "Marshall Rifai",
       "position": "D",
       "status": "Baja",
@@ -834,16 +744,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2026-12-29",
       "reportedAt": "2026-10-23T02:22:00.000Z"
-    },
-    {
-      "teamId": "nhl.toronto-maple-leafs",
-      "player": "Max Domi",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Espalda",
-      "injuryType": "Back",
-      "returnDate": "2027-04-10",
-      "reportedAt": "2026-09-30T18:51:00.000Z"
     },
     {
       "teamId": "nhl.toronto-maple-leafs",
@@ -907,6 +807,26 @@
     },
     {
       "teamId": "nhl.vancouver-canucks",
+      "player": "Tom Willander",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-17T14:12:00.000Z"
+    },
+    {
+      "teamId": "nhl.vancouver-canucks",
+      "player": "Elias Pettersson",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Head",
+      "injuryType": "Head",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-17T03:13:00.000Z"
+    },
+    {
+      "teamId": "nhl.vancouver-canucks",
       "player": "Jake DeBrusk",
       "position": "LW",
       "status": "Baja",
@@ -956,24 +876,14 @@
       "reportedAt": "2026-09-29T17:03:00.000Z"
     },
     {
-      "teamId": "nhl.vancouver-canucks",
-      "player": "Thatcher Demko",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Cadera",
-      "injuryType": "Hip",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-09-28T17:58:00.000Z"
-    },
-    {
       "teamId": "nhl.vegas-golden-knights",
       "player": "Victor Olofsson",
       "position": "LW",
       "status": "Duda",
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
-      "returnDate": "2026-12-16",
-      "reportedAt": "2026-12-15T20:22:00.000Z"
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-17T14:12:00.000Z"
     },
     {
       "teamId": "nhl.vegas-golden-knights",
@@ -987,6 +897,16 @@
     },
     {
       "teamId": "nhl.washington-capitals",
+      "player": "Boone Jenner",
+      "position": "C",
+      "status": "Baja",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-28",
+      "reportedAt": "2026-12-17T16:38:00.000Z"
+    },
+    {
+      "teamId": "nhl.washington-capitals",
       "player": "Jakob Chychrun",
       "position": "D",
       "status": "Baja",
@@ -994,16 +914,6 @@
       "injuryType": "Upper Body",
       "returnDate": "2026-12-17",
       "reportedAt": "2026-11-30T15:11:00.000Z"
-    },
-    {
-      "teamId": "nhl.washington-capitals",
-      "player": "Jordan Kyrou",
-      "position": "RW",
-      "status": "Baja",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-11-27T15:11:00.000Z"
     },
     {
       "teamId": "nhl.winnipeg-jets",
@@ -1014,16 +924,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2026-12-26",
       "reportedAt": "2026-12-10T16:38:00.000Z"
-    },
-    {
-      "teamId": "nhl.winnipeg-jets",
-      "player": "Nick Bjugstad",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Pectoral",
-      "injuryType": "Pectoral",
-      "returnDate": "2027-03-11",
-      "reportedAt": "2026-10-23T16:48:00.000Z"
     }
   ]
 }

@@ -1,10 +1,55 @@
 {
   "schemaVersion": 1,
   "league": "europa-league",
-  "observedAt": "2026-12-10T01:18:54.991Z",
+  "observedAt": "2026-12-17T17:05:03.386Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "europa-league.celtic",
+      "player": "Alistair Johnston",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celtic",
+      "player": "Callum Osmand",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celtic",
+      "player": "Cameron Carter-Vickers",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celtic",
+      "player": "Dane Murray",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Cramps",
+      "injuryType": "Muscle Cramps",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celtic",
+      "player": "Mika Baur",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
     {
       "teamId": "europa-league.olympique-marseille",
       "player": "Derek Cornelius",
@@ -12,7 +57,7 @@
       "status": "Baja",
       "detail": "Hip Injury",
       "injuryType": "Hip Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "europa-league.olympique-marseille",
@@ -21,16 +66,61 @@
       "status": "Baja",
       "detail": "Knee Surgery",
       "injuryType": "Knee Surgery",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
-      "teamId": "europa-league.olympique-marseille",
-      "player": "Geoffrey Kondogbia",
+      "teamId": "europa-league.celta-vigo",
+      "player": "Aleix Febas",
       "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celta-vigo",
+      "player": "Álvaro Núñez",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Appendicitis",
+      "injuryType": "Appendicitis",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celta-vigo",
+      "player": "Borja Iglesias",
+      "position": "Delantero",
       "status": "Duda",
-      "detail": "Tendon Injury",
-      "injuryType": "Tendon Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celta-vigo",
+      "player": "Iago Aspas",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.celta-vigo",
+      "player": "Sebastián Cáceres",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.nk-celje",
+      "player": "Jošt Pišek",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "europa-league.olympiacos",
@@ -39,7 +129,7 @@
       "status": "Baja",
       "detail": "Broken Cheekbone",
       "injuryType": "Broken Cheekbone",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
       "teamId": "europa-league.olympiacos",
@@ -48,151 +138,43 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     },
     {
-      "teamId": "europa-league.olympiacos",
-      "player": "Panagiotis Retsos",
+      "teamId": "europa-league.jagiellonia-bia-ystok",
+      "player": "Kamil Jóźwiak",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.crystal-palace",
+      "player": "Chadi Riad",
       "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.crystal-palace",
+      "player": "Ismaïla Sarr",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
+    },
+    {
+      "teamId": "europa-league.crystal-palace",
+      "player": "Tyrick Mitchell",
+      "position": "Mediocampista",
       "status": "Duda",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.olympiacos",
-      "player": "Santiago Hezze",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Adrien Rabiot",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Alexis Saelemaekers",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Mario Gila",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Matteo Gabbia",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Tendon Injury",
-      "injuryType": "Tendon Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Pietro Terracciano",
-      "position": "Portero",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Ruben Loftus-Cheek",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.milan",
-      "player": "Samuel Chukwueze",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Thigh Injury",
-      "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.bayer-leverkusen",
-      "player": "Facundo Medina",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.bayer-leverkusen",
-      "player": "Martin Terrier",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.bayer-leverkusen",
-      "player": "Robert Andrich",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.viktoria-plzen",
-      "player": "Tobiáš Pališčák",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.benfica",
-      "player": "Enzo Barrenechea",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.benfica",
-      "player": "Jhon Durán",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
-    },
-    {
-      "teamId": "europa-league.benfica",
-      "player": "Leandro Barreiro",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-10T01:18:54.991Z"
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-17T17:05:03.386Z"
     }
   ]
 }

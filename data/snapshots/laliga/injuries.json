@@ -1,50 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "laliga",
-  "observedAt": "2026-12-16T20:18:27.225Z",
+  "observedAt": "2026-12-17T17:12:26.042Z",
   "source": "espn-public-esp.1+bzzoiro",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "laliga.atletico-madrid",
-      "player": "Ademola Lookman",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.atletico-madrid",
-      "player": "Alexander Sørloth",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.atletico-madrid",
-      "player": "Alex Baena",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.atletico-madrid",
-      "player": "Julián Alvarez",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Foot Injury",
-      "injuryType": "Foot Injury",
-      "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
     {
       "teamId": "laliga.athletic-club",
       "player": "Dani Vivian",
@@ -53,7 +13,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.athletic-club",
@@ -62,7 +22,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.athletic-club",
@@ -72,7 +32,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-01-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.athletic-club",
@@ -82,7 +42,57 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2026-12-29",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.atletico-madrid",
+      "player": "Ademola Lookman",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.atletico-madrid",
+      "player": "Alexander Sørloth",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.atletico-madrid",
+      "player": "Alex Baena",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.atletico-madrid",
+      "player": "Julián Alvarez",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Foot Injury",
+      "injuryType": "Foot Injury",
+      "returnDate": "2026-12-26",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.atletico-madrid",
+      "player": "Morten Hjulmand",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.celta-vigo",
@@ -92,7 +102,7 @@
       "detail": "yellow_or_red_card_suspension",
       "injuryType": "yellow_or_red_card_suspension",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.celta-vigo",
@@ -102,7 +112,7 @@
       "detail": "Appendicitis",
       "injuryType": "Appendicitis",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.celta-vigo",
@@ -112,7 +122,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-30",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.celta-vigo",
@@ -122,7 +132,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.celta-vigo",
@@ -132,145 +142,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.osasuna",
-      "player": "Abel Bretones",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.osasuna",
-      "player": "Aitor Fernández",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.osasuna",
-      "player": "Moi Gómez",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.alaves",
-      "player": "Antonio Sivera",
-      "position": "G",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.alaves",
-      "player": "Facundo Garcés",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.alaves",
-      "player": "Lucas Boyé",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.alaves",
-      "player": "Mikel Rodriguez",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Buba Sangaré",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-27",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Facundo Buonanotte",
-      "position": "M",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Federico Redondo",
-      "position": "M",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Gonzalo Villar",
-      "position": "M",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-27",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Pedro Bigas",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-27",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Rubén Sánchez",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Groin Injury",
-      "injuryType": "Groin Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.elche",
-      "player": "Thomas Lemar",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.barcelona",
@@ -280,7 +152,7 @@
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.barcelona",
@@ -290,7 +162,7 @@
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.barcelona",
@@ -300,7 +172,7 @@
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.barcelona",
@@ -310,7 +182,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.barcelona",
@@ -320,7 +192,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.barcelona",
@@ -330,223 +202,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-02-28",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.levante",
-      "player": "Daniel Requena",
-      "position": "M",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.levante",
-      "player": "Hugo Sotelo",
-      "position": "M",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.levante",
-      "player": "Jeremy Toljan",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.levante",
-      "player": "Manuel Sánchez",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.levante",
-      "player": "Oriol Rey",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.malaga",
-      "player": "Carlos Dotor",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.malaga",
-      "player": "Carlos Puga",
-      "position": "D",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.malaga",
-      "player": "Dani Lorenzo",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Calf Injury",
-      "injuryType": "Calf Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.malaga",
-      "player": "Diego Murillo",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.malaga",
-      "player": "Julen Lobete",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.malaga",
-      "player": "Rafa Garrido",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.racing-santander",
-      "player": "Alvaro Mantilla",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.racing-santander",
-      "player": "Andrés Martín",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.racing-santander",
-      "player": "Maguette Gueye",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.racing-santander",
-      "player": "Pablo García",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.racing-santander",
-      "player": "Pablo Ramón",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.rayo-vallecano",
-      "player": "Augusto Batalla",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Broken Leg",
-      "injuryType": "Broken Leg",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.rayo-vallecano",
-      "player": "Florian Lejeune",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.rayo-vallecano",
-      "player": "Jozhua Vertrouwd",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-28",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.rayo-vallecano",
-      "player": "Luiz Felipe",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.rayo-vallecano",
-      "player": "Marash Kumbulla",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.rayo-vallecano",
-      "player": "Pedro Díaz",
-      "position": "M",
-      "status": "Baja",
-      "detail": "yellow_or_red_card_suspension",
-      "injuryType": "yellow_or_red_card_suspension",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -555,7 +211,7 @@
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -565,7 +221,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -575,7 +231,7 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -585,7 +241,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -595,7 +251,7 @@
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -605,7 +261,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -615,7 +271,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-27",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.getafe",
@@ -625,7 +281,204 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-28",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.osasuna",
+      "player": "Abel Bretones",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.osasuna",
+      "player": "Aitor Fernández",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.osasuna",
+      "player": "Moi Gómez",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.alaves",
+      "player": "Antonio Sivera",
+      "position": "G",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.alaves",
+      "player": "Facundo Garcés",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.alaves",
+      "player": "Lucas Boyé",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.alaves",
+      "player": "Mikel Rodriguez",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Buba Sangaré",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Facundo Buonanotte",
+      "position": "M",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Federico Redondo",
+      "position": "M",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Gonzalo Villar",
+      "position": "M",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Pedro Bigas",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Rubén Sánchez",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Groin Injury",
+      "injuryType": "Groin Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.elche",
+      "player": "Thomas Lemar",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.rayo-vallecano",
+      "player": "Augusto Batalla",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Broken Leg",
+      "injuryType": "Broken Leg",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.rayo-vallecano",
+      "player": "Florian Lejeune",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.rayo-vallecano",
+      "player": "Jozhua Vertrouwd",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-28",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.rayo-vallecano",
+      "player": "Luiz Felipe",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.rayo-vallecano",
+      "player": "Marash Kumbulla",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.rayo-vallecano",
+      "player": "Pedro Díaz",
+      "position": "M",
+      "status": "Baja",
+      "detail": "yellow_or_red_card_suspension",
+      "injuryType": "yellow_or_red_card_suspension",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.deportivo-la-coruna",
@@ -635,7 +488,7 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-28",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.deportivo-la-coruna",
@@ -645,7 +498,7 @@
       "detail": "yellow_card_accumulation_suspension",
       "injuryType": "yellow_card_accumulation_suspension",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.deportivo-la-coruna",
@@ -655,202 +508,164 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.real-betis",
-      "player": "Antony",
+      "teamId": "laliga.levante",
+      "player": "Daniel Requena",
       "position": "M",
       "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-betis",
-      "player": "Dani Ceballos",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-betis",
-      "player": "Giovani Lo Celso",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Ligament Injury",
-      "injuryType": "Ligament Injury",
-      "returnDate": "2027-02-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-betis",
-      "player": "Junior Firpo",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Illness",
-      "injuryType": "Illness",
-      "returnDate": "2026-12-30",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-betis",
-      "player": "Natan",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-24",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-betis",
-      "player": "Pablo Fornals",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-betis",
-      "player": "Valentín Gómez",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Back Injury",
-      "injuryType": "Back Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-madrid",
-      "player": "Dean Huijsen",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Ligament Injury",
-      "injuryType": "Ligament Injury",
-      "returnDate": "2027-03-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-madrid",
-      "player": "Federico Valverde",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Achilles Tendon Injury",
-      "injuryType": "Achilles Tendon Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-madrid",
-      "player": "Ibrahima Konaté",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
       "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.real-madrid",
-      "player": "Kylian Mbappé",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-21",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "teamId": "laliga.levante",
+      "player": "Hugo Sotelo",
+      "position": "M",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.real-madrid",
-      "player": "Raúl Asencio",
+      "teamId": "laliga.levante",
+      "player": "Jeremy Toljan",
       "position": "D",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.real-madrid",
-      "player": "Rodrygo",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.espanyol",
-      "player": "Álex Calatrava",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.espanyol",
-      "player": "Gabriel Moscardo",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.espanyol",
-      "player": "Urko González",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.sevilla",
-      "player": "Alfon González",
-      "position": "F",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.sevilla",
-      "player": "Isaac Romero",
-      "position": "F",
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.sevilla",
-      "player": "José Ángel Carmona",
+      "teamId": "laliga.levante",
+      "player": "Manuel Sánchez",
       "position": "D",
-      "status": "Baja",
-      "detail": "Broken Leg",
-      "injuryType": "Broken Leg",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.sevilla",
-      "player": "Peque Fernández",
-      "position": "M",
       "status": "Baja",
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.levante",
+      "player": "Oriol Rey",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.malaga",
+      "player": "Carlos Dotor",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.malaga",
+      "player": "Carlos Puga",
+      "position": "D",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.malaga",
+      "player": "Dani Lorenzo",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.malaga",
+      "player": "Diego Murillo",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.malaga",
+      "player": "Julen Lobete",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.malaga",
+      "player": "Rafa Garrido",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.racing-santander",
+      "player": "Alvaro Mantilla",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.racing-santander",
+      "player": "Andrés Martín",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.racing-santander",
+      "player": "Maguette Gueye",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.racing-santander",
+      "player": "Pablo García",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.racing-santander",
+      "player": "Pablo Ramón",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.real-sociedad",
@@ -860,7 +675,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.real-sociedad",
@@ -869,7 +684,7 @@
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.real-sociedad",
@@ -879,57 +694,35 @@
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
       "returnDate": "2026-12-30",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.villarreal",
-      "player": "Alassane Diatta",
+      "teamId": "laliga.espanyol",
+      "player": "Álex Calatrava",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.espanyol",
+      "player": "Gabriel Moscardo",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.espanyol",
+      "player": "Urko González",
       "position": "M",
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.villarreal",
-      "player": "Nathan-Dylan Saliba",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.villarreal",
-      "player": "Renato Veiga",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.villarreal",
-      "player": "Tajon Buchanan",
-      "position": "M",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "returnDate": "2027-01-10",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.villarreal",
-      "player": "Tani Oluwaseyi",
-      "position": "F",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-27",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.valencia",
@@ -939,7 +732,7 @@
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.valencia",
@@ -949,17 +742,7 @@
       "detail": "Cruciate Ligament Injury",
       "injuryType": "Cruciate Ligament Injury",
       "returnDate": "2027-02-20",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
-    },
-    {
-      "teamId": "laliga.valencia",
-      "player": "Dimitri Foulquier",
-      "position": "D",
-      "status": "Duda",
-      "detail": "Physical Discomfort",
-      "injuryType": "Physical Discomfort",
-      "returnDate": "2026-12-26",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
       "teamId": "laliga.valencia",
@@ -969,27 +752,224 @@
       "detail": "red_card_suspension",
       "injuryType": "red_card_suspension",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.valencia",
-      "player": "Jesús Vázquez",
+      "teamId": "laliga.real-betis",
+      "player": "Antony",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-betis",
+      "player": "Dani Ceballos",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-betis",
+      "player": "Giovani Lo Celso",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ligament Injury",
+      "injuryType": "Ligament Injury",
+      "returnDate": "2027-02-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-betis",
+      "player": "Junior Firpo",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "returnDate": "2026-12-30",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-betis",
+      "player": "Natan",
       "position": "D",
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "returnDate": "2026-12-24",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     },
     {
-      "teamId": "laliga.valencia",
-      "player": "Kayne van Oevelen",
-      "position": "G",
+      "teamId": "laliga.real-betis",
+      "player": "Pablo Fornals",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-betis",
+      "player": "Valentín Gómez",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-madrid",
+      "player": "Dean Huijsen",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Ligament Injury",
+      "injuryType": "Ligament Injury",
+      "returnDate": "2027-03-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-madrid",
+      "player": "Federico Valverde",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-madrid",
+      "player": "Ibrahima Konaté",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-madrid",
+      "player": "Kylian Mbappé",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-madrid",
+      "player": "Raúl Asencio",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Leg Injury",
+      "injuryType": "Leg Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.real-madrid",
+      "player": "Rodrygo",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.sevilla",
+      "player": "Alfon González",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.sevilla",
+      "player": "Isaac Romero",
+      "position": "F",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2026-12-31",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.sevilla",
+      "player": "José Ángel Carmona",
+      "position": "D",
+      "status": "Baja",
+      "detail": "Broken Leg",
+      "injuryType": "Broken Leg",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.sevilla",
+      "player": "Peque Fernández",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.villarreal",
+      "player": "Alassane Diatta",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "returnDate": "2026-12-20",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.villarreal",
+      "player": "Nathan-Dylan Saliba",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.villarreal",
+      "player": "Renato Veiga",
+      "position": "D",
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
       "returnDate": "2026-12-31",
-      "reportedAt": "2026-12-16T20:18:27.225Z"
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.villarreal",
+      "player": "Tajon Buchanan",
+      "position": "M",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "returnDate": "2027-01-10",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
+    },
+    {
+      "teamId": "laliga.villarreal",
+      "player": "Tani Oluwaseyi",
+      "position": "F",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "returnDate": "2026-12-27",
+      "reportedAt": "2026-12-17T17:12:26.042Z"
     }
   ]
 }

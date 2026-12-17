@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "champions-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-16T20:11:05.140Z",
+  "observedAt": "2026-12-17T17:05:03.386Z",
   "teams": [
     {
       "teamId": "champions-league.aek-athens",
@@ -10,7 +10,7 @@
       "teamName": "AEK Athens",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.aek-athens.aboubakary-koita",
@@ -1204,7 +1204,7 @@
       "teamName": "AS Roma",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.roma.alessandro-di-nunzio",
@@ -2036,7 +2036,7 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:1074",
-          "availability": "doubtful",
+          "availability": "available",
           "injuryDetail": "Virus",
           "expectedReturn": null,
           "stats": {
@@ -2176,45 +2176,8 @@
       "teamName": "Club Brugge KV",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
-        {
-          "id": "champions-league.brugge-kv.andrej-vasovic",
-          "slug": "andrej-vasovic",
-          "name": "Andrej Vasovic",
-          "shortName": "A. Vasovic",
-          "jersey": "77",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 19,
-          "birthDate": "2007-10-14",
-          "heightCm": 181,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "Switzerland",
-          "nationalityCode": null,
-          "photoKey": "pl-p:7346",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
         {
           "id": "champions-league.brugge-kv.brandon-mechele",
           "slug": "brandon-mechele",
@@ -2845,43 +2808,6 @@
           "candidatePicks": []
         },
         {
-          "id": "champions-league.brugge-kv.milan-robberechts",
-          "slug": "milan-robberechts",
-          "name": "Milan Robberechts",
-          "shortName": "M. Robberechts",
-          "jersey": "39",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 22,
-          "birthDate": "2004-03-04",
-          "heightCm": 172,
-          "weightKg": null,
-          "preferredFoot": "L",
-          "nationality": "Belgium",
-          "nationalityCode": null,
-          "photoKey": "pl-p:42173",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
           "id": "champions-league.brugge-kv.nicolo-tresoldi",
           "slug": "nicolo-tresoldi",
           "name": "Nicolò Tresoldi",
@@ -3000,7 +2926,7 @@
           "jersey": "1",
           "positionGroup": "GK",
           "positionLabel": "Portero",
-          "age": 37,
+          "age": 38,
           "birthDate": "1988-12-17",
           "heightCm": 183,
           "weightKg": null,
@@ -3037,7 +2963,7 @@
       "teamName": "FC Bayern München",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.bayern-munchen.aleksandar-pavlovic",
@@ -3536,7 +3462,7 @@
           "nationality": "Germany",
           "nationalityCode": null,
           "photoKey": "pl-p:2472",
-          "availability": "injured",
+          "availability": "available",
           "injuryDetail": "Concussion",
           "expectedReturn": null,
           "stats": {
@@ -5351,7 +5277,7 @@
       "teamName": "Galatasaray",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.galatasaray.abdulkerim-bardakc",
@@ -11025,7 +10951,7 @@
       "teamName": "SK Slavia Praha",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.slavia-praha.adam-rajnoha",
@@ -12219,7 +12145,7 @@
       "teamName": "Sporting CP",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.sporting-cp.diego-callai",
@@ -12962,6 +12888,43 @@
           "candidatePicks": []
         },
         {
+          "id": "champions-league.sporting-cp.rafael-nel",
+          "slug": "rafael-nel",
+          "name": "Rafael Nel",
+          "shortName": "R. Nel",
+          "jersey": "9",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 21,
+          "birthDate": "2005-04-03",
+          "heightCm": 182,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Portugal",
+          "nationalityCode": null,
+          "photoKey": "pl-p:8554",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "champions-league.sporting-cp.rodrigo-zalazar",
           "slug": "rodrigo-zalazar",
           "name": "Rodrigo Zalazar",
@@ -13191,7 +13154,7 @@
       "teamName": "SSC Napoli",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-16T20:11:05.140Z",
+      "updatedAt": "2026-12-17T17:05:03.386Z",
       "players": [
         {
           "id": "champions-league.napoli.alessandro-buongiorno",
@@ -14012,7 +13975,7 @@
           "slug": "milton-pereyra",
           "name": "Milton Pereyra",
           "shortName": "M. Pereyra",
-          "jersey": "9",
+          "jersey": "36",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
           "age": 18,
