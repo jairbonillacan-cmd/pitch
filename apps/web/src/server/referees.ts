@@ -58,6 +58,7 @@ const DEFAULT_PRIOR_RED = 0.21;
 const DEFAULT_PRIOR_PENALTIES = 0.28;
 export const MAX_DATED_SNAPSHOTS_PER_LEAGUE = 16;
 export const REFEREE_WINDOW_DIR = "referee-window";
+export const REFEREE_WINDOW_FILE = "referee-window.json";
 const DATED_SNAPSHOT_NAME = /^\d{4}-\d{2}-\d{2}\.json$/;
 const DIRECTORY_TTL_MS = 5 * 60 * 1000;
 
@@ -380,7 +381,7 @@ function teamSlugFromId(teamId: string): string {
   return cleanTeamRouteSlug(teamId);
 }
 
-function canonicalTeamAlias(rawSlugOrId: string): string {
+export function canonicalTeamAlias(rawSlugOrId: string): string {
   const slug = cleanTeamRouteSlug(rawSlugOrId);
   return SLUG_CANONICAL_ALIASES[slug] ?? slug;
 }
@@ -476,6 +477,10 @@ function listLeagueSnapshotFiles(root: string, league: ProductLeague): string[] 
   if (!fs.existsSync(dir)) return [];
   const files: string[] = [];
   try {
+    const mergedPath = path.join(dir, REFEREE_WINDOW_FILE);
+    if (fs.existsSync(mergedPath)) {
+      files.push(mergedPath);
+    }
     const byName = new Map<string, string>();
     const windowDir = path.join(dir, REFEREE_WINDOW_DIR);
     if (fs.existsSync(windowDir)) {
@@ -624,6 +629,10 @@ function buildLeagueRefereeData(
         updatedAt = rawSnap.updatedAt;
       }
       const rawAnalyses = isRecordObject(rawSnap.analyses) ? rawSnap.analyses : null;
+      const rawWindowStats = isRecordObject(rawSnap.refereeStatsBySlug)
+        ? rawSnap.refereeStatsBySlug
+        : null;
+      const mergedWindowStatsSlugs = rawWindowStats ? new Set<string>() : null;
 
       for (const rawGame of rawSnap.games) {
         if (!isRecordObject(rawGame)) continue;
@@ -735,6 +744,10 @@ function buildLeagueRefereeData(
             gamesByKey: new Map(),
           };
           accumulators.set(refSlug, acc);
+        }
+        if (rawWindowStats && mergedWindowStatsSlugs && !mergedWindowStatsSlugs.has(refSlug)) {
+          mergedWindowStatsSlugs.add(refSlug);
+          mergeStats(acc, parseRawRefereeStatsFast(rawWindowStats[refSlug]));
         }
         mergeStats(acc, parseRawRefereeStatsFast(matchContextRaw?.refereeStats));
 
@@ -908,6 +921,10 @@ function buildLeagueRefereeData(
   };
 }
 
+function leagueRefereeCacheStamp(root: string, league: ProductLeague): string {
+  return `${getSnapshotsRootStamp([league])}|${getCachedFileMtimeMs(path.join(root, league, REFEREE_WINDOW_FILE))}`;
+}
+
 function getLeagueRefereeData(
   root: string,
   league: ProductLeague,
@@ -916,7 +933,7 @@ function getLeagueRefereeData(
   readonly ranking: LeagueRefereeRankingResponse;
   readonly matchesBySlug: Map<string, ObservedRefereeMatch[]>;
 } | null {
-  const stamp = getSnapshotsRootStamp([league]);
+  const stamp = leagueRefereeCacheStamp(root, league);
   const cached = leagueDataCache.get(league);
   if (
     cached &&
@@ -1111,7 +1128,7 @@ function hasRefereeDataForLeagueFast(
     cachedLeague.root === root &&
     nowMs >= cachedLeague.builtAtMs &&
     nowMs - cachedLeague.builtAtMs < DIRECTORY_TTL_MS &&
-    cachedLeague.stamp === getSnapshotsRootStamp([league])
+    cachedLeague.stamp === leagueRefereeCacheStamp(root, league)
   ) {
     return (cachedLeague.data?.ranking.referees.length ?? 0) > 0;
   }

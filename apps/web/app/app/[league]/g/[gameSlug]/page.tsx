@@ -29,8 +29,8 @@ import {
   getCachedFileMtimeMs,
   loadCortexWriteup,
   loadLeagueSnapshotEnvelope,
+  peekWarmShellIndexEntry,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
   type ProductLeague,
 } from "../../../../../src/server/snapshots";
 import { getViewerAccess } from "../../../../../src/server/viewer-access";
@@ -42,7 +42,7 @@ function isProductLeague(val: string): val is ProductLeague {
 type ResolvedMatchTab = ReturnType<typeof normalizeMatchTab>;
 
 function resolveMatchGame(league: ProductLeague, gameSlug: string) {
-  const idx = readShellIndexEntryFast();
+  const idx = peekWarmShellIndexEntry();
   const entry = idx?.leagues[league];
   if (idx && entry?.state === "ready" && entry.data) {
     const latestMtime = getCachedFileMtimeMs(path.join(idx.root, league, "latest.json"));

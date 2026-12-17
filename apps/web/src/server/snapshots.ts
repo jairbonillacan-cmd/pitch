@@ -541,8 +541,16 @@ function applySealedRecordToMatch(
   };
 }
 
+export const CAUSALITY_RESCUE_FILE = "causality-rescue.json";
 const DATED_SNAPSHOT_RE = /^\d{4}-\d{2}-\d{2}\.json$/;
 const MAX_HISTORICAL_SNAPSHOTS_FOR_RESCUE = 8;
+
+interface StoredCausalityRescueEntryV6 {
+  readonly fileDay: string;
+  readonly generatedAtMs: number | null;
+  readonly status: string;
+  readonly payload: PreKickoffAnalysisPayloadV6;
+}
 
 interface CompactHistoricalRescueEntryV6 {
   readonly status: string;
@@ -584,6 +592,10 @@ interface GameReconciliationInputV6 {
 }
 
 const historicalDatedFileCache = new Map<string, CachedDatedSnapshotIndexV6>();
+const causalityRescueCache = new Map<
+  string,
+  { readonly mtime: number; readonly entries: ReadonlyMap<string, StoredCausalityRescueEntryV6> }
+>();
 const latestCausalityMetaCache = new Map<string, CachedLatestCausalityMetaV6>();
 const shellIndexReconciledCache = new Map<
   string,
@@ -598,7 +610,7 @@ function extractSlugFromTeamId(rawId: string): string {
   return dotIdx >= 0 ? rawId.slice(dotIdx + 1) : rawId;
 }
 
-function extractCompactPayloadFromRawAnalysis(
+export function extractCompactPayloadFromRawAnalysis(
   rawAnalysis: unknown,
   hasDraw: boolean,
 ): PreKickoffAnalysisPayloadV6 | null {
@@ -783,6 +795,93 @@ function readLatestCausalityMetaCached(
   }
 }
 
+function parseStoredCausalityRescueEntry(raw: unknown): StoredCausalityRescueEntryV6 | null {
+  if (!isPlainRecord(raw)) return null;
+  if (typeof raw.fileDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw.fileDay)) return null;
+  const generatedAtMs =
+    raw.generatedAtMs === null
+      ? null
+      : typeof raw.generatedAtMs === "number" && Number.isFinite(raw.generatedAtMs)
+        ? raw.generatedAtMs
+        : undefined;
+  if (generatedAtMs === undefined) return null;
+  if (typeof raw.status !== "string" || raw.status.length === 0) return null;
+  if (!isPlainRecord(raw.payload)) return null;
+  const inputsAsOfUtc = raw.payload.inputsAsOfUtc;
+  if (typeof inputsAsOfUtc !== "string" || inputsAsOfUtc.trim().length === 0) return null;
+  if (!isPlainRecord(raw.payload.probabilities) || !isPlainRecord(raw.payload.projection)) {
+    return null;
+  }
+  const pHome = parseStrictFiniteNumber(raw.payload.probabilities.pHome);
+  const pAway = parseStrictFiniteNumber(raw.payload.probabilities.pAway);
+  const rawPDraw = raw.payload.probabilities.pDraw;
+  const pDraw = rawPDraw === null ? null : parseStrictFiniteNumber(rawPDraw);
+  if (pHome === null || pAway === null || (rawPDraw !== null && pDraw === null)) return null;
+  const rawPOver25 = raw.payload.probabilities.pOver25;
+  const pOver25 = rawPOver25 !== undefined ? parseStrictFiniteNumber(rawPOver25) : null;
+  if (rawPOver25 !== undefined && pOver25 === null) return null;
+
+  const projHome = parseStrictFiniteNumber(raw.payload.projection.home);
+  const projAway = parseStrictFiniteNumber(raw.payload.projection.away);
+  const projTotal = parseStrictFiniteNumber(raw.payload.projection.total);
+  if (projHome === null || projAway === null || projTotal === null) return null;
+  const rawMargin = raw.payload.projection.margin;
+  const projMargin = rawMargin !== undefined ? parseStrictFiniteNumber(rawMargin) : null;
+  if (rawMargin !== undefined && projMargin === null) return null;
+
+  return {
+    fileDay: raw.fileDay,
+    generatedAtMs,
+    status: raw.status,
+    payload: {
+      inputsAsOfUtc,
+      probabilities: {
+        pHome,
+        pDraw,
+        pAway,
+        ...(pOver25 !== null ? { pOver25 } : {}),
+      },
+      projection: {
+        home: projHome,
+        away: projAway,
+        total: projTotal,
+        ...(projMargin !== null ? { margin: projMargin } : {}),
+      },
+    },
+  };
+}
+
+function readCausalityRescueFileCached(
+  leagueDir: string,
+): ReadonlyMap<string, StoredCausalityRescueEntryV6> | null {
+  const filePath = path.join(leagueDir, CAUSALITY_RESCUE_FILE);
+  const mtime = fileMtime(filePath);
+  if (mtime <= 0) {
+    causalityRescueCache.delete(filePath);
+    return null;
+  }
+  const cached = causalityRescueCache.get(filePath);
+  if (cached && cached.mtime === mtime) {
+    return cached.entries;
+  }
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (!isPlainRecord(raw) || raw.schemaVersion !== 1 || !isPlainRecord(raw.entries)) {
+      return null;
+    }
+    const entries = new Map<string, StoredCausalityRescueEntryV6>();
+    for (const [gameId, rawEntry] of Object.entries(raw.entries)) {
+      const parsed = parseStoredCausalityRescueEntry(rawEntry);
+      if (parsed) entries.set(gameId, parsed);
+    }
+    causalityRescueCache.set(filePath, { mtime, entries });
+    return entries;
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
 function findNewestCausalHistoricalRescuesFromDisk(
   leagueDir: string,
   targetKickoffsByGameId: ReadonlyMap<string, number>,
@@ -794,6 +893,42 @@ function findNewestCausalHistoricalRescuesFromDisk(
   let maxTargetKoMs = Number.NEGATIVE_INFINITY;
   for (const koMs of targetKickoffsByGameId.values()) {
     if (koMs > maxTargetKoMs) maxTargetKoMs = koMs;
+  }
+
+  const rescuedFileDay = new Map<string, string>();
+  const rescueSidecar = readCausalityRescueFileCached(leagueDir);
+  if (rescueSidecar) {
+    for (const [gameId, koMs] of targetKickoffsByGameId.entries()) {
+      const stored = rescueSidecar.get(gameId);
+      if (!stored) continue;
+      const fileDayMs = Date.parse(`${stored.fileDay}T00:00:00.000Z`);
+      if (
+        Number.isFinite(fileDayMs) &&
+        Number.isFinite(maxTargetKoMs) &&
+        fileDayMs - 36 * 3_600_000 > maxTargetKoMs
+      ) {
+        continue;
+      }
+      if (stored.generatedAtMs !== null && stored.generatedAtMs > koMs) continue;
+      const iaoMs = parseIsoUtcEpochMs(stored.payload.inputsAsOfUtc);
+      if (iaoMs === null || iaoMs > koMs) continue;
+      rescued.set(gameId, {
+        status: stored.status,
+        payload: {
+          inputsAsOfUtc: stored.payload.inputsAsOfUtc,
+          probabilities: {
+            pHome: stored.payload.probabilities.pHome,
+            pDraw: hasDraw ? (stored.payload.probabilities.pDraw ?? 0) : null,
+            pAway: stored.payload.probabilities.pAway,
+            ...(stored.payload.probabilities.pOver25 !== undefined
+              ? { pOver25: stored.payload.probabilities.pOver25 }
+              : {}),
+          },
+          projection: stored.payload.projection,
+        },
+      });
+      rescuedFileDay.set(gameId, stored.fileDay);
+    }
   }
 
   let datedFiles: string[];
@@ -809,10 +944,21 @@ function findNewestCausalHistoricalRescuesFromDisk(
     return rescued;
   }
 
+  if (datedFiles.length === 0) return rescued;
+
   const remaining = new Map(targetKickoffsByGameId);
   for (const fileName of datedFiles) {
     if (remaining.size === 0) break;
-    const fileDayMs = Date.parse(`${fileName.slice(0, 10)}T00:00:00.000Z`);
+    const fileDay = fileName.slice(0, 10);
+    let hasNewerCandidate = false;
+    for (const gameId of remaining.keys()) {
+      if ((rescuedFileDay.get(gameId) ?? "") < fileDay) {
+        hasNewerCandidate = true;
+        break;
+      }
+    }
+    if (!hasNewerCandidate) continue;
+    const fileDayMs = Date.parse(`${fileDay}T00:00:00.000Z`);
     if (
       Number.isFinite(fileDayMs) &&
       Number.isFinite(maxTargetKoMs) &&
@@ -823,12 +969,14 @@ function findNewestCausalHistoricalRescuesFromDisk(
     const idx = readDatedSnapshotIndexCached(path.join(leagueDir, fileName), hasDraw);
     if (!idx) continue;
     for (const [gameId, koMs] of Array.from(remaining.entries())) {
+      if ((rescuedFileDay.get(gameId) ?? "") >= fileDay) continue;
       if (idx.generatedAtMs !== null && idx.generatedAtMs > koMs) continue;
       const entry = idx.byGameId.get(gameId);
       if (!entry) continue;
       const iaoMs = parseIsoUtcEpochMs(entry.payload.inputsAsOfUtc);
       if (iaoMs !== null && iaoMs <= koMs) {
         rescued.set(gameId, entry);
+        rescuedFileDay.set(gameId, fileDay);
         remaining.delete(gameId);
       }
     }
@@ -1518,6 +1666,7 @@ export function clearSnapshotCausalityCachesForTests(): void {
   sealLedgerGeneration = 0;
   leagueCausalityAuditCache.clear();
   historicalDatedFileCache.clear();
+  causalityRescueCache.clear();
   latestCausalityMetaCache.clear();
   shellIndexReconciledCache.clear();
   rawSnapshotCache.clear();
