@@ -41,7 +41,7 @@ export function serverDb(url: string | undefined = process.env.DATABASE_URL): Db
   if (!url) return null;
   const existing = pooledDbByUrl.get(url);
   if (existing) return existing;
-  const created = createDb(url, { max: resolveDbPoolMax() });
+  const created = createDb(url, { max: resolveDbPoolMax(), env: process.env });
   pooledDbByUrl.set(url, created);
   return created;
 }
