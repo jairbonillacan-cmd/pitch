@@ -65,6 +65,7 @@
     "./social": "./src/platform/club/CommunityClubView.tsx",
     "./tipster": "./src/platform/club/SocialAndTipsterViews.tsx",
     "./historial": "./src/platform/club/HistorialClubView.tsx",
+    "./historial-wire": "./src/platform/club/record/historial-wire.ts",
     "./tech": "./src/platform/club/ClubTechView.tsx",
     "./picks": "./src/platform/club/PicksFinderView.tsx",
     "./referral-invite": "./src/platform/public/ReferralInviteSurface.tsx",

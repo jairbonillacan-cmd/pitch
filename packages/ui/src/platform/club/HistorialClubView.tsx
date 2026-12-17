@@ -22,9 +22,16 @@ import { MaestroIcon } from "../components/MaestroPrimitives";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
 import { buildModelDailyCalendar } from "../record-stats";
-import type { MatchPick, PlatformGame } from "../types";
+import type { PlatformGame } from "../types";
 import { DailyParlaysResultsSection } from "./DailyParlaysResultsSection";
 import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
+import {
+  decodeHistorialWire,
+  toHistorialAuditMatchPick,
+  type HistorialDecodedGame,
+  type HistorialDecodedPick,
+  type HistorialWirePayload,
+} from "./record/historial-wire";
 import { formatShortIsoDay, formatSignedPctValue } from "./record/PublicRecordSections";
 import {
   classifyMarketFamily,
@@ -84,9 +91,11 @@ export function groupRates<T>(
   return Array.from(m.values()).sort((a, b) => b.total - a.total);
 }
 
+const EMPTY_PLATFORM_GAMES: readonly PlatformGame[] = [];
+
 interface AuditedFinishedGame {
-  readonly game: PlatformGame;
-  readonly pick: MatchPick | undefined;
+  readonly game: HistorialDecodedGame;
+  readonly pick: HistorialDecodedPick | undefined;
   readonly auditStatus: AuditPickStatus;
   readonly family: MarketFamilyTag;
   readonly evPct: number | null;
@@ -94,7 +103,13 @@ interface AuditedFinishedGame {
   readonly href: string;
 }
 
-export function HistorialClubView(): React.JSX.Element {
+export interface HistorialClubViewProps {
+  readonly initialWire?: HistorialWirePayload;
+}
+
+export function HistorialClubView({
+  initialWire,
+}: HistorialClubViewProps = {}): React.JSX.Element {
   const uid = useId();
   const leagueSelectId = `${uid}-hist-league`;
   const marketSelectId = `${uid}-hist-market`;
@@ -117,14 +132,31 @@ export function HistorialClubView(): React.JSX.Element {
     return map;
   }, [dataset.leagues]);
 
+  const decodedWireGames = useMemo(
+    () => (initialWire ? decodeHistorialWire(initialWire) : null),
+    [initialWire],
+  );
+
+  const sourceGames = useMemo<readonly HistorialDecodedGame[]>(
+    () =>
+      decodedWireGames ??
+      dataset.games.filter(
+        (g): g is PlatformGame & { readonly status: "FT" } => g.status === "FT",
+      ),
+    [dataset.games, decodedWireGames],
+  );
+
   const finishedAudited = useMemo<AuditedFinishedGame[]>(
     () =>
-      dataset.games
-        .filter((g) => g.status === "FT")
+      sourceGames
+        .slice()
         .sort((a, b) => Date.parse(b.kickoffUtc) - Date.parse(a.kickoffUtc))
         .map((game) => {
           const pick = game.picks[0];
-          const auditStatus = resolveFinishedPickAuditStatus(pick, game.score);
+          const auditStatus = resolveFinishedPickAuditStatus(
+            pick ? toHistorialAuditMatchPick(game, pick, 0) : undefined,
+            game.score,
+          );
           const family: MarketFamilyTag = pick
             ? classifyMarketFamily({
                 market: pick.market,
@@ -137,7 +169,7 @@ export function HistorialClubView(): React.JSX.Element {
           const href = canonicalGameHref(game.league, game);
           return { game, pick, auditStatus, family, evPct, bookLabel, href };
         }),
-    [dataset.games],
+    [sourceGames],
   );
 
   const scoped = useMemo(
@@ -316,8 +348,12 @@ export function HistorialClubView(): React.JSX.Element {
       }
     >();
     for (const item of scoped) {
-      for (const pick of item.game.picks) {
-        const st = resolveFinishedPickAuditStatus(pick, item.game.score);
+      for (let i = 0; i < item.game.picks.length; i += 1) {
+        const pick = item.game.picks[i]!;
+        const st = resolveFinishedPickAuditStatus(
+          toHistorialAuditMatchPick(item.game, pick, i),
+          item.game.score,
+        );
         if (st === "pending") continue;
         const fam = classifyMarketFamily({
           market: pick.market,
@@ -366,7 +402,10 @@ export function HistorialClubView(): React.JSX.Element {
     (ym: string) =>
       buildModelDailyCalendar(
         decidedScoped
-          .filter((item): item is AuditedFinishedGame & { pick: MatchPick } => Boolean(item.pick))
+          .filter(
+            (item): item is AuditedFinishedGame & { pick: HistorialDecodedPick } =>
+              Boolean(item.pick),
+          )
           .map((item) => {
             const g = item.game;
             const scoreText = g.score ? `${g.score.home}–${g.score.away}` : "FT";
@@ -763,7 +802,8 @@ export function HistorialClubView(): React.JSX.Element {
 
             <aside className="pl-hist-rail" aria-label="Parlays y desglose de rendimiento">
               <DailyParlaysResultsSection
-                games={dataset.games}
+                games={initialWire ? EMPTY_PLATFORM_GAMES : dataset.games}
+                initialGradedDays={initialWire?.p}
                 oddsFormat={oddsFormat}
                 timeZone={userTimezone || "America/Mexico_City"}
                 compact

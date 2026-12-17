@@ -13,6 +13,7 @@ import {
   gradeOfficialDailyParlays,
 } from "../daily-parlay";
 import type { OddsFormat, PlatformGame } from "../types";
+import type { SlimGradedParlayDay } from "./record/historial-wire";
 
 function formatGradedDayLabel(dayId: string, timeZone: string): string {
   try {
@@ -31,18 +32,23 @@ function formatGradedDayLabel(dayId: string, timeZone: string): string {
 
 export function DailyParlaysResultsSection({
   games,
+  initialGradedDays,
   oddsFormat,
   timeZone = "America/Mexico_City",
   compact = false,
 }: {
   games: readonly PlatformGame[];
+  initialGradedDays?: readonly SlimGradedParlayDay[];
   oddsFormat: OddsFormat;
   timeZone?: string;
   compact?: boolean;
 }): React.JSX.Element {
   const [dayIndex, setDayIndex] = useState(0);
 
-  const gradedDays = useMemo(() => gradeOfficialDailyParlays(games, 7), [games]);
+  const gradedDays = useMemo<readonly SlimGradedParlayDay[]>(
+    () => initialGradedDays ?? gradeOfficialDailyParlays(games, 7),
+    [games, initialGradedDays],
+  );
   const safeIndex = gradedDays.length > 0 ? Math.min(dayIndex, gradedDays.length - 1) : 0;
   const activeDay = gradedDays[safeIndex] ?? null;
 
