@@ -14,6 +14,7 @@ import { getViewerAccess } from "../../../../../src/server/viewer-access";
 import "../../../../club-sports-pages.css";
 import "../../../../team-profile.css";
 import "../../../../referee-rigor.css";
+import "../../../../editorial-primitives.css";
 import "../../../../standings-brackets.css";
 import "../../../../atomic-core.css";
 import "../../../../atomic-table.css";

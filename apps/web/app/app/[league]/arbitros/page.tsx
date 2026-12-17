@@ -1,4 +1,5 @@
 import "../../../club-sports-pages.css";
+import "../../../editorial-primitives.css";
 import "../../../referees.css";
 import React, { Suspense } from "react";
 import type { Metadata } from "next";

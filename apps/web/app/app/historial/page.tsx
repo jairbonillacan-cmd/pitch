@@ -1,4 +1,5 @@
 import "../../daily-calendar.css";
+import "../../editorial-primitives.css";
 import "../../record-v2.css";
 import React, { Suspense } from "react";
 import { PlatformGamesSupplement } from "@pitchlab/ui/games-supplement";

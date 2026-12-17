@@ -1,3 +1,4 @@
+import "../../editorial-primitives.css";
 import "../../alerts.css";
 import React from "react";
 import type { Metadata } from "next";

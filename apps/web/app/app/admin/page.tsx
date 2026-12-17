@@ -1,3 +1,4 @@
+import "../../editorial-primitives.css";
 import "../../data-health.css";
 import "../../tipster-admin.css";
 import React from "react";

@@ -1,6 +1,5 @@
 import "../public-surfaces.css";
 import "../referral-card.css";
-import "../sofascore-kit.css";
 import "../precio-motion.css";
 import React from "react";
 import type { Metadata } from "next";

@@ -1,4 +1,5 @@
 import "../../picks-evidence.css";
+import "../../editorial-primitives.css";
 import "../../picks-screener.css";
 import React, { Suspense } from "react";
 import { PlatformGamesSupplement } from "@pitchlab/ui/games-supplement";

@@ -3,6 +3,7 @@ import "../../league-hub.css";
 import "../../referee-rigor.css";
 import "../../sport-outlook.css";
 import "../../sport-outlook-panorama.css";
+import "../../editorial-primitives.css";
 import "../../standings-brackets.css";
 import "../../atomic-core.css";
 import React, { Suspense } from "react";
