@@ -4,7 +4,7 @@ import {
   asLeagueId,
   type LiveMatchDetail,
   type LiveScoreboardEntry,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { EmblemSurfaceProvider } from "../../../sports";
 import { redactDatasetForVisitor } from "../../access-guard";
 import { useSafeEffect } from "../../hooks";

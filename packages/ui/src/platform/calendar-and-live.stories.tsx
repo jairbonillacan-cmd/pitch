@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId, asMarketKey } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey } from "@pitchlab/contracts/client";
 import { DailyResultsCalendar } from "./components/DailyResultsCalendar";
 import { LivePicksTrackerStrip } from "./components/LivePicksTrackerStrip";
 import { buildPlatformDataset } from "./match-picks-engine";

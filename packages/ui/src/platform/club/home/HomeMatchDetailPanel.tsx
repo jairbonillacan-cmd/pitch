@@ -26,7 +26,7 @@ import {
   type LiveMatchDetail,
   type LiveScoreboardEntry,
   type LiveTeamStats,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked, isPreGameIntelUnlocked } from "../../access-guard";
 import {

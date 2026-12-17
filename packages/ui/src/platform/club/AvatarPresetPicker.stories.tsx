@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { avatarPresetRef, type AvatarPresetId } from "@pitchlab/contracts";
+import { avatarPresetRef, type AvatarPresetId } from "@pitchlab/contracts/client";
 import { AvatarPresetPicker } from "./AvatarPresetPicker";
 import { Avatar } from "./community-ui";
 

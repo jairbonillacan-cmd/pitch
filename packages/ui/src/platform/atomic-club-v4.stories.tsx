@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { CalibrationHonestyLab } from "./components/CalibrationHonestyLab";
 import { LivePicksTrackerStrip } from "./components/LivePicksTrackerStrip";
 import { PlayerPropStreakCard } from "./components/PlayerPropStreakCard";

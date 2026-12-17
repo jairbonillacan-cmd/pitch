@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { EmblemSurfaceProvider } from "../sports";
 import { redactDatasetForVisitor } from "./access-guard";
 import { ClubTechView } from "./club/ClubTechView";

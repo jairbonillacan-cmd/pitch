@@ -3,7 +3,7 @@ import {
   parseStrictFiniteNumber,
   type LeagueId,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { decimalToAmericanInt } from "../../access-guard";
 import { evaluatePropLineProbability } from "../../match-picks-engine";
 import { resolveMatchRefereeAnalytics, type RefereeAnalyticsItem } from "../../referee-stats";
