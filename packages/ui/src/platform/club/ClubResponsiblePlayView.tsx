@@ -6,7 +6,10 @@ import {
   EditorialCard,
 } from "../../components/ui/primitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../components/LazyConfirmActionDialog";
 import { SettingsGroup, SettingsRow } from "../components/SettingsGroup";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson, useJsonMutation, useSafeEffect } from "../hooks";
@@ -362,6 +365,8 @@ export function ClubResponsiblePlayView({
                         aria-pressed={active}
                         className="pl-rp-pause-btn"
                         data-rp-pause={option.value}
+                        onPointerEnter={prefetchConfirmActionDialog}
+                        onFocus={prefetchConfirmActionDialog}
                         onClick={() => setPendingPause(option.value)}
                       >
                         <span className="num">{option.label}</span>
@@ -499,7 +504,7 @@ export function ClubResponsiblePlayView({
           </div>
         </div>
 
-        <ConfirmActionDialog
+        <LazyConfirmActionDialog
           open={pendingPause !== null}
           title={
             pendingPause

@@ -4,7 +4,10 @@ import React, { useId, useMemo, useState } from "react";
 import { Switch } from "../../../components/ui/switch";
 import { Button, SofascoreCard } from "../../../components/ui/primitives";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../../components/LazyConfirmActionDialog";
 import {
   DEFAULT_RECORD_PRIVACY,
   RECORD_PRIVACY_BLOCKS,
@@ -307,6 +310,8 @@ export function RecordPrivacyTab({
               variant="secondary"
               size="sm"
               data-reset-privacy-trigger=""
+              onPointerEnter={prefetchConfirmActionDialog}
+              onFocus={prefetchConfirmActionDialog}
               onClick={() => setConfirmResetOpen(true)}
             >
               Restaurar privacidad predeterminada
@@ -327,7 +332,7 @@ export function RecordPrivacyTab({
       </aside>
 
       {onResetPrivacy ? (
-        <ConfirmActionDialog
+        <LazyConfirmActionDialog
           open={confirmResetOpen}
           title="¿Restaurar privacidad predeterminada?"
           description="Se restablecerán los bloques visibles a la configuración inicial. Tus montos en pesos y tus picks pendientes siempre permanecerán privados."

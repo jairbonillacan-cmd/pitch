@@ -14,7 +14,10 @@ import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MatchTicketCard } from "../../components/MatchTicketCard";
 import { MarketCategoryIcon } from "../../components/PackSportIcons";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../../components/LazyConfirmActionDialog";
 import { computeLivePickProgress } from "../../live/live-pick-progress";
 import {
   isActiveLiveTrackedPick,
@@ -1648,6 +1651,8 @@ export function RecordPicksTab({
                   tone="danger"
                   size="sm"
                   data-clear-watchlist-trigger=""
+                  onPointerEnter={prefetchConfirmActionDialog}
+                  onFocus={prefetchConfirmActionDialog}
                   onClick={() => setConfirmClearWatchOpen(true)}
                 >
                   <MaestroIcon name="trash" size={13} />
@@ -1718,7 +1723,7 @@ export function RecordPicksTab({
         </div>
       </details>
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmClearWatchOpen}
         title={`¿Limpiar ${watchedGames.length} partidos en seguimiento?`}
         description="Se quitarán todos los partidos de tu lista de seguimiento. Podrás volver a seguirlos cuando quieras; tus picks sellados no se ven afectados."

@@ -13,7 +13,7 @@ import {
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import { LazyConfirmActionDialog } from "../components/LazyConfirmActionDialog";
 import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
@@ -2405,7 +2405,7 @@ export function AdminPaymentsCouponsSection({
         ) : null}
       </TopLayerModalDialog>
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmDialogProps !== null}
         title={confirmDialogProps?.title ?? ""}
         description={confirmDialogProps?.description ?? ""}

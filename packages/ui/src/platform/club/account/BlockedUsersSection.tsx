@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { Button, SofascoreCard, SofascoreEmptyState } from "../../../components/ui/primitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../../components/LazyConfirmActionDialog";
 import { useAbortableJson } from "../../hooks";
 import { invalidateClientJsonCache } from "../../hooks/useClientJsonCache";
 import { useOptionalPlatformActions } from "../../platform-provider";
@@ -103,6 +106,8 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
                 size="sm"
                 className="pl-acct-blocked-btn"
                 aria-label={`Desbloquear a @${user.handle}`}
+                onPointerEnter={prefetchConfirmActionDialog}
+                onFocus={prefetchConfirmActionDialog}
                 onClick={() => setPending(user)}
               >
                 Desbloquear
@@ -111,7 +116,7 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
           ))}
         </ul>
       )}
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={pending !== null}
         title={pending ? `¿Desbloquear a @${pending.handle}?` : "Desbloquear usuario"}
         description="Volverás a ver su actividad en Comunidad y podrá seguirte e interactuar contigo de nuevo."

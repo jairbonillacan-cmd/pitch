@@ -27,7 +27,10 @@ import { sanitizeInternalHref } from "../navigation-helpers";
 import { useOptionalPlatformActions, useOptionalPlatformCore } from "../platform-provider";
 import { BOOKMAKER_OPTIONS, formatCanonicalBookLabel } from "../bookmakers";
 import { MARKET_FAMILIES } from "../picks-catalog/market-family-meta";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../components/LazyConfirmActionDialog";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 
 export type MarketAlertTrigger =
@@ -1392,6 +1395,8 @@ export function AlertsClubView({
                 size="sm"
                 disabled={busy}
                 aria-label={`Eliminar alerta ${row.name}`}
+                onPointerEnter={prefetchConfirmActionDialog}
+                onFocus={prefetchConfirmActionDialog}
                 onClick={() => setPendingDelete({ kind: "single", alert: row })}
               >
                 Eliminar
@@ -2049,6 +2054,8 @@ export function AlertsClubView({
                 tone="danger"
                 size="sm"
                 disabled={batchBusy}
+                onPointerEnter={prefetchConfirmActionDialog}
+                onFocus={prefetchConfirmActionDialog}
                 onClick={() =>
                   setPendingDelete({ kind: "batch", ids: selectedVisibleIds })
                 }
@@ -2121,7 +2128,7 @@ export function AlertsClubView({
         ) : null}
       </section>
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={pendingDelete !== null}
         title={
           pendingDelete?.kind === "batch"

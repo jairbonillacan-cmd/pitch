@@ -8,7 +8,10 @@ import { formatOddsValue } from "../access-guard";
 import { getExampleAnalystSpec } from "../community-examples";
 import { VerifiedSeal } from "../components/BadgePrimitives";
 import { ExampleBadge, MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../components/LazyConfirmActionDialog";
 import { useSafeEffect } from "../hooks";
 import { useOptionalPlatformCore } from "../platform-provider";
 import type { RankedAnalyst } from "../profile-stats";
@@ -557,6 +560,8 @@ export const SocialPostCard = React.memo(function SocialPostCard({
                   type="button"
                   className="pl-com-comment-act"
                   aria-label={`Borrar comentario de ${comment.authorName}`}
+                  onPointerEnter={prefetchConfirmActionDialog}
+                  onFocus={prefetchConfirmActionDialog}
                   onClick={() => setConfirmDeleteCommentId(comment.id)}
                 >
                   Borrar
@@ -909,6 +914,8 @@ export const SocialPostCard = React.memo(function SocialPostCard({
             type="button"
             className="pl-com-act pl-com-act--end"
             aria-label="Borrar publicación"
+            onPointerEnter={prefetchConfirmActionDialog}
+            onFocus={prefetchConfirmActionDialog}
             onClick={() => setConfirmDeletePost(true)}
           >
             <MaestroIcon name="trash" size={15} />
@@ -1082,7 +1089,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
       </div>
 
       {canDeletePost ? (
-        <ConfirmActionDialog
+        <LazyConfirmActionDialog
           open={confirmDeletePost}
           title="¿Borrar esta publicación?"
           description="La publicación y sus comentarios se eliminarán permanentemente de Comunidad."
@@ -1093,7 +1100,7 @@ export const SocialPostCard = React.memo(function SocialPostCard({
       ) : null}
 
       {onDeleteComment ? (
-        <ConfirmActionDialog
+        <LazyConfirmActionDialog
           open={confirmDeleteCommentId !== null}
           title="¿Borrar este comentario?"
           description="El comentario se eliminará permanentemente de esta conversación."

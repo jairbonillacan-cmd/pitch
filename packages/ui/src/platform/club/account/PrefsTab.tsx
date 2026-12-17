@@ -36,7 +36,7 @@ import {
   type AccountSupportModalKind,
 } from "../../components/FeedbackSupportDialog";
 import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import { LazyConfirmActionDialog } from "../../components/LazyConfirmActionDialog";
 import { TopLayerModalDialog } from "../../components/TopLayerModalDialog";
 import { SettingsGroup, SettingsRow } from "../../components/SettingsGroup";
 import { scrollNearestIntoView as scrollNavChipIntoView } from "../../components/scroll-helpers";
@@ -2543,7 +2543,7 @@ export function PrefsTab({
         onErrorToast={(err) => pushToast(err, "warning")}
       />
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmKind === "export"}
         title="Descargar mis datos"
         description="Descargaremos un archivo JSON con tu perfil, preferencias, bitácora, transferencias, cupones y actividad registrada en PitchLab."
@@ -2556,7 +2556,7 @@ export function PrefsTab({
         }}
       />
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmKind === "delete"}
         title="¿Solicitar eliminación definitiva de cuenta?"
         description="Esta solicitud ARCO inicia la baja definitiva de tu perfil, tu bitácora y tus publicaciones en un máximo de 72 horas hábiles. No se puede deshacer."

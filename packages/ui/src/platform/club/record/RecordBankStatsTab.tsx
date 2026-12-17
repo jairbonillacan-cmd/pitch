@@ -13,7 +13,10 @@ import { formatOddsValue } from "../../access-guard";
 import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
 import { MarketCategoryIcon } from "../../components/PackSportIcons";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../../components/LazyConfirmActionDialog";
 import {
   buildMonthlyRecordCalendar,
   type RecordStats,
@@ -333,6 +336,8 @@ export function RecordBankStatsTab({
                     tone="danger"
                     size="lg"
                     data-clear-bankroll-trigger=""
+                    onPointerEnter={prefetchConfirmActionDialog}
+                    onFocus={prefetchConfirmActionDialog}
                     onClick={() => setConfirmClearBankOpen(true)}
                   >
                     Quitar
@@ -596,7 +601,7 @@ export function RecordBankStatsTab({
         </SofascoreCard>
       </div>
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmClearBankOpen}
         title="¿Quitar tu banca inicial?"
         description="Se eliminará el monto privado en pesos MXN y tu curva volverá a mostrarse desde 0.00u. Tus picks sellados no se modifican."
