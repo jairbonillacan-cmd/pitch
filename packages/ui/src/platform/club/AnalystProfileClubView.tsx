@@ -27,6 +27,11 @@ import {
 import { TipsterVerifiedBadge } from "../components/BadgePrimitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
 import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
+import {
+  PublicRecordSummaryCard,
+  formatShortIsoDay,
+  formatSignedUnits,
+} from "../components/PublicRecordSummaryCard";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson, useSafeEffect } from "../hooks";
 import {
@@ -53,13 +58,6 @@ import { TIPSTER_CREATORS } from "../spacetime-catalog";
 import type { JournalEntry, OddsFormat, PlatformDataset, SocialPost } from "../types";
 import type { EditableProfile } from "./EditProfileDialog";
 import { FeaturedBadgeRow, useOwnBadges } from "./badges/ProfileBadges";
-import {
-  BalanceCurveFigure,
-  PublicRecordPreviewCard,
-  RateBreakdownList,
-  formatShortIsoDay,
-  formatSignedUnits,
-} from "./record/PublicRecordSections";
 import {
   Avatar,
   ChevronRightIcon,
@@ -117,14 +115,37 @@ const prefetchBadgePickerDialog = (): void => {
 };
 
 const loadProfileStatsPanel = () => import("./profile/AnalystProfileStatsPanel");
+const loadPublicRecordSections = () => import("./record/PublicRecordSections");
 const LazyStatsPanel = React.lazy(() =>
   loadProfileStatsPanel().then((m) => ({ default: m.StatsPanel })),
 );
+interface SharedStatsPanelOuterProps {
+  readonly handle: string;
+  readonly publicRecord: PublicRecordPayload | null | undefined;
+}
 const LazySharedStatsPanel = React.lazy(() =>
-  loadProfileStatsPanel().then((m) => ({ default: m.SharedStatsPanel })),
+  Promise.all([loadProfileStatsPanel(), loadPublicRecordSections()]).then(
+    ([statsMod, recordMod]) => ({
+      default: function LoadedSharedStatsPanel({
+        handle,
+        publicRecord,
+      }: SharedStatsPanelOuterProps): React.JSX.Element {
+        return (
+          <statsMod.SharedStatsPanel
+            handle={handle}
+            publicRecord={publicRecord}
+            BalanceCurveFigure={recordMod.BalanceCurveFigure}
+            RateBreakdownList={recordMod.RateBreakdownList}
+            formatSignedUnits={formatSignedUnits}
+          />
+        );
+      },
+    }),
+  ),
 );
 const prefetchProfileStatsPanel = (): void => {
   void loadProfileStatsPanel().catch(() => undefined);
+  void loadPublicRecordSections().catch(() => undefined);
 };
 
 function handleProfileTabPrefetch(event: React.SyntheticEvent<HTMLDivElement>): void {
@@ -945,13 +966,12 @@ function ProfileContent({
             <SofascoreEmptyState title="Sin picks cerrados todavía" />
           ) : (
             <div className="pl-soft-reveal">
-              <PublicRecordPreviewCard
+              <PublicRecordSummaryCard
                 handle={profile.handle}
                 hidden={publicRecord.hidden}
                 settled={publicRecord.hidden ? 0 : publicRecord.settled}
                 view={publicRecord.hidden ? null : publicRecord.view}
                 oddsFormat={oddsFormat}
-                summaryOnly
               />
             </div>
           )
@@ -1100,9 +1120,6 @@ function ProfileContent({
                 <LazySharedStatsPanel
                   handle={profile.handle}
                   publicRecord={publicRecord}
-                  BalanceCurveFigure={BalanceCurveFigure}
-                  RateBreakdownList={RateBreakdownList}
-                  formatSignedUnits={formatSignedUnits}
                 />
               ) : (
                 <LazyStatsPanel entries={profile.journal} today={today} />

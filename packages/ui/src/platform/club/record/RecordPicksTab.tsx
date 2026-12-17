@@ -40,7 +40,7 @@ import type {
   PlatformGame,
 } from "../../types";
 import { shortDateLabel } from "../home/home-model";
-import { formatSignedPctValue, formatSignedUnits } from "./PublicRecordSections";
+import { formatSignedPctValue, formatSignedUnits } from "../../components/PublicRecordSummaryCard";
 import {
   auditStatusFromJournal,
   buildParlayMatchSummary,

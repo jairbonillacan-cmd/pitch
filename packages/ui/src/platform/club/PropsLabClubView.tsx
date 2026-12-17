@@ -1,6 +1,6 @@
 "use client";
 
-import React, { memo, useCallback, useId, useMemo, useState } from "react";
+import React, { Suspense, lazy, memo, useCallback, useId, useMemo, useState } from "react";
 import {
   sportForLeague,
   type PlatformSport,
@@ -21,14 +21,16 @@ import {
 } from "../../components/ui/primitives";
 import { TeamBadge } from "../../sports-badges";
 import { decimalToAmericanInt, formatOddsValue } from "../access-guard";
-import { PropBetLabChart, type PropBetLabPoint } from "../atomic/PropBetLabChart";
+import type { PropBetLabPoint } from "../atomic/PropBetLabChart";
 import { MaestroIcon } from "../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import {
   PlayerPropStreakCard,
   type PlayerPropStreakCardProps,
 } from "../components/PlayerPropStreakCard";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { SportEventIcon } from "../components/SportEventIcons";
+import { useSafeEffect } from "../hooks";
 import {
   buildPlayerPropsCatalog,
   evaluatePropLineProbability,
@@ -56,6 +58,22 @@ import {
 } from "./team/props-context-helpers";
 
 export type NbaPropStatCode = NbaStructuredStatCode;
+
+const loadPropBetLabChart = () =>
+  import("../atomic/PropBetLabChart").then((mod) => ({
+    default: mod.PropBetLabChart,
+  }));
+const LazyPropBetLabChart = lazy(loadPropBetLabChart);
+
+let propBetLabChartPrefetched = false;
+function prefetchPropBetLabChart(): void {
+  if (propBetLabChartPrefetched) return;
+  propBetLabChartPrefetched = true;
+  void loadPropBetLabChart().catch((err) => {
+    void err;
+    propBetLabChartPrefetched = false;
+  });
+}
 
 export interface PropsStreakExplorerItem extends PlayerPropStreakCardProps {
   readonly id: string;
@@ -429,20 +447,40 @@ const PropsBetLabInspector = memo(function PropsBetLabInspector({
             </div>
           </div>
 
-          <PropBetLabChart
-            playerName={prop.player}
-            statLabel={prop.statLabel}
-            unitLabel={data.entry.unitLabel}
-            sport={data.chartSport}
-            line={data.activeLine}
-            points={data.points}
-            maxMinutes={data.chartSport === "basketball" ? 48 : 90}
-            rivalDefenseRank={data.rivalDefense?.defenseRank ?? null}
-            rivalLeagueSize={data.rivalDefense?.leagueSize ?? null}
-            rivalEbLabel={data.rivalDefense?.ebLabel ?? null}
-            calibratedProb={data.evalRes.pOver}
-            fairDecimal={data.evalRes.fairOverDecimal}
-          />
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos cargar la gráfica Bet Lab"
+            resetKeys={[prop.id]}
+          >
+            <Suspense
+              fallback={
+                <div
+                  className="pl-skel-card rounded-xl p-4"
+                  style={{ minBlockSize: "260px" }}
+                  role="status"
+                  aria-busy="true"
+                  aria-label="Cargando gráfica Bet Lab"
+                >
+                  <div className="pl-skel-bar h-4 w-36 rounded-md" />
+                </div>
+              }
+            >
+              <LazyPropBetLabChart
+                playerName={prop.player}
+                statLabel={prop.statLabel}
+                unitLabel={data.entry.unitLabel}
+                sport={data.chartSport}
+                line={data.activeLine}
+                points={data.points}
+                maxMinutes={data.chartSport === "basketball" ? 48 : 90}
+                rivalDefenseRank={data.rivalDefense?.defenseRank ?? null}
+                rivalLeagueSize={data.rivalDefense?.leagueSize ?? null}
+                rivalEbLabel={data.rivalDefense?.ebLabel ?? null}
+                calibratedProb={data.evalRes.pOver}
+                fairDecimal={data.evalRes.fairOverDecimal}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
 
           <div className="pl-pb-line-bar num">
             <div className="pl-pb-line-readout">
@@ -1319,6 +1357,18 @@ export function PropsLabClubView({
     selectedEntry,
     streakByPlayerKey,
   ]);
+
+  const shouldPrefetchBetLabChart =
+    viewerRole !== "visitor" &&
+    activeTab === "proyecciones" &&
+    enrichedCatalog.length > 0 &&
+    selectedBetLabData !== null;
+
+  useSafeEffect(() => {
+    if (shouldPrefetchBetLabChart) {
+      prefetchPropBetLabChart();
+    }
+  }, [shouldPrefetchBetLabChart]);
 
   return (
     <AtmosphereStage activePath="/app/props">

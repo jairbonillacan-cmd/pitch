@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useId, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useId, useMemo, useState } from "react";
 import { canonicalGameHref } from "@pitchlab/contracts";
 import {
   Button,
@@ -17,8 +17,12 @@ import {
 } from "../../components/ui/primitives";
 import { LeagueBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
-import { DailyResultsCalendar } from "../components/DailyResultsCalendar";
 import { MaestroIcon } from "../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
+import {
+  formatShortIsoDay,
+  formatSignedPctValue,
+} from "../components/PublicRecordSummaryCard";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
 import { buildModelDailyCalendar } from "../record-stats";
@@ -32,7 +36,6 @@ import {
   type HistorialDecodedPick,
   type HistorialWirePayload,
 } from "./record/historial-wire";
-import { formatShortIsoDay, formatSignedPctValue } from "./record/PublicRecordSections";
 import {
   classifyMarketFamily,
   computePickEvPct,
@@ -42,6 +45,22 @@ import {
   type AuditPickStatus,
   type MarketFamilyTag,
 } from "./record/record-audit-helpers";
+
+const loadDailyResultsCalendar = () =>
+  import("../components/DailyResultsCalendar").then((mod) => ({
+    default: mod.DailyResultsCalendar,
+  }));
+const LazyDailyResultsCalendar = lazy(loadDailyResultsCalendar);
+
+let historialCalendarPrefetched = false;
+function prefetchDailyResultsCalendar(): void {
+  if (historialCalendarPrefetched) return;
+  historialCalendarPrefetched = true;
+  void loadDailyResultsCalendar().catch((err) => {
+    void err;
+    historialCalendarPrefetched = false;
+  });
+}
 
 type OutcomeFilter = "all" | AuditPickStatus;
 type BreakdownTab = "league" | "market";
@@ -671,7 +690,11 @@ export function HistorialClubView({
                     : `Partidos terminados · ${listed.length}`
                 }
                 meta={
-                  <div data-historial-view-toggle="">
+                  <div
+                    data-historial-view-toggle=""
+                    onPointerEnter={prefetchDailyResultsCalendar}
+                    onFocus={prefetchDailyResultsCalendar}
+                  >
                     <SofascoreTabs
                       items={HISTORIAL_VIEW_TABS}
                       value={viewMode}
@@ -684,11 +707,30 @@ export function HistorialClubView({
               >
                 <div className="space-y-3">
                   {viewMode === "calendar" ? (
-                    <DailyResultsCalendar
-                      buildMonth={buildModelCalendar}
-                      mode="model"
-                      onNavigateItem={navigateTo}
-                    />
+                    <PanelErrorBoundary
+                      title="No pudimos cargar el calendario"
+                      resetKeys={[viewMode]}
+                    >
+                      <Suspense
+                        fallback={
+                          <div
+                            className="pl-skel-card rounded-2xl p-4"
+                            style={{ minBlockSize: "380px" }}
+                            role="status"
+                            aria-busy="true"
+                            aria-label="Cargando calendario de resultados"
+                          >
+                            <div className="pl-skel-bar h-5 w-40 rounded-md" />
+                          </div>
+                        }
+                      >
+                        <LazyDailyResultsCalendar
+                          buildMonth={buildModelCalendar}
+                          mode="model"
+                          onNavigateItem={navigateTo}
+                        />
+                      </Suspense>
+                    </PanelErrorBoundary>
                   ) : (
                     <>
                       <div
