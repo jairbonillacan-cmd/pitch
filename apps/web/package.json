@@ -10,7 +10,8 @@
     "test": "vitest run tests --no-file-parallelism --hookTimeout=60000 --testTimeout=60000",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
-    "snapshots:archive": "tsx scripts/archive-old-snapshots.ts"
+    "snapshots:archive": "tsx scripts/archive-old-snapshots.ts",
+    "snapshots:derived-catalogs": "tsx --conditions=react-server scripts/build-derived-catalogs.ts"
   },
   "dependencies": {
     "@heroui/styles": "3.2.7",

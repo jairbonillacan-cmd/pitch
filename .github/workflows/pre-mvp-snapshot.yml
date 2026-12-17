@@ -250,6 +250,9 @@ jobs:
       - name: Precompilar shell-index.json (57 competencias)
         run: pnpm --filter @pitchlab/ingest snapshot:shell-index
 
+      - name: Precompilar catálogos compactos derivados (member/visitor)
+        run: pnpm --filter @pitchlab/web snapshots:derived-catalogs
+
       - name: Respaldo de Salud de datos ante caída abrupta
         if: failure()
         env:
@@ -271,7 +274,7 @@ jobs:
           git config user.email "bot@pitchlab.app"
 
           DATA_CHANGED="false"
-          if ! git diff --quiet -- data/snapshots packages/spacetime/data || [ -n "$(git ls-files --others --exclude-standard data/snapshots packages/spacetime/data)" ]; then
+          if ! git diff --quiet -- data/snapshots data/derived packages/spacetime/data || [ -n "$(git ls-files --others --exclude-standard data/snapshots data/derived packages/spacetime/data)" ]; then
             DATA_CHANGED="true"
           fi
 
@@ -281,7 +284,7 @@ jobs:
           fi
 
           if [ "$DATA_CHANGED" = "true" ] || [ "$ALERT_CHANGED" = "true" ]; then
-            git add data/snapshots packages/spacetime/data data/health
+            git add data/snapshots data/derived packages/spacetime/data data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(snapshots): actualizar calendario, bajas y salud en un solo corte"
               STRAY_DIRTY="$(git status --short --untracked-files=no)"

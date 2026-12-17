@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -191,6 +191,33 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
     }
   }
 
+  const shellByteSize = shellRaw.length > 0 ? Buffer.byteLength(shellRaw, "utf8") : 0;
+  for (const derivedName of ["shell-calendar-index.json", "shell-league-meta.json"]) {
+    const derivedPath = path.join(snapshotsRoot, derivedName);
+    if (!existsSync(derivedPath)) continue;
+    const relLabel = `data/snapshots/${derivedName}`;
+    const rawText = readFileSync(derivedPath, "utf8");
+    if (/sofascore/i.test(rawText)) {
+      errors.push(`Fuga FD-16 (sofascore) en ${relLabel}`);
+    }
+    const parsed = safeReadJson(derivedPath, relLabel, errors);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) continue;
+    if (parsed.schemaVersion !== 1) {
+      errors.push(`${relLabel} tiene schemaVersion invalido (${String(parsed.schemaVersion)})`);
+    }
+    if (!parsed.leagues || typeof parsed.leagues !== "object" || Array.isArray(parsed.leagues)) {
+      errors.push(`${relLabel} no contiene el objeto leagues`);
+    }
+    if (
+      shellByteSize > 0 &&
+      (typeof parsed.indexSize !== "number" || parsed.indexSize !== shellByteSize)
+    ) {
+      errors.push(
+        `${relLabel} indexSize (${String(parsed.indexSize)}) no coincide con shell-index.json (${shellByteSize})`,
+      );
+    }
+  }
+
   const liveOutlooksPath = path.join(snapshotsRoot, "live-outlooks.json");
   if (existsSync(liveOutlooksPath)) {
     const liveOutlooksRaw = readFileSync(liveOutlooksPath, "utf8");
@@ -349,6 +376,114 @@ export function runDataIntegrityAudit(rootDir = DEFAULT_ROOT) {
             errors.push(
               `Bookmaker bloqueado "${tick.book}" en data/odds_timeseries/quotes_latest.json`,
             );
+          }
+        }
+      }
+    }
+  }
+
+  const quotesManifestPath = path.join(rootDir, "data/odds_timeseries/by-league/manifest.json");
+  if (existsSync(quotesManifestPath)) {
+    const relLabel = "data/odds_timeseries/by-league/manifest.json";
+    const manifestRaw = readFileSync(quotesManifestPath, "utf8");
+    if (/sofascore/i.test(manifestRaw)) {
+      errors.push(`Fuga FD-16 (sofascore) en ${relLabel}`);
+    }
+    const manifest = safeReadJson(quotesManifestPath, relLabel, errors);
+    if (manifest && typeof manifest === "object" && !Array.isArray(manifest)) {
+      if (manifest.schemaVersion !== 1) {
+        errors.push(`${relLabel} tiene schemaVersion invalido (${String(manifest.schemaVersion)})`);
+      }
+      if (existsSync(quotesLatestPath)) {
+        const quotesSize = statSync(quotesLatestPath).size;
+        if (manifest.sourceSize !== quotesSize) {
+          errors.push(
+            `${relLabel} sourceSize (${String(manifest.sourceSize)}) no coincide con quotes_latest.json (${quotesSize})`,
+          );
+        }
+      }
+      if (manifest.leagues && typeof manifest.leagues === "object" && !Array.isArray(manifest.leagues)) {
+        const byLeagueDir = path.dirname(quotesManifestPath);
+        for (const [leagueKey, entry] of Object.entries(manifest.leagues)) {
+          if (
+            !entry ||
+            typeof entry !== "object" ||
+            typeof entry.file !== "string" ||
+            entry.file.length === 0 ||
+            entry.file.includes("/") ||
+            entry.file.includes("\\") ||
+            entry.file.includes("..")
+          ) {
+            errors.push(`${relLabel} contiene entrada invalida para ${leagueKey}`);
+            continue;
+          }
+          const shardPath = path.join(byLeagueDir, entry.file);
+          const shardRel = `data/odds_timeseries/by-league/${entry.file}`;
+          if (!existsSync(shardPath)) {
+            errors.push(`Falta shard ${shardRel}`);
+            continue;
+          }
+          const shardRaw = readFileSync(shardPath, "utf8");
+          if (/sofascore/i.test(shardRaw)) {
+            errors.push(`Fuga FD-16 (sofascore) en ${shardRel}`);
+          }
+          const actualBytes = Buffer.byteLength(shardRaw, "utf8");
+          if (typeof entry.bytes === "number" && actualBytes !== entry.bytes) {
+            errors.push(`${shardRel} bytes (${actualBytes}) no coincide con manifest (${entry.bytes})`);
+          }
+        }
+      } else {
+        errors.push(`${relLabel} no contiene el objeto leagues`);
+      }
+    }
+  }
+
+  for (const [mode, expectedAccessMode] of [
+    ["m", "member"],
+    ["v", "visitor"],
+  ]) {
+    const relLabel = `data/derived/compact-cat-v1-${mode}.json`;
+    const derivedCatPath = path.join(rootDir, relLabel);
+    if (!existsSync(derivedCatPath)) continue;
+    const rawText = readFileSync(derivedCatPath, "utf8");
+    if (/sofascore/i.test(rawText)) {
+      errors.push(`Fuga FD-16 (sofascore) en ${relLabel}`);
+    }
+    const parsed = safeReadJson(derivedCatPath, relLabel, errors);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) continue;
+    if (parsed.schemaVersion !== 1) {
+      errors.push(`${relLabel} tiene schemaVersion invalido (${String(parsed.schemaVersion)})`);
+    }
+    if (parsed.accessMode !== expectedAccessMode) {
+      errors.push(
+        `${relLabel} accessMode (${String(parsed.accessMode)}) != ${expectedAccessMode}`,
+      );
+    }
+    if (!parsed.entries || typeof parsed.entries !== "object" || Array.isArray(parsed.entries)) {
+      errors.push(`${relLabel} no contiene el objeto entries`);
+      continue;
+    }
+    if (expectedAccessMode === "visitor") {
+      for (const [gameId, rec] of Object.entries(parsed.entries)) {
+        const cat = rec && typeof rec === "object" ? rec.catalog : null;
+        if (!cat || typeof cat !== "object") {
+          errors.push(`${relLabel} entrada ${gameId} sin catalog`);
+          continue;
+        }
+        if (cat.gameStatus !== "FT" && cat.isRedactedForVisitor !== true) {
+          errors.push(`Fuga Cero-Fuga en ${relLabel}: ${gameId} no redactado`);
+        }
+        if (cat.gameStatus !== "FT" && Array.isArray(cat.picks)) {
+          for (const pk of cat.picks) {
+            if (
+              pk &&
+              typeof pk === "object" &&
+              pk.isRedacted !== true &&
+              pk.isDailyOpenPromo !== true &&
+              pk.isTipsterWeeklyOpen !== true
+            ) {
+              errors.push(`Fuga Cero-Fuga en ${relLabel}: pick ${String(pk.id)} en ${gameId} sin redactar`);
+            }
           }
         }
       }

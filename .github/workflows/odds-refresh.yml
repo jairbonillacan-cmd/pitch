@@ -115,6 +115,9 @@ jobs:
       - name: Actualizar el índice derivado
         run: pnpm --filter @pitchlab/ingest snapshot:shell-index
 
+      - name: Precompilar catálogos compactos derivados (member/visitor)
+        run: pnpm --filter @pitchlab/web snapshots:derived-catalogs
+
       - name: Respaldo de Salud de datos ante caída abrupta
         if: failure()
         env:
@@ -137,7 +140,7 @@ jobs:
           git config user.email "bot@pitchlab.app"
 
           DATA_CHANGED="false"
-          if ! git diff --quiet -- data/odds_timeseries data/snapshots || [ -n "$(git ls-files --others --exclude-standard data/odds_timeseries data/snapshots)" ]; then
+          if ! git diff --quiet -- data/odds_timeseries data/snapshots data/derived || [ -n "$(git ls-files --others --exclude-standard data/odds_timeseries data/snapshots data/derived)" ]; then
             DATA_CHANGED="true"
           fi
 
@@ -147,7 +150,7 @@ jobs:
           fi
 
           if [ "$DATA_CHANGED" = "true" ] || [ "$ALERT_CHANGED" = "true" ]; then
-            git add data/odds_timeseries data/snapshots data/health
+            git add data/odds_timeseries data/snapshots data/derived data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(momios): actualizar cuotas verificadas, copas Tier 1, NBA rich y salud"
               STRAY_DIRTY="$(git status --short --untracked-files=no)"

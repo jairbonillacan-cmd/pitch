@@ -877,6 +877,41 @@ const compactCatalogDiskShards: Record<CompactCatalogAccessMode, CompactCatalogD
   m: null,
   v: null,
 };
+interface DerivedCompactCatalogShard {
+  readonly filePath: string;
+  readonly size: number;
+  readonly mtimeMs: number;
+  readonly entries: ReadonlyMap<string, CompactCatalogDiskRecord>;
+}
+const derivedCompactCatalogShards: Record<
+  CompactCatalogAccessMode,
+  DerivedCompactCatalogShard | null
+> = {
+  m: null,
+  v: null,
+};
+const derivedFileSigCache = new Map<
+  string,
+  {
+    readonly mtimeMs: number;
+    readonly mtimeGen: number;
+    readonly expiresAtMs: number;
+    readonly sig: string;
+  }
+>();
+const DERIVED_FILE_SIG_CACHE_MAX = 512;
+const FORBIDDEN_ENTRY_KEYS: ReadonlySet<string> = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+const SHELL_BUILT_AT_HEADER_RE = /"builtAt"\s*:\s*"([^"]+)"/;
+const SNAPSHOT_UPDATED_AT_HEADER_RE = /"updatedAt"\s*:\s*"([^"]+)"/;
+const QUOTES_UPDATED_AT_HEADER_RE = /"updated_at_utc"\s*:\s*"([^"]+)"/;
+const OUTLOOKS_UPDATED_AT_HEADER_RE =
+  /"(?:updatedAt|generatedAt|generated_at|generated_at_utc)"\s*:\s*"([^"]+)"/;
+let derivedCatalogCaptureMap: Map<string, CompactCatalogDiskRecord> | null = null;
+let derivedCatalogCaptureMode: CompactCatalogAccessMode | null = null;
 const touchedCompactCatalogRoots = new Set<string>();
 let compactCatalogTmpSeq = 0;
 
@@ -932,17 +967,19 @@ function isValidCompactCatalogPick(
 function isValidCompactCatalog(
   value: unknown,
   expectedGameId: string,
+  expectedGameStatus: PlatformGame["status"],
   fullAccess: boolean,
   gameHasOpenPromo: boolean,
   openPromoPickIds: ReadonlySet<string>,
 ): value is MatchPicksCatalog {
-  if (!isPlainRecordValue(value)) return false;
+  if (FORBIDDEN_ENTRY_KEYS.has(expectedGameId) || !isPlainRecordValue(value)) return false;
   const status = value.gameStatus;
   if (
     value.gameId !== expectedGameId ||
     typeof value.league !== "string" ||
     !isValidCatalogSport(value.sport) ||
     (status !== "NS" && status !== "FT" && status !== "LIVE") ||
+    status !== expectedGameStatus ||
     typeof value.generatedAtUtc !== "string" ||
     value.engineVersion !== "spacetime-v5.1" ||
     typeof value.isRedactedForVisitor !== "boolean" ||
@@ -989,8 +1026,112 @@ function compactCatalogDiskPath(root: string, mode: CompactCatalogAccessMode): s
   return path.join(os.tmpdir(), `pitchlab-compact-cat-v1-${mode}-${hash}.json`);
 }
 
+function derivedCompactCatalogPath(root: string, mode: CompactCatalogAccessMode): string {
+  return path.resolve(root, "..", "derived", `compact-cat-v1-${mode}.json`);
+}
+
 export function getCompactCatalogDiskPathForTests(fullAccess: boolean): string {
   return compactCatalogDiskPath(resolveSnapshotsRoot(), fullAccess ? "m" : "v");
+}
+
+export function getDerivedCompactCatalogPathForTests(fullAccess: boolean): string {
+  return derivedCompactCatalogPath(resolveSnapshotsRoot(), fullAccess ? "m" : "v");
+}
+
+function getOrLoadDerivedCompactCatalogShard(
+  root: string,
+  mode: CompactCatalogAccessMode,
+): ReadonlyMap<string, CompactCatalogDiskRecord> | null {
+  if (process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS === "1") return null;
+  const filePath = derivedCompactCatalogPath(root, mode);
+  const nowMs = Date.now();
+  const ttlMs = getEffectiveStampTtlMs();
+  const mtimeMs = getCachedFileMtimeMsWithTtl(filePath, nowMs, ttlMs);
+  if (mtimeMs <= 0) {
+    derivedCompactCatalogShards[mode] = null;
+    return null;
+  }
+  const cached = derivedCompactCatalogShards[mode];
+  if (ttlMs > 0 && cached && cached.filePath === filePath && cached.mtimeMs === mtimeMs) {
+    return cached.entries;
+  }
+  let exactSize = 0;
+  let exactMtime = 0;
+  try {
+    const st = fs.statSync(filePath);
+    exactSize = st.size;
+    exactMtime = st.mtimeMs;
+  } catch (err) {
+    void err;
+    derivedCompactCatalogShards[mode] = null;
+    return null;
+  }
+  if (
+    cached &&
+    cached.filePath === filePath &&
+    cached.mtimeMs === exactMtime &&
+    cached.size === exactSize
+  ) {
+    return cached.entries;
+  }
+  const entries = new Map<string, CompactCatalogDiskRecord>();
+  const expectedAccessMode = mode === "m" ? "member" : "visitor";
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (
+      isPlainRecordValue(raw) &&
+      raw.schemaVersion === 1 &&
+      raw.accessMode === expectedAccessMode &&
+      isPlainRecordValue(raw.entries)
+    ) {
+      for (const [gameId, rec] of Object.entries(raw.entries)) {
+        if (entries.size >= COMPACT_CATALOG_CACHE_MAX) break;
+        if (FORBIDDEN_ENTRY_KEYS.has(gameId)) continue;
+        if (isPlainRecordValue(rec) && typeof rec.stamp === "string" && rec.catalog !== undefined) {
+          entries.set(gameId, { stamp: rec.stamp, catalog: rec.catalog });
+        }
+      }
+    }
+  } catch (err) {
+    void err;
+  }
+  derivedCompactCatalogShards[mode] = {
+    filePath,
+    size: exactSize,
+    mtimeMs: exactMtime,
+    entries,
+  };
+  return entries;
+}
+
+function readDerivedCompactCatalogFromDisk(
+  root: string,
+  mode: CompactCatalogAccessMode,
+  gameId: string,
+  expectedGameStatus: PlatformGame["status"],
+  contentStamp: string,
+  fullAccess: boolean,
+  gameHasOpenPromo: boolean,
+  openPromoPickIds: ReadonlySet<string>,
+): MatchPicksCatalog | null {
+  if (FORBIDDEN_ENTRY_KEYS.has(gameId)) return null;
+  const entries = getOrLoadDerivedCompactCatalogShard(root, mode);
+  if (!entries) return null;
+  const rec = entries.get(gameId);
+  if (!rec || rec.stamp !== contentStamp) return null;
+  if (
+    !isValidCompactCatalog(
+      rec.catalog,
+      gameId,
+      expectedGameStatus,
+      fullAccess,
+      gameHasOpenPromo,
+      openPromoPickIds,
+    )
+  ) {
+    return null;
+  }
+  return rec.catalog;
 }
 
 function getOrLoadCompactCatalogDiskShard(
@@ -1000,6 +1141,9 @@ function getOrLoadCompactCatalogDiskShard(
   const cached = compactCatalogDiskShards[mode];
   if (cached && cached.root === root) return cached;
   const entries = new Map<string, CompactCatalogDiskRecord>();
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1") {
+    return { root, entries, dirty: false };
+  }
   const expectedAccessMode = mode === "m" ? "member" : "visitor";
   try {
     const raw: unknown = JSON.parse(fs.readFileSync(compactCatalogDiskPath(root, mode), "utf8"));
@@ -1012,6 +1156,7 @@ function getOrLoadCompactCatalogDiskShard(
     ) {
       for (const [gameId, rec] of Object.entries(raw.entries)) {
         if (entries.size >= COMPACT_CATALOG_CACHE_MAX) break;
+        if (FORBIDDEN_ENTRY_KEYS.has(gameId)) continue;
         if (isPlainRecordValue(rec) && typeof rec.stamp === "string" && rec.catalog !== undefined) {
           entries.set(gameId, { stamp: rec.stamp, catalog: rec.catalog });
         }
@@ -1030,15 +1175,28 @@ function readCompactCatalogFromDisk(
   root: string,
   mode: CompactCatalogAccessMode,
   gameId: string,
+  expectedGameStatus: PlatformGame["status"],
   stamp: string,
   fullAccess: boolean,
   gameHasOpenPromo: boolean,
   openPromoPickIds: ReadonlySet<string>,
 ): MatchPicksCatalog | null {
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1" || FORBIDDEN_ENTRY_KEYS.has(gameId)) {
+    return null;
+  }
   const shard = getOrLoadCompactCatalogDiskShard(root, mode);
   const rec = shard.entries.get(gameId);
   if (!rec || rec.stamp !== stamp) return null;
-  if (!isValidCompactCatalog(rec.catalog, gameId, fullAccess, gameHasOpenPromo, openPromoPickIds)) {
+  if (
+    !isValidCompactCatalog(
+      rec.catalog,
+      gameId,
+      expectedGameStatus,
+      fullAccess,
+      gameHasOpenPromo,
+      openPromoPickIds,
+    )
+  ) {
     shard.entries.delete(gameId);
     return null;
   }
@@ -1048,13 +1206,15 @@ function readCompactCatalogFromDisk(
 }
 
 function flushCompactCatalogDiskCache(mode: CompactCatalogAccessMode): void {
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1") return;
   const shard = compactCatalogDiskShards[mode];
   if (!shard || !shard.dirty) return;
   const target = compactCatalogDiskPath(shard.root, mode);
   compactCatalogTmpSeq += 1;
   const tmp = `${target}.tmp-${process.pid}-${Date.now()}-${compactCatalogTmpSeq}`;
-  const entriesObj: Record<string, CompactCatalogDiskRecord> = {};
+  const entriesObj: Record<string, CompactCatalogDiskRecord> = Object.create(null);
   for (const [gameId, rec] of shard.entries.entries()) {
+    if (FORBIDDEN_ENTRY_KEYS.has(gameId)) continue;
     entriesObj[gameId] = rec;
   }
   try {
@@ -1089,6 +1249,7 @@ function writeCompactCatalogToDisk(
   catalog: MatchPicksCatalog,
   deferFlush: boolean,
 ): void {
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1" || FORBIDDEN_ENTRY_KEYS.has(gameId)) return;
   const shard = getOrLoadCompactCatalogDiskShard(root, mode);
   shard.entries.delete(gameId);
   while (shard.entries.size >= COMPACT_CATALOG_CACHE_MAX) {
@@ -1207,6 +1368,7 @@ export function hasWarmScreenerCatalogsCache(
 function scheduleBackgroundFullDatasetWarmup(): void {
   if (
     backgroundFullDatasetWarmupScheduled ||
+    derivedCatalogCaptureMap !== null ||
     process.env.VITEST === "true" ||
     process.env.NODE_ENV === "test"
   ) {
@@ -1312,6 +1474,9 @@ export function clearPlatformDataCachesForTests(options?: {
   if (compactCatalogDiskShards.v) activeRoots.add(compactCatalogDiskShards.v.root);
   compactCatalogDiskShards.m = null;
   compactCatalogDiskShards.v = null;
+  derivedCompactCatalogShards.m = null;
+  derivedCompactCatalogShards.v = null;
+  derivedFileSigCache.clear();
   if (!options?.preserveCompactCatalogDiskCache) {
     activeRoots.add(resolveSnapshotsRoot());
     for (const root of activeRoots) {
@@ -2882,6 +3047,226 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
 
 
 
+function computeCompactCatalogPromoKey(bundle: DatasetMemoBundle, game: PlatformGame): string {
+  if (!bundle.openPromoGameIds.has(game.id)) return "";
+  const matched = new Set<string>();
+  for (const id of bundle.openPromoPickIds) {
+    if (id.startsWith(`${game.id}__`) || id.startsWith(`${game.id}:`)) {
+      matched.add(id);
+    }
+  }
+  for (const pk of game.picks) {
+    if (pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) {
+      matched.add(pk.id);
+    }
+  }
+  return Array.from(matched).sort().join(",");
+}
+
+function readJsonHeaderField(filePath: string, pattern: RegExp): string {
+  let fd = -1;
+  try {
+    fd = fs.openSync(filePath, "r");
+    const buf = Buffer.allocUnsafe(512);
+    const bytesRead = fs.readSync(fd, buf, 0, 512, 0);
+    if (bytesRead <= 0) return "";
+    const match = pattern.exec(buf.toString("utf8", 0, bytesRead));
+    return match?.[1] ?? "";
+  } catch (err) {
+    void err;
+    return "";
+  } finally {
+    if (fd >= 0) {
+      try {
+        fs.closeSync(fd);
+      } catch (closeErr) {
+        void closeErr;
+      }
+    }
+  }
+}
+
+function getCachedFileContentSig(
+  filePath: string,
+  nowMs: number,
+  ttlMs: number,
+  mtimeGen: number,
+  headerRe?: RegExp,
+): string {
+  const mtimeMs = getCachedFileMtimeMsWithTtl(filePath, nowMs, ttlMs);
+  if (mtimeMs <= 0) return "0";
+  const cacheKey = headerRe ? `${filePath}\0h` : filePath;
+  if (ttlMs > 0) {
+    const cached = derivedFileSigCache.get(cacheKey);
+    if (
+      cached &&
+      cached.mtimeMs === mtimeMs &&
+      cached.mtimeGen === mtimeGen &&
+      nowMs < cached.expiresAtMs
+    ) {
+      return cached.sig;
+    }
+  }
+  let size = 0;
+  try {
+    size = fs.statSync(filePath).size;
+  } catch (err) {
+    void err;
+    return "0";
+  }
+  const header = headerRe ? readJsonHeaderField(filePath, headerRe) : "";
+  const sig = header ? `${size}:${header}` : String(size);
+  if (ttlMs > 0) {
+    if (derivedFileSigCache.size >= DERIVED_FILE_SIG_CACHE_MAX) {
+      derivedFileSigCache.clear();
+    }
+    derivedFileSigCache.set(cacheKey, {
+      mtimeMs,
+      mtimeGen,
+      expiresAtMs: nowMs + ttlMs,
+      sig,
+    });
+  }
+  return sig;
+}
+
+function buildCompactCatalogContentStamp(bundle: DatasetMemoBundle, game: PlatformGame): string {
+  const nowMs = Date.now();
+  const ttlMs = getEffectiveStampTtlMs();
+  const mtimeGen = getCachedFileMtimeGeneration();
+  const leagueKey = toProductLeagueKey(game.league);
+  const root = resolveSnapshotsRoot();
+  const dir = path.join(root, game.league);
+  const shellSig = getCachedFileContentSig(
+    path.join(root, "shell-index.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    SHELL_BUILT_AT_HEADER_RE,
+  );
+  const latestSig = getCachedFileContentSig(
+    path.join(dir, "latest.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    SNAPSHOT_UPDATED_AT_HEADER_RE,
+  );
+  const injSig = getCachedFileContentSig(path.join(dir, "injuries.json"), nowMs, ttlMs, mtimeGen);
+  const pulseSig = getCachedFileContentSig(
+    path.join(dir, "market-pulse.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const rescueSig = getCachedFileContentSig(
+    path.join(dir, "causality-rescue.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const sidecars = leagueKey ? getLeagueSidecarPaths(root, leagueKey) : null;
+  const linesSig = getCachedFileContentSig(
+    sidecars ? sidecars.lines : path.join(dir, "market-lines.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const squadsSig = getCachedFileContentSig(
+    sidecars ? sidecars.squads : path.join(dir, "squads.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const srSig = getCachedFileContentSig(
+    sidecars ? sidecars.sr : path.join(dir, "season-results.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const nbaPropsSig =
+    leagueKey === "nba"
+      ? getCachedFileContentSig(path.join(root, "nba", "player-props.json"), nowMs, ttlMs, mtimeGen)
+      : "0";
+  const quotesSig = getCachedFileContentSig(
+    path.resolve(root, "..", "odds_timeseries", "quotes_latest.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    QUOTES_UPDATED_AT_HEADER_RE,
+  );
+  const outlooksSig = getCachedFileContentSig(
+    resolveLiveOutlooksFilePath(),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    OUTLOOKS_UPDATED_AT_HEADER_RE,
+  );
+  const x12Sig = game.x12 ? `${game.x12[0]},${game.x12[1]},${game.x12[2]}` : "none";
+  const promoKey = computeCompactCatalogPromoKey(bundle, game);
+  return `v1|${game.league}|si:${shellSig}|lg:${latestSig}:${injSig}:${pulseSig}:${rescueSig}:${linesSig}:${squadsSig}:${srSig}|np:${nbaPropsSig}|q:${quotesSig}|o:${outlooksSig}|x:${x12Sig}|${game.status}|${promoKey}|${bundle.mxDay}`;
+}
+
+export function getCompactCatalogContentStampForTests(gameId: string): string | null {
+  const bundle = getOrBuildScreenerBundle();
+  const game = bundle.value.games.find((g) => g.id === gameId);
+  if (game) return buildCompactCatalogContentStamp(bundle, game);
+  const fastBundle = getOrBuildScreenerApiFastBundle("all");
+  const fastGame = fastBundle.value.games.find((g) => g.id === gameId);
+  return fastGame ? buildCompactCatalogContentStamp(fastBundle, fastGame) : null;
+}
+
+export interface DerivedCompactCatalogBuildPayload {
+  readonly schemaVersion: 1;
+  readonly accessMode: "member" | "visitor";
+  readonly generatedAtUtc: string;
+  readonly entries: Record<string, CompactCatalogDiskRecord>;
+  readonly count: number;
+}
+
+export async function buildDerivedCompactCatalogPayload(
+  fullAccess: boolean,
+): Promise<DerivedCompactCatalogBuildPayload> {
+  const mode: CompactCatalogAccessMode = fullAccess ? "m" : "v";
+  const prevDisableDisk = process.env.PITCHLAB_DISABLE_DISK_CACHE;
+  const prevDisableDerived = process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS;
+  const capture = new Map<string, CompactCatalogDiskRecord>();
+  process.env.PITCHLAB_DISABLE_DISK_CACHE = "1";
+  process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS = "1";
+  derivedCatalogCaptureMap = capture;
+  derivedCatalogCaptureMode = mode;
+  try {
+    clearPlatformDataCachesForTests({
+      preserveCompactCatalogDiskCache: true,
+      preserveShellExtendDiskCache: true,
+    });
+    await loadServerPicksCatalogsForScreener({ fullAccess });
+    loadScreenerApiPage({ fullAccess, page: 1, pageSize: 24, tab: "all" });
+    loadScreenerApiPage({ fullAccess, page: 1, pageSize: 24, tab: "settled" });
+    loadScreenerApiPage({ fullAccess, page: 1, pageSize: 24, tab: "upcoming" });
+  } finally {
+    derivedCatalogCaptureMap = null;
+    derivedCatalogCaptureMode = null;
+    if (prevDisableDisk === undefined) delete process.env.PITCHLAB_DISABLE_DISK_CACHE;
+    else process.env.PITCHLAB_DISABLE_DISK_CACHE = prevDisableDisk;
+    if (prevDisableDerived === undefined) delete process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS;
+    else process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS = prevDisableDerived;
+  }
+  const entries: Record<string, CompactCatalogDiskRecord> = Object.create(null);
+  const sortedIds = Array.from(capture.keys())
+    .filter((id) => !FORBIDDEN_ENTRY_KEYS.has(id))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  for (const id of sortedIds) {
+    entries[id] = capture.get(id)!;
+  }
+  return {
+    schemaVersion: 1,
+    accessMode: fullAccess ? "member" : "visitor",
+    generatedAtUtc: new Date().toISOString(),
+    entries,
+    count: sortedIds.length,
+  };
+}
+
 function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame): string {
   const leagueKey = toProductLeagueKey(game.league);
   const root = resolveSnapshotsRoot();
@@ -2893,21 +3278,7 @@ function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame)
   const nbaPropsM = leagueKey === "nba" ? getCachedNbaPlayerPropsMtimeMs() : 0;
   const quotesM = getCachedQuotesMtimeMs();
   const outlooksM = getCachedLiveOutlooksMtimeMs();
-  let promoKey = "";
-  if (bundle.openPromoGameIds.has(game.id)) {
-    const matched = new Set<string>();
-    for (const id of bundle.openPromoPickIds) {
-      if (id.startsWith(`${game.id}__`) || id.startsWith(`${game.id}:`)) {
-        matched.add(id);
-      }
-    }
-    for (const pk of game.picks) {
-      if (pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) {
-        matched.add(pk.id);
-      }
-    }
-    promoKey = Array.from(matched).sort().join(",");
-  }
+  const promoKey = computeCompactCatalogPromoKey(bundle, game);
   return `${leagueStamp}|${linesM}|${squadsM}|${srM}|${nbaPropsM}|${quotesM}|${outlooksM}|${game.status}|${promoKey}|${bundle.mxDay}`;
 }
 
@@ -2935,18 +3306,45 @@ function getOrBuildEnrichedCatalogForGame(
     const existingShared = sharedCompactCache.get(sharedCompactKey, sharedCompactStamp);
     if (existingShared) return existingShared;
     snapshotsRoot = resolveSnapshotsRoot();
+    const gameHasOpenPromo = bundle.openPromoGameIds.has(game.id);
     const existingDisk = readCompactCatalogFromDisk(
       snapshotsRoot,
       compactMode,
       game.id,
+      game.status,
       sharedCompactStamp,
       fullAccess,
-      bundle.openPromoGameIds.has(game.id),
+      gameHasOpenPromo,
       bundle.openPromoPickIds,
     );
     if (existingDisk) {
       sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, existingDisk);
       return existingDisk;
+    }
+    if (process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS !== "1") {
+      const contentStamp = buildCompactCatalogContentStamp(bundle, game);
+      const existingDerived = readDerivedCompactCatalogFromDisk(
+        snapshotsRoot,
+        compactMode,
+        game.id,
+        game.status,
+        contentStamp,
+        fullAccess,
+        gameHasOpenPromo,
+        bundle.openPromoPickIds,
+      );
+      if (existingDerived) {
+        sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, existingDerived);
+        writeCompactCatalogToDisk(
+          snapshotsRoot,
+          compactMode,
+          game.id,
+          sharedCompactStamp,
+          existingDerived,
+          deferDiskFlush,
+        );
+        return existingDerived;
+      }
     }
   } else {
     fullCacheMap = fullAccess
@@ -2989,6 +3387,12 @@ function getOrBuildEnrichedCatalogForGame(
 
   if (sharedCompactCache) {
     sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, catalog);
+    if (derivedCatalogCaptureMap && derivedCatalogCaptureMode === compactMode) {
+      derivedCatalogCaptureMap.set(game.id, {
+        stamp: buildCompactCatalogContentStamp(bundle, game),
+        catalog,
+      });
+    }
     writeCompactCatalogToDisk(
       snapshotsRoot || resolveSnapshotsRoot(),
       compactMode,
