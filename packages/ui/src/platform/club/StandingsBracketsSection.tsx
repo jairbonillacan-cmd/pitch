@@ -100,6 +100,8 @@ const SVG_UNIT_HEIGHT = 82;
 const SVG_HEAD_HEIGHT = 34;
 const SVG_PAD_X = 14;
 const SVG_PAD_Y = 12;
+const COMPACT_SINGLE_CONF_CAP = 22;
+const COMPACT_SINGLE_CONF_WINDOW = 16;
 
 function safeLabel(raw: string | null | undefined, fallback: string): string {
   if (!raw) return fallback;
@@ -176,6 +178,39 @@ function bracketFormatSubtitle(bracket: LeagueKnockoutBracketData): string {
     : "Llave proyectada";
 }
 
+function resolveCompactDefaultConference(
+  standings: LeagueStandingsSplitsData,
+  compact: boolean,
+  highlightTeamSlug: string | null,
+): string {
+  if (
+    !compact ||
+    !highlightTeamSlug ||
+    !standings.hasConferences ||
+    standings.conferences.length <= 1
+  ) {
+    return "all";
+  }
+  const match = standings.total.find((row) => row.teamSlug === highlightTeamSlug);
+  if (match?.conference && standings.conferences.includes(match.conference)) {
+    return match.conference;
+  }
+  return "all";
+}
+
+function sliceCompactStandingsRows(
+  rows: readonly StandingsSplitRow[],
+  highlightTeamSlug: string | null,
+  windowSize: number,
+): readonly StandingsSplitRow[] {
+  if (rows.length <= windowSize) return rows;
+  const idx = highlightTeamSlug ? rows.findIndex((row) => row.teamSlug === highlightTeamSlug) : -1;
+  if (idx < 0) return rows.slice(0, windowSize);
+  const half = Math.floor(windowSize / 2);
+  const start = Math.max(0, Math.min(rows.length - windowSize, idx - half));
+  return rows.slice(start, start + windowSize);
+}
+
 export function StandingsSplitsPanel({
   standings,
   highlightTeamSlug = null,
@@ -186,7 +221,14 @@ export function StandingsSplitsPanel({
 }: StandingsSplitsPanelProps): React.JSX.Element {
   const platformActions = useOptionalPlatformActions();
   const [split, setSplit] = useState<StandingsSplitKey>(defaultSplit);
-  const [selectedConference, setSelectedConference] = useState<string>("all");
+  const conferenceScopeKey = `${standings.league}:${highlightTeamSlug ?? ""}`;
+  const [conferenceSelection, setConferenceSelection] = useState<{
+    readonly scopeKey: string;
+    readonly conference: string;
+  } | null>(null);
+  const expandScopeKey = `${conferenceScopeKey}:${split}`;
+  const [expandedScopeKey, setExpandedScopeKey] = useState<string | null>(null);
+  const expandedCompact = expandedScopeKey === expandScopeKey;
 
   const navigateSafe = useCallback(
     (href: string) => {
@@ -216,9 +258,18 @@ export function StandingsSplitsPanel({
     [standings.total.length, standings.home.length, standings.away.length],
   );
 
+  const defaultConference = resolveCompactDefaultConference(
+    standings,
+    compact,
+    highlightTeamSlug,
+  );
+  const activeSelection =
+    conferenceSelection && conferenceSelection.scopeKey === conferenceScopeKey
+      ? conferenceSelection.conference
+      : defaultConference;
   const effectiveConference =
-    selectedConference !== "all" && standings.conferences.includes(selectedConference)
-      ? selectedConference
+    activeSelection !== "all" && standings.conferences.includes(activeSelection)
+      ? activeSelection
       : "all";
 
   const activeRows = useMemo(() => {
@@ -233,6 +284,20 @@ export function StandingsSplitsPanel({
     }
     return base.filter((row) => row.conference === effectiveConference);
   }, [split, standings, effectiveConference]);
+
+  const isCompactTruncated =
+    compact &&
+    !standings.hasConferences &&
+    activeRows.length > COMPACT_SINGLE_CONF_CAP &&
+    !expandedCompact;
+
+  const displayedRows = useMemo(
+    () =>
+      isCompactTruncated
+        ? sliceCompactStandingsRows(activeRows, highlightTeamSlug, COMPACT_SINGLE_CONF_WINDOW)
+        : activeRows,
+    [activeRows, highlightTeamSlug, isCompactTruncated],
+  );
 
   const safeZones = useMemo(
     () =>
@@ -460,7 +525,9 @@ export function StandingsSplitsPanel({
                 type="button"
                 className={`pl-sb-conf-btn${effectiveConference === "all" ? " is-active" : ""}`}
                 aria-pressed={effectiveConference === "all"}
-                onClick={() => setSelectedConference("all")}
+                onClick={() =>
+                  setConferenceSelection({ scopeKey: conferenceScopeKey, conference: "all" })
+                }
               >
                 Todas
               </button>
@@ -470,7 +537,9 @@ export function StandingsSplitsPanel({
                   type="button"
                   className={`pl-sb-conf-btn${effectiveConference === conf ? " is-active" : ""}`}
                   aria-pressed={effectiveConference === conf}
-                  onClick={() => setSelectedConference(conf)}
+                  onClick={() =>
+                    setConferenceSelection({ scopeKey: conferenceScopeKey, conference: conf })
+                  }
                 >
                   {safeLabel(conf, conf)}
                 </button>
@@ -482,7 +551,7 @@ export function StandingsSplitsPanel({
         <SofascoreTable
           caption={`Tabla de posiciones ${split} de ${safeLeagueLabel}`}
           columns={columns}
-          rows={activeRows}
+          rows={displayedRows}
           rowKey={(row) => `${split}:${row.teamSlug}`}
           density="compact"
           onRowClick={(row) => navigateSafe(row.teamHref)}
@@ -494,6 +563,19 @@ export function StandingsSplitsPanel({
             />
           }
         />
+
+        {isCompactTruncated ? (
+          <div className="pl-sb-conf-pills">
+            <button
+              type="button"
+              className="pl-sb-conf-btn min-h-11"
+              data-standings-expand=""
+              onClick={() => setExpandedScopeKey(expandScopeKey)}
+            >
+              Ver tabla completa ({activeRows.length})
+            </button>
+          </div>
+        ) : null}
 
         {safeZones.length > 0 ? (
           <ul className="pl-sb-zone-legend" aria-label="Zonas de clasificación">
@@ -811,6 +893,7 @@ export function KnockoutBracketSvgPanel({
       ? (bracket.conferences[0]?.conference ?? "all")
       : "all";
   const [scopeTab, setScopeTab] = useState<string>(defaultScope);
+  const [detailsOpen, setDetailsOpen] = useState<boolean>(false);
 
   const navigateSafe = useCallback(
     (href: string) => {
@@ -960,9 +1043,13 @@ export function KnockoutBracketSvgPanel({
         />
 
         {allDisplayTies.length > 0 ? (
-          <details className="pl-sb-bracket-details">
+          <details
+            className="pl-sb-bracket-details"
+            onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
+          >
             <summary>Ver detalle tabular de cruces ({allDisplayTies.length})</summary>
-            <div className="pl-sb-details-list">
+            {detailsOpen ? (
+              <div className="pl-sb-details-list">
               {allDisplayTies.map(({ roundLabel, tie }) => {
                 const latestLeg = tie.legs[tie.legs.length - 1] ?? null;
                 const latestLegHref = latestLeg ? sanitizeInternalHref(latestLeg.href) : null;
@@ -994,7 +1081,8 @@ export function KnockoutBracketSvgPanel({
                   </div>
                 );
               })}
-            </div>
+              </div>
+            ) : null}
           </details>
         ) : null}
       </div>
