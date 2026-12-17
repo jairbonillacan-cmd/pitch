@@ -11908,6 +11908,84 @@
     },
     "laliga-2026-27-md17-celta-vigo-atletico-madrid": {
       "game": "laliga-2026-27-md17-celta-vigo-atletico-madrid",
+      "cortex": {
+        "headline": "El Atlético llega con más peso y el Celta con más descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Atlético de Madrid parte adelante: gana en 48 % de los escenarios, contra 26 % de Celta de Vigo; el empate se queda en 26 %.",
+            "origin": "plantilla"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se ve un partido de goles moderados: total esperado de 2.69, con 76 % de más de 1.5 y 51 % de más de 2.5. El Atlético aporta más con 1.53 esperados por 1.16 del Celta, y ambos anotan aparece en 54 %.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.16,
+                "away": 1.53
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "54 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "51 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Atlético empuja un poco más en corners, 4.6 por 4.0 del Celta, para un total de 8.6. En faltas el partido se corta: 22.2 en conjunto, 11.8 del visitante y 10.4 del local, con 4.1 amarillas.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 4,
+                "away": 4.6
+              },
+              {
+                "label": "Faltas",
+                "home": 10.4,
+                "away": 11.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 2.2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Celta es decimosexto con 14 puntos en 16 partidos y diferencia de -5. El Atlético es tercero con 35 puntos en 17 y diferencia de 15. El descanso favorece al local: 15 días contra 7.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 14,
+                "away": 35
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se sostiene ese ritmo de faltas y amarillas. El primer gol cambia el guion: si el Celta anota temprano, el Atlético debe abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "6c7b6a81df14442f",
+        "generatedAt": "2026-12-17T11:15:10.595Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 3.96,
@@ -13238,6 +13316,84 @@
     },
     "laliga-2026-27-md17-alaves-elche": {
       "game": "laliga-2026-27-md17-alaves-elche",
+      "cortex": {
+        "headline": "Alavés favorito en casa ante un Elche que no levanta",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Alavés llega noveno con 21 puntos y una diferencia de +1, sostenido por su localía. El Elche es penúltimo con 12 puntos y diferencia de -9, y aunque tuvo un día más de descanso, eso no corrige lo que muestra en cancha.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.76 goles: 1.63 del Alavés y 1.13 del Elche. El 77 % de probabilidad de más de 1.5 y el 55 % de ambos anotan hablan de un juego con llegadas de los dos, pero el peso ofensivo se inclina al local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.63,
+                "away": 1.13
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "55 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "52 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Alavés empuja más: 5.2 tiros de esquina por 4.4 del Elche, con 9.5 en total. Las faltas suman 29.5, con 15.6 del local, así que se perfila un partido cortado, con muchas interrupciones y pocas transiciones limpias.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.2,
+                "away": 4.4
+              },
+              {
+                "label": "Faltas",
+                "home": 15.6,
+                "away": 13.9
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.3,
+                "away": 2.5
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Alavés es noveno con 21 puntos en 16 partidos y diferencia de +1. El Elche es decimonoveno con 12 puntos y -9. El descanso es casi igual: 8 días para el local y 9 para el visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 21,
+                "away": 12
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con 29.5 faltas proyectadas. El primer gol cambia el guion: si el Elche anota, el Alavés deberá abrirse.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "cdd64d134ab48b90",
+        "generatedAt": "2026-12-17T11:15:18.556Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.17,

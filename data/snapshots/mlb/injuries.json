@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "mlb",
-  "observedAt": "2026-12-16T20:09:53.282Z",
+  "observedAt": "2026-12-17T11:14:09.038Z",
   "source": "espn-public-mlb",
   "coverageStatus": "ok",
   "entries": [
@@ -247,6 +247,16 @@
     },
     {
       "teamId": "mlb.boston-red-sox",
+      "player": "Garrett Whitlock",
+      "position": "RP",
+      "status": "Baja",
+      "detail": "Leg",
+      "injuryType": "Leg",
+      "returnDate": "2027-02-01",
+      "reportedAt": "2026-12-16T20:55:00.000Z"
+    },
+    {
+      "teamId": "mlb.boston-red-sox",
       "player": "Triston Casas",
       "position": "1B",
       "status": "Baja",
@@ -294,16 +304,6 @@
       "injuryType": "Forearm",
       "returnDate": "2027-02-01",
       "reportedAt": "2026-11-03T01:40:00.000Z"
-    },
-    {
-      "teamId": "mlb.boston-red-sox",
-      "player": "Garrett Whitlock",
-      "position": "RP",
-      "status": "Baja",
-      "detail": "Leg",
-      "injuryType": "Leg",
-      "returnDate": "2027-02-01",
-      "reportedAt": "2026-11-01T20:02:00.000Z"
     },
     {
       "teamId": "mlb.boston-red-sox",

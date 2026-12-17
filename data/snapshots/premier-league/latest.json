@@ -8811,6 +8811,84 @@
     },
     "pl-2026-27-md16-manchester-city-hull-city": {
       "game": "pl-2026-27-md16-manchester-city-hull-city",
+      "cortex": {
+        "headline": "Manchester City favorito en casa ante un Hull City con más descanso",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Manchester City llega como segundo con 28 puntos y una diferencia de 10, sostenido por el 66 % de probabilidad que le da el partido en casa. Hull City es sexto con 24 puntos y diferencia de 7, y aunque compite, su 15 % lo coloca por debajo del empate.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es de 2.67 goles, con 1.63 para Manchester City y 1.04 para Hull City. El 53 % de más de 2.5 y el 50 % de ambos anotan hablan de un partido con margen para abrirse, sobre todo del lado local.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.63,
+                "away": 1.04
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "50 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "53 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Manchester City empuja con 6.7 tiros de esquina frente a 3.7 de Hull City, para un total de 10.4. En faltas el visitante corta más: 13.7 contra 9.6, un total de 23.2 que anticipa un juego trabado en esa zona.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.7,
+                "away": 3.7
+              },
+              {
+                "label": "Faltas",
+                "home": 9.6,
+                "away": 13.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.5,
+                "away": 2.6
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Manchester City es segundo con 28 puntos en 15 partidos y llega con 7 días de descanso. Hull City es sexto con 24 puntos en 15 jornadas y ha tenido 14 días sin competir.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 28,
+                "away": 24
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones confirmadas, el criterio del árbitro y quién anota primero pueden mover la lectura. Un gol temprano del local empujaría el partido hacia su guion; uno del visitante lo apretaría.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "7d7650fb57bcd1b9",
+        "generatedAt": "2026-12-17T11:14:58.429Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.73,
@@ -10216,6 +10294,84 @@
     },
     "pl-2026-27-md16-afc-bournemouth-coventry-city": {
       "game": "pl-2026-27-md16-afc-bournemouth-coventry-city",
+      "cortex": {
+        "headline": "Bournemouth manda en casa ante un Coventry que concede mucho",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "Bournemouth llega con 71 % de probabilidad y 22 puntos en 15 partidos, con diferencia de cero. Coventry suma 15 puntos y una diferencia de menos diecisiete, así que el local parte muy por delante.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "El total esperado es 3.43 y el reparto carga al local: 2.35 para Bournemouth y 1.08 para Coventry. Más de 2.5 goles aparece con 67 % y ambos anotan con 59 %, así que se ve abierto y con el local aportando más.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 2.35,
+                "away": 1.08
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "59 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "67 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "Los córners suman 9.9, con Bournemouth empujando 5.8 contra 4.0. Las faltas llegan a 24.8 y las amarillas a 3.9, un partido con contacto pero sin exceso de cortes.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 5.8,
+                "away": 4
+              },
+              {
+                "label": "Faltas",
+                "home": 13.1,
+                "away": 11.7
+              },
+              {
+                "label": "Amarillas",
+                "home": 1.9,
+                "away": 2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "Bournemouth es 11º con 22 puntos en 15 jornadas y diferencia de cero. Coventry es 15º con 15 puntos y menos diecisiete. Los dos llegan con 6 días de descanso, sin ventaja física de un lado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 22,
+                "away": 15
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo del local. El criterio del árbitro define cuánto se corta el juego con faltas. Un gol temprano de Coventry obliga a Bournemouth a estirarse y abre más espacios.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "00539ee3e2fd64c3",
+        "generatedAt": "2026-12-17T11:15:01.986Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 5.83,

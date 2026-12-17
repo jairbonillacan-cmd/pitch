@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "updatedAt": "2026-12-16T20:29:55Z",
+  "updatedAt": "2026-12-17T11:14:09.038Z",
   "lines": [
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -12,7 +12,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 1.869,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -23,7 +23,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -33,8 +33,9 @@
       "outcome": "home",
       "line": null,
       "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.4,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -44,8 +45,9 @@
       "outcome": "away",
       "line": null,
       "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 3,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -55,8 +57,9 @@
       "outcome": "home",
       "line": null,
       "book": "novibet",
-      "decimal": 1.86,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.41,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -66,8 +69,9 @@
       "outcome": "away",
       "line": null,
       "book": "novibet",
-      "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.9,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -78,7 +82,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -89,7 +93,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -100,7 +104,7 @@
       "line": -1.5,
       "book": "bet365",
       "decimal": 1.943,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -111,7 +115,7 @@
       "line": -1.5,
       "book": "bet365",
       "decimal": 1.877,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -122,7 +126,7 @@
       "line": -1.5,
       "book": "betway",
       "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -133,7 +137,7 @@
       "line": -1.5,
       "book": "betway",
       "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -143,8 +147,9 @@
       "outcome": "home",
       "line": -1.5,
       "book": "novibet",
-      "decimal": 1.91,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.75,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -154,437 +159,399 @@
       "outcome": "away",
       "line": -1.5,
       "book": "novibet",
-      "decimal": 1.79,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": -2.5,
-      "book": "betway",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": -2.5,
-      "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": -2.5,
-      "book": "unibet",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": -2.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
-      "book": "betway",
-      "decimal": 1.769,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
-      "book": "betway",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
-      "book": "unibet",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": -3.5,
-      "book": "betway",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": -3.5,
-      "book": "betway",
-      "decimal": 1.714,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": -3.5,
-      "book": "unibet",
-      "decimal": 2.25,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": -3.5,
-      "book": "unibet",
-      "decimal": 1.7,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "betway",
-      "decimal": 1.69,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "betway",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "unibet",
-      "decimal": 1.7,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "unibet",
-      "decimal": 2.25,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 233.5,
-      "book": "bet365",
-      "decimal": 1.909,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 233.5,
-      "book": "bet365",
-      "decimal": 1.909,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 233.5,
-      "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 233.5,
-      "book": "betway",
-      "decimal": 1.833,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 233.5,
-      "book": "novibet",
-      "decimal": 1.86,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 233.5,
-      "book": "novibet",
-      "decimal": 1.83,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 233.5,
-      "book": "unibet",
-      "decimal": 1.95,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 233.5,
-      "book": "unibet",
-      "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 232.5,
-      "book": "betway",
-      "decimal": 1.909,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 232.5,
-      "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 232.5,
-      "book": "unibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 232.5,
-      "book": "unibet",
-      "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 231.5,
-      "book": "betway",
-      "decimal": 1.833,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 231.5,
-      "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 231.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 231.5,
-      "book": "unibet",
       "decimal": 2.08,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
       "homeName": "Indiana Pacers",
       "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 234.5,
-      "book": "betway",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 234.5,
-      "book": "betway",
-      "decimal": 1.769,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-gsw-ind",
-      "homeName": "Indiana Pacers",
-      "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 234.5,
+      "market": "spread",
+      "outcome": "home",
+      "line": -1.5,
       "book": "unibet",
-      "decimal": 2.04,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.98,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
       "homeName": "Indiana Pacers",
       "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "under",
-      "line": 234.5,
+      "market": "spread",
+      "outcome": "away",
+      "line": -1.5,
       "book": "unibet",
-      "decimal": 1.83,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.88,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
       "homeName": "Indiana Pacers",
       "awayName": "Golden State Warriors",
-      "market": "totals",
-      "outcome": "over",
-      "line": 230.5,
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "bet365",
+      "decimal": 1.934,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "bet365",
+      "decimal": 1.884,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
       "book": "betway",
       "decimal": 1.741,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "betway",
+      "decimal": 2.1,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "novibet",
+      "decimal": 1.76,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "novibet",
+      "decimal": 2.06,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "unibet",
+      "decimal": 2.55,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "unibet",
+      "decimal": 1.55,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -6.5,
+      "book": "bet365",
+      "decimal": 1.833,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -6.5,
+      "book": "bet365",
+      "decimal": 2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -6.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -6.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -6.5,
+      "book": "novibet",
+      "decimal": 1.89,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -6.5,
+      "book": "novibet",
+      "decimal": 1.91,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -6.5,
+      "book": "unibet",
+      "decimal": 2.75,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -6.5,
+      "book": "unibet",
+      "decimal": 1.48,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -7.5,
+      "book": "bet365",
+      "decimal": 1.943,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -7.5,
+      "book": "bet365",
+      "decimal": 1.877,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -7.5,
+      "book": "betway",
+      "decimal": 2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -7.5,
+      "book": "betway",
+      "decimal": 1.833,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -7.5,
+      "book": "novibet",
+      "decimal": 2.02,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -7.5,
+      "book": "novibet",
+      "decimal": 1.79,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -7.5,
+      "book": "unibet",
+      "decimal": 3,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -7.5,
+      "book": "unibet",
+      "decimal": 1.42,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -4.5,
+      "book": "betway",
+      "decimal": 1.667,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -4.5,
+      "book": "betway",
+      "decimal": 2.25,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -4.5,
+      "book": "novibet",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -4.5,
+      "book": "novibet",
+      "decimal": 2.02,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "home",
+      "line": -4.5,
+      "book": "unibet",
+      "decimal": 2.4,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "spread",
+      "outcome": "away",
+      "line": -4.5,
+      "book": "unibet",
+      "decimal": 1.6,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 230.5,
+      "book": "bet365",
+      "decimal": 1.892,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 230.5,
+      "book": "bet365",
+      "decimal": 1.925,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 230.5,
+      "book": "betway",
+      "decimal": 2.4,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -594,8 +561,31 @@
       "outcome": "under",
       "line": 230.5,
       "book": "betway",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.588,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 230.5,
+      "book": "novibet",
+      "decimal": 2.2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 230.5,
+      "book": "novibet",
+      "decimal": 1.59,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -606,7 +596,7 @@
       "line": 230.5,
       "book": "unibet",
       "decimal": 1.73,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-gsw-ind",
@@ -617,7 +607,341 @@
       "line": 230.5,
       "book": "unibet",
       "decimal": 2.18,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 226.5,
+      "book": "bet365",
+      "decimal": 1.97,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 226.5,
+      "book": "bet365",
+      "decimal": 1.854,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 226.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 226.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 226.5,
+      "book": "novibet",
+      "decimal": 1.86,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 226.5,
+      "book": "novibet",
+      "decimal": 1.84,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 226.5,
+      "book": "unibet",
+      "decimal": 1.5,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 226.5,
+      "book": "unibet",
+      "decimal": 2.7,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 233.5,
+      "book": "bet365",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 233.5,
+      "book": "bet365",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 233.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 233.5,
+      "book": "betway",
+      "decimal": 1.833,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 233.5,
+      "book": "novibet",
+      "decimal": 2.55,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 233.5,
+      "book": "novibet",
+      "decimal": 1.46,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 233.5,
+      "book": "unibet",
+      "decimal": 1.95,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 233.5,
+      "book": "unibet",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 225.5,
+      "book": "bet365",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 225.5,
+      "book": "bet365",
+      "decimal": 1.917,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 225.5,
+      "book": "betway",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 225.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 225.5,
+      "book": "novibet",
+      "decimal": 1.79,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 225.5,
+      "book": "novibet",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 225.5,
+      "book": "unibet",
+      "decimal": 1.45,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 225.5,
+      "book": "unibet",
+      "decimal": 2.88,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 228.5,
+      "book": "betway",
+      "decimal": 2.15,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 228.5,
+      "book": "betway",
+      "decimal": 1.714,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 228.5,
+      "book": "novibet",
+      "decimal": 2.01,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 228.5,
+      "book": "novibet",
+      "decimal": 1.71,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "over",
+      "line": 228.5,
+      "book": "unibet",
+      "decimal": 1.6,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-gsw-ind",
+      "homeName": "Indiana Pacers",
+      "awayName": "Golden State Warriors",
+      "market": "totals",
+      "outcome": "under",
+      "line": 228.5,
+      "book": "unibet",
+      "decimal": 2.4,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -628,7 +952,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 1.153,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -639,7 +963,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 5.75,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -649,8 +973,9 @@
       "outcome": "home",
       "line": null,
       "book": "betway",
-      "decimal": 1.167,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -660,8 +985,9 @@
       "outcome": "away",
       "line": null,
       "book": "betway",
-      "decimal": 5,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 4.5,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -671,8 +997,9 @@
       "outcome": "home",
       "line": null,
       "book": "novibet",
-      "decimal": 1.14,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -682,8 +1009,9 @@
       "outcome": "away",
       "line": null,
       "book": "novibet",
-      "decimal": 5.3,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 4.5,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -694,7 +1022,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.16,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -705,7 +1033,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 5.5,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -716,7 +1044,7 @@
       "line": -11.5,
       "book": "bet365",
       "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -727,7 +1055,7 @@
       "line": -11.5,
       "book": "bet365",
       "decimal": 1.917,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -737,8 +1065,9 @@
       "outcome": "home",
       "line": -11.5,
       "book": "betway",
-      "decimal": 1.909,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -748,8 +1077,9 @@
       "outcome": "away",
       "line": -11.5,
       "book": "betway",
-      "decimal": 1.909,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.769,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -759,8 +1089,9 @@
       "outcome": "home",
       "line": -11.5,
       "book": "novibet",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.09,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -770,8 +1101,9 @@
       "outcome": "away",
       "line": -11.5,
       "book": "novibet",
-      "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.74,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -782,7 +1114,7 @@
       "line": -11.5,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -793,7 +1125,77 @@
       "line": -11.5,
       "book": "unibet",
       "decimal": 1.95,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "home",
+      "line": -10.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "away",
+      "line": -10.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "home",
+      "line": -10.5,
+      "book": "novibet",
+      "decimal": 1.94,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "away",
+      "line": -10.5,
+      "book": "novibet",
+      "decimal": 1.86,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "home",
+      "line": -10.5,
+      "book": "unibet",
+      "decimal": 1.78,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "away",
+      "line": -10.5,
+      "book": "unibet",
+      "decimal": 2.1,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -803,8 +1205,9 @@
       "outcome": "home",
       "line": -12.5,
       "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -814,8 +1217,9 @@
       "outcome": "away",
       "line": -12.5,
       "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.69,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -826,7 +1230,7 @@
       "line": -12.5,
       "book": "novibet",
       "decimal": 1.92,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -837,7 +1241,7 @@
       "line": -12.5,
       "book": "novibet",
       "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -848,7 +1252,7 @@
       "line": -12.5,
       "book": "unibet",
       "decimal": 2.04,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -859,7 +1263,7 @@
       "line": -12.5,
       "book": "unibet",
       "decimal": 1.84,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -867,10 +1271,11 @@
       "awayName": "Washington Wizards",
       "market": "spread",
       "outcome": "home",
-      "line": -10.5,
+      "line": -9.5,
       "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.833,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -878,98 +1283,11 @@
       "awayName": "Washington Wizards",
       "market": "spread",
       "outcome": "away",
-      "line": -10.5,
+      "line": -9.5,
       "book": "betway",
       "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "home",
-      "line": -10.5,
-      "book": "novibet",
-      "decimal": 1.7,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "away",
-      "line": -10.5,
-      "book": "novibet",
-      "decimal": 2.01,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "home",
-      "line": -10.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "away",
-      "line": -10.5,
-      "book": "unibet",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "home",
-      "line": -13.5,
-      "book": "betway",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "away",
-      "line": -13.5,
-      "book": "betway",
-      "decimal": 1.714,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "home",
-      "line": -13.5,
-      "book": "unibet",
-      "decimal": 2.18,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "spread",
-      "outcome": "away",
-      "line": -13.5,
-      "book": "unibet",
-      "decimal": 1.73,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -978,9 +1296,9 @@
       "market": "spread",
       "outcome": "home",
       "line": -9.5,
-      "book": "betway",
-      "decimal": 1.714,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "book": "novibet",
+      "decimal": 1.79,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -989,9 +1307,9 @@
       "market": "spread",
       "outcome": "away",
       "line": -9.5,
-      "book": "betway",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "book": "novibet",
+      "decimal": 2.02,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1002,7 +1320,7 @@
       "line": -9.5,
       "book": "unibet",
       "decimal": 1.67,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1013,7 +1331,145 @@
       "line": -9.5,
       "book": "unibet",
       "decimal": 2.3,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "home",
+      "line": -13.5,
+      "book": "betway",
+      "decimal": 2.35,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "away",
+      "line": -13.5,
+      "book": "betway",
+      "decimal": 1.606,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "home",
+      "line": -13.5,
+      "book": "unibet",
+      "decimal": 2.18,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "spread",
+      "outcome": "away",
+      "line": -13.5,
+      "book": "unibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "bet365",
+      "decimal": 1.934,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "bet365",
+      "decimal": 1.877,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "novibet",
+      "decimal": 1.81,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "novibet",
+      "decimal": 1.89,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "unibet",
+      "decimal": 1.98,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "unibet",
+      "decimal": 1.88,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1024,7 +1480,7 @@
       "line": 216.5,
       "book": "bet365",
       "decimal": 1.892,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1035,7 +1491,7 @@
       "line": 216.5,
       "book": "bet365",
       "decimal": 1.925,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1045,8 +1501,9 @@
       "outcome": "over",
       "line": 216.5,
       "book": "betway",
-      "decimal": 1.909,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.87,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1057,7 +1514,29 @@
       "line": 216.5,
       "book": "betway",
       "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 216.5,
+      "book": "novibet",
+      "decimal": 1.74,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 216.5,
+      "book": "novibet",
+      "decimal": 1.97,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1068,7 +1547,7 @@
       "line": 216.5,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1079,7 +1558,7 @@
       "line": 216.5,
       "book": "unibet",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1087,10 +1566,10 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "over",
-      "line": 217.5,
-      "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 215.5,
+      "book": "bet365",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1098,10 +1577,10 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "under",
-      "line": 217.5,
-      "book": "betway",
-      "decimal": 1.833,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 215.5,
+      "book": "bet365",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1109,10 +1588,33 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "over",
-      "line": 217.5,
+      "line": 215.5,
+      "book": "betway",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 215.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 215.5,
       "book": "novibet",
-      "decimal": 1.86,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.68,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1120,54 +1622,10 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "under",
-      "line": 217.5,
+      "line": 215.5,
       "book": "novibet",
-      "decimal": 1.84,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "totals",
-      "outcome": "over",
-      "line": 217.5,
-      "book": "unibet",
-      "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "totals",
-      "outcome": "under",
-      "line": 217.5,
-      "book": "unibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "totals",
-      "outcome": "over",
-      "line": 215.5,
-      "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-was-bos",
-      "homeName": "Boston Celtics",
-      "awayName": "Washington Wizards",
-      "market": "totals",
-      "outcome": "under",
-      "line": 215.5,
-      "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1178,7 +1636,7 @@
       "line": 215.5,
       "book": "unibet",
       "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1189,7 +1647,7 @@
       "line": 215.5,
       "book": "unibet",
       "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1200,7 +1658,7 @@
       "line": 218.5,
       "book": "betway",
       "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1210,8 +1668,31 @@
       "outcome": "under",
       "line": 218.5,
       "book": "betway",
-      "decimal": 1.769,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.8,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "novibet",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "novibet",
+      "decimal": 1.82,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1222,7 +1703,7 @@
       "line": 218.5,
       "book": "unibet",
       "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1233,7 +1714,7 @@
       "line": 218.5,
       "book": "unibet",
       "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1241,10 +1722,10 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "over",
-      "line": 214.5,
+      "line": 219.5,
       "book": "betway",
-      "decimal": 1.741,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.15,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1252,10 +1733,11 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "under",
-      "line": 214.5,
+      "line": 219.5,
       "book": "betway",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.714,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1263,10 +1745,10 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "over",
-      "line": 214.5,
-      "book": "unibet",
-      "decimal": 1.73,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 219.5,
+      "book": "novibet",
+      "decimal": 1.95,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-was-bos",
@@ -1274,10 +1756,561 @@
       "awayName": "Washington Wizards",
       "market": "totals",
       "outcome": "under",
-      "line": 214.5,
+      "line": 219.5,
+      "book": "novibet",
+      "decimal": 1.76,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
       "book": "unibet",
       "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-was-bos",
+      "homeName": "Boston Celtics",
+      "awayName": "Washington Wizards",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "unibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "moneyline",
+      "outcome": "home",
+      "line": null,
+      "book": "betway",
+      "decimal": 1.769,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "moneyline",
+      "outcome": "away",
+      "line": null,
+      "book": "betway",
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "moneyline",
+      "outcome": "home",
+      "line": null,
+      "book": "novibet",
+      "decimal": 1.71,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "moneyline",
+      "outcome": "away",
+      "line": null,
+      "book": "novibet",
+      "decimal": 2.15,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -2.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -2.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -2.5,
+      "book": "novibet",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -2.5,
+      "book": "novibet",
+      "decimal": 1.93,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -1.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -1.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -1.5,
+      "book": "novibet",
+      "decimal": 1.76,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -1.5,
+      "book": "novibet",
+      "decimal": 2.07,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -3.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -3.5,
+      "book": "betway",
+      "decimal": 1.769,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -3.5,
+      "book": "novibet",
+      "decimal": 2.01,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -3.5,
+      "book": "novibet",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "betway",
+      "decimal": 2.4,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "betway",
+      "decimal": 1.588,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "novibet",
+      "decimal": 2.09,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "novibet",
+      "decimal": 1.74,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "home",
+      "line": 1.5,
+      "book": "betway",
+      "decimal": 1.69,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "spread",
+      "outcome": "away",
+      "line": 1.5,
+      "book": "betway",
+      "decimal": 2.2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
+      "book": "bet365",
+      "decimal": 1.892,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "bet365",
+      "decimal": 1.925,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
+      "book": "novibet",
+      "decimal": 1.83,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "novibet",
+      "decimal": 1.86,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 220.5,
+      "book": "bet365",
+      "decimal": 1.892,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 220.5,
+      "book": "bet365",
+      "decimal": 1.925,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 220.5,
+      "book": "betway",
+      "decimal": 2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 220.5,
+      "book": "betway",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 220.5,
+      "book": "novibet",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 220.5,
+      "book": "novibet",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "bet365",
+      "decimal": 1.84,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "bet365",
+      "decimal": 1.99,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "novibet",
+      "decimal": 1.76,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "novibet",
+      "decimal": 1.94,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "betway",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "novibet",
+      "decimal": 1.7,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "novibet",
+      "decimal": 2.02,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 221.5,
+      "book": "betway",
+      "decimal": 2.1,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 221.5,
+      "book": "betway",
+      "decimal": 1.741,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 221.5,
+      "book": "novibet",
+      "decimal": 1.98,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-cle-orl",
+      "homeName": "Orlando Magic",
+      "awayName": "Cleveland Cavaliers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 221.5,
+      "book": "novibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1288,7 +2321,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 1.675,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1299,7 +2332,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 2.24,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1309,8 +2342,9 @@
       "outcome": "home",
       "line": null,
       "book": "betway",
-      "decimal": 1.667,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.588,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1320,8 +2354,9 @@
       "outcome": "away",
       "line": null,
       "book": "betway",
-      "decimal": 2.2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.4,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1331,8 +2366,9 @@
       "outcome": "home",
       "line": null,
       "book": "novibet",
-      "decimal": 1.59,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.52,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1342,8 +2378,9 @@
       "outcome": "away",
       "line": null,
       "book": "novibet",
-      "decimal": 2.3,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.55,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1354,7 +2391,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.65,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1365,7 +2402,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.3,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1376,7 +2413,7 @@
       "line": -3.5,
       "book": "bet365",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1387,7 +2424,7 @@
       "line": -3.5,
       "book": "bet365",
       "decimal": 1.847,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1397,8 +2434,9 @@
       "outcome": "home",
       "line": -3.5,
       "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.833,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1408,8 +2446,9 @@
       "outcome": "away",
       "line": -3.5,
       "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1419,8 +2458,9 @@
       "outcome": "home",
       "line": -3.5,
       "book": "novibet",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.78,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1430,8 +2470,9 @@
       "outcome": "away",
       "line": -3.5,
       "book": "novibet",
-      "decimal": 1.82,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.04,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1442,7 +2483,7 @@
       "line": -3.5,
       "book": "unibet",
       "decimal": 1.95,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1453,7 +2494,7 @@
       "line": -3.5,
       "book": "unibet",
       "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1461,76 +2502,11 @@
       "awayName": "Los Angeles Clippers",
       "market": "spread",
       "outcome": "home",
-      "line": -2.5,
-      "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "away",
-      "line": -2.5,
+      "line": -4.5,
       "book": "betway",
       "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "home",
-      "line": -2.5,
-      "book": "novibet",
-      "decimal": 1.74,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "away",
-      "line": -2.5,
-      "book": "novibet",
-      "decimal": 1.96,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "home",
-      "line": -2.5,
-      "book": "unibet",
-      "decimal": 1.83,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "away",
-      "line": -2.5,
-      "book": "unibet",
-      "decimal": 2.04,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "home",
-      "line": -4.5,
-      "book": "betway",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1540,8 +2516,9 @@
       "outcome": "away",
       "line": -4.5,
       "book": "betway",
-      "decimal": 1.741,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.909,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1551,8 +2528,9 @@
       "outcome": "home",
       "line": -4.5,
       "book": "novibet",
-      "decimal": 1.97,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.88,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1562,8 +2540,9 @@
       "outcome": "away",
       "line": -4.5,
       "book": "novibet",
-      "decimal": 1.74,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.92,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1574,7 +2553,7 @@
       "line": -4.5,
       "book": "unibet",
       "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1585,7 +2564,7 @@
       "line": -4.5,
       "book": "unibet",
       "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1593,43 +2572,23 @@
       "awayName": "Los Angeles Clippers",
       "market": "spread",
       "outcome": "home",
-      "line": -1.5,
+      "line": -5.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
       "book": "betway",
       "decimal": 1.769,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "betway",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "home",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 1.73,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1638,9 +2597,9 @@
       "market": "spread",
       "outcome": "home",
       "line": -5.5,
-      "book": "betway",
-      "decimal": 2.25,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "book": "novibet",
+      "decimal": 2.01,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1649,9 +2608,9 @@
       "market": "spread",
       "outcome": "away",
       "line": -5.5,
-      "book": "betway",
-      "decimal": 1.625,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "book": "novibet",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1662,7 +2621,7 @@
       "line": -5.5,
       "book": "unibet",
       "decimal": 2.18,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1673,7 +2632,123 @@
       "line": -5.5,
       "book": "unibet",
       "decimal": 1.73,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -2.5,
+      "book": "betway",
+      "decimal": 1.741,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -2.5,
+      "book": "betway",
+      "decimal": 2.15,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -2.5,
+      "book": "novibet",
+      "decimal": 1.75,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -2.5,
+      "book": "novibet",
+      "decimal": 2.08,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -2.5,
+      "book": "unibet",
+      "decimal": 1.83,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -2.5,
+      "book": "unibet",
+      "decimal": 2.04,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -1.5,
+      "book": "betway",
+      "decimal": 1.625,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -1.5,
+      "book": "betway",
+      "decimal": 2.25,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "home",
+      "line": -1.5,
+      "book": "unibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "spread",
+      "outcome": "away",
+      "line": -1.5,
+      "book": "unibet",
+      "decimal": 2.15,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1684,7 +2759,7 @@
       "line": 212.5,
       "book": "bet365",
       "decimal": 1.877,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1695,7 +2770,7 @@
       "line": 212.5,
       "book": "bet365",
       "decimal": 1.943,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1705,8 +2780,9 @@
       "outcome": "over",
       "line": 212.5,
       "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1716,8 +2792,9 @@
       "outcome": "under",
       "line": 212.5,
       "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.69,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1727,8 +2804,9 @@
       "outcome": "over",
       "line": 212.5,
       "book": "novibet",
-      "decimal": 1.81,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.94,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1738,8 +2816,9 @@
       "outcome": "under",
       "line": 212.5,
       "book": "novibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.76,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1750,7 +2829,7 @@
       "line": 212.5,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1761,7 +2840,29 @@
       "line": 212.5,
       "book": "unibet",
       "decimal": 1.95,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 213.5,
+      "book": "bet365",
+      "decimal": 1.934,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 213.5,
+      "book": "bet365",
+      "decimal": 1.884,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1771,8 +2872,9 @@
       "outcome": "over",
       "line": 213.5,
       "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.3,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1782,8 +2884,31 @@
       "outcome": "under",
       "line": 213.5,
       "book": "betway",
-      "decimal": 1.833,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.625,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 213.5,
+      "book": "novibet",
+      "decimal": 2.04,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 213.5,
+      "book": "novibet",
+      "decimal": 1.69,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1794,7 +2919,7 @@
       "line": 213.5,
       "book": "unibet",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1805,7 +2930,7 @@
       "line": 213.5,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1815,8 +2940,9 @@
       "outcome": "over",
       "line": 211.5,
       "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.1,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1825,53 +2951,10 @@
       "market": "totals",
       "outcome": "under",
       "line": 211.5,
-      "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "totals",
-      "outcome": "over",
-      "line": 211.5,
-      "book": "unibet",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "totals",
-      "outcome": "under",
-      "line": 211.5,
-      "book": "unibet",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "totals",
-      "outcome": "over",
-      "line": 214.5,
-      "book": "betway",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-lac-cha",
-      "homeName": "Charlotte Hornets",
-      "awayName": "Los Angeles Clippers",
-      "market": "totals",
-      "outcome": "under",
-      "line": 214.5,
       "book": "betway",
       "decimal": 1.769,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1879,10 +2962,10 @@
       "awayName": "Los Angeles Clippers",
       "market": "totals",
       "outcome": "over",
-      "line": 214.5,
-      "book": "unibet",
-      "decimal": 2.08,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 211.5,
+      "book": "novibet",
+      "decimal": 1.92,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1890,10 +2973,32 @@
       "awayName": "Los Angeles Clippers",
       "market": "totals",
       "outcome": "under",
-      "line": 214.5,
+      "line": 211.5,
+      "book": "novibet",
+      "decimal": 1.88,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 211.5,
       "book": "unibet",
       "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 211.5,
+      "book": "unibet",
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1903,8 +3008,9 @@
       "outcome": "over",
       "line": 210.5,
       "book": "betway",
-      "decimal": 1.741,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1914,8 +3020,31 @@
       "outcome": "under",
       "line": 210.5,
       "book": "betway",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.833,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 210.5,
+      "book": "novibet",
+      "decimal": 1.79,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 210.5,
+      "book": "novibet",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1926,7 +3055,7 @@
       "line": 210.5,
       "book": "unibet",
       "decimal": 1.73,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-lac-cha",
@@ -1937,7 +3066,75 @@
       "line": 210.5,
       "book": "unibet",
       "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 209.5,
+      "book": "betway",
+      "decimal": 1.909,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 209.5,
+      "book": "betway",
+      "decimal": 1.909,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 209.5,
+      "book": "novibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 209.5,
+      "book": "novibet",
+      "decimal": 1.99,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "over",
+      "line": 209.5,
+      "book": "unibet",
+      "decimal": 1.67,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-lac-cha",
+      "homeName": "Charlotte Hornets",
+      "awayName": "Los Angeles Clippers",
+      "market": "totals",
+      "outcome": "under",
+      "line": 209.5,
+      "book": "unibet",
+      "decimal": 2.25,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -1948,7 +3145,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 1.505,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -1959,7 +3156,7 @@
       "line": null,
       "book": "bet365",
       "decimal": 2.64,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -1969,8 +3166,9 @@
       "outcome": "home",
       "line": null,
       "book": "betway",
-      "decimal": 1.526,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.556,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -1980,8 +3178,9 @@
       "outcome": "away",
       "line": null,
       "book": "betway",
-      "decimal": 2.55,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.5,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -1991,8 +3190,9 @@
       "outcome": "home",
       "line": null,
       "book": "novibet",
-      "decimal": 1.48,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.45,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2002,8 +3202,9 @@
       "outcome": "away",
       "line": null,
       "book": "novibet",
-      "decimal": 2.6,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.75,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2014,7 +3215,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 1.52,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2025,7 +3226,7 @@
       "line": null,
       "book": "unibet",
       "decimal": 2.6,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2035,8 +3236,9 @@
       "outcome": "home",
       "line": -4.5,
       "book": "bet365",
-      "decimal": 1.877,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.892,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2046,8 +3248,9 @@
       "outcome": "away",
       "line": -4.5,
       "book": "bet365",
-      "decimal": 1.943,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.934,
+      "movement": "stable",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2057,8 +3260,9 @@
       "outcome": "home",
       "line": -4.5,
       "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.909,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2068,8 +3272,9 @@
       "outcome": "away",
       "line": -4.5,
       "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.909,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2080,7 +3285,7 @@
       "line": -4.5,
       "book": "novibet",
       "decimal": 1.79,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2090,8 +3295,9 @@
       "outcome": "away",
       "line": -4.5,
       "book": "novibet",
-      "decimal": 1.91,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.03,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2102,7 +3308,7 @@
       "line": -4.5,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2113,7 +3319,29 @@
       "line": -4.5,
       "book": "unibet",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "bet365",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "bet365",
+      "decimal": 1.869,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2123,8 +3351,9 @@
       "outcome": "home",
       "line": -5.5,
       "book": "betway",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2134,30 +3363,33 @@
       "outcome": "away",
       "line": -5.5,
       "book": "betway",
-      "decimal": 1.833,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "spread",
-      "outcome": "home",
-      "line": -5.5,
-      "book": "novibet",
-      "decimal": 1.89,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "spread",
-      "outcome": "away",
-      "line": -5.5,
-      "book": "novibet",
       "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "spread",
+      "outcome": "home",
+      "line": -5.5,
+      "book": "novibet",
+      "decimal": 1.9,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "spread",
+      "outcome": "away",
+      "line": -5.5,
+      "book": "novibet",
+      "decimal": 1.9,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2168,7 +3400,7 @@
       "line": -5.5,
       "book": "unibet",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2179,7 +3411,7 @@
       "line": -5.5,
       "book": "unibet",
       "decimal": 1.85,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2189,8 +3421,9 @@
       "outcome": "home",
       "line": -3.5,
       "book": "betway",
-      "decimal": 1.769,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.8,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2200,8 +3433,9 @@
       "outcome": "away",
       "line": -3.5,
       "book": "betway",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2212,7 +3446,7 @@
       "line": -3.5,
       "book": "novibet",
       "decimal": 1.7,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2223,7 +3457,7 @@
       "line": -3.5,
       "book": "novibet",
       "decimal": 2.02,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2234,7 +3468,7 @@
       "line": -3.5,
       "book": "unibet",
       "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2245,7 +3479,7 @@
       "line": -3.5,
       "book": "unibet",
       "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2255,8 +3489,9 @@
       "outcome": "home",
       "line": -6.5,
       "book": "betway",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.2,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2266,8 +3501,31 @@
       "outcome": "away",
       "line": -6.5,
       "book": "betway",
-      "decimal": 1.714,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.69,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "spread",
+      "outcome": "home",
+      "line": -6.5,
+      "book": "novibet",
+      "decimal": 2.04,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "spread",
+      "outcome": "away",
+      "line": -6.5,
+      "book": "novibet",
+      "decimal": 1.78,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2278,7 +3536,7 @@
       "line": -6.5,
       "book": "unibet",
       "decimal": 2.14,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2289,7 +3547,7 @@
       "line": -6.5,
       "book": "unibet",
       "decimal": 1.75,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2299,8 +3557,9 @@
       "outcome": "home",
       "line": -2.5,
       "book": "betway",
-      "decimal": 1.667,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.69,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2310,8 +3569,9 @@
       "outcome": "away",
       "line": -2.5,
       "book": "betway",
-      "decimal": 2.25,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.2,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2322,7 +3582,7 @@
       "line": -2.5,
       "book": "unibet",
       "decimal": 1.67,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2333,7 +3593,7 @@
       "line": -2.5,
       "book": "unibet",
       "decimal": 2.25,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2343,8 +3603,9 @@
       "outcome": "over",
       "line": 216.5,
       "book": "bet365",
-      "decimal": 1.934,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.943,
+      "movement": "stable",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2354,8 +3615,9 @@
       "outcome": "under",
       "line": 216.5,
       "book": "bet365",
-      "decimal": 1.884,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.877,
+      "movement": "stable",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2365,8 +3627,9 @@
       "outcome": "over",
       "line": 216.5,
       "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.15,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2376,8 +3639,9 @@
       "outcome": "under",
       "line": 216.5,
       "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.714,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2387,8 +3651,9 @@
       "outcome": "over",
       "line": 216.5,
       "book": "novibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.99,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2398,8 +3663,9 @@
       "outcome": "under",
       "line": 216.5,
       "book": "novibet",
-      "decimal": 1.82,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.72,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2410,7 +3676,7 @@
       "line": 216.5,
       "book": "unibet",
       "decimal": 1.95,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2421,7 +3687,75 @@
       "line": 216.5,
       "book": "unibet",
       "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 214.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 214.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 214.5,
+      "book": "novibet",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 214.5,
+      "book": "novibet",
+      "decimal": 1.85,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 214.5,
+      "book": "unibet",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 214.5,
+      "book": "unibet",
+      "decimal": 2.08,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2431,8 +3765,9 @@
       "outcome": "over",
       "line": 215.5,
       "book": "betway",
-      "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2442,8 +3777,31 @@
       "outcome": "under",
       "line": 215.5,
       "book": "betway",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.769,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 215.5,
+      "book": "novibet",
+      "decimal": 1.92,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 215.5,
+      "book": "novibet",
+      "decimal": 1.78,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2454,7 +3812,7 @@
       "line": 215.5,
       "book": "unibet",
       "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2465,7 +3823,7 @@
       "line": 215.5,
       "book": "unibet",
       "decimal": 1.98,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
       "gameId": "nba-2026-12-17-phx-det",
@@ -2473,791 +3831,861 @@
       "awayName": "Phoenix Suns",
       "market": "totals",
       "outcome": "over",
-      "line": 217.5,
+      "line": 213.5,
       "book": "betway",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "under",
-      "line": 217.5,
-      "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "over",
-      "line": 217.5,
-      "book": "unibet",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "under",
-      "line": 217.5,
-      "book": "unibet",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "over",
-      "line": 214.5,
-      "book": "betway",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "under",
-      "line": 214.5,
-      "book": "betway",
-      "decimal": 2.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "over",
-      "line": 214.5,
-      "book": "unibet",
-      "decimal": 1.8,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "under",
-      "line": 214.5,
-      "book": "unibet",
-      "decimal": 2.08,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "over",
-      "line": 218.5,
-      "book": "betway",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "under",
-      "line": 218.5,
-      "book": "betway",
-      "decimal": 1.741,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "over",
-      "line": 218.5,
-      "book": "unibet",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-phx-det",
-      "homeName": "Detroit Pistons",
-      "awayName": "Phoenix Suns",
-      "market": "totals",
-      "outcome": "under",
-      "line": 218.5,
-      "book": "unibet",
-      "decimal": 1.75,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "bet365",
-      "decimal": 2.11,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "bet365",
-      "decimal": 1.763,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "novibet",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "novibet",
-      "decimal": 1.69,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
-      "book": "unibet",
-      "decimal": 2.15,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "unibet",
-      "decimal": 1.75,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "bet365",
-      "decimal": 1.877,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "bet365",
-      "decimal": 1.934,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "novibet",
-      "decimal": 1.83,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "novibet",
       "decimal": 1.87,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 2.5,
-      "book": "unibet",
-      "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 213.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 2.5,
-      "book": "unibet",
-      "decimal": 1.95,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 213.5,
       "book": "novibet",
-      "decimal": 1.97,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.78,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 213.5,
       "book": "novibet",
-      "decimal": 1.74,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.92,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 1.5,
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 213.5,
       "book": "unibet",
-      "decimal": 2.04,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 1.5,
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 213.5,
       "book": "unibet",
-      "decimal": 1.83,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.18,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 3.5,
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 212.5,
+      "book": "betway",
+      "decimal": 1.8,
+      "movement": "drifting",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 212.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "movement": "shortening",
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 212.5,
       "book": "novibet",
       "decimal": 1.71,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 3.5,
-      "book": "novibet",
-      "decimal": 2.01,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 3.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 3.5,
-      "book": "unibet",
-      "decimal": 2.08,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": 4.5,
-      "book": "unibet",
-      "decimal": 1.7,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": 4.5,
-      "book": "unibet",
-      "decimal": 2.2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "home",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 2.25,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "spread",
-      "outcome": "away",
-      "line": -1.5,
-      "book": "unibet",
-      "decimal": 1.67,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 230.5,
-      "book": "bet365",
-      "decimal": 1.934,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
       "market": "totals",
       "outcome": "under",
-      "line": 230.5,
+      "line": 212.5,
+      "book": "novibet",
+      "decimal": 2.01,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "over",
+      "line": 212.5,
+      "book": "unibet",
+      "decimal": 1.65,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-phx-det",
+      "homeName": "Detroit Pistons",
+      "awayName": "Phoenix Suns",
+      "market": "totals",
+      "outcome": "under",
+      "line": 212.5,
+      "book": "unibet",
+      "decimal": 2.3,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "home",
+      "line": null,
+      "book": "bet365",
+      "decimal": 2.2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "away",
+      "line": null,
+      "book": "bet365",
+      "decimal": 1.714,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "home",
+      "line": null,
+      "book": "betway",
+      "decimal": 2.2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "away",
+      "line": null,
+      "book": "betway",
+      "decimal": 1.69,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "home",
+      "line": null,
+      "book": "novibet",
+      "decimal": 2.25,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "away",
+      "line": null,
+      "book": "novibet",
+      "decimal": 1.63,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "home",
+      "line": null,
+      "book": "unibet",
+      "decimal": 2.18,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "moneyline",
+      "outcome": "away",
+      "line": null,
+      "book": "unibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 2.5,
+      "book": "bet365",
+      "decimal": 1.934,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 2.5,
       "book": "bet365",
       "decimal": 1.884,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 230.5,
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 2.5,
+      "book": "betway",
+      "decimal": 1.952,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 2.5,
+      "book": "betway",
+      "decimal": 1.87,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 2.5,
       "book": "novibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.97,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "under",
-      "line": 230.5,
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 2.5,
       "book": "novibet",
-      "decimal": 1.82,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.83,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 230.5,
-      "book": "unibet",
-      "decimal": 1.94,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "under",
-      "line": 230.5,
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 2.5,
       "book": "unibet",
       "decimal": 1.91,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 229.5,
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 2.5,
       "book": "unibet",
-      "decimal": 1.85,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.91,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "under",
-      "line": 229.5,
-      "book": "unibet",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 3.5,
+      "book": "betway",
+      "decimal": 1.833,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 3.5,
+      "book": "betway",
       "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 231.5,
-      "book": "unibet",
-      "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "under",
-      "line": 231.5,
-      "book": "unibet",
-      "decimal": 1.84,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 228.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "under",
-      "line": 228.5,
-      "book": "unibet",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "over",
-      "line": 232.5,
-      "book": "unibet",
-      "decimal": 2.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-mia-mem",
-      "homeName": "Memphis Grizzlies",
-      "awayName": "Miami Heat",
-      "market": "totals",
-      "outcome": "under",
-      "line": 232.5,
-      "book": "unibet",
-      "decimal": 1.78,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "moneyline",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
       "outcome": "home",
-      "line": null,
-      "book": "bet365",
-      "decimal": 3,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "moneyline",
-      "outcome": "away",
-      "line": null,
-      "book": "bet365",
-      "decimal": 1.408,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "moneyline",
-      "outcome": "home",
-      "line": null,
+      "line": 3.5,
       "book": "novibet",
-      "decimal": 3.05,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.83,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "moneyline",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
       "outcome": "away",
-      "line": null,
+      "line": 3.5,
       "book": "novibet",
-      "decimal": 1.36,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.98,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "moneyline",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
       "outcome": "home",
-      "line": null,
+      "line": 3.5,
       "book": "unibet",
-      "decimal": 3.1,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "moneyline",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
       "outcome": "away",
-      "line": null,
+      "line": 3.5,
       "book": "unibet",
-      "decimal": 1.4,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "home",
-      "line": 6.5,
-      "book": "bet365",
-      "decimal": 1.952,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 1.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "away",
-      "line": 6.5,
-      "book": "bet365",
-      "decimal": 1.869,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 1.5,
+      "book": "betway",
+      "decimal": 1.769,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "home",
-      "line": 6.5,
-      "book": "novibet",
-      "decimal": 1.88,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "spread",
-      "outcome": "away",
-      "line": 6.5,
-      "book": "novibet",
-      "decimal": 1.81,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "spread",
-      "outcome": "home",
-      "line": 6.5,
+      "line": 1.5,
       "book": "unibet",
-      "decimal": 1.94,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "away",
-      "line": 6.5,
+      "line": 1.5,
       "book": "unibet",
-      "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "home",
-      "line": 7.5,
-      "book": "novibet",
-      "decimal": 1.77,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 4.5,
+      "book": "betway",
+      "decimal": 1.714,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "away",
-      "line": 7.5,
-      "book": "novibet",
-      "decimal": 1.93,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 4.5,
+      "book": "betway",
+      "decimal": 2.15,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 4.5,
+      "book": "unibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 4.5,
+      "book": "unibet",
+      "decimal": 2.18,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "home",
       "line": 5.5,
-      "book": "novibet",
-      "decimal": 2.01,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "book": "betway",
+      "decimal": 1.625,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "spread",
       "outcome": "away",
       "line": 5.5,
-      "book": "novibet",
-      "decimal": 1.71,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "book": "betway",
+      "decimal": 2.3,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "home",
+      "line": 5.5,
+      "book": "unibet",
+      "decimal": 1.64,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "spread",
+      "outcome": "away",
+      "line": 5.5,
+      "book": "unibet",
+      "decimal": 2.3,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "totals",
       "outcome": "over",
-      "line": 221.5,
-      "book": "novibet",
-      "decimal": 1.85,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "totals",
-      "outcome": "under",
-      "line": 221.5,
-      "book": "novibet",
-      "decimal": 1.84,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
-    },
-    {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
-      "market": "totals",
-      "outcome": "over",
-      "line": 222.5,
+      "line": 217.5,
       "book": "bet365",
       "decimal": 1.917,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "totals",
       "outcome": "under",
-      "line": 222.5,
+      "line": 217.5,
       "book": "bet365",
       "decimal": 1.9,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "totals",
       "outcome": "over",
-      "line": 220.5,
-      "book": "unibet",
-      "decimal": 1.84,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "line": 217.5,
+      "book": "betway",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     },
     {
-      "gameId": "nba-2026-12-17-nyk-nop",
-      "homeName": "New Orleans Pelicans",
-      "awayName": "New York Knicks",
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
       "market": "totals",
       "outcome": "under",
-      "line": 220.5,
+      "line": 217.5,
+      "book": "betway",
+      "decimal": 1.909,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
+      "book": "novibet",
+      "decimal": 1.81,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "novibet",
+      "decimal": 1.89,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 217.5,
       "book": "unibet",
+      "decimal": 1.88,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 217.5,
+      "book": "unibet",
+      "decimal": 1.98,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "betway",
       "decimal": 2,
-      "capturedAtUtc": "2026-12-16T20:29:55Z"
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "betway",
+      "decimal": 1.833,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "novibet",
+      "decimal": 1.89,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "novibet",
+      "decimal": 1.81,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 218.5,
+      "book": "unibet",
+      "decimal": 1.95,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 218.5,
+      "book": "unibet",
+      "decimal": 1.9,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 216.5,
+      "book": "betway",
+      "decimal": 1.833,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 216.5,
+      "book": "betway",
+      "decimal": 2,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 216.5,
+      "book": "novibet",
+      "decimal": 1.75,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 216.5,
+      "book": "novibet",
+      "decimal": 1.96,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 216.5,
+      "book": "unibet",
+      "decimal": 1.8,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 216.5,
+      "book": "unibet",
+      "decimal": 2.08,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
+      "book": "betway",
+      "decimal": 2.1,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "betway",
+      "decimal": 1.741,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
+      "book": "novibet",
+      "decimal": 1.98,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "novibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 219.5,
+      "book": "unibet",
+      "decimal": 2.04,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 219.5,
+      "book": "unibet",
+      "decimal": 1.83,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 215.5,
+      "book": "betway",
+      "decimal": 1.769,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 215.5,
+      "book": "betway",
+      "decimal": 2.05,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 215.5,
+      "book": "novibet",
+      "decimal": 1.69,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 215.5,
+      "book": "novibet",
+      "decimal": 2.04,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "over",
+      "line": 215.5,
+      "book": "unibet",
+      "decimal": 1.73,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
+    },
+    {
+      "gameId": "nba-2026-12-17-sas-tor",
+      "homeName": "Toronto Raptors",
+      "awayName": "San Antonio Spurs",
+      "market": "totals",
+      "outcome": "under",
+      "line": 215.5,
+      "book": "unibet",
+      "decimal": 2.18,
+      "capturedAtUtc": "2026-12-17T11:14:09.038Z"
     }
   ]
 }

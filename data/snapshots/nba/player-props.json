@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "updatedAt": "2026-12-16T20:09:53.282Z",
+  "updatedAt": "2026-12-17T11:14:09.038Z",
   "minMinutesGuard": 18,
   "seeds": [
     {
@@ -11,10 +11,11 @@
       "position": "GF",
       "statKey": "pts",
       "statLabel": "Puntos anotados",
-      "baseLine": 11.5,
-      "projectionMean": 11.9,
-      "projectionSd": 8.8,
+      "baseLine": 13.5,
+      "projectionMean": 13,
+      "projectionSd": 8.16,
       "last10": [
+        13,
         32,
         10,
         17,
@@ -23,10 +24,9 @@
         19,
         6,
         9,
-        2,
         2
       ],
-      "avgMinutes": 31.23,
+      "avgMinutes": 30.62,
       "sampleGames": 10
     },
     {
@@ -37,9 +37,10 @@
       "statKey": "reb",
       "statLabel": "Rebotes totales",
       "baseLine": 4.5,
-      "projectionMean": 4.8,
-      "projectionSd": 2.27,
+      "projectionMean": 4.6,
+      "projectionSd": 2.5,
       "last10": [
+        1,
         6,
         6,
         2,
@@ -48,10 +49,9 @@
         6,
         4,
         2,
-        10,
-        3
+        10
       ],
-      "avgMinutes": 31.23,
+      "avgMinutes": 30.62,
       "sampleGames": 10
     },
     {
@@ -62,9 +62,10 @@
       "statKey": "ast",
       "statLabel": "Asistencias",
       "baseLine": 3.5,
-      "projectionMean": 3.1,
-      "projectionSd": 1.81,
+      "projectionMean": 3,
+      "projectionSd": 1.84,
       "last10": [
+        2,
         3,
         4,
         4,
@@ -73,10 +74,9 @@
         4,
         0,
         2,
-        7,
-        3
+        7
       ],
-      "avgMinutes": 31.23,
+      "avgMinutes": 30.62,
       "sampleGames": 10
     },
     {
@@ -87,9 +87,10 @@
       "statKey": "tpm",
       "statLabel": "Triples anotados",
       "baseLine": 1.5,
-      "projectionMean": 1.6,
-      "projectionSd": 1.8,
+      "projectionMean": 1.9,
+      "projectionSd": 1.76,
       "last10": [
+        3,
         6,
         2,
         2,
@@ -98,10 +99,9 @@
         3,
         0,
         0,
-        0,
         0
       ],
-      "avgMinutes": 31.23,
+      "avgMinutes": 30.62,
       "sampleGames": 10
     },
     {
@@ -111,10 +111,11 @@
       "position": "GF",
       "statKey": "pra",
       "statLabel": "Puntos + Rebotes + Asistencias",
-      "baseLine": 19.5,
-      "projectionMean": 19.8,
-      "projectionSd": 9.47,
+      "baseLine": 20.5,
+      "projectionMean": 20.6,
+      "projectionSd": 8.75,
       "last10": [
+        16,
         41,
         20,
         23,
@@ -123,10 +124,9 @@
         29,
         10,
         13,
-        19,
-        8
+        19
       ],
-      "avgMinutes": 31.23,
+      "avgMinutes": 30.62,
       "sampleGames": 10
     }
   ]
