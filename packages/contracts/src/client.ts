@@ -1,6 +1,7 @@
 export * from "./ids-pure";
 export * from "./branded.js";
 export * from "./format";
+export * from "./person-initials.js";
 export * from "./odds";
 export * from "./pick-grading";
 export * from "./external-links";

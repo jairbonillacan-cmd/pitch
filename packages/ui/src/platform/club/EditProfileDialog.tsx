@@ -3,6 +3,7 @@
 import React, { useId, useRef, useState } from "react";
 import {
   avatarPresetRef,
+  computePersonInitials,
   containsExternalLink,
   MAX_PROFILE_BIO_LENGTH,
   parseAvatarPresetRef,
@@ -186,14 +187,10 @@ export function EditProfileDialog({
     ? null
     : (previewUrl ?? (selectedPreset ? avatarPresetRef(selectedPreset) : savedAvatarUrl));
   const activePreset = selectedFile ? null : (selectedPreset ?? (removePhoto ? null : parseAvatarPresetRef(savedAvatarUrl)));
-  const avatarInitials =
-    (displayName.trim() || profile.displayName)
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "PL";
+  const avatarInitials = computePersonInitials(
+    displayName.trim() || profile.displayName,
+    cleanHandle || profile.handle,
+  );
 
   const openEditor = () => {
     setDisplayName(profile.displayName);

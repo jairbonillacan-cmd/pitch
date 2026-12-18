@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
+import { computePersonInitials } from "@pitchlab/contracts/client";
 import {
   loadViewerAccessByAuthUserId,
   suggestHandle,
@@ -39,11 +40,8 @@ const NONE: ViewerAccess = {
   profile: null,
 };
 
-export function initialsOf(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  const first = parts[0]?.[0] ?? "";
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : (parts[0]?.[1] ?? "");
-  return (first + last).toUpperCase() || "PL";
+export function initialsOf(name: string, fallbackHandle?: string | null): string {
+  return computePersonInitials(name, fallbackHandle);
 }
 
 interface ResolvedViewerAccount {
@@ -136,7 +134,7 @@ export const getViewerAccess = cache(async (): Promise<ViewerAccess> => {
     const profile: AccountProfile = {
       handle: snap.profile.handle ?? null,
       displayName,
-      initials: initialsOf(displayName),
+      initials: initialsOf(displayName, snap.profile.handle),
       avatarUrl: snap.profile.avatarUrl ?? null,
       referralCode: snap.profile.referralCode ?? null,
       suggestedHandle: snap.profile.handle ? null : await suggestHandle(db, displayName),

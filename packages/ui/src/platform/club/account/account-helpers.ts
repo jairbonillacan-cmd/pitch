@@ -1,4 +1,4 @@
-import { parseStrictFiniteNumber, type LeagueId } from "@pitchlab/contracts/client";
+import { computePersonInitials, parseStrictFiniteNumber, type LeagueId } from "@pitchlab/contracts/client";
 import {
   formatCanonicalBookLabel,
   normalizeBookKey,
@@ -106,15 +106,7 @@ export interface SessionAccountIdentity {
 }
 
 function computeInitials(displayName: string | null | undefined, cleanHandle: string): string {
-  const trimmed = (displayName ?? "").trim();
-  if (trimmed.length > 0) {
-    const parts = trimmed.split(/\s+/).filter(Boolean);
-    if (parts.length >= 2) {
-      return `${parts[0]!.charAt(0)}${parts[1]!.charAt(0)}`.toUpperCase();
-    }
-    return trimmed.slice(0, 2).toUpperCase();
-  }
-  return cleanHandle.replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() || "PL";
+  return computePersonInitials(displayName, cleanHandle);
 }
 
 export function resolveSessionIdentity(

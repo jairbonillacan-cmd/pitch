@@ -11,6 +11,7 @@ export * from "./market-pulse-pure";
 export * from "./market-pulse";
 export * from "./pick-grading";
 export * from "./format";
+export * from "./person-initials.js";
 export * from "./view-models";
 export * from "./external-links";
 export * from "./profiles";

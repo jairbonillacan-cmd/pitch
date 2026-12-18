@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
-import type { PublicMemberProfile } from "@pitchlab/contracts/client";
+import { computePersonInitials, type PublicMemberProfile } from "@pitchlab/contracts/client";
 import {
   Button,
   EditorialCard,
@@ -398,13 +398,7 @@ export function PublicAnalystProfileSurface({
     hasAccountSessionProp ?? platformCore?.hasAccountSession ?? false;
   const sessionActive = hasSession || hasAccountSession;
   const joined = formatJoinedShortDate(profile.joinedAt);
-  const initials =
-    profile.displayName
-      .split(/\s+/)
-      .map((word) => word[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || profile.handle.slice(0, 2).toUpperCase();
+  const initials = computePersonInitials(profile.displayName, profile.handle);
 
   const featuredBadges = useMemo(
     () => (badges?.featured ?? []).slice(0, 3),

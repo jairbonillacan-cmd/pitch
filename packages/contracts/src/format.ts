@@ -1,3 +1,6 @@
+export function pluralEs(count: number, singular: string, plural: string): string {
+  return `${count} ${Math.abs(count) === 1 ? singular : plural}`;
+}
 export function formatPct(p: number): string {
   return (
     (p * 100).toLocaleString("es-MX", {

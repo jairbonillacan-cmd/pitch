@@ -1,7 +1,12 @@
 "use client";
 
 import React, { useId, useMemo, useState } from "react";
-import type { LeagueId, PublicMemberProfile } from "@pitchlab/contracts";
+import {
+  computePersonInitials,
+  pluralEs,
+  type LeagueId,
+  type PublicMemberProfile,
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -334,12 +339,7 @@ export function AnalystProfileClubView({
     if (memberProfile) {
       const details = edited ?? memberProfile;
       const ownIdentity = viewerIdentity?.handle === details.handle ? viewerIdentity : null;
-      const initials = details.displayName
-        .split(/\s+/)
-        .map((word) => word[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase();
+      const initials = computePersonInitials(details.displayName, details.handle);
       return {
         handle: details.handle,
         name: details.displayName,
@@ -1432,7 +1432,7 @@ function PicksPanel({
   ): React.JSX.Element | null => {
     if (list.length === 0) return null;
     return (
-      <SofascoreCard id={id} title={title} meta={`${list.length} picks`} density="compact">
+      <SofascoreCard id={id} title={title} meta={pluralEs(list.length, "pick", "picks")} density="compact">
         <div className="pl-prof-table-stack">
           <SofascoreTable
             caption={`${title} del perfil`}
@@ -1450,7 +1450,11 @@ function PicksPanel({
                 size="sm"
                 onClick={() => setLimit(limit === PAGE_FIRST ? PAGE_STEP : limit + PAGE_STEP)}
               >
-                {limit === PAGE_FIRST ? `Ver los ${list.length} picks` : "Ver más"}
+                {limit === PAGE_FIRST
+                  ? list.length === 1
+                    ? "Ver 1 pick"
+                    : `Ver los ${list.length} picks`
+                  : "Ver más"}
               </Button>
             </div>
           ) : null}
