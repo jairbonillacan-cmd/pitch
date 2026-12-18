@@ -160,9 +160,96 @@ const CSS_JANK_BOX_SHADOW_RE =
   /(?<![\w-])transition(?:-property|Property)?\s*:\s*[^;{}]*\bbox-shadow\b/gi;
 const FORBIDDEN_UI_COPY_QUICK_RE = /confianza|datos\s+(?:completos|parciales)/i;
 const FORBIDDEN_UI_COPY_RE = /\bConfianza\s+\d+|\bDatos\s+(?:completos|parciales)\b/gi;
-const FORBIDDEN_MATH_JARGON_QUICK_RE = /fr[eé]chet|armador\s+inteligente\s+geodesic|beta\s*\(\s*\d+\s*,\s*\d+\s*\)/i;
+const FORBIDDEN_MATH_JARGON_QUICK_RE =
+  /fr[eé]chet|armador\s+inteligente\s+geodesic|beta\s*\(\s*(?:\d+|[a-z])\s*,\s*(?:\d+|[a-z])\s*\)|spacetime|\bece\b|\bbrier\b|log[- ]loss|\belo\b|monte[- ]carlo|\bpoisson\b|dixon[- ]coles|pick\s+seguro/i;
 const FORBIDDEN_MATH_JARGON_RE =
-  /\bFr[eé]chet[- ]Hoeffding\b|\bArmador\s+Inteligente\s+Geodesic\b|\bBeta\(\s*\d+\s*,\s*\d+\s*\)/gi;
+  /\bFr[eé]chet[- ]Hoeffding\b|\bArmador\s+Inteligente\s+Geodesic\b|\bBeta\s*\(\s*(?:\d+|[a-z])\s*,\s*(?:\d+|[a-z])\s*\)|\bSpacetime\b|\bECE\b|\bBrier\b|\blog[- ]loss\b|\bElo\b|\bMonte[- ]Carlo\b|\bPoisson\b|\bDixon[- ]Coles\b|\bpick\s+seguro\b/gi;
+const VOICE_NON_VISIBLE_JSX_ATTRS = new Set([
+  "className",
+  "class",
+  "id",
+  "href",
+  "src",
+  "key",
+  "name",
+  "role",
+  "type",
+  "htmlFor",
+  "rel",
+  "target",
+  "method",
+  "action",
+  "value",
+  "defaultValue",
+  "aria-controls",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-owns",
+  "aria-pressed",
+  "aria-selected",
+  "aria-expanded",
+  "aria-current",
+  "aria-hidden",
+]);
+const VOICE_INTERNAL_PROP_KEYS = new Set([
+  "id",
+  "key",
+  "slug",
+  "code",
+  "codename",
+  "bucket",
+  "engineName",
+  "engineVersion",
+  "suiteName",
+  "origin",
+  "originType",
+  "weeklyPickOrigin",
+  "source",
+  "modelId",
+  "pSource",
+  "schema_version",
+  "marketGroup",
+  "selectionKey",
+]);
+const VOICE_INTERNAL_VAR_ASSIGN_RE =
+  /\b(?:[A-Za-z0-9_$]*[Ee]ngineName|engineVersion|suiteName|originType|weeklyPickOrigin)\s*=\s*$/;
+const VOICE_INTERNAL_ENUM_LITERALS = new Set([
+  "spacetime",
+  "spacetime suite",
+  "spacetime-v5.1",
+  "pitchlab spacetime suite",
+  "pitchlab spacetime suite v3.0",
+  "pitchlab spacetime v5.1",
+  "pitchlab spacetime v6.0",
+  "spacetime props v6.0",
+]);
+const VOICE_INTERNAL_CALL_RE =
+  /(?:^|\.)(?:require|import|RegExp|includes|startsWith|endsWith|indexOf|match|test|has|get|set|delete|join|resolve|logSecurityEvent|useState|setOrigin|onOriginChange|setTipsterWeeklyPickOrigin)$/;
+const VOICE_JSX_TAG_PREFIX_PUNCTS = new Set([
+  "(",
+  "[",
+  "{",
+  ",",
+  ";",
+  ":",
+  "=",
+  "!",
+  "?",
+  "&",
+  "|",
+  "=>",
+  ">",
+  "",
+]);
+const VOICE_JSX_TAG_PREFIX_KEYWORDS = new Set([
+  "return",
+  "yield",
+  "await",
+  "else",
+  "case",
+  "throw",
+  "default",
+]);
 const MILKY_DIALOG_BACKDROP_RE = /::backdrop\s*\{[^}]*var\(--pl-bg\)/gi;
 const MASKED_RING_BORDER_QUICK_RE = /mask-composite/i;
 const MASKED_RING_DECL_RE = /(?:-webkit-)?mask-composite\s*:\s*(?:exclude|xor)\b/i;
@@ -272,7 +359,11 @@ function isApiRouteTarget(rel) {
 
 function isForbiddenMathJargonTarget(rel) {
   return (
-    (rel.startsWith("packages/ui/src/") || rel.startsWith("apps/web/app/")) &&
+    isProdScriptExt(rel) &&
+    (rel.startsWith("packages/ui/src/") ||
+      rel.startsWith("apps/web/app/") ||
+      rel.startsWith("apps/web/src/server/") ||
+      rel.startsWith("packages/emails/src/")) &&
     !isTestPath(rel) &&
     !isStoryPath(rel) &&
     !rel.startsWith("apps/web/app/motores/")
@@ -960,6 +1051,546 @@ function collectMatchLines(text, regex, getLineStarts) {
     });
   }
   return matches;
+}
+
+function isVoiceWsCode(c) {
+  return c === 32 || c === 9 || c === 10 || c === 13;
+}
+
+function isVoiceTagPartCode(c) {
+  return isIdentPartCode(c) || c === 46 || c === 45;
+}
+
+function isVoiceAttrPartCode(c) {
+  return isIdentPartCode(c) || c === 45 || c === 58;
+}
+
+function prevNonWsIndex(text, idx) {
+  let i = idx - 1;
+  while (i >= 0 && isVoiceWsCode(text.charCodeAt(i))) {
+    i -= 1;
+  }
+  return i;
+}
+
+function readWordBeforeIndex(text, idx) {
+  let end = idx;
+  while (end >= 0 && isVoiceWsCode(text.charCodeAt(end))) {
+    end -= 1;
+  }
+  if (end < 0) return "";
+  let start = end;
+  while (start >= 0) {
+    const c = text.charCodeAt(start);
+    if (isIdentPartCode(c) || c === 46 || c === 45) {
+      start -= 1;
+    } else {
+      break;
+    }
+  }
+  return text.slice(start + 1, end + 1);
+}
+
+function isNonVisibleJsxAttrName(attrName) {
+  return (
+    VOICE_NON_VISIBLE_JSX_ATTRS.has(attrName) ||
+    attrName.startsWith("data-") ||
+    (attrName.length > 2 &&
+      attrName.startsWith("on") &&
+      attrName.charCodeAt(2) >= 65 &&
+      attrName.charCodeAt(2) <= 90)
+  );
+}
+
+function shouldSkipVoiceStringContext(src, strStart, strEnd, rawVal, directJsxAttrName) {
+  if (directJsxAttrName) {
+    return isNonVisibleJsxAttrName(directJsxAttrName);
+  }
+
+  const prevIdx = prevNonWsIndex(src, strStart);
+  const nextIdx = skipWs(src, strEnd + 1);
+  const prevCh = prevIdx >= 0 ? src.charCodeAt(prevIdx) : 0;
+  const nextCh = nextIdx < src.length ? src.charCodeAt(nextIdx) : 0;
+
+  if (nextCh === 58 && src.charCodeAt(nextIdx + 1) !== 58) {
+    if (prevCh === 123 || prevCh === 44 || prevCh === 0 || prevCh === 10) {
+      return true;
+    }
+  }
+
+  const before = src.slice(Math.max(0, strStart - 120), strStart);
+  const after = src.slice(strEnd + 1, Math.min(src.length, strEnd + 30));
+
+  if (/\bfrom\s*$/.test(before) || /(?:^|[;\n])\s*import\s*$/.test(before)) {
+    return true;
+  }
+  if (/(?:===|!==|==|!=)\s*$/.test(before) || /^\s*(?:===|!==|==|!=)/.test(after)) {
+    return true;
+  }
+  if (/\bcase\s+$/.test(before) && /^\s*:/.test(after)) {
+    return true;
+  }
+  if (/(?:^|[;\n])\s*(?:export\s+)?type\s+[A-Za-z0-9_$]+[^=\n]*=[^;\n]*$/.test(before)) {
+    return true;
+  }
+  if (/\|\s*$/.test(before) && /^\s*(?:\||;|[),>\n])/.test(after)) {
+    return true;
+  }
+  if (/^\s*\|/.test(after) && /(?:[:<(|&]\s*$)/.test(before)) {
+    return true;
+  }
+
+  if (prevCh === 58) {
+    const propKey = readWordBeforeIndex(src, prevIdx - 1);
+    if (VOICE_INTERNAL_PROP_KEYS.has(propKey)) {
+      return true;
+    }
+  }
+  if (
+    /\b(?:engineName|engineVersion|suiteName|origin|originType|weeklyPickOrigin)\s*:\s*[^,;}\n]+$/.test(
+      before,
+    )
+  ) {
+    return true;
+  }
+  if (VOICE_INTERNAL_VAR_ASSIGN_RE.test(before)) {
+    return true;
+  }
+
+  const callMatch = before.match(/([A-Za-z_$][A-Za-z0-9_$.]*)\s*(?:<[^>()]*>)?\s*\([^()]*$/);
+  if (callMatch && VOICE_INTERNAL_CALL_RE.test(callMatch[1])) {
+    return true;
+  }
+  const previewVal = rawVal || src.slice(strStart + 1, Math.min(src.length, strStart + 120));
+  if (
+    /\bnew\s+(?:Error|TypeError|RangeError)\s*\([^()]*$/.test(before) &&
+    previewVal.includes("@pitchlab/spacetime")
+  ) {
+    return true;
+  }
+
+  const lowered = rawVal.trim().toLowerCase();
+  if (lowered === "spacetime" && /\?\?\s*$/.test(before) && /\bengineName\b/.test(before)) {
+    return true;
+  }
+  if (VOICE_INTERNAL_ENUM_LITERALS.has(lowered) && /\?\s*$|:\s*$/.test(before)) {
+    const lineCtx = src.slice(Math.max(0, strStart - 160), Math.min(src.length, strEnd + 60));
+    if (
+      /\b(?:origin|originType|engineName|engineVersion|weeklyPickOrigin|isSpacetimeOrigin|Spacetime Suite)\b/.test(
+        lineCtx,
+      )
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function collectForbiddenMathJargonHits(rel, src, getLineStarts) {
+  const isTsx = rel.endsWith(".tsx") || rel.endsWith(".jsx");
+  const len = src.length;
+  const hits = [];
+
+  const checkSpan = (text, offset) => {
+    if (!FORBIDDEN_MATH_JARGON_QUICK_RE.test(text)) return;
+    FORBIDDEN_MATH_JARGON_RE.lastIndex = 0;
+    let m;
+    while ((m = FORBIDDEN_MATH_JARGON_RE.exec(text)) !== null) {
+      hits.push({
+        line: lineAtOffset(getLineStarts(), offset + m.index),
+        value: m[0],
+      });
+    }
+  };
+
+  let i = 0;
+  let prevTokenType = "start";
+  let prevTokenValue = "";
+  const stack = [
+    {
+      mode: 0,
+      braceDepth: 0,
+      fromJsx: false,
+      fromJsxAttr: null,
+      fromTemplate: false,
+      skipTemplate: false,
+      attrName: null,
+    },
+  ];
+
+  while (i < len) {
+    const top = stack[stack.length - 1];
+    const c = src.charCodeAt(i);
+
+    if (top.mode === 1) {
+      if (c === 123) {
+        stack.push({
+          mode: 0,
+          braceDepth: 0,
+          fromJsx: true,
+          fromJsxAttr: null,
+          fromTemplate: false,
+          skipTemplate: false,
+          attrName: null,
+        });
+        prevTokenType = "punct";
+        prevTokenValue = "{";
+        i += 1;
+        continue;
+      }
+      if (c === 60) {
+        const c1 = src.charCodeAt(i + 1);
+        if (c1 === 47) {
+          const closeEnd = src.indexOf(">", i + 2);
+          stack.pop();
+          prevTokenType = "jsx-close";
+          prevTokenValue = ">";
+          i = closeEnd === -1 ? len : closeEnd + 1;
+          continue;
+        }
+        if (c1 === 62) {
+          stack.push({
+            mode: 1,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: false,
+            skipTemplate: false,
+            attrName: null,
+          });
+          i += 2;
+          continue;
+        }
+        if (isIdentStartCode(c1)) {
+          stack.push({
+            mode: 2,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: false,
+            skipTemplate: false,
+            attrName: null,
+          });
+          i += 1;
+          while (i < len && isVoiceTagPartCode(src.charCodeAt(i))) {
+            i += 1;
+          }
+          if (src.charCodeAt(i) === 60) {
+            let depth = 1;
+            i += 1;
+            while (i < len && depth > 0) {
+              const gc = src.charCodeAt(i);
+              if (gc === 60) depth += 1;
+              else if (gc === 62 && src.charCodeAt(i - 1) !== 61) depth -= 1;
+              i += 1;
+            }
+          }
+          continue;
+        }
+      }
+      const start = i;
+      while (i < len) {
+        const cc = src.charCodeAt(i);
+        if (cc === 60 || cc === 123) break;
+        i += 1;
+      }
+      if (i > start) {
+        checkSpan(src.slice(start, i), start);
+      }
+      continue;
+    }
+
+    if (top.mode === 2) {
+      if (isVoiceWsCode(c)) {
+        i += 1;
+        continue;
+      }
+      if (c === 47 && src.charCodeAt(i + 1) === 62) {
+        stack.pop();
+        prevTokenType = "jsx-close";
+        prevTokenValue = "/>";
+        i += 2;
+        continue;
+      }
+      if (c === 62) {
+        top.mode = 1;
+        top.attrName = null;
+        i += 1;
+        continue;
+      }
+      if (c === 123) {
+        const attrName = top.attrName;
+        top.attrName = null;
+        stack.push({
+          mode: 0,
+          braceDepth: 0,
+          fromJsx: false,
+          fromJsxAttr: attrName,
+          fromTemplate: false,
+          skipTemplate: false,
+          attrName: null,
+        });
+        prevTokenType = "punct";
+        prevTokenValue = "{";
+        i += 1;
+        continue;
+      }
+      if (c === 34 || c === 39) {
+        const start = i;
+        i += 1;
+        while (i < len && src.charCodeAt(i) !== c) {
+          if (src.charCodeAt(i) === 92) i += 2;
+          else i += 1;
+        }
+        const val = src.slice(start + 1, i);
+        const attrName = top.attrName;
+        top.attrName = null;
+        if (
+          FORBIDDEN_MATH_JARGON_QUICK_RE.test(val) &&
+          !shouldSkipVoiceStringContext(src, start, i, val, attrName)
+        ) {
+          checkSpan(val, start + 1);
+        }
+        i = Math.min(len, i + 1);
+        continue;
+      }
+      if (isIdentStartCode(c) || c === 45) {
+        const aStart = i;
+        while (i < len && isVoiceAttrPartCode(src.charCodeAt(i))) {
+          i += 1;
+        }
+        const attr = src.slice(aStart, i);
+        const nx = skipWs(src, i);
+        if (src.charCodeAt(nx) === 61) {
+          top.attrName = attr;
+          i = nx + 1;
+        } else {
+          top.attrName = null;
+        }
+        continue;
+      }
+      i += 1;
+      continue;
+    }
+
+    if (top.mode === 3) {
+      const start = i;
+      while (i < len) {
+        const cc = src.charCodeAt(i);
+        if (cc === 92) {
+          i += 2;
+          continue;
+        }
+        if (cc === 96) {
+          if (!top.skipTemplate && i > start) {
+            checkSpan(src.slice(start, i), start);
+          }
+          stack.pop();
+          prevTokenType = "string";
+          prevTokenValue = "`";
+          i += 1;
+          break;
+        }
+        if (cc === 36 && src.charCodeAt(i + 1) === 123) {
+          if (!top.skipTemplate && i > start) {
+            checkSpan(src.slice(start, i), start);
+          }
+          stack.push({
+            mode: 0,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: true,
+            skipTemplate: false,
+            attrName: null,
+          });
+          prevTokenType = "punct";
+          prevTokenValue = "{";
+          i += 2;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+
+    if (isVoiceWsCode(c)) {
+      i += 1;
+      continue;
+    }
+
+    if (
+      c === 47 &&
+      (prevTokenType === "start" ||
+        (prevTokenType === "punct" && REGEX_PREFIX_PUNCTS.has(prevTokenValue)) ||
+        (prevTokenType === "word" && REGEX_PREFIX_KEYWORDS.has(prevTokenValue)))
+    ) {
+      const endIdx = findSameLineRegexEnd(src, i);
+      if (endIdx !== -1) {
+        i = endIdx + 1;
+        prevTokenType = "regex";
+        prevTokenValue = "/";
+        continue;
+      }
+    }
+
+    if (c === 34 || c === 39) {
+      const start = i;
+      i += 1;
+      while (i < len) {
+        const sc = src.charCodeAt(i);
+        if (sc === c || sc === 10) break;
+        if (sc === 92) i += 2;
+        else i += 1;
+      }
+      const val = src.slice(start + 1, i);
+      if (FORBIDDEN_MATH_JARGON_QUICK_RE.test(val)) {
+        const directAttr =
+          top.fromJsxAttr !== null &&
+          top.braceDepth === 0 &&
+          prevTokenValue === "{" &&
+          src.charCodeAt(skipWs(src, i + 1)) === 125;
+        const attrName =
+          directAttr || (top.fromJsxAttr !== null && isNonVisibleJsxAttrName(top.fromJsxAttr))
+            ? top.fromJsxAttr
+            : null;
+        if (!shouldSkipVoiceStringContext(src, start, i, val, attrName)) {
+          checkSpan(val, start + 1);
+        }
+      }
+      prevTokenType = "string";
+      prevTokenValue = c === 34 ? '"' : "'";
+      i = Math.min(len, i + 1);
+      continue;
+    }
+
+    if (c === 96) {
+      const directAttr =
+        top.fromJsxAttr !== null && top.braceDepth === 0 && prevTokenValue === "{";
+      const attrName =
+        directAttr || (top.fromJsxAttr !== null && isNonVisibleJsxAttrName(top.fromJsxAttr))
+          ? top.fromJsxAttr
+          : null;
+      const skipTemplate = shouldSkipVoiceStringContext(src, i, i, "", attrName);
+      stack.push({
+        mode: 3,
+        braceDepth: 0,
+        fromJsx: false,
+        fromJsxAttr: null,
+        fromTemplate: false,
+        skipTemplate,
+        attrName: null,
+      });
+      i += 1;
+      continue;
+    }
+
+    if (isTsx && c === 60) {
+      const canStartJsx =
+        prevTokenType === "start" ||
+        (prevTokenType === "punct" && VOICE_JSX_TAG_PREFIX_PUNCTS.has(prevTokenValue)) ||
+        (prevTokenType === "word" && VOICE_JSX_TAG_PREFIX_KEYWORDS.has(prevTokenValue));
+      if (canStartJsx) {
+        const c1 = src.charCodeAt(i + 1);
+        if (c1 === 62) {
+          stack.push({
+            mode: 1,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: false,
+            skipTemplate: false,
+            attrName: null,
+          });
+          i += 2;
+          continue;
+        }
+        if (isIdentStartCode(c1)) {
+          const look = src.slice(i + 1, i + 40);
+          if (!/^[A-Za-z_$][A-Za-z0-9_$]*\s*(?:,|extends\b)/.test(look)) {
+            stack.push({
+              mode: 2,
+              braceDepth: 0,
+              fromJsx: false,
+              fromJsxAttr: null,
+              fromTemplate: false,
+              skipTemplate: false,
+              attrName: null,
+            });
+            i += 1;
+            while (i < len && isVoiceTagPartCode(src.charCodeAt(i))) {
+              i += 1;
+            }
+            if (src.charCodeAt(i) === 60) {
+              let depth = 1;
+              i += 1;
+              while (i < len && depth > 0) {
+                const gc = src.charCodeAt(i);
+                if (gc === 60) depth += 1;
+                else if (gc === 62 && src.charCodeAt(i - 1) !== 61) depth -= 1;
+                i += 1;
+              }
+            }
+            continue;
+          }
+        }
+      }
+    }
+
+    if (c === 123) {
+      top.braceDepth += 1;
+      prevTokenType = "punct";
+      prevTokenValue = "{";
+      i += 1;
+      continue;
+    }
+    if (c === 125) {
+      if (top.braceDepth === 0 && (top.fromJsx || top.fromJsxAttr !== null || top.fromTemplate)) {
+        stack.pop();
+        prevTokenType = "punct";
+        prevTokenValue = "}";
+        i += 1;
+        continue;
+      }
+      top.braceDepth = Math.max(0, top.braceDepth - 1);
+      prevTokenType = "punct";
+      prevTokenValue = "}";
+      i += 1;
+      continue;
+    }
+    if (c === 61 && src.charCodeAt(i + 1) === 62) {
+      prevTokenType = "punct";
+      prevTokenValue = "=>";
+      i += 2;
+      continue;
+    }
+    if (isIdentStartCode(c)) {
+      const start = i;
+      i += 1;
+      while (i < len && isIdentPartCode(src.charCodeAt(i))) {
+        i += 1;
+      }
+      prevTokenType = "word";
+      prevTokenValue = i - start <= 7 ? src.slice(start, i) : "";
+      continue;
+    }
+    if (isDigitCode(c)) {
+      i += 1;
+      while (i < len && (isIdentPartCode(src.charCodeAt(i)) || src.charCodeAt(i) === 46)) {
+        i += 1;
+      }
+      prevTokenType = "number";
+      prevTokenValue = "0";
+      continue;
+    }
+
+    prevTokenType = "punct";
+    prevTokenValue = src[i];
+    i += 1;
+  }
+
+  return hits;
 }
 
 function skipWs(text, idx) {
@@ -1887,7 +2518,7 @@ function evaluateFile(rel, content, ctx = null) {
           hit.line,
           `Copy editorial prohibido (${hit.value}) en interfaz`,
           "Oculta la calibración probabilística real y viola el diseño plano editorial de ADR-054",
-          "probabilidad calibrada Spacetime, momio justo (fairOdds) y evidencia verificable en MatchPicksEvidenceBoard",
+          "probabilidad calibrada del modelo, momio justo (fairOdds) y evidencia verificable en MatchPicksEvidenceBoard",
         ),
       );
     }
@@ -1897,9 +2528,9 @@ function evaluateFile(rel, content, ctx = null) {
     isForbiddenMathJargonTarget(rel) &&
     FORBIDDEN_MATH_JARGON_QUICK_RE.test(scanned.codeWithoutComments)
   ) {
-    for (const hit of collectMatchLines(
+    for (const hit of collectForbiddenMathJargonHits(
+      rel,
       scanned.codeWithoutComments,
-      FORBIDDEN_MATH_JARGON_RE,
       getLineStarts,
     )) {
       immediateErrors.push(
@@ -1908,8 +2539,8 @@ function evaluateFile(rel, content, ctx = null) {
           rel,
           hit.line,
           `Jerga matemática o interna prohibida (${hit.value}) en interfaz`,
-          "Expone terminología académica o nombres internos erradicados del copy visible (Ola 7 / ADR-061)",
-          "lenguaje editorial claro orientado al usuario (Armador de Parlays, límite de correlación o el nombre público del motor vía publicEngineLabel)",
+          "Expone terminología académica o nombres internos erradicados del copy visible (Ola 7 / ADR-061 / ADR-064)",
+          "lenguaje editorial claro orientado al usuario (Armador de Parlays, límite de correlación o usa publicEngineLabel para nombres de motor)",
         ),
       );
     }

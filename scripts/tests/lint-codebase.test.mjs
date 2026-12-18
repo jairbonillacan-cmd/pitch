@@ -1068,6 +1068,80 @@ test("baseline real mantiene las 3 reglas promovidas en 0, 1 ciclo congelado y 7
   }
 });
 
+test("no-forbidden-math-jargon cubre los 12 términos de ADR-064 en JSX, atributos visibles, servidor y correos sin falsos positivos internos", async () => {
+  const rootDir = createTempWorkspace({
+    "packages/ui/src/VoiceBad.tsx": [
+      "export const BadJsx = () => (",
+      '  <section title="Error ECE y Brier" aria-label={`Cálculo Poisson ${1}`}>',
+      "    <span>Motor Spacetime</span>",
+      "    <p>log-loss, Elo, Monte Carlo, Dixon-Coles, pick seguro</p>",
+      "  </section>",
+      ");",
+      'export const betaLabel = "Beta(a, b)";',
+    ].join("\n"),
+    "apps/web/src/server/voice-copy.ts": [
+      'export const serverReason = "Estimado con Poisson y Dixon-Coles";',
+    ].join("\n"),
+    "packages/emails/src/voice-mail.tsx": [
+      "export const Mail = () => <p>Pick seguro de Spacetime</p>;",
+    ].join("\n"),
+    "packages/ui/src/VoiceSafe.tsx": [
+      "import {",
+      "  SPACETIME_ENGINES,",
+      '} from "./spacetime-catalog";',
+      'type Origin = "Spacetime Suite" | "spacetime-v5.1";',
+      'const item = { id: "ece", key: "brier", engineName: "PitchLab Spacetime v6.0", origin: "Spacetime Suite" as Origin };',
+      "let resolvedEngineName = item.engineName;",
+      'resolvedEngineName = "Spacetime Props v6.0";',
+      `${LINE_CMT} Spacetime ECE Brier log-loss Elo Monte Carlo Poisson Dixon-Coles pick seguro`,
+      "export const sanitize = /\\b(?:spacetime|ece|brier|poisson|dixon-coles)\\b/i;",
+      "export const Safe = ({ onOriginChange }: { onOriginChange: (o: Origin) => void }) => (",
+      '  <div className="pl-scr-spacetime-line" data-odds-spacetime-anchored="v5.1">',
+      '    <DataTable<Row> title="Resumen">',
+      "      Modelo ofrece varias veces cielo y elogio sin jerga.",
+      "    </DataTable>",
+      '    <button aria-pressed={item.origin === "Spacetime Suite"} onClick={() => onOriginChange("Spacetime Suite")}>',
+      "      {resolvedEngineName ? SPACETIME_ENGINES.length : 0}",
+      "    </button>",
+      "  </div>",
+      ");",
+    ].join("\n"),
+    "apps/web/src/server/voice-safe.ts": [
+      'import { join } from "node:path";',
+      'export const dir = join("packages", "spacetime", "data");',
+      'export const err = () => new Error(`Unable to locate @pitchlab/spacetime/data (${dir})`);',
+    ].join("\n"),
+  });
+  try {
+    const result = await runLint({ rootDir });
+    assert.equal(result.ok, false);
+    const hits = result.errors.filter((e) => e.startsWith("[no-forbidden-math-jargon]"));
+    assert.equal(hits.length, 14, hits.join("\n"));
+    assert.ok(
+      hits.some((e) => e.includes("packages/ui/src/VoiceBad.tsx:3") && e.includes("(Spacetime)") && e.includes("publicEngineLabel") && e.includes("ADR-064")),
+      hits.join("\n"),
+    );
+    assert.ok(
+      hits.some((e) => e.includes("apps/web/src/server/voice-copy.ts:1") && e.includes("(Poisson)")),
+      hits.join("\n"),
+    );
+    assert.ok(
+      hits.some((e) => e.includes("apps/web/src/server/voice-copy.ts:1") && e.includes("(Dixon-Coles)")),
+      hits.join("\n"),
+    );
+    assert.ok(
+      hits.some((e) => e.includes("packages/emails/src/voice-mail.tsx:1") && e.includes("(Pick seguro)")),
+      hits.join("\n"),
+    );
+    assert.ok(
+      hits.every((e) => !e.includes("VoiceSafe.tsx") && !e.includes("voice-safe.ts")),
+      hits.join("\n"),
+    );
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
 test("el propio scripts/lint-codebase.mjs pasa en modo --strict-files con cero deuda y los tests tienen cero comentarios", () => {
   const selfCheck = runCli(["--strict-files", "scripts/lint-codebase.mjs"]);
   assert.equal(selfCheck.status, 0, selfCheck.stderr);
