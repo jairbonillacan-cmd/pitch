@@ -41,3 +41,7 @@ El programa de referidos de `Pase PitchLab Ultra` necesitaba un objeto visual me
 
 - La invitación 3D mantiene calidad óptica de nivel nativo con `0 B` de librerías 3D externas, `0 fps` en reposo y degradación limpia sin WebGL.
 - Cualquier ajuste futuro al logotipo o tipografía impresa en la tarjeta debe actualizar las constantes vectoriales/canvas de `ReferralCard3D.tsx` y la imagen base de OpenGraph en paralelo.
+
+## Enmienda (2026-12-17)
+
+`ADR-072` (`5b0adb56`, rama `perf/ultra-speed-2026-12-17`) reemplaza el *fragment shader* WebGL 1.0 SDF de `packages/ui/src/platform/public/ReferralCard3D.tsx` por una tarjeta 3D en **CSS puro acelerado por compositor** (`8.20/3.11 KB` vs `45.37/14.57 KB`, `0` shaders WebGL, `0` `rAF` en reposo, TBT `/precio` `1,917/2,298 → 0.0/0.0 ms` y `/app/account` `1,611/1,863 → 10.0/15.0 ms`) y extrae el exportador PNG 2D (`renderReferralStoryCanvas`/`downloadReferralStoryPng`) a `packages/ui/src/platform/public/referral-card-export.ts` (retirando `tryRenderFrontCardWebGL`). Se conservan sin cambios las `13` props públicas, `/pricing/referral`, `/i/[code]` y `opengraph-image.tsx`.

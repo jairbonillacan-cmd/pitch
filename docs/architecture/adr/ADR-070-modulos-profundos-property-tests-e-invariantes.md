@@ -45,3 +45,7 @@ Los `4` parámetros opcionales se mantuvieron en **`NO`** (`RETIRAR_SPACETIME_LE
 
 - **Positivas:** aceleración de orden de magnitud en `/api/picks/screener` frío tras reinicio, historial `FT` íntegro (`+1,652` picks), `0` regresiones de `FD-16`/hidratación/`Intl` sin `timeZone`, y menor duplicación de contratos y mutaciones.
 - **Trade-offs honestos:** el TTFB HTML warm p50 subió `+19..+28 ms` en `4` rutas SSR densas (`/app`, `/app/picks`, `/app/parlays`, `/app/props`, permaneciendo en `40–69 ms`; RSC warm `9–12.5 ms`, `#250`), y `/app/historial` con `3,388` picks pesa `150.2 KiB` gz (`2.97 MB` raw; DTO compacto `HistorialWireRow` diferido). Quedan `platform-data.ts:1451` y `4` `MAX_PARLAY_LEGS = 6` locales en `scratch/deferred.md`.
+
+## Enmienda (2026-12-17)
+
+`ADR-071` y `ADR-073` (`15af30e8`, `79a3dcf6`, `9e1db5fd`, `c1f6271e`, `cc4de7a6`, `1132b154`, rama `perf/ultra-speed-2026-12-17`) cierran los pendientes de servidor de Ronda 1: precomputan `shell-league-meta.json`, `shell-calendar-index.json`, `data/odds_timeseries/by-league/` y `data/derived/compact-cat-v1-{m,v}.json`; fijan el reloj de `apps/web/tests/data-health.test.ts` (`3/3` PASS); memoizan la cadena completa de `getPlatformDataFilesStamp()` (`0` `statSync`/`path.join` dentro del TTL) más caché L2 `shell-extend-disk-cache.ts` (`682.4 → 27.0 ms` en reinicio warm-`/tmp`); y reemplazan `<PlatformGamesSupplement>` en `/app/historial` por `@pitchlab/ui/historial-wire` (`355,212 B` raw / `65,765 B` gz, HTML `−84.8 %`, RSC `−86.3 %`, `totalDiffs=0` en los `3,388` picks `FT`).

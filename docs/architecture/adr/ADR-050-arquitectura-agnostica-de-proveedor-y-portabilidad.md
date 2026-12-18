@@ -51,3 +51,7 @@ Sin embargo, PitchLab sigue en desarrollo activo y es una decisión estratégica
 
 - Migrar PitchLab de un hosting a otro consiste en desplegar la imagen `Dockerfile` (o Node 22), apuntar `DATABASE_URL` y variables de entorno estándar, y registrar los 5 endpoints HTTP `/api/cron/*` en el planificador elegido.
 - Ningún cambio futuro puede introducir lock-in accidental sin fallar `node scripts/lint-codebase.mjs` en local y CI.
+
+## Enmienda (2026-12-17)
+
+`ADR-073` (`acb2793f`, rama `perf/ultra-speed-2026-12-17`) refuerza la portabilidad operativa sin acoplamiento a proveedor: `packages/db/src/client.ts` y `apps/web/src/server/session-user.ts` exponen variables estándar para poolers PostgreSQL/PgBouncer (`PITCHLAB_DB_POOLER_MODE=transaction|session|direct` con `prepare: false` por defecto, `PITCHLAB_DB_PREPARED_STATEMENTS`, `PITCHLAB_DB_IDLE_TIMEOUT_SEC`, `PITCHLAB_DB_CONNECT_TIMEOUT_SEC`, `PITCHLAB_DB_MAX_LIFETIME_SEC`, más `prepare: false` en `scripts/db-migration-status.mjs`), y `apps/web/next.config.mjs` amplía `Cache-Control` (`7 d / 30 d SWR`) en `/brand`, `/icons` e `/icons-dark` junto con cabeceras RFC 8288 `Link` opt-in (`PITCHLAB_EARLY_HINTS=1`) para `103 Early Hints` en cualquier proxy estándar.
