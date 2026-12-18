@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-18T02:40:49.485Z",
+  "observedAt": "2026-12-18T10:46:20.569Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -287,6 +287,16 @@
     },
     {
       "teamId": "nhl.edmonton-oilers",
+      "player": "Shakir Mukhamadullin",
+      "position": "D",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-18T04:15:00.000Z"
+    },
+    {
+      "teamId": "nhl.edmonton-oilers",
       "player": "Trent Frederic",
       "position": "C",
       "status": "Baja",
@@ -354,6 +364,16 @@
       "injuryType": "Neck",
       "returnDate": "2027-01-24",
       "reportedAt": "2026-11-19T16:20:00.000Z"
+    },
+    {
+      "teamId": "nhl.los-angeles-kings",
+      "player": "Darcy Kuemper",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-18T03:32:00.000Z"
     },
     {
       "teamId": "nhl.minnesota-wild",
@@ -717,6 +737,16 @@
     },
     {
       "teamId": "nhl.st-louis-blues",
+      "player": "Pavel Buchnevich",
+      "position": "LW",
+      "status": "Duda",
+      "detail": "Lower Body",
+      "injuryType": "Lower Body",
+      "returnDate": "2026-12-19",
+      "reportedAt": "2026-12-18T02:58:00.000Z"
+    },
+    {
+      "teamId": "nhl.st-louis-blues",
       "player": "Tyler Tucker",
       "position": "D",
       "status": "Baja",
@@ -753,7 +783,7 @@
       "detail": "Parte médico reservado",
       "injuryType": "Undisclosed",
       "returnDate": "2026-12-19",
-      "reportedAt": "2026-12-17T16:00:00.000Z"
+      "reportedAt": "2026-12-18T06:36:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",

@@ -1,17 +1,89 @@
 {
   "schemaVersion": 1,
   "league": "nfl",
-  "observedAt": "2026-12-18T02:41:24.695Z",
+  "observedAt": "2026-12-18T10:46:34.041Z",
   "source": "nflverse-cc-by-4.0",
   "coverageStatus": "ok",
   "entries": [
+    {
+      "teamId": "nfl.buffalo-bills",
+      "player": "Greg Rousseau",
+      "position": "LB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.buffalo-bills",
+      "player": "Keleki Latu",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Thumb",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Cam Lewis",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Coby Bryant",
+      "position": "S",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Clark Phillips III",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Austin Booker",
+      "position": "DE",
+      "status": "Duda",
+      "detail": "Oblique",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Colston Loveland",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Ozzy Trapilo",
+      "position": "T",
+      "status": "Baja",
+      "detail": "Pie",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.chicago-bears",
+      "player": "Hayden Large",
+      "position": "TE",
+      "status": "Duda",
+      "detail": "Abdomen",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
     {
       "teamId": "nfl.los-angeles-chargers",
       "player": "Derwin James",
       "position": "S",
       "status": "Duda",
       "detail": "Isquiotibiales",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.los-angeles-chargers",
@@ -19,7 +91,7 @@
       "position": "LB",
       "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.los-angeles-chargers",
@@ -27,7 +99,7 @@
       "position": "RB",
       "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.los-angeles-chargers",
@@ -35,7 +107,7 @@
       "position": "WR",
       "status": "Duda",
       "detail": "Espalda",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.los-angeles-chargers",
@@ -43,7 +115,103 @@
       "position": "T",
       "status": "Duda",
       "detail": "Hombro",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Jonathan Jones",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Dallas Goedert",
+      "position": "TE",
+      "status": "Baja",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Riq Woolen",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Cuádriceps",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Kelee Ringo",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Darius Cooper",
+      "position": "WR",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Mac McWilliams",
+      "position": "CB",
+      "status": "Duda",
+      "detail": "Tobillo",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.philadelphia-eagles",
+      "player": "Drew Kendall",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "DeMarcus Lawrence",
+      "position": "LB",
+      "status": "Baja",
+      "detail": "Hombro",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Jarran Reed",
+      "position": "DT",
+      "status": "Duda",
+      "detail": "Toe",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Ty Okada",
+      "position": "S",
+      "status": "Baja",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Zach Charbonnet",
+      "position": "RB",
+      "status": "Duda",
+      "detail": "Rodilla",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
+    },
+    {
+      "teamId": "nfl.seattle-seahawks",
+      "player": "Nehemiah Pritchett",
+      "position": "CB",
+      "status": "Baja",
+      "detail": "Isquiotibiales",
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.san-francisco-49ers",
@@ -51,7 +219,7 @@
       "position": "WR",
       "status": "Duda",
       "detail": "Tendón de Aquiles",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.san-francisco-49ers",
@@ -59,7 +227,7 @@
       "position": "LB",
       "status": "Duda",
       "detail": "Cuello",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.san-francisco-49ers",
@@ -67,7 +235,7 @@
       "position": "WR",
       "status": "Duda",
       "detail": "Hombro",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.san-francisco-49ers",
@@ -75,7 +243,7 @@
       "position": "CB",
       "status": "Baja",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     },
     {
       "teamId": "nfl.san-francisco-49ers",
@@ -83,7 +251,7 @@
       "position": "G",
       "status": "Duda",
       "detail": "Rodilla",
-      "reportedAt": "2026-12-18T02:41:24.695Z"
+      "reportedAt": "2026-12-18T10:46:34.041Z"
     }
   ]
 }

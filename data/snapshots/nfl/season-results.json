@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "nfl",
   "season": "nfl-2026",
-  "updatedAt": "2026-12-18T02:41:24.695Z",
+  "updatedAt": "2026-12-18T10:46:34.041Z",
   "matches": [
     {
       "id": "nfl-2026-w1-new-england-patriots-seattle-seahawks",
@@ -2290,6 +2290,17 @@
       "awayTeam": "nfl.pittsburgh-steelers",
       "homeScore": 27,
       "awayScore": 9,
+      "neutralSite": false
+    },
+    {
+      "id": "nfl-2026-w15-san-francisco-49ers-los-angeles-chargers",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T01:15:00.000Z",
+      "round": "Semana 15",
+      "homeTeam": "nfl.los-angeles-chargers",
+      "awayTeam": "nfl.san-francisco-49ers",
+      "homeScore": 21,
+      "awayScore": 31,
       "neutralSite": false
     }
   ]
