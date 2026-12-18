@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "16 dic – 20 dic",
-  "updatedAt": "2026-12-17T21:28:33.729Z",
+  "updatedAt": "2026-12-18T02:40:49.485Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -9559,6 +9559,32 @@
       ]
     },
     {
+      "teamId": "nhl.st-louis-blues",
+      "name": "St. Louis Blues",
+      "shortName": "Blues",
+      "code": "STL",
+      "logoUrl": "/brand/official/nhl/st-louis-blues.png",
+      "played": 36,
+      "won": 18,
+      "drawn": 0,
+      "lost": 14,
+      "goalsFor": 118,
+      "goalsAgainst": 119,
+      "points": 40,
+      "conference": "Oeste",
+      "division": "Central",
+      "otLosses": 4,
+      "winPct": 0.5,
+      "seed": 8,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.montreal-canadiens",
       "name": "Montréal Canadiens",
       "shortName": "Canadiens",
@@ -9590,24 +9616,24 @@
       "shortName": "Bruins",
       "code": "BOS",
       "logoUrl": "/brand/official/nhl/boston-bruins.png",
-      "played": 33,
+      "played": 34,
       "won": 19,
       "drawn": 0,
-      "lost": 13,
-      "goalsFor": 115,
-      "goalsAgainst": 100,
+      "lost": 14,
+      "goalsFor": 118,
+      "goalsAgainst": 105,
       "points": 39,
       "conference": "Este",
       "division": "Atlántico",
       "otLosses": 1,
-      "winPct": 0.576,
+      "winPct": 0.559,
       "seed": 7,
       "form": [
-        "L",
         "W",
         "L",
         "L",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -9627,7 +9653,7 @@
       "division": "Central",
       "otLosses": 5,
       "winPct": 0.472,
-      "seed": 8,
+      "seed": 9,
       "form": [
         "L",
         "W",
@@ -9659,32 +9685,6 @@
         "W",
         "W",
         "W",
-        "L"
-      ]
-    },
-    {
-      "teamId": "nhl.st-louis-blues",
-      "name": "St. Louis Blues",
-      "shortName": "Blues",
-      "code": "STL",
-      "logoUrl": "/brand/official/nhl/st-louis-blues.png",
-      "played": 35,
-      "won": 17,
-      "drawn": 0,
-      "lost": 14,
-      "goalsFor": 113,
-      "goalsAgainst": 116,
-      "points": 38,
-      "conference": "Oeste",
-      "division": "Central",
-      "otLosses": 4,
-      "winPct": 0.486,
-      "seed": 9,
-      "form": [
-        "W",
-        "L",
-        "L",
-        "L",
         "L"
       ]
     },
@@ -9798,24 +9798,24 @@
       "shortName": "Capitals",
       "code": "WSH",
       "logoUrl": "/brand/official/nhl/washington-capitals.png",
-      "played": 31,
+      "played": 32,
       "won": 18,
       "drawn": 0,
-      "lost": 13,
-      "goalsFor": 115,
-      "goalsAgainst": 103,
+      "lost": 14,
+      "goalsFor": 116,
+      "goalsAgainst": 107,
       "points": 36,
       "conference": "Este",
       "division": "Metropolitana",
       "otLosses": 0,
-      "winPct": 0.581,
+      "winPct": 0.563,
       "seed": 11,
       "form": [
         "W",
         "W",
         "W",
         "W",
-        "W"
+        "L"
       ]
     },
     {
@@ -9824,24 +9824,24 @@
       "shortName": "Kraken",
       "code": "SEA",
       "logoUrl": "/brand/official/nhl/seattle-kraken.png",
-      "played": 32,
+      "played": 33,
       "won": 15,
       "drawn": 0,
       "lost": 13,
-      "goalsFor": 109,
-      "goalsAgainst": 114,
-      "points": 34,
+      "goalsFor": 112,
+      "goalsAgainst": 118,
+      "points": 35,
       "conference": "Oeste",
       "division": "Pacífico",
-      "otLosses": 4,
-      "winPct": 0.469,
+      "otLosses": 5,
+      "winPct": 0.455,
       "seed": 12,
       "form": [
+        "L",
+        "L",
+        "L",
         "W",
-        "L",
-        "L",
-        "L",
-        "W"
+        "L"
       ]
     },
     {
@@ -9867,6 +9867,32 @@
         "L",
         "W",
         "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "nhl.columbus-blue-jackets",
+      "name": "Columbus Blue Jackets",
+      "shortName": "Blue Jackets",
+      "code": "CBJ",
+      "logoUrl": "/brand/official/nhl/columbus-blue-jackets.png",
+      "played": 33,
+      "won": 15,
+      "drawn": 0,
+      "lost": 17,
+      "goalsFor": 87,
+      "goalsAgainst": 106,
+      "points": 31,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 1,
+      "winPct": 0.455,
+      "seed": 13,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "L",
         "W"
       ]
     },
@@ -9913,7 +9939,7 @@
       "division": "Metropolitana",
       "otLosses": 2,
       "winPct": 0.412,
-      "seed": 13,
+      "seed": 14,
       "form": [
         "W",
         "W",
@@ -9939,7 +9965,7 @@
       "division": "Atlántico",
       "otLosses": 6,
       "winPct": 0.343,
-      "seed": 14,
+      "seed": 15,
       "form": [
         "L",
         "L",
@@ -9949,29 +9975,29 @@
       ]
     },
     {
-      "teamId": "nhl.columbus-blue-jackets",
-      "name": "Columbus Blue Jackets",
-      "shortName": "Blue Jackets",
-      "code": "CBJ",
-      "logoUrl": "/brand/official/nhl/columbus-blue-jackets.png",
-      "played": 32,
-      "won": 14,
+      "teamId": "nhl.detroit-red-wings",
+      "name": "Detroit Red Wings",
+      "shortName": "Red Wings",
+      "code": "DET",
+      "logoUrl": "/brand/official/nhl/detroit-red-wings.png",
+      "played": 34,
+      "won": 12,
       "drawn": 0,
       "lost": 17,
-      "goalsFor": 83,
-      "goalsAgainst": 103,
+      "goalsFor": 89,
+      "goalsAgainst": 106,
       "points": 29,
       "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 1,
-      "winPct": 0.438,
-      "seed": 15,
+      "division": "Atlántico",
+      "otLosses": 5,
+      "winPct": 0.353,
+      "seed": 16,
       "form": [
-        "W",
-        "W",
         "L",
         "L",
-        "L"
+        "L",
+        "W",
+        "W"
       ]
     },
     {
@@ -9998,32 +10024,6 @@
         "L",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "nhl.detroit-red-wings",
-      "name": "Detroit Red Wings",
-      "shortName": "Red Wings",
-      "code": "DET",
-      "logoUrl": "/brand/official/nhl/detroit-red-wings.png",
-      "played": 33,
-      "won": 11,
-      "drawn": 0,
-      "lost": 17,
-      "goalsFor": 85,
-      "goalsAgainst": 105,
-      "points": 27,
-      "conference": "Este",
-      "division": "Atlántico",
-      "otLosses": 5,
-      "winPct": 0.333,
-      "seed": 16,
-      "form": [
-        "L",
-        "L",
-        "L",
-        "L",
-        "W"
       ]
     },
     {

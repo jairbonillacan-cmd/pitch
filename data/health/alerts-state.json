@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-18T01:38:07Z",
+  "updatedAtUtc": "2026-12-18T02:41:24.695Z",
   "openIncidents": {
     "stale::calendario::nba": {
       "incidentKey": "stale::calendario::nba",
@@ -9,11 +9,11 @@
       "targetLabel": "NBA · Calendario y resultados",
       "league": "nba",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 4.2 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 0 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-17T11:14:42.402Z",
-      "lastSeenAtUtc": "2026-12-18T01:38:07Z",
+      "lastSeenAtUtc": "2026-12-18T02:41:24.695Z",
       "emailedAtUtc": null,
-      "occurrences": 6
+      "occurrences": 7
     }
   }
 }

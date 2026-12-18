@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nhl",
-  "observedAt": "2026-12-17T21:28:33.729Z",
+  "observedAt": "2026-12-18T02:40:49.485Z",
   "source": "espn-public-nhl",
   "coverageStatus": "ok",
   "entries": [
@@ -237,6 +237,26 @@
     },
     {
       "teamId": "nhl.detroit-red-wings",
+      "player": "Nate Danielson",
+      "position": "C",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-18T02:02:00.000Z"
+    },
+    {
+      "teamId": "nhl.detroit-red-wings",
+      "player": "John Gibson",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Parte médico reservado",
+      "injuryType": "Undisclosed",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-17T23:54:00.000Z"
+    },
+    {
+      "teamId": "nhl.detroit-red-wings",
       "player": "Sam Montembeault",
       "position": "G",
       "status": "Baja",
@@ -254,16 +274,6 @@
       "injuryType": "Lower Body",
       "returnDate": "2026-12-20",
       "reportedAt": "2026-12-17T13:57:00.000Z"
-    },
-    {
-      "teamId": "nhl.detroit-red-wings",
-      "player": "John Gibson",
-      "position": "G",
-      "status": "Duda",
-      "detail": "Parte médico reservado",
-      "injuryType": "Undisclosed",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-16T14:26:00.000Z"
     },
     {
       "teamId": "nhl.detroit-red-wings",
@@ -587,6 +597,16 @@
     },
     {
       "teamId": "nhl.pittsburgh-penguins",
+      "player": "Rickard Rakell",
+      "position": "RW",
+      "status": "Duda",
+      "detail": "Upper Body",
+      "injuryType": "Upper Body",
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-18T02:30:00.000Z"
+    },
+    {
+      "teamId": "nhl.pittsburgh-penguins",
       "player": "Blake Lizotte",
       "position": "C",
       "status": "Baja",
@@ -692,18 +712,8 @@
       "status": "Baja",
       "detail": "Lower Body",
       "injuryType": "Lower Body",
-      "returnDate": "2026-12-17",
+      "returnDate": "2026-12-18",
       "reportedAt": "2026-10-25T17:08:00.000Z"
-    },
-    {
-      "teamId": "nhl.st-louis-blues",
-      "player": "Robert Thomas",
-      "position": "C",
-      "status": "Duda",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-16T19:00:00.000Z"
     },
     {
       "teamId": "nhl.st-louis-blues",
@@ -734,16 +744,6 @@
       "injuryType": "Ankle",
       "returnDate": "2027-07-01",
       "reportedAt": "2026-10-13T01:42:00.000Z"
-    },
-    {
-      "teamId": "nhl.tampa-bay-lightning",
-      "player": "Nikita Kucherov",
-      "position": "RW",
-      "status": "Duda",
-      "detail": "Upper Body",
-      "injuryType": "Upper Body",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-17T16:10:00.000Z"
     },
     {
       "teamId": "nhl.tampa-bay-lightning",
@@ -864,16 +864,6 @@
       "injuryType": "Knee",
       "returnDate": "2026-12-30",
       "reportedAt": "2026-09-29T04:30:00.000Z"
-    },
-    {
-      "teamId": "nhl.utah-mammoth",
-      "player": "Mikhail Sergachev",
-      "position": "D",
-      "status": "Baja",
-      "detail": "Lower Body",
-      "injuryType": "Lower Body",
-      "returnDate": "2026-12-17",
-      "reportedAt": "2026-12-17T18:42:00.000Z"
     },
     {
       "teamId": "nhl.utah-mammoth",
