@@ -115,7 +115,7 @@
 }
 
 .pl-auth--login {
-  --pl-login-ease: var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
+  --pl-login-ease: var(--ease-out);
 }
 
 @media (prefers-reduced-motion: no-preference) {

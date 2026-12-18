@@ -2580,7 +2580,7 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
 }
 @media (prefers-reduced-motion: no-preference) {
   .pl-lp--clean {
-    --pl-landing-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --pl-landing-ease: var(--ease-out);
   }
 
   .pl-lp--clean .pl-lp-mobile-menu {

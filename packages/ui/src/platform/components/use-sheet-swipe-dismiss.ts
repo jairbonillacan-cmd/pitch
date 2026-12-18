@@ -400,7 +400,7 @@ export function useSheetSwipeDismiss({
     state.offsetY > 0 || state.dragging
       ? {
           transform: `translate3d(0, ${state.offsetY}px, 0)`,
-          transition: state.dragging || reduced ? "none" : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+          transition: state.dragging || reduced ? "none" : "transform 220ms var(--ease-drawer)",
           willChange: state.dragging ? "transform" : undefined,
         }
       : {};

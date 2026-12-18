@@ -399,7 +399,7 @@ html[data-theme="light"] :is(.pl-lh-follow-btn:not(.is-on):not([aria-pressed="tr
   :is(.pl-header-sportband, .pl-header-leagueband) .pl-astro-sport-tab {
     transition:
       color 180ms ease,
-      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 180ms var(--ease-out);
   }
   :is(.pl-header-sportband, .pl-header-leagueband) .pl-astro-sport-tab::after {
     transition:
@@ -1674,7 +1674,7 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   padding: 2px 0;
   transition:
     color 170ms ease,
-    transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 170ms var(--ease-out);
 }
 
 .pl-team-crumb-link:hover {
@@ -1719,7 +1719,7 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
   border-radius: 8px;
   transition:
     color 170ms ease,
-    transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 170ms var(--ease-out);
 }
 
 .pl-team-link:hover,
@@ -2425,7 +2425,7 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
 .mobile-dock .seg-btn,
 .pl-parlay-fab {
     transition:
-      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 120ms var(--ease-out),
       background-color 150ms ease,
       border-color 150ms ease,
       color 150ms ease;
@@ -2627,7 +2627,7 @@ html[data-theme="light"] .pl-menu-seg button[aria-pressed="true"] {
 ::view-transition-old(pl-team-hero),
 ::view-transition-new(pl-team-hero) {
   animation-duration: 210ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-out);
   height: 100%;
 }
 
