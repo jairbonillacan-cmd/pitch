@@ -7,7 +7,7 @@ export function CountUpNumber({
   value,
   decimals = 1,
   durationMs = 650,
-  changeDurationMs = 420,
+  changeDurationMs = 240,
   delayMs = 0,
   format,
 }: {

@@ -236,15 +236,12 @@ html[data-theme="light"] {
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 140ms ease;
 }
 
-.pl-atom-node-trigger:hover {
-  transform: scale(1.05);
-}
-
-.pl-atom-node-trigger:hover .pl-atom-player-tag {
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-atom-node-trigger:hover .pl-atom-player-tag {
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-atom-jersey {

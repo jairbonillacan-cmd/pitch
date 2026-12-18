@@ -20,35 +20,10 @@
   }
 }
 
-@keyframes pl-precio-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @keyframes pl-precio-note {
   from {
     opacity: 0;
     transform: translateY(-3px);
-  }
-}
-
-@keyframes pl-precio-reveal {
-  from {
-    opacity: 1;
-    transform: translateY(20px);
-  }
-}
-
-@keyframes pl-lp-ultra-spectrum {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 200% 50%;
   }
 }
 
@@ -171,7 +146,7 @@ html[data-theme="light"] .pl-lp--precio .pl-lp-price-amount {
     oklch(0.85 0.15 174) 88%,
     oklch(0.82 0.16 230) 100%
   );
-  background-size: 200% 100%;
+  background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -206,48 +181,26 @@ html[data-theme="light"] .pl-lp-ultra-word {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pl-lp-ultra-word {
-    animation: pl-lp-ultra-spectrum 2.5s linear infinite;
-  }
-
   .pl-lp--precio #precio .pl-lp-pricing-copy > :not(.pl-lp-ultra-3d-stage) {
-    animation: pl-precio-rise 560ms var(--pl-precio-ease) backwards;
+    animation: pl-precio-rise 280ms var(--pl-precio-ease) backwards;
   }
 
   .pl-lp--precio #precio .pl-lp-pricing-copy > :nth-child(2) {
-    animation: pl-precio-rise-visible 560ms var(--pl-precio-ease) backwards;
+    animation: pl-precio-rise-visible 280ms var(--pl-precio-ease) backwards;
     animation-delay: 0ms;
   }
 
   .pl-lp--precio #precio .pl-lp-pricing-copy > :nth-child(3) {
-    animation-delay: 100ms;
+    animation-delay: 40ms;
   }
 
   .pl-lp--precio .pl-lp-pricing-card {
-    animation: pl-precio-card-in 640ms var(--pl-precio-ease) 90ms backwards;
+    animation: pl-precio-card-in 280ms var(--pl-precio-ease) 40ms backwards;
   }
 
   .pl-lp--precio .pl-lp-price-note-live {
     animation: pl-precio-note 220ms var(--pl-precio-ease) backwards;
   }
-
-  .pl-lp--precio .pl-lp-features > li {
-    animation: pl-precio-rise 420ms var(--pl-precio-ease) backwards;
-    animation-delay: calc(220ms + var(--pl-precio-i, 0) * 45ms);
-  }
-
-  .pl-lp--precio .pl-lp-features > li svg path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: pl-precio-draw 380ms var(--pl-precio-ease) backwards;
-    animation-delay: calc(280ms + var(--pl-precio-i, 0) * 45ms);
-  }
-
-  .pl-lp--precio .pl-lp-features > li:nth-child(2) { --pl-precio-i: 1; }
-  .pl-lp--precio .pl-lp-features > li:nth-child(3) { --pl-precio-i: 2; }
-  .pl-lp--precio .pl-lp-features > li:nth-child(4) { --pl-precio-i: 3; }
-  .pl-lp--precio .pl-lp-features > li:nth-child(5) { --pl-precio-i: 4; }
-  .pl-lp--precio .pl-lp-features > li:nth-child(n + 6) { --pl-precio-i: 5; }
 
   .pl-lp--precio .pl-lp-btn,
   .pl-lp--precio .pl-lp-billing-toggle .pl-lp-tab {
@@ -258,24 +211,10 @@ html[data-theme="light"] .pl-lp-ultra-word {
       border-color 150ms ease;
   }
 
-  .pl-lp--precio .pl-lp-btn:hover {
-    transform: translateY(-1px);
-  }
-
   .pl-lp--precio .pl-lp-btn:active,
   .pl-lp--precio .pl-lp-billing-toggle .pl-lp-tab:active {
     transform: scale(0.98);
     transition-duration: 75ms;
-  }
-
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .pl-lp--precio #referidos .pl-lp-section-head,
-    .pl-lp--precio #referidos .pl-lp-steps > li,
-    .pl-lp--precio .pl-lp-h2--faq {
-      animation: pl-precio-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
   }
 }
 }

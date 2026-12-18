@@ -1387,25 +1387,7 @@ button.pl-prof-badges-btn {
   color: var(--pl-text-secondary);
 }
 
-@keyframes pl-tab-fade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.pl-tabpanel.pl-auth-fade {
-  animation: pl-tab-fade 220ms var(--ease-out) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .pl-tabpanel.pl-auth-fade {
-    animation: none;
-  }
   .pl-utab,
   .pl-prof-btn,
   button.pl-prof-badges-btn,

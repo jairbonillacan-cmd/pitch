@@ -2092,12 +2092,12 @@
   font-weight: 700;
   outline: 2px solid transparent;
   outline-offset: 2px;
-  transition: transform 140ms ease;
+  transition: outline-color 140ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .pl-profile-editor-preset:hover .pl-profile-editor-preset-swatch {
-    transform: scale(1.05);
+    outline-color: var(--pl-border-strong);
   }
 }
 

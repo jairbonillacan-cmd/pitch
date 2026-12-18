@@ -630,14 +630,9 @@ dialog.pl-native-dialog .glass-lens {
     transition: none !important;
   }
 }
-@property --pl-ultra-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
 .pl-ultra-tag {
   --pl-ultra-ring: conic-gradient(
-    from var(--pl-ultra-angle),
+    from 0deg,
     oklch(0.72 0.21 25),
     oklch(0.84 0.17 85),
     oklch(0.8 0.2 150),
@@ -665,19 +660,6 @@ dialog.pl-native-dialog .glass-lens {
 }
 .pl-ultra-tag {
   box-shadow: 0 0 8px -3px oklch(0.66 0.23 300);
-}
-@keyframes pl-ultra-spin {
-  to {
-    --pl-ultra-angle: 360deg;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pl-ultra-tag {
-    animation: pl-ultra-spin 6s linear infinite;
-  }
-  .pl-ultra-tag:hover {
-    animation-duration: 2.4s;
-  }
 }
 
 .pl-verified {

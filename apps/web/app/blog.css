@@ -171,8 +171,8 @@
   border-radius: var(--radius-panel, 12px);
   background: var(--pl-surface);
   transition:
-    border-color var(--time-base, 180ms) var(--ease-out, ease-out),
-    transform var(--time-base, 180ms) var(--ease-out, ease-out);
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
 
 .pl-blog-card-title {
@@ -205,13 +205,9 @@
   outline-offset: 3px;
 }
 
-.pl-blog-card:has(.pl-blog-card-link:hover) {
-  border-color: color-mix(in srgb, var(--pl-brand) 45%, var(--pl-border));
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) {
   .pl-blog-card:has(.pl-blog-card-link:hover) {
-    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--pl-brand) 45%, var(--pl-border));
   }
 }
 

@@ -77,31 +77,6 @@ const INTRO_MS = 1600;
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-function spawnRipple(event: React.PointerEvent<HTMLElement>): void {
-  if (event.button !== 0 || prefersReducedMotion()) return;
-  const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".pl-auth-btn");
-  if (!button || button.disabled || typeof button.animate !== "function") return;
-  const rect = button.getBoundingClientRect();
-  const size = Math.max(rect.width, rect.height) * 2.2;
-  const ink = document.createElement("span");
-  ink.className = "pl-auth-ripple";
-  ink.setAttribute("aria-hidden", "true");
-  ink.style.width = `${size}px`;
-  ink.style.height = `${size}px`;
-  ink.style.left = `${event.clientX - rect.left - size / 2}px`;
-  ink.style.top = `${event.clientY - rect.top - size / 2}px`;
-  button.appendChild(ink);
-  const animation = ink.animate(
-    [
-      { transform: "scale(0)", opacity: 0.22 },
-      { transform: "scale(1)", opacity: 0 },
-    ],
-    { duration: 620, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
-  );
-  const cleanup = (): void => ink.remove();
-  animation.onfinish = cleanup;
-  animation.oncancel = cleanup;
-}
 function shakeElement(element: HTMLElement | null): void {
   if (!element || typeof element.animate !== "function" || prefersReducedMotion()) return;
   element.animate(
@@ -113,7 +88,7 @@ function shakeElement(element: HTMLElement | null): void {
       { transform: "translateX(3px)" },
       { transform: "translateX(0)" },
     ],
-    { duration: 420, easing: "cubic-bezier(0.36, 0.07, 0.19, 0.97)" },
+    { duration: 300, easing: "ease-out" },
   );
 }
 function EyeOffIcon(): React.JSX.Element {
@@ -323,7 +298,6 @@ export function LoginSurfaceV4({
   return (
     <div
       className={`pl-stage pl-auth pl-auth--login${intro ? " pl-auth--intro" : ""}`}
-      onPointerDown={spawnRipple}
     >
       <a className="skip-link" href="#main">
         Saltar al contenido principal

@@ -70,7 +70,7 @@
 @keyframes pl-login-pop {
   from {
     opacity: 0;
-    transform: scale(0.7) rotate(-8deg);
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
@@ -90,27 +90,6 @@
 @keyframes pl-login-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes pl-login-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
-
-@keyframes pl-login-sheen {
-  from {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-  to {
-    transform: translateX(220%) skewX(-18deg);
   }
 }
 
@@ -178,74 +157,20 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  .pl-auth--intro .pl-auth-split .psplit > span {
-    animation-duration: 520ms;
-    animation-delay: 120ms;
-  }
-
-  .pl-auth--intro .pl-auth-split .psplit > span:nth-child(2) {
-    animation-delay: 145ms;
-  }
-
-  .pl-auth--intro .pl-auth-split .psplit > span:nth-child(3) {
-    animation-delay: 170ms;
-  }
-}
-
 .pl-auth--login .pl-auth-btn {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    transform 160ms var(--pl-login-ease),
-    opacity 200ms ease;
-}
-
-.pl-auth--login .pl-auth-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms var(--pl-login-ease),
+    opacity 150ms ease;
 }
 
 .pl-auth--login .pl-auth-btn:active:not(:disabled) {
-  transform: translateY(0) scale(0.97);
+  transform: scale(0.97);
   transition-duration: 80ms;
-}
-.pl-auth--login .pl-auth-btn-primary::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 45%;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--pl-btn-primary-fg) 14%, transparent),
-    transparent
-  );
-  transform: translateX(-120%) skewX(-18deg);
-}
-
-.pl-auth--login .pl-auth-btn-primary:hover:not(:disabled)::before {
-  animation: pl-login-sheen 720ms var(--pl-login-ease);
-}
-
-.pl-auth--login .pl-auth-btn-social svg {
-  transition: transform 200ms var(--pl-login-ease);
-}
-
-.pl-auth--login .pl-auth-btn-social:hover:not(:disabled) svg {
-  transform: scale(1.1) rotate(-6deg);
-}
-.pl-auth-ripple {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-  background: currentColor;
-  opacity: 0;
 }
 
 .pl-auth--login .pl-auth-quiet {
@@ -288,46 +213,44 @@
 }
 
 .pl-auth--login .pl-auth-back-link svg {
-  transition: transform 200ms var(--pl-login-ease);
+  transition: transform 150ms var(--pl-login-ease);
 }
 
-.pl-auth--login .pl-auth-back-link:hover svg {
-  transform: translateX(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .pl-auth--login .pl-auth-back-link:hover svg {
+    transform: translateX(-3px);
+  }
 }
 
 .pl-auth--login .pl-auth-link {
   transition: text-decoration-color 200ms ease;
 }
 
-.pl-auth--login .pl-auth-promo-dot {
-  animation: pl-login-pulse 2.4s ease-in-out infinite;
-}
-
 .pl-auth--login .pl-auth-sent-icon {
-  animation: pl-login-pop 480ms var(--pl-login-ease) both;
+  animation: pl-login-pop 260ms var(--pl-login-ease) both;
 }
 
 .pl-auth--login .pl-auth-sent-icon svg rect,
 .pl-auth--login .pl-auth-sent-icon svg path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: pl-login-draw 700ms var(--pl-login-ease) 160ms forwards;
+  animation: pl-login-draw 320ms var(--pl-login-ease) 60ms forwards;
 }
 
 .pl-auth--login .pl-auth-sent-icon svg path {
-  animation-delay: 460ms;
-  animation-duration: 420ms;
+  animation-delay: 140ms;
+  animation-duration: 240ms;
 }
 
 .pl-auth--login .pl-auth-sent .pl-auth-title--sent,
 .pl-auth--login .pl-auth-sent .pl-auth-sent-copy,
 .pl-auth--login .pl-auth-sent .pl-auth-sent-actions {
-  animation: pl-login-rise 480ms var(--pl-login-ease) both;
+  animation: pl-login-rise 260ms var(--pl-login-ease) both;
 }
 
-.pl-auth--login .pl-auth-sent .pl-auth-title--sent { animation-delay: 120ms; }
-.pl-auth--login .pl-auth-sent .pl-auth-sent-copy { animation-delay: 180ms; }
-.pl-auth--login .pl-auth-sent .pl-auth-sent-actions { animation-delay: 260ms; }
+.pl-auth--login .pl-auth-sent .pl-auth-title--sent { animation-delay: 0ms; }
+.pl-auth--login .pl-auth-sent .pl-auth-sent-copy { animation-delay: 30ms; }
+.pl-auth--login .pl-auth-sent .pl-auth-sent-actions { animation-delay: 60ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .pl-auth--intro .pl-auth-header,
@@ -364,9 +287,7 @@
   }
 
   .pl-auth--intro .pl-auth-divider::before,
-  .pl-auth--intro .pl-auth-divider::after,
-  .pl-auth--login .pl-auth-btn-primary:hover:not(:disabled)::before,
-  .pl-auth--login .pl-auth-promo-dot {
+  .pl-auth--intro .pl-auth-divider::after {
     animation: none;
   }
 
@@ -376,10 +297,8 @@
     stroke-dashoffset: 0;
   }
 
-  .pl-auth--login .pl-auth-btn:hover:not(:disabled),
   .pl-auth--login .pl-auth-btn:active:not(:disabled),
   .pl-auth--login .pl-auth-quiet:active:not(:disabled),
-  .pl-auth--login .pl-auth-btn-social:hover:not(:disabled) svg,
   .pl-auth--login .pl-auth-back-link:hover svg {
     transform: none;
   }

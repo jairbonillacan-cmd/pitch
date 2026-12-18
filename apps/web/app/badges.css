@@ -97,16 +97,20 @@
   gap: 10px;
   min-width: 0;
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    transform 170ms var(--ease-out);
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
 
-.pl-badge-tile:hover,
 .pl-badge-tile[data-tip-open="true"] {
   border-color: var(--pl-border-strong);
-  transform: translateY(-1.5px);
   z-index: 20;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pl-badge-tile:hover {
+    border-color: var(--pl-border-strong);
+    z-index: 20;
+  }
 }
 
 .pl-badge-tile:has(.pl-badge-tile-trigger:focus-visible) {
@@ -150,11 +154,7 @@
   place-items: center;
   background: color-mix(in srgb, var(--pl-brand) 10%, transparent);
   color: var(--pl-brand);
-  transition: transform 170ms var(--ease-out), background-color 160ms ease;
-}
-
-.pl-badge-tile:hover .pl-badge-tile-icon {
-  transform: scale(1.04);
+  transition: background-color 150ms ease;
 }
 
 .pl-badge-tile--locked .pl-badge-tile-icon {
@@ -403,11 +403,6 @@ a.pl-badge-state--private:focus-visible {
   .pl-badge-feature {
     transition: none;
   }
-
-  .pl-badge-tile:hover,
-  .pl-badge-tile[data-tip-open="true"] {
-    transform: none;
-  }
 }
 
 .pl-badge-icon-wrap {
@@ -430,12 +425,13 @@ a.pl-badge-state--private:focus-visible {
   background: transparent;
   cursor: pointer;
   line-height: 1;
-  transition: transform 140ms ease, background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
-.pl-badge-icon-btn:hover {
-  transform: scale(1.08);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-badge-icon-btn:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-badge-icon-btn:focus-visible {
@@ -647,9 +643,6 @@ a.pl-badge-state--private:focus-visible {
   .pl-badge-icon-btn,
   .pl-badge-icon-tip {
     transition: none;
-  }
-  .pl-badge-icon-btn:hover {
-    transform: none;
   }
 }
 
