@@ -91,29 +91,31 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
         <SofascoreEmptyState title="No has bloqueado a nadie. Puedes hacerlo desde el menú de cualquier publicación o perfil." />
       ) : (
         <ul className="pl-acct-blocked-list pl-soft-reveal" aria-label="Usuarios bloqueados">
-          {blocked.map((user) => (
-            <li key={user.userId} className="pl-acct-blocked-row" data-blocked-user={user.handle}>
-              <span className="pl-acct-blocked-copy">
-                <b className="pl-acct-prefs-row-title">{user.displayName}</b>
-                <span className="pl-acct-prefs-row-detail num">
-                  @{user.handle}
-                  {user.blockedAt ? ` · ${formatBlockedAt(user.blockedAt)}` : ""}
+          {blocked.map((user) => {
+            const blockedLabel = user.blockedAt ? formatBlockedAt(user.blockedAt) : "";
+            return (
+              <li key={user.userId} className="pl-acct-blocked-row" data-blocked-user={user.handle}>
+                <span className="pl-acct-blocked-copy">
+                  <b className="pl-acct-prefs-row-title">{user.displayName}</b>
+                  <span className="pl-acct-prefs-row-detail num">
+                    {[`@${user.handle}`, blockedLabel].filter(Boolean).join(" · ")}
+                  </span>
                 </span>
-              </span>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                className="pl-acct-blocked-btn"
-                aria-label={`Desbloquear a @${user.handle}`}
-                onPointerEnter={prefetchConfirmActionDialog}
-                onFocus={prefetchConfirmActionDialog}
-                onClick={() => setPending(user)}
-              >
-                Desbloquear
-              </Button>
-            </li>
-          ))}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="pl-acct-blocked-btn"
+                  aria-label={`Desbloquear a @${user.handle}`}
+                  onPointerEnter={prefetchConfirmActionDialog}
+                  onFocus={prefetchConfirmActionDialog}
+                  onClick={() => setPending(user)}
+                >
+                  Desbloquear
+                </Button>
+              </li>
+            );
+          })}
         </ul>
       )}
       <LazyConfirmActionDialog

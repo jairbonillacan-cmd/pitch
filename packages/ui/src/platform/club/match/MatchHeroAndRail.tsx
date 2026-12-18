@@ -369,7 +369,9 @@ export function MatchHeroScoreboard({
               </a>
             </h1>
             <span className="pl-match-hero-record">
-              {game.neutralSite ? "Sede neutral" : "Local"} · {game.home.record}
+              {[game.neutralSite ? "Sede neutral" : "Local", game.home.record]
+                .filter(Boolean)
+                .join(" · ")}
             </span>
           </div>
           <CrestPedestal size="lg" glowColor={homePrimary}>
@@ -390,7 +392,7 @@ export function MatchHeroScoreboard({
             <span className="pl-match-hero-eyebrow">Marcador final</span>
           ) : (
             <span className="pl-match-hero-eyebrow">
-              {game.dayLabel} · {game.kickoffLocal}
+              {[game.dayLabel, game.kickoffLocal].filter(Boolean).join(" · ")}
             </span>
           )}
 
@@ -405,7 +407,11 @@ export function MatchHeroScoreboard({
                 </span>
               ) : isFinished && hasForecast && game.projection ? (
                 <span className="pl-match-hero-sub num">
-                  {unit.plural === "puntos" ? "Puntos" : "Goles"} esperados:{" "}
+                  {unit.plural === "carreras"
+                    ? "Carreras esperadas"
+                    : unit.plural === "puntos"
+                      ? "Puntos esperados"
+                      : "Goles esperados"}:{" "}
                   {game.projection.total.toFixed(unit.decimals)}
                 </span>
               ) : isFinished && !hasForecast ? (
@@ -444,7 +450,11 @@ export function MatchHeroScoreboard({
                 data-match-hero-expected=""
               >
                 <span>
-                  {unit.plural === "puntos" ? "Puntos" : "Goles"} esperados:{" "}
+                  {unit.plural === "carreras"
+                    ? "Carreras esperadas"
+                    : unit.plural === "puntos"
+                      ? "Puntos esperados"
+                      : "Goles esperados"}:{" "}
                   {game.projection.home.toFixed(unit.decimals)} –{" "}
                   {game.projection.away.toFixed(unit.decimals)} · Total{" "}
                   {game.projection.total.toFixed(unit.decimals)}
@@ -499,7 +509,9 @@ export function MatchHeroScoreboard({
               </a>
             </h2>
             <span className="pl-match-hero-record">
-              {game.neutralSite ? "Sede neutral" : "Visita"} · {game.away.record}
+              {[game.neutralSite ? "Sede neutral" : "Visita", game.away.record]
+                .filter(Boolean)
+                .join(" · ")}
             </span>
           </div>
         </div>
@@ -558,7 +570,7 @@ export function MatchHeroScoreboard({
         <span className="pl-match-hero-meta-item">
           <MaestroIcon name="calendar" size={14} />
           <span className="num">
-            {game.dayLabel} · {game.kickoffLocal}
+            {[game.dayLabel, game.kickoffLocal].filter(Boolean).join(" · ")}
           </span>
         </span>
         {resolvedVenue ? (

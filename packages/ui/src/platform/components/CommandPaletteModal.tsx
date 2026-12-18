@@ -16,6 +16,7 @@ import {
   canonicalTeamHref,
   isNationalCompetition,
   isSafePublicLabel,
+  pluralEs,
 } from "@pitchlab/contracts/client";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { SofascoreTabs, type SofascoreTabItem } from "../../components/ui/primitives";
@@ -906,7 +907,7 @@ function CommandPaletteModalBody({
                             className="block truncate text-[11px]"
                             style={{ color: "var(--pl-text-muted)" }}
                           >
-                            {playerItem.teamName} · {playerItem.leagueLabel}
+                            {[playerItem.teamName, playerItem.leagueLabel].filter(Boolean).join(" · ")}
                           </span>
                         </span>
                       </span>
@@ -967,7 +968,7 @@ function CommandPaletteModalBody({
                             {[
                               refItem.leagueLabel,
                               refItem.country,
-                              `${refItem.matches} partidos`,
+                              pluralEs(refItem.matches, "partido", "partidos"),
                             ]
                               .filter(Boolean)
                               .join(" · ")}
@@ -1156,7 +1157,9 @@ function CommandPaletteModalBody({
                             className="text-xs"
                             style={{ color: "var(--pl-text-muted)" }}
                           >
-                            @{creator.handle} · {creator.specialty}
+                            {[creator.handle ? `@${creator.handle}` : "", creator.specialty]
+                              .filter(Boolean)
+                              .join(" · ")}
                           </span>
                         </span>
                       </span>

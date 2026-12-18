@@ -173,7 +173,7 @@ export function BillingTab({
             Emitimos tu factura CFDI 4.0 a solicitud, después de aprobar tu transferencia. Revisa
             aquí tus datos fiscales y envíalos con tu referencia{" "}
             <code className="pl-acct-mono">PL-...</code> a{" "}
-            <a href="mailto:soporte@pitchlab.mx" className="font-bold underline break-all">
+            <a href="mailto:soporte@pitchlab.mx" className="font-bold underline [overflow-wrap:anywhere]">
               soporte@pitchlab.mx
             </a>{" "}
             dentro del mismo mes calendario del pago.
@@ -232,6 +232,7 @@ export function BillingTab({
                 id="cfdi-razon"
                 name="razonSocial"
                 type="text"
+                maxLength={254}
                 value={razonSocial}
                 onChange={(e) => {
                   setRazonSocial(e.target.value.toUpperCase());

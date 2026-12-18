@@ -94,7 +94,7 @@ function renderRowFormDashes(
     <span
       className="pl-home-md-form-dashes"
       data-row-form-dashes=""
-      aria-label={`Forma últimos ${entries.length} partidos de ${teamName}: ${summary}`}
+      aria-label={`Forma ${entries.length === 1 ? "último partido" : `últimos ${entries.length} partidos`} de ${teamName}: ${summary}`}
       title={`${teamName}: ${summary}`}
     >
       {entries.map((entry, idx) => (

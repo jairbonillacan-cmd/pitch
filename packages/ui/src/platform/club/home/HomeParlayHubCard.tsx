@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
-import type { LeagueId } from "@pitchlab/contracts/client";
+import { pluralEs, type LeagueId } from "@pitchlab/contracts/client";
 import { LeagueBadge } from "../../../league-badge";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
@@ -258,7 +258,7 @@ export function HomeParlayHubCard({
         }
       >
         <MaestroIcon name="layers" size={14} />
-        <span>Armar {effectiveAutoCount} selecciones</span>
+        <span>Armar {pluralEs(effectiveAutoCount, "selección", "selecciones")}</span>
       </button>
     </div>
   );
@@ -488,7 +488,7 @@ export function HomeParlayHubCard({
                   <Suspense fallback={null}>
                     <LazyConfirmActionDialog
                       open={confirmClearOpen}
-                      title={`¿Vaciar parlay de ${legs.length} selecciones?`}
+                      title={`¿Vaciar parlay de ${pluralEs(legs.length, "selección", "selecciones")}?`}
                       description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
                       confirmLabel="Vaciar boleto"
                       onConfirm={clearParlay}

@@ -22,7 +22,10 @@ function FormPills({
   return (
     <span className="pl-clean-form">
       <span className="sr-only">
-        Últimos {form.length} partidos de {teamName}: {form.join(", ")}
+        {form.length === 1
+          ? `Último partido de ${teamName}`
+          : `Últimos ${form.length} partidos de ${teamName}`}
+        : {form.join(", ")}
       </span>
       {form.map((res, idx) => (
         <span key={`${teamName}-${idx}`} className="pl-clean-form-pill" data-res={res} aria-hidden="true">
@@ -48,7 +51,15 @@ function MatchForecast({ card }: { card: LandingHeroLeagueCard }): React.JSX.Ele
         <p className="pl-clean-match-meta">
           {card.status === "FT" && <strong className="pl-clean-status-badge">Partido finalizado · Pronóstico previo</strong>}
           {card.status === "LIVE" && <strong className="pl-clean-status-badge pl-clean-status-badge--live">En juego · Pronóstico previo</strong>}
-          <span className="pl-clean-meta-line">{card.roundLabel} · <span>{card.whenLabel}</span></span>
+          <span className="pl-clean-meta-line">
+            {card.roundLabel ? (
+              <>
+                {card.roundLabel}
+                {card.whenLabel ? " · " : null}
+              </>
+            ) : null}
+            {card.whenLabel ? <span>{card.whenLabel}</span> : null}
+          </span>
         </p>
         <div className="pl-clean-teams">
           {card.splitProbabilities.map((chance, index) => {

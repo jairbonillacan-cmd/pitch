@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, lazy, useCallback, useId, useMemo, useState } from "react";
-import { canonicalGameHref } from "@pitchlab/contracts/client";
+import { canonicalGameHref, pluralEs } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -453,8 +453,8 @@ export function HistorialClubView({
         value: String(scoped.length),
         delta:
           league === "all"
-            ? `${byLeague.length} ligas · ${decidedScoped.length} calificados`
-            : `${decidedScoped.length} calificados`,
+            ? `${pluralEs(byLeague.length, "liga", "ligas")} · ${pluralEs(decidedScoped.length, "calificado", "calificados")}`
+            : pluralEs(decidedScoped.length, "calificado", "calificados"),
       },
       {
         id: "hit",
@@ -868,7 +868,7 @@ export function HistorialClubView({
                         ariaLabel="Agrupación del rendimiento"
                       />
                     ) : (
-                      <span>{activeBreakdownRows.length} mercados</span>
+                      <span>{pluralEs(activeBreakdownRows.length, "mercado", "mercados")}</span>
                     )
                   }
                 >

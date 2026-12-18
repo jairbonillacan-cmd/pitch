@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, lazy, memo, useCallback, useMemo } from "react";
-import { canonicalGameHref, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
+import { canonicalGameHref, pluralEs, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import { Button } from "../../../components/ui/primitives";
 import { LeagueBadge, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue, isPickUnlocked } from "../../access-guard";
@@ -317,23 +317,28 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
             <strong className="pl-scr-entity-name">{entityTitle}</strong>
             <span className="pl-scr-entity-meta">
               {isPlayerPick ? (
-                <>
-                  <TeamBadge
-                    league={game.league}
-                    slug={playerMeta!.teamSlug ?? playerTeam.slug}
-                    name={playerMeta!.teamName}
-                    logoUrl={playerTeam.logoUrl}
-                    size={13}
-                  />
-                  <span>{playerMeta!.teamName}</span>
-                </>
-              ) : (
+                playerMeta!.teamName ? (
+                  <>
+                    <TeamBadge
+                      league={game.league}
+                      slug={playerMeta!.teamSlug ?? playerTeam.slug}
+                      name={playerMeta!.teamName}
+                      logoUrl={playerTeam.logoUrl}
+                      size={13}
+                    />
+                    <span>{playerMeta!.teamName}</span>
+                  </>
+                ) : null
+              ) : game.leagueLabel ? (
                 <span>{game.leagueLabel}</span>
-              )}
-              <span className="pl-scr-meta-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="num">{timeOrClock}</span>
+              ) : null}
+              {(isPlayerPick ? Boolean(playerMeta!.teamName) : Boolean(game.leagueLabel)) &&
+              Boolean(timeOrClock) ? (
+                <span className="pl-scr-meta-sep" aria-hidden="true">
+                  ·
+                </span>
+              ) : null}
+              {timeOrClock ? <span className="num">{timeOrClock}</span> : null}
             </span>
             {isPlayerPick && playerMeta!.position ? (
               <span className="pl-scr-entity-pos">{playerMeta!.position}</span>
@@ -448,8 +453,8 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
             ariaLabel={`Evidencia histórica observada para ${pick.label}`}
           />
         ) : (
-          <span className="pl-scr-ev-fallback">
-            {pick.rationale ? pick.rationale.slice(0, 76) : "Pick del modelo"}
+          <span className="pl-scr-ev-fallback line-clamp-2">
+            {pick.rationale || "Pick del modelo"}
           </span>
         )}
       </td>
@@ -463,7 +468,7 @@ export const ScreenerPickRow = memo(function ScreenerPickRow({
             <span
               className="pl-scr-conv-badge num"
               data-picks-convergence={item.convergenceCount}
-              title={`${item.convergenceCount} ventanas históricas alineadas (≥ 65 %)`}
+              title={`${pluralEs(item.convergenceCount, "ventana histórica alineada", "ventanas históricas alineadas")} (≥ 65 %)`}
             >
               <span>{item.convergenceCount}</span>
               <MaestroIcon name="flame" size={11} />

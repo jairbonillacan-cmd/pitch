@@ -12,7 +12,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import { type LiveScoreboardEntry } from "@pitchlab/contracts/client";
+import { pluralEs, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreEmptyState,
@@ -2004,7 +2004,7 @@ export function PicksFinderClubView({
                   <div className="pl-scr-group">
                     <ScreenerPickTable
                       items={visibleFlatRows}
-                      caption={`${rows.length} picks filtrados`}
+                      caption={pluralEs(rows.length, "pick filtrado", "picks filtrados")}
                       showMatchMeta
                       tableKey="flat"
                       timing={deferredListTiming}
