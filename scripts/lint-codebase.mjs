@@ -158,6 +158,10 @@ const CSS_JANK_BACKDROP_RE =
 const CSS_JANK_TRANSITION_ALL_RE = /(?<![\w-])transition-all(?![\w-])/g;
 const CSS_JANK_BOX_SHADOW_RE =
   /(?<![\w-])transition(?:-property|Property)?\s*:\s*[^;{}]*\bbox-shadow\b/gi;
+const CSS_JANK_CUBIC_BEZIER_RE =
+  /\bcubic-bezier\(\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*\)/gi;
+const CSS_JANK_EASE_IN_RE =
+  /(?<![\w-])(?:transition|animation)(?:-timing-function)?\s*:\s*[^;{}]*(?<![\w-])ease-in(?!-out)(?![\w-])/gi;
 const FORBIDDEN_UI_COPY_QUICK_RE = /confianza|datos\s+(?:completos|parciales)/i;
 const FORBIDDEN_UI_COPY_RE = /\bConfianza\s+\d+|\bDatos\s+(?:completos|parciales)\b/gi;
 const FORBIDDEN_MATH_JARGON_QUICK_RE =
@@ -2500,6 +2504,65 @@ function evaluateFile(rel, content, ctx = null) {
             ),
           );
         }
+      }
+    }
+  }
+
+  if (
+    (rel.startsWith("apps/web/") || rel.startsWith("packages/ui/src/")) &&
+    (rel.endsWith(".css") || rel.endsWith(".ts") || rel.endsWith(".tsx")) &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !STORYBOOK_CSS_ALLOWLIST.has(rel)
+  ) {
+    const noCmt = scanned.codeWithoutComments;
+    const isProdAppCss = rel.startsWith("apps/web/app/") && isCss;
+    if (/cubic-bezier/i.test(noCmt)) {
+      const re = new RegExp(CSS_JANK_CUBIC_BEZIER_RE.source, CSS_JANK_CUBIC_BEZIER_RE.flags);
+      let match;
+      while ((match = re.exec(noCmt)) !== null) {
+        const y1 = Number.parseFloat(match[2]);
+        const y2 = Number.parseFloat(match[4]);
+        const line = lineAtOffset(getLineStarts(), match.index);
+        const isBouncy =
+          Number.isFinite(y1) && Number.isFinite(y2) && (y1 < 0 || y1 > 1 || y2 < 0 || y2 > 1);
+        if (isBouncy) {
+          immediateErrors.push(
+            formatDiagnostic(
+              "no-css-jank",
+              rel,
+              line,
+              `Curva cubic-bezier con rebote (${match[0]}) prohibida en interfaz`,
+              "Introduce rebote artificial en una interfaz de datos y viola ADR-065",
+              "var(--ease-out), var(--ease-in-out) o var(--ease-drawer) definidos en @pitchlab/tokens",
+            ),
+          );
+        } else if (isProdAppCss) {
+          immediateErrors.push(
+            formatDiagnostic(
+              "no-css-jank",
+              rel,
+              line,
+              `Curva cubic-bezier literal (${match[0]}) fuera de @pitchlab/tokens`,
+              "Fragmenta las curvas de movimiento fuera de los 3 tokens canónicos de ADR-065",
+              "var(--ease-out), var(--ease-in-out) o var(--ease-drawer) definidos en @pitchlab/tokens",
+            ),
+          );
+        }
+      }
+    }
+    if (isProdAppCss && /(?<![\w-])ease-in(?!-out)(?![\w-])/i.test(noCmt)) {
+      for (const hit of collectMatchLines(noCmt, CSS_JANK_EASE_IN_RE, getLineStarts)) {
+        immediateErrors.push(
+          formatDiagnostic(
+            "no-css-jank",
+            rel,
+            hit.line,
+            "Curva ease-in prohibida en interfaz de producción",
+            "Arranca lento, se siente pesada y viola ADR-065",
+            "var(--ease-out), var(--ease-in-out) o var(--ease-drawer) definidos en @pitchlab/tokens",
+          ),
+        );
       }
     }
   }

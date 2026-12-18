@@ -1142,6 +1142,54 @@ test("no-forbidden-math-jargon cubre los 12 términos de ADR-064 en JSX, atribut
   }
 });
 
+test("no-css-jank bloquea curvas cubic-bezier con rebote, ease-in y cubic-bezier literales en apps/web/app/*.css (ADR-065)", async () => {
+  const rootDir = createTempWorkspace({
+    "apps/web/app/bad-motion.css": [
+      ".bouncy { animation: pop 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }",
+      ".literal { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }",
+      ".sluggish { transition: opacity 180ms ease-in; }",
+      ".sluggish-fn { animation-timing-function: ease-in; }",
+    ].join("\n"),
+    "packages/ui/src/BounceWidget.ts": [
+      'export const bad = "transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)";',
+      'export const negBounce = "transform 220ms cubic-bezier(0.3, -0.2, 0.5, 1)";',
+    ].join("\n"),
+    "apps/web/app/good-motion.css": [
+      ".ok {",
+      "  transition: transform 180ms var(--ease-out), opacity 160ms ease-in-out;",
+      "  animation-timing-function: var(--ease-drawer);",
+      "}",
+      ".ease-in-class { color: var(--pl-text); }",
+    ].join("\n"),
+    "packages/ui/src/BounceWidget.stories.tsx":
+      'export const Story = () => <div style={{ transition: "transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1)" }} />;\n',
+    "apps/web/app/legacy-d1-storybook.css":
+      ".legacy { transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); animation-timing-function: ease-in; }\n",
+  });
+  try {
+    const result = await runLint({ rootDir });
+    assert.equal(result.ok, false);
+    const hits = result.errors.filter((e) => e.startsWith("[no-css-jank]"));
+    assert.equal(hits.length, 6, hits.join("\n"));
+    assertInstructiveDiagnostic(hits[0], "no-css-jank", "apps/web/app/bad-motion.css", 1);
+    assert.ok(hits[0].includes("rebote") && hits[0].includes("ADR-065"), hits[0]);
+    assertInstructiveDiagnostic(hits[1], "no-css-jank", "apps/web/app/bad-motion.css", 2);
+    assert.ok(hits[1].includes("literal") && hits[1].includes("ADR-065"), hits[1]);
+    assertInstructiveDiagnostic(hits[2], "no-css-jank", "apps/web/app/bad-motion.css", 3);
+    assert.ok(hits[2].includes("ease-in") && hits[2].includes("ADR-065"), hits[2]);
+    assertInstructiveDiagnostic(hits[3], "no-css-jank", "apps/web/app/bad-motion.css", 4);
+    assert.ok(hits[3].includes("ease-in") && hits[3].includes("ADR-065"), hits[3]);
+    assertInstructiveDiagnostic(hits[4], "no-css-jank", "packages/ui/src/BounceWidget.ts", 1);
+    assertInstructiveDiagnostic(hits[5], "no-css-jank", "packages/ui/src/BounceWidget.ts", 2);
+    assert.ok(
+      hits.every((e) => !e.includes("good-motion.css") && !e.includes("BounceWidget.stories.tsx") && !e.includes("legacy-d1-storybook.css")),
+      hits.join("\n"),
+    );
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
 test("el propio scripts/lint-codebase.mjs pasa en modo --strict-files con cero deuda y los tests tienen cero comentarios", () => {
   const selfCheck = runCli(["--strict-files", "scripts/lint-codebase.mjs"]);
   assert.equal(selfCheck.status, 0, selfCheck.stderr);

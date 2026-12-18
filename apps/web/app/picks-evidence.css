@@ -386,7 +386,7 @@
   .pl-bb-dialog {
     transition-property: opacity, transform, display, overlay;
     transition-duration: 0.22s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-timing-function: var(--ease-drawer);
     transition-behavior: allow-discrete;
   }
 
