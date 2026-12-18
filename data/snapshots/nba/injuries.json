@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "nba",
-  "observedAt": "2026-12-18T11:38:08.611Z",
+  "observedAt": "2026-12-18T16:36:55.190Z",
   "source": "espn-public-nba",
   "coverageStatus": "ok",
   "entries": [
@@ -87,13 +87,13 @@
     },
     {
       "teamId": "nba.brooklyn-nets",
-      "player": "Moritz Wagner",
-      "position": "C",
-      "status": "Baja",
-      "detail": "Rodilla",
-      "injuryType": "Knee",
+      "player": "Egor Demin",
+      "position": "G",
+      "status": "Duda",
+      "detail": "Enfermedad",
+      "injuryType": "Illness",
       "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-17T21:04:00.000Z"
+      "reportedAt": "2026-12-18T15:33:00.000Z"
     },
     {
       "teamId": "nba.brooklyn-nets",
@@ -709,11 +709,21 @@
       "teamId": "nba.new-york-knicks",
       "player": "Mohamed Diawara",
       "position": "F",
-      "status": "Duda",
+      "status": "Baja",
       "detail": "Gemelo",
       "injuryType": "Calf",
-      "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-17T14:55:00.000Z"
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-18T15:23:00.000Z"
+    },
+    {
+      "teamId": "nba.new-york-knicks",
+      "player": "Miles McBride",
+      "position": "G",
+      "status": "Baja",
+      "detail": "Ingle",
+      "injuryType": "Groin",
+      "returnDate": "2026-12-21",
+      "reportedAt": "2026-12-18T15:22:00.000Z"
     },
     {
       "teamId": "nba.new-york-knicks",
@@ -724,16 +734,6 @@
       "injuryType": "Foot",
       "returnDate": "2026-12-23",
       "reportedAt": "2026-12-16T23:48:00.000Z"
-    },
-    {
-      "teamId": "nba.new-york-knicks",
-      "player": "Miles McBride",
-      "position": "G",
-      "status": "Baja",
-      "detail": "Ingle",
-      "injuryType": "Groin",
-      "returnDate": "2026-12-18",
-      "reportedAt": "2026-12-15T22:48:00.000Z"
     },
     {
       "teamId": "nba.oklahoma-city-thunder",
@@ -862,8 +862,8 @@
       "status": "Baja",
       "detail": "Espalda",
       "injuryType": "Back",
-      "returnDate": "2026-12-20",
-      "reportedAt": "2026-12-18T11:01:00.000Z"
+      "returnDate": "2026-12-18",
+      "reportedAt": "2026-12-18T16:01:00.000Z"
     },
     {
       "teamId": "nba.phoenix-suns",

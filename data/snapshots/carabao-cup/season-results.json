@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "carabao-cup",
   "season": "2026/27",
-  "updatedAt": "2026-12-16T04:58:44.178Z",
+  "updatedAt": "2026-12-18T16:37:00.083Z",
   "matches": [
     {
       "id": "carabao-cup-2026-08-01-tranmere-rover-rochdale-8fb9bb",
@@ -937,6 +937,39 @@
       "awayTeam": "carabao-cup.bradford-city",
       "homeScore": 5,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "carabao-cup-2026-12-16-crystal-palace-sunderland-3o5xz4",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T19:30:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "carabao-cup.crystal-palace",
+      "awayTeam": "carabao-cup.sunderland",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "carabao-cup-2026-12-16-liverpool-bournemouth-iyp3o5",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T20:00:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "carabao-cup.liverpool",
+      "awayTeam": "carabao-cup.bournemouth",
+      "homeScore": 4,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "carabao-cup-2026-12-17-fleetwood-town-everton-9dg2rt",
+      "date": "2026-12-17",
+      "startTime": "2026-12-17T20:00:00.000Z",
+      "round": "Quarterfinals",
+      "homeTeam": "carabao-cup.fleetwood-town",
+      "awayTeam": "carabao-cup.everton",
+      "homeScore": 0,
+      "awayScore": 4,
       "neutralSite": false
     }
   ]

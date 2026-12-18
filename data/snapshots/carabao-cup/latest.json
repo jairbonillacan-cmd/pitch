@@ -5,7 +5,7 @@
   "season": "carabao-cup-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 3",
-  "updatedAt": "2026-12-16T04:58:44.178Z",
+  "updatedAt": "2026-12-18T16:37:00.083Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -235,11 +235,11 @@
       "name": "Fleetwood Town",
       "shortName": "Fleetwood Town",
       "code": "FLE",
-      "forPerGame": 1.75,
-      "againstPerGame": 0.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.5699999999999998,
-      "adjustedAgainst": 0.97
+      "forPerGame": 1.4,
+      "againstPerGame": 1,
+      "gamesPlayed": 5,
+      "adjustedFor": 1.4272727272727272,
+      "adjustedAgainst": 1.2454545454545454
     },
     "carabao-cup.chesterfield": {
       "teamId": "carabao-cup.chesterfield",
@@ -895,11 +895,11 @@
       "name": "Everton",
       "shortName": "Everton",
       "code": "EVE",
-      "forPerGame": 2.6666666666666665,
-      "againstPerGame": 0.3333333333333333,
-      "gamesPlayed": 3,
-      "adjustedFor": 1.8555555555555554,
-      "adjustedAgainst": 1.0777777777777777
+      "forPerGame": 3,
+      "againstPerGame": 0.25,
+      "gamesPlayed": 4,
+      "adjustedFor": 2.07,
+      "adjustedAgainst": 0.97
     },
     "carabao-cup.chelsea": {
       "teamId": "carabao-cup.chelsea",
@@ -928,44 +928,44 @@
       "name": "Sunderland",
       "shortName": "Sunderland",
       "code": "SUN",
-      "forPerGame": 2,
+      "forPerGame": 1.3333333333333333,
       "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.5875,
-      "adjustedAgainst": 1.3375
+      "gamesPlayed": 3,
+      "adjustedFor": 1.411111111111111,
+      "adjustedAgainst": 1.2999999999999998
     },
     "carabao-cup.bournemouth": {
       "teamId": "carabao-cup.bournemouth",
       "name": "Bournemouth",
       "shortName": "Bournemouth",
       "code": "BOU",
-      "forPerGame": 3.5,
-      "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.9625,
-      "adjustedAgainst": 1.0875
+      "forPerGame": 3,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.9666666666666666,
+      "adjustedAgainst": 1.411111111111111
     },
     "carabao-cup.crystal-palace": {
       "teamId": "carabao-cup.crystal-palace",
       "name": "Crystal Palace",
       "shortName": "Crystal Palace",
       "code": "CRY",
-      "forPerGame": 2,
+      "forPerGame": 1.6666666666666667,
       "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.5875,
-      "adjustedAgainst": 1.0875
+      "gamesPlayed": 3,
+      "adjustedFor": 1.5222222222222221,
+      "adjustedAgainst": 0.9666666666666666
     },
     "carabao-cup.liverpool": {
       "teamId": "carabao-cup.liverpool",
       "name": "Liverpool FC",
       "shortName": "Liverpool",
       "code": "LIV",
-      "forPerGame": 2,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.5875,
-      "adjustedAgainst": 1.3375
+      "forPerGame": 2.6666666666666665,
+      "againstPerGame": 1.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.8555555555555554,
+      "adjustedAgainst": 1.411111111111111
     },
     "carabao-cup.arsenal": {
       "teamId": "carabao-cup.arsenal",
@@ -1025,108 +1025,6 @@
   },
   "games": [
     {
-      "id": "carabao-cup-2026-09-15-reading-brentford-xg8wrn",
-      "league": "carabao-cup",
-      "season": "carabao-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2026-09-15T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "carabao-cup.reading",
-        "league": "carabao-cup",
-        "name": "Reading",
-        "shortName": "Reading",
-        "code": "REA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1248/?bg=transparent"
-      },
-      "away": {
-        "id": "carabao-cup.brentford",
-        "league": "carabao-cup",
-        "name": "Brentford",
-        "shortName": "Brentford",
-        "code": "BRE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/16/?bg=transparent"
-      },
-      "referee": "Tom Nield",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 2,
-        "observedAt": "2026-12-16T04:58:44.178Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "carabao-cup-2026-09-15-ipswich-town-arsenal-k0bi4v",
-      "league": "carabao-cup",
-      "season": "carabao-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2026-09-15T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "carabao-cup.ipswich-town",
-        "league": "carabao-cup",
-        "name": "Ipswich Town",
-        "shortName": "Ipswich Town",
-        "code": "IPS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/200/?bg=transparent"
-      },
-      "away": {
-        "id": "carabao-cup.arsenal",
-        "league": "carabao-cup",
-        "name": "Arsenal",
-        "shortName": "Arsenal",
-        "code": "ARS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/18/?bg=transparent"
-      },
-      "referee": "Peter Bankes",
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 4,
-        "observedAt": "2026-12-16T04:58:44.178Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "carabao-cup-2026-09-16-everton-wolverhampton-dgzsh7",
-      "league": "carabao-cup",
-      "season": "carabao-cup-2026-27",
-      "week": 3,
-      "round": "Round 3",
-      "phase": "Round 3",
-      "startTime": "2026-09-16T18:45:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "carabao-cup.everton",
-        "league": "carabao-cup",
-        "name": "Everton",
-        "shortName": "Everton",
-        "code": "EVE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/20/?bg=transparent"
-      },
-      "away": {
-        "id": "carabao-cup.wolverhampton",
-        "league": "carabao-cup",
-        "name": "Wolverhampton",
-        "shortName": "Wolverhampton",
-        "code": "WOL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/11/?bg=transparent"
-      },
-      "referee": "Thomas Bramall",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-16T04:58:44.178Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "carabao-cup-2026-09-16-fleetwood-town-sheffield-unit-4gizg9",
       "league": "carabao-cup",
       "season": "carabao-cup-2026-27",
@@ -1156,7 +1054,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1190,7 +1088,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1224,7 +1122,7 @@
       "result": {
         "home": 2,
         "away": 3,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1258,7 +1156,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1292,7 +1190,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1326,7 +1224,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1360,7 +1258,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1394,7 +1292,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1428,7 +1326,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1462,7 +1360,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1496,7 +1394,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1530,7 +1428,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1564,7 +1462,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-16T04:58:44.178Z",
+        "observedAt": "2026-12-18T16:37:00.083Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1576,7 +1474,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-12-16T19:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "carabao-cup.crystal-palace",
         "league": "carabao-cup",
@@ -1594,7 +1492,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/7/?bg=transparent"
       },
       "referee": "Thomas Bramall",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-18T16:37:00.083Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "carabao-cup-2026-12-16-liverpool-bournemouth-iyp3o5",
@@ -1604,7 +1508,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-12-16T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "carabao-cup.liverpool",
         "league": "carabao-cup",
@@ -1622,7 +1526,13 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/2/?bg=transparent"
       },
       "referee": "Paul Tierney",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 4,
+        "away": 2,
+        "observedAt": "2026-12-18T16:37:00.083Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "carabao-cup-2026-12-17-fleetwood-town-everton-9dg2rt",
@@ -1632,7 +1542,7 @@
       "round": "Quarterfinals",
       "phase": "Quarterfinals",
       "startTime": "2026-12-17T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "carabao-cup.fleetwood-town",
         "league": "carabao-cup",
@@ -1650,1356 +1560,70 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/20/?bg=transparent"
       },
       "referee": "Ruebyn Ricardo",
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 4,
+        "observedAt": "2026-12-18T16:37:00.083Z",
+        "source": "pitchlab-feed"
+      }
+    },
+    {
+      "id": "carabao-cup-2027-01-12-liverpool-crystal-palace-bx5hso",
+      "league": "carabao-cup",
+      "season": "carabao-cup-2026-27",
+      "week": 28,
+      "round": "Semifinals",
+      "phase": "Semifinals",
+      "startTime": "2027-01-12T16:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "carabao-cup.liverpool",
+        "league": "carabao-cup",
+        "name": "Liverpool FC",
+        "shortName": "Liverpool",
+        "code": "LIV",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1/?bg=transparent"
+      },
+      "away": {
+        "id": "carabao-cup.crystal-palace",
+        "league": "carabao-cup",
+        "name": "Crystal Palace",
+        "shortName": "Crystal Palace",
+        "code": "CRY",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/14/?bg=transparent"
+      },
+      "neutralSite": false
+    },
+    {
+      "id": "carabao-cup-2027-01-12-everton-manchester-cit-s7p6hu",
+      "league": "carabao-cup",
+      "season": "carabao-cup-2026-27",
+      "week": 28,
+      "round": "Semifinals",
+      "phase": "Semifinals",
+      "startTime": "2027-01-12T16:00:00.000Z",
+      "status": "scheduled",
+      "home": {
+        "id": "carabao-cup.everton",
+        "league": "carabao-cup",
+        "name": "Everton",
+        "shortName": "Everton",
+        "code": "EVE",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/20/?bg=transparent"
+      },
+      "away": {
+        "id": "carabao-cup.manchester-city",
+        "league": "carabao-cup",
+        "name": "Manchester City",
+        "shortName": "Manchester City",
+        "code": "MAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/12/?bg=transparent"
+      },
       "neutralSite": false
     }
   ],
   "analyses": {
-    "carabao-cup-2026-09-15-reading-brentford-xg8wrn": {
-      "game": "carabao-cup-2026-09-15-reading-brentford-xg8wrn",
-      "model": {
-        "id": "pitchlab-statistical-carabao-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5961142013220608,
-        "away": 1.8378194424529706,
-        "total": 3.433933643775031,
-        "margin": -0.24170524113090974
-      },
-      "x12": [
-        0.3430393745787219,
-        0.21411754443603573,
-        0.442843080985243
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Reading gana",
-          "p": 0.3430393745787219,
-          "fairOdds": 2.915117255061682
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.21411754443603573,
-          "fairOdds": 4.670331908736859
-        },
-        {
-          "market": "h2h",
-          "selection": "Brentford gana",
-          "p": 0.442843080985243,
-          "fairOdds": 2.2581362178566438
-        },
-        {
-          "market": "double_chance",
-          "selection": "Reading o empate",
-          "p": 0.5571569190147576,
-          "fairOdds": 1.7948264947841608
-        },
-        {
-          "market": "double_chance",
-          "selection": "Brentford o empate",
-          "p": 0.6569606254212788,
-          "fairOdds": 1.5221612396614268
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.785882455563965,
-          "fairOdds": 1.2724549236595186
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8522300178539925,
-          "fairOdds": 1.1733921348113368
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6667584962756077,
-          "fairOdds": 1.4997934118362481
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3332415037243923,
-          "fairOdds": 3.0008266942254913
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.44904362450587954,
-          "fairOdds": 2.226955122902333
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5509563754941205,
-          "fairOdds": 1.8150257343027543
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6656809345737182,
-          "fairOdds": 1.5022211814438842
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.33431906542628176,
-          "fairOdds": 2.9911545688395766
-        },
-        {
-          "market": "team_totals",
-          "selection": "Reading más de 1.5",
-          "line": 1.5,
-          "p": 0.4738123657796204,
-          "fairOdds": 2.1105401045297327
-        },
-        {
-          "market": "team_totals",
-          "selection": "Reading menos de 1.5",
-          "line": 1.5,
-          "p": 0.5261876342203796,
-          "fairOdds": 1.9004627531424974
-        },
-        {
-          "market": "team_totals",
-          "selection": "Brentford más de 1.5",
-          "line": 1.5,
-          "p": 0.5483192673461679,
-          "fairOdds": 1.8237549901172352
-        },
-        {
-          "market": "team_totals",
-          "selection": "Brentford menos de 1.5",
-          "line": 1.5,
-          "p": 0.45168073265383213,
-          "fairOdds": 2.213953192389987
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.08989883399204014,
-          "fairOdds": 11.123614796700727
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08695674998127546,
-          "fairOdds": 11.499969815055548
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.07552042400894195,
-          "fairOdds": 13.241451079268247
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Reading gana",
-              "p": 0.3430393745787219,
-              "fairOdds": 2.915117255061682
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.21411754443603573,
-              "fairOdds": 4.670331908736859
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Brentford gana",
-              "p": 0.442843080985243,
-              "fairOdds": 2.2581362178566438
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Reading o empate",
-              "p": 0.5571569190147576,
-              "fairOdds": 1.7948264947841608
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Brentford o empate",
-              "p": 0.6569606254212788,
-              "fairOdds": 1.5221612396614268
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.785882455563965,
-              "fairOdds": 1.2724549236595186
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8522300178539925,
-              "fairOdds": 1.1733921348113368
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6667584962756077,
-              "fairOdds": 1.4997934118362481
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3332415037243923,
-              "fairOdds": 3.0008266942254913
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.44904362450587954,
-              "fairOdds": 2.226955122902333
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5509563754941205,
-              "fairOdds": 1.8150257343027543
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6656809345737182,
-              "fairOdds": 1.5022211814438842
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.33431906542628176,
-              "fairOdds": 2.9911545688395766
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Reading más de 1.5",
-              "line": 1.5,
-              "p": 0.4738123657796204,
-              "fairOdds": 2.1105401045297327
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Reading menos de 1.5",
-              "line": 1.5,
-              "p": 0.5261876342203796,
-              "fairOdds": 1.9004627531424974
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Brentford más de 1.5",
-              "line": 1.5,
-              "p": 0.5483192673461679,
-              "fairOdds": 1.8237549901172352
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Brentford menos de 1.5",
-              "line": 1.5,
-              "p": 0.45168073265383213,
-              "fairOdds": 2.213953192389987
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.08989883399204014,
-              "fairOdds": 11.123614796700727
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08695674998127546,
-              "fairOdds": 11.499969815055548
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.07552042400894195,
-              "fairOdds": 13.241451079268247
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.08989883399204014
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.60 goles/partido",
-          "detail": "4 % más que la media · 3 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.54 concedidos/partido",
-          "detail": "6 % más que la media · 3 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.84 goles/partido",
-          "detail": "51 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.22 concedidos/partido",
-          "detail": "16 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.00",
-          "detail": "estimada de 84 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.1–6.4",
-          "detail": "local 9%–73% · 84 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "21.º · 4 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 6 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "E-G · 4 pts",
-          "detail": "4 goles a favor · 1 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G · 3 pts",
-          "detail": "6 goles a favor · 1 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Carabao Cup · corte 15 sep 2026, 12:00",
-        "Fuerza ajustada por rival · REA 1.04 / 0.84 · BRE 1.51 / 1.06",
-        "Ponderando 71.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.60 – 1.84 · total 3.43",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-09-15T18:00:00.000Z",
-      "publishedAt": "2026-09-15T18:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08695674998127546
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.4 goles: 1.6 de Reading y 1.8 de Brentford.",
-          "Brentford anota 51 % más que la media.",
-          "Reading concede 16 % menos que la media."
-        ],
-        "restDays": {
-          "home": 21,
-          "away": 21
-        }
-      },
-      "matchContext": {
-        "referee": "Tom Nield",
-        "refereeStats": {
-          "country": "England",
-          "matches": 73,
-          "avgYellow": 3.81,
-          "avgRed": 0.07,
-          "avgFouls": 23,
-          "avgGoals": 2.79
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 14,
-          "windSpeedKmh": 40
-        },
-        "travelDistanceKm": 49,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 2
-        },
-        "stageName": "Round 3",
-        "venueCity": "Reading",
-        "venueCountry": "England",
-        "venueCapacity": 24161
-      }
-    },
-    "carabao-cup-2026-09-15-ipswich-town-arsenal-k0bi4v": {
-      "game": "carabao-cup-2026-09-15-ipswich-town-arsenal-k0bi4v",
-      "model": {
-        "id": "pitchlab-statistical-carabao-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.703738952845699,
-        "away": 2.187873414035957,
-        "total": 3.891612366881656,
-        "margin": -0.4841344611902578
-      },
-      "x12": [
-        0.3075806944428347,
-        0.19714614800426394,
-        0.49527315755290185
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Ipswich Town gana",
-          "p": 0.3075806944428347,
-          "fairOdds": 3.2511793427459557
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.19714614800426394,
-          "fairOdds": 5.0723790960317
-        },
-        {
-          "market": "h2h",
-          "selection": "Arsenal gana",
-          "p": 0.49527315755290185,
-          "fairOdds": 2.0190878200242186
-        },
-        {
-          "market": "double_chance",
-          "selection": "Ipswich Town o empate",
-          "p": 0.5047268424470986,
-          "fairOdds": 1.9812697005604807
-        },
-        {
-          "market": "double_chance",
-          "selection": "Arsenal o empate",
-          "p": 0.6924193055571658,
-          "fairOdds": 1.4442116098934223
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8028538519957366,
-          "fairOdds": 1.2455567068828242
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8963438431013542,
-          "fairOdds": 1.1156432965947476
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7455758039739502,
-          "fairOdds": 1.341245242495744
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2544241960260498,
-          "fairOdds": 3.9304437849048472
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5450636591591578,
-          "fairOdds": 1.8346480877896898
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4549363408408422,
-          "fairOdds": 2.1981097358626847
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7224491147126152,
-          "fairOdds": 1.3841805320749718
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.2775508852873848,
-          "fairOdds": 3.602942930499281
-        },
-        {
-          "market": "team_totals",
-          "selection": "Ipswich Town más de 1.5",
-          "line": 1.5,
-          "p": 0.5079138510914603,
-          "fairOdds": 1.9688378213177131
-        },
-        {
-          "market": "team_totals",
-          "selection": "Ipswich Town menos de 1.5",
-          "line": 1.5,
-          "p": 0.49208614890853974,
-          "fairOdds": 2.032164494404134
-        },
-        {
-          "market": "team_totals",
-          "selection": "Arsenal más de 1.5",
-          "line": 1.5,
-          "p": 0.642457318124727,
-          "fairOdds": 1.556523634782318
-        },
-        {
-          "market": "team_totals",
-          "selection": "Arsenal menos de 1.5",
-          "line": 1.5,
-          "p": 0.35754268187527305,
-          "fairOdds": 2.796868879416318
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.08323781042567893,
-          "fairOdds": 12.013771084150228
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.07228564449578836,
-          "fairOdds": 13.834005451224327
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–2",
-          "p": 0.0709077499859075,
-          "fairOdds": 14.10283079351332
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Ipswich Town gana",
-              "p": 0.3075806944428347,
-              "fairOdds": 3.2511793427459557
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.19714614800426394,
-              "fairOdds": 5.0723790960317
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Arsenal gana",
-              "p": 0.49527315755290185,
-              "fairOdds": 2.0190878200242186
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Ipswich Town o empate",
-              "p": 0.5047268424470986,
-              "fairOdds": 1.9812697005604807
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Arsenal o empate",
-              "p": 0.6924193055571658,
-              "fairOdds": 1.4442116098934223
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8028538519957366,
-              "fairOdds": 1.2455567068828242
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8963438431013542,
-              "fairOdds": 1.1156432965947476
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7455758039739502,
-              "fairOdds": 1.341245242495744
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2544241960260498,
-              "fairOdds": 3.9304437849048472
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5450636591591578,
-              "fairOdds": 1.8346480877896898
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4549363408408422,
-              "fairOdds": 2.1981097358626847
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7224491147126152,
-              "fairOdds": 1.3841805320749718
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.2775508852873848,
-              "fairOdds": 3.602942930499281
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Ipswich Town más de 1.5",
-              "line": 1.5,
-              "p": 0.5079138510914603,
-              "fairOdds": 1.9688378213177131
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Ipswich Town menos de 1.5",
-              "line": 1.5,
-              "p": 0.49208614890853974,
-              "fairOdds": 2.032164494404134
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Arsenal más de 1.5",
-              "line": 1.5,
-              "p": 0.642457318124727,
-              "fairOdds": 1.556523634782318
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Arsenal menos de 1.5",
-              "line": 1.5,
-              "p": 0.35754268187527305,
-              "fairOdds": 2.796868879416318
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.08323781042567893,
-              "fairOdds": 12.013771084150228
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.07228564449578836,
-              "fairOdds": 13.834005451224327
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-2",
-              "label": "2–2",
-              "p": 0.0709077499859075,
-              "fairOdds": 14.10283079351332
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08323781042567893
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.71 goles/partido",
-          "detail": "22 % más que la media · 2 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.40 concedidos/partido",
-          "detail": "4 % menos que la media · 2 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.19 goles/partido",
-          "detail": "26 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.74 concedidos/partido",
-          "detail": "20 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.00",
-          "detail": "estimada de 84 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.5–7.0",
-          "detail": "local 5%–71% · 84 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "33.º · 3 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "20.º · 4 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G · 3 pts",
-          "detail": "3 goles a favor · 1 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Carabao Cup · corte 15 sep 2026, 12:00",
-        "Fuerza ajustada por rival · IPS 1.22 / 1.20 · ARS 1.26 / 0.96",
-        "Ponderando 71.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.70 – 2.19 · total 3.89",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-09-15T18:00:00.000Z",
-      "publishedAt": "2026-09-15T18:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08323781042567893
-      },
-      "insights": {
-        "why": [
-          "Arsenal gana en 50% de los escenarios; el empate, en 20%.",
-          "Arsenal anota 26 % más que la media.",
-          "Ipswich Town anota 22 % más que la media."
-        ],
-        "restDays": {
-          "home": 21
-        }
-      },
-      "matchContext": {
-        "referee": "Peter Bankes",
-        "refereeStats": {
-          "country": "England",
-          "matches": 66,
-          "avgYellow": 4.18,
-          "avgRed": 0.18,
-          "avgFouls": 21.5,
-          "avgGoals": 2.88
-        },
-        "weather": {
-          "description": "clear",
-          "temperatureC": 14,
-          "windSpeedKmh": 37
-        },
-        "travelDistanceKm": 103,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 2
-        },
-        "stageName": "Round 3",
-        "venueCity": "Ipswich",
-        "venueCountry": "England",
-        "venueCapacity": 29673
-      }
-    },
-    "carabao-cup-2026-09-16-everton-wolverhampton-dgzsh7": {
-      "game": "carabao-cup-2026-09-16-everton-wolverhampton-dgzsh7",
-      "model": {
-        "id": "pitchlab-statistical-carabao-cup",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.3711599945663875,
-        "away": 1.0909802255405996,
-        "total": 2.462140220106987,
-        "margin": 0.2801797690257879
-      },
-      "x12": [
-        0.4387638255198637,
-        0.2564367642715928,
-        0.3047994102085433
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Everton gana",
-          "p": 0.4387638255198637,
-          "fairOdds": 2.279130461165897
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2564367642715928,
-          "fairOdds": 3.899596857106252
-        },
-        {
-          "market": "h2h",
-          "selection": "Wolverhampton gana",
-          "p": 0.3047994102085433,
-          "fairOdds": 3.2808462434878125
-        },
-        {
-          "market": "double_chance",
-          "selection": "Everton o empate",
-          "p": 0.6952005897914565,
-          "fairOdds": 1.4384337624051442
-        },
-        {
-          "market": "double_chance",
-          "selection": "Wolverhampton o empate",
-          "p": 0.5612361744801361,
-          "fairOdds": 1.781781085166657
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.743563235728407,
-          "fairOdds": 1.3448755290064647
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6984680356306145,
-          "fairOdds": 1.4317047437928154
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4464390093222529,
-          "fairOdds": 2.2399476280491664
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5535609906777471,
-          "fairOdds": 1.8064856751839748
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.23436214334430805,
-          "fairOdds": 4.266900727780389
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.765637856655692,
-          "fairOdds": 1.3061005164608794
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.48917631383884136,
-          "fairOdds": 2.044252699302708
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5108236861611586,
-          "fairOdds": 1.957622614399506
-        },
-        {
-          "market": "team_totals",
-          "selection": "Everton más de 1.5",
-          "line": 1.5,
-          "p": 0.39817012846838207,
-          "fairOdds": 2.5114892567321463
-        },
-        {
-          "market": "team_totals",
-          "selection": "Everton menos de 1.5",
-          "line": 1.5,
-          "p": 0.6018298715316179,
-          "fairOdds": 1.6615991450458665
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wolverhampton más de 1.5",
-          "line": 1.5,
-          "p": 0.29766672575217656,
-          "fairOdds": 3.3594618191640047
-        },
-        {
-          "market": "team_totals",
-          "selection": "Wolverhampton menos de 1.5",
-          "line": 1.5,
-          "p": 0.7023332742478234,
-          "fairOdds": 1.4238254638739254
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.1232710519123817,
-          "fairOdds": 8.112204645667967
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12115317984356275,
-          "fairOdds": 8.254013648599527
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–1",
-          "p": 0.09938507696701047,
-          "fairOdds": 10.06187277323271
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Everton gana",
-              "p": 0.4387638255198637,
-              "fairOdds": 2.279130461165897
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2564367642715928,
-              "fairOdds": 3.899596857106252
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Wolverhampton gana",
-              "p": 0.3047994102085433,
-              "fairOdds": 3.2808462434878125
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Everton o empate",
-              "p": 0.6952005897914565,
-              "fairOdds": 1.4384337624051442
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Wolverhampton o empate",
-              "p": 0.5612361744801361,
-              "fairOdds": 1.781781085166657
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.743563235728407,
-              "fairOdds": 1.3448755290064647
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6984680356306145,
-              "fairOdds": 1.4317047437928154
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4464390093222529,
-              "fairOdds": 2.2399476280491664
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5535609906777471,
-              "fairOdds": 1.8064856751839748
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.23436214334430805,
-              "fairOdds": 4.266900727780389
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.765637856655692,
-              "fairOdds": 1.3061005164608794
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.48917631383884136,
-              "fairOdds": 2.044252699302708
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5108236861611586,
-              "fairOdds": 1.957622614399506
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Everton más de 1.5",
-              "line": 1.5,
-              "p": 0.39817012846838207,
-              "fairOdds": 2.5114892567321463
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Everton menos de 1.5",
-              "line": 1.5,
-              "p": 0.6018298715316179,
-              "fairOdds": 1.6615991450458665
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Wolverhampton más de 1.5",
-              "line": 1.5,
-              "p": 0.29766672575217656,
-              "fairOdds": 3.3594618191640047
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Wolverhampton menos de 1.5",
-              "line": 1.5,
-              "p": 0.7023332742478234,
-              "fairOdds": 1.4238254638739254
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.1232710519123817,
-              "fairOdds": 8.112204645667967
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12115317984356275,
-              "fairOdds": 8.254013648599527
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-1",
-              "label": "0–1",
-              "p": 0.09938507696701047,
-              "fairOdds": 10.06187277323271
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.1232710519123817
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.38 goles/partido",
-          "detail": "36 % más que la media · 3 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.01 concedidos/partido",
-          "detail": "30 % menos que la media · 3 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.09 goles/partido",
-          "detail": "8 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.01 concedidos/partido",
-          "detail": "31 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.00",
-          "detail": "estimada de 84 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 1.5–4.7",
-          "detail": "local 14%–81% · 84 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "3.º · 9 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "9.º · 6 pts",
-          "detail": "de 92 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G · 3 pts",
-          "detail": "4 goles a favor · 0 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-G · 6 pts",
-          "detail": "5 goles a favor · 0 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando Carabao Cup · corte 16 sep 2026, 11:45",
-        "Fuerza ajustada por rival · EVE 1.36 / 0.69 · WOL 1.08 / 0.70",
-        "Ponderando 71.7 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.37 – 1.09 · total 2.46",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-09-16T17:45:00.000Z",
-      "publishedAt": "2026-09-16T17:45:00.000Z",
-      "source": "pitchlab-football-v2",
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.1232710519123817
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.5 goles: 1.4 de Everton y 1.1 de Wolverhampton.",
-          "Everton concede 31 % menos que la media.",
-          "Wolverhampton concede 30 % menos que la media."
-        ],
-        "restDays": {
-          "home": 21,
-          "away": 22
-        }
-      },
-      "matchContext": {
-        "referee": "Thomas Bramall",
-        "refereeStats": {
-          "country": "England",
-          "matches": 67,
-          "avgYellow": 3.94,
-          "avgRed": 0.18,
-          "avgFouls": 21.7,
-          "avgGoals": 2.63
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 15,
-          "windSpeedKmh": 32
-        },
-        "travelDistanceKm": 110,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round 3",
-        "venueCity": "Liverpool",
-        "venueCountry": "England",
-        "venueCapacity": 52769
-      }
-    },
     "carabao-cup-2026-09-16-fleetwood-town-sheffield-unit-4gizg9": {
       "game": "carabao-cup-2026-09-16-fleetwood-town-sheffield-unit-4gizg9",
       "model": {
@@ -3429,10 +2053,10 @@
         "referee": "Benjamin Speedie",
         "refereeStats": {
           "country": "England",
-          "matches": 97,
-          "avgYellow": 3.2,
-          "avgRed": 0.08,
-          "avgFouls": 23.3,
+          "matches": 100,
+          "avgYellow": 3.16,
+          "avgRed": 0.09,
+          "avgFouls": 23.2,
           "avgGoals": 2.46
         },
         "weather": {
@@ -3873,11 +2497,11 @@
         "referee": "Robert Jones",
         "refereeStats": {
           "country": "England",
-          "matches": 81,
-          "avgYellow": 4.33,
-          "avgRed": 0.11,
-          "avgFouls": 24.3,
-          "avgGoals": 2.81
+          "matches": 84,
+          "avgYellow": 4.32,
+          "avgRed": 0.12,
+          "avgFouls": 24.1,
+          "avgGoals": 2.85
         },
         "weather": {
           "description": "cloudy",
@@ -4308,9 +2932,9 @@
         "referee": "Farai Hallam",
         "refereeStats": {
           "country": "England",
-          "matches": 80,
-          "avgYellow": 3.69,
-          "avgRed": 0.03,
+          "matches": 81,
+          "avgYellow": 3.72,
+          "avgRed": 0.02,
           "avgFouls": 23.1,
           "avgGoals": 2.65
         },
@@ -4752,11 +3376,11 @@
         "referee": "Ruebyn Ricardo",
         "refereeStats": {
           "country": "England",
-          "matches": 68,
-          "avgYellow": 4.54,
+          "matches": 69,
+          "avgYellow": 4.48,
           "avgRed": 0.16,
-          "avgFouls": 21.9,
-          "avgGoals": 2.71
+          "avgFouls": 21.8,
+          "avgGoals": 2.72
         },
         "weather": {
           "description": "cloudy",
@@ -5199,11 +3823,11 @@
         "referee": "Thomas Kirk",
         "refereeStats": {
           "country": "England",
-          "matches": 85,
+          "matches": 86,
           "avgYellow": 4.59,
           "avgRed": 0.13,
-          "avgFouls": 22.7,
-          "avgGoals": 2.81
+          "avgFouls": 22.8,
+          "avgGoals": 2.79
         },
         "weather": {
           "description": "cloudy",
@@ -6096,11 +4720,11 @@
         "referee": "Andy Madley",
         "refereeStats": {
           "country": "England",
-          "matches": 80,
-          "avgYellow": 3.69,
-          "avgRed": 0.11,
+          "matches": 81,
+          "avgYellow": 3.67,
+          "avgRed": 0.12,
           "avgFouls": 23,
-          "avgGoals": 3.1
+          "avgGoals": 3.14
         },
         "weather": {
           "description": "cloudy",
@@ -6547,11 +5171,11 @@
         "referee": "Gavin Ward",
         "refereeStats": {
           "country": "England",
-          "matches": 77,
-          "avgYellow": 3.51,
-          "avgRed": 0.17,
-          "avgFouls": 21.2,
-          "avgGoals": 2.73
+          "matches": 79,
+          "avgYellow": 3.44,
+          "avgRed": 0.16,
+          "avgFouls": 21.1,
+          "avgGoals": 2.7
         },
         "weather": {
           "description": "cloudy",
@@ -6994,11 +5618,11 @@
         "referee": "Simon Hooper",
         "refereeStats": {
           "country": "England",
-          "matches": 65,
-          "avgYellow": 4.51,
+          "matches": 66,
+          "avgYellow": 4.48,
           "avgRed": 0.12,
           "avgFouls": 21.8,
-          "avgGoals": 3.11
+          "avgGoals": 3.09
         },
         "weather": {
           "description": "cloudy",
@@ -7888,11 +6512,11 @@
         "referee": "Darren England",
         "refereeStats": {
           "country": "England",
-          "matches": 72,
+          "matches": 74,
           "avgYellow": 4.18,
-          "avgRed": 0.11,
+          "avgRed": 0.14,
           "avgFouls": 22.2,
-          "avgGoals": 2.67
+          "avgGoals": 2.68
         },
         "weather": {
           "description": "cloudy",
@@ -8339,9 +6963,9 @@
         "referee": "Farai Hallam",
         "refereeStats": {
           "country": "England",
-          "matches": 80,
-          "avgYellow": 3.69,
-          "avgRed": 0.03,
+          "matches": 81,
+          "avgYellow": 3.72,
+          "avgRed": 0.02,
           "avgFouls": 23.1,
           "avgGoals": 2.65
         },
@@ -8823,11 +7447,11 @@
         "referee": "Adam Herczeg",
         "refereeStats": {
           "country": "England",
-          "matches": 82,
-          "avgYellow": 3.59,
-          "avgRed": 0.15,
-          "avgFouls": 23.8,
-          "avgGoals": 2.72
+          "matches": 85,
+          "avgYellow": 3.62,
+          "avgRed": 0.14,
+          "avgFouls": 23.9,
+          "avgGoals": 2.74
         },
         "weather": {
           "description": "cloudy",
@@ -9305,17 +7929,22 @@
         "referee": "Thomas Bramall",
         "refereeStats": {
           "country": "England",
-          "matches": 67,
-          "avgYellow": 3.94,
+          "matches": 68,
+          "avgYellow": 3.96,
           "avgRed": 0.18,
           "avgFouls": 21.7,
-          "avgGoals": 2.63
+          "avgGoals": 2.6
         },
         "weather": {
+          "description": "rain",
           "temperatureC": 6,
           "windSpeedKmh": 49
         },
         "travelDistanceKm": 401,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Quarterfinals",
         "venueCity": "London",
         "venueCountry": "England",
@@ -9783,17 +8412,22 @@
         "referee": "Paul Tierney",
         "refereeStats": {
           "country": "England",
-          "matches": 42,
-          "avgYellow": 3.74,
-          "avgRed": 0.1,
+          "matches": 43,
+          "avgYellow": 3.77,
+          "avgRed": 0.09,
           "avgFouls": 23.1,
-          "avgGoals": 2.67
+          "avgGoals": 2.74
         },
         "weather": {
+          "description": "clear",
           "temperatureC": 7,
           "windSpeedKmh": 53
         },
         "travelDistanceKm": 310,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Quarterfinals",
         "venueCity": "Liverpool",
         "venueCountry": "England",
@@ -10263,42 +8897,624 @@
         "referee": "Ruebyn Ricardo",
         "refereeStats": {
           "country": "England",
-          "matches": 68,
-          "avgYellow": 4.54,
+          "matches": 69,
+          "avgYellow": 4.48,
           "avgRed": 0.16,
-          "avgFouls": 21.9,
-          "avgGoals": 2.71
+          "avgFouls": 21.8,
+          "avgGoals": 2.72
         },
         "weather": {
-          "description": "rain",
+          "description": "cloudy",
           "temperatureC": 6,
           "windSpeedKmh": 87
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
         },
         "stageName": "Quarterfinals",
         "venueCity": "Fleetwood",
         "venueCountry": "England",
         "venueCapacity": 5327
       }
+    },
+    "carabao-cup-2027-01-12-liverpool-crystal-palace-bx5hso": {
+      "game": "carabao-cup-2027-01-12-liverpool-crystal-palace-bx5hso",
+      "model": {
+        "id": "pitchlab-statistical-carabao-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.3045893076553885,
+        "away": 1.4046889139416172,
+        "total": 2.709278221597006
+      },
+      "x12": [
+        0.3385695978513042,
+        0.27681571692812146,
+        0.384614684718189
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Liverpool gana",
+          "p": 0.3385695978513042,
+          "fairOdds": 2.9536024685807387
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.27681571692812146,
+          "fairOdds": 3.6125116416697614
+        },
+        {
+          "market": "h2h",
+          "selection": "Crystal Palace gana",
+          "p": 0.384614684718189,
+          "fairOdds": 2.600004731313652
+        },
+        {
+          "market": "double_chance",
+          "selection": "Liverpool o empate",
+          "p": 0.6153853147794257,
+          "fairOdds": 1.624998153162678
+        },
+        {
+          "market": "double_chance",
+          "selection": "Crystal Palace o empate",
+          "p": 0.6614304016463104,
+          "fairOdds": 1.5118748662156816
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7231842825694932,
+          "fairOdds": 1.3827734148853086
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7530182701576714,
+          "fairOdds": 1.3279890271329196
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.5086455997412871,
+          "fairOdds": 1.9660054083012435
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.4913544002587129,
+          "fairOdds": 2.0351908916933885
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.2879544151037494,
+          "fairOdds": 3.4727718956477953
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.7120455848962506,
+          "fairOdds": 1.4044044668091105
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5498575238816382,
+          "fairOdds": 1.8186529356562173
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.4501424761183618,
+          "fairOdds": 2.221518859146847
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Liverpool gana",
+              "p": 0.3385695978513042,
+              "fairOdds": 2.9536024685807387
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.27681571692812146,
+              "fairOdds": 3.6125116416697614
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Crystal Palace gana",
+              "p": 0.384614684718189,
+              "fairOdds": 2.600004731313652
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Liverpool o empate",
+              "p": 0.6153853147794257,
+              "fairOdds": 1.624998153162678
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Crystal Palace o empate",
+              "p": 0.6614304016463104,
+              "fairOdds": 1.5118748662156816
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7231842825694932,
+              "fairOdds": 1.3827734148853086
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7530182701576714,
+              "fairOdds": 1.3279890271329196
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.5086455997412871,
+              "fairOdds": 1.9660054083012435
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.4913544002587129,
+              "fairOdds": 2.0351908916933885
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.2879544151037494,
+              "fairOdds": 3.4727718956477953
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.7120455848962506,
+              "fairOdds": 1.4044044668091105
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5498575238816382,
+              "fairOdds": 1.8186529356562173
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.4501424761183618,
+              "fairOdds": 2.221518859146847
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.13178110461194895
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "2.67 goles/partido",
+          "detail": "3 partidos · ajustado a 1.86"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.00 recibidos/partido",
+          "detail": "ajustado a 0.97"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.67 goles/partido",
+          "detail": "ajustado a 1.52"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "1.33 recibidos/partido",
+          "detail": "ajustado a 1.41"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "3 y 3 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Carabao Cup · corte 18 dic 2026, 16:37",
+        "Fuerza de ataque y defensa · LIV 2.67 / 1.33 · CRY 1.67 / 0.00",
+        "Ajuste por localía y tamaño de muestra (3 partidos)",
+        "Proyección de goles 1.30 – 1.40",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-18T16:37:00.083Z",
+      "publishedAt": "2026-12-18T16:37:00.083Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Semifinals"
+      }
+    },
+    "carabao-cup-2027-01-12-everton-manchester-cit-s7p6hu": {
+      "game": "carabao-cup-2027-01-12-everton-manchester-cit-s7p6hu",
+      "model": {
+        "id": "pitchlab-statistical-carabao-cup",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.7459016406336954,
+        "away": 1.4957375838182596,
+        "total": 3.241639224451955
+      },
+      "x12": [
+        0.4294786952129896,
+        0.24705562800593464,
+        0.32346567044828056
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Everton gana",
+          "p": 0.4294786952129896,
+          "fairOdds": 2.328404205251844
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.24705562800593464,
+          "fairOdds": 4.0476714012601995
+        },
+        {
+          "market": "h2h",
+          "selection": "Manchester City gana",
+          "p": 0.32346567044828056,
+          "fairOdds": 3.0915181775368388
+        },
+        {
+          "market": "double_chance",
+          "selection": "Everton o empate",
+          "p": 0.6765343232189243,
+          "fairOdds": 1.4781216054819488
+        },
+        {
+          "market": "double_chance",
+          "selection": "Manchester City o empate",
+          "p": 0.5705212984542152,
+          "fairOdds": 1.7527829420381418
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7529443656612702,
+          "fairOdds": 1.3281193745593065
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.8341529698149743,
+          "fairOdds": 1.1988208832030085
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.6287184911173771,
+          "fairOdds": 1.5905369638846958
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.3712815088826229,
+          "fairOdds": 2.6933741004487795
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.40673700305038696,
+          "fairOdds": 2.4585911596445507
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.593262996949613,
+          "fairOdds": 1.6855930761596647
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.6405288927848899,
+          "fairOdds": 1.5612098240443184
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.3594711072151101,
+          "fairOdds": 2.7818647449782183
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Everton gana",
+              "p": 0.4294786952129896,
+              "fairOdds": 2.328404205251844
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.24705562800593464,
+              "fairOdds": 4.0476714012601995
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Manchester City gana",
+              "p": 0.32346567044828056,
+              "fairOdds": 3.0915181775368388
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Everton o empate",
+              "p": 0.6765343232189243,
+              "fairOdds": 1.4781216054819488
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Manchester City o empate",
+              "p": 0.5705212984542152,
+              "fairOdds": 1.7527829420381418
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7529443656612702,
+              "fairOdds": 1.3281193745593065
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.8341529698149743,
+              "fairOdds": 1.1988208832030085
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.6287184911173771,
+              "fairOdds": 1.5905369638846958
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.3712815088826229,
+              "fairOdds": 2.6933741004487795
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.40673700305038696,
+              "fairOdds": 2.4585911596445507
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.593262996949613,
+              "fairOdds": 1.6855930761596647
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.6405288927848899,
+              "fairOdds": 1.5612098240443184
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.3594711072151101,
+              "fairOdds": 2.7818647449782183
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.11027394397522766
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "3.00 goles/partido",
+          "detail": "4 partidos · ajustado a 2.07"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.67 recibidos/partido",
+          "detail": "ajustado a 1.19"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "4.00 goles/partido",
+          "detail": "ajustado a 2.30"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.25 recibidos/partido",
+          "detail": "ajustado a 0.97"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "4 y 3 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Carabao Cup · corte 18 dic 2026, 16:37",
+        "Fuerza de ataque y defensa · EVE 3.00 / 0.25 · MAN 4.00 / 0.67",
+        "Ajuste por localía y tamaño de muestra (4 partidos)",
+        "Proyección de goles 1.75 – 1.50",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-18T16:37:00.083Z",
+      "publishedAt": "2026-12-18T16:37:00.083Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "stageName": "Semifinals"
+      }
     }
   },
   "standings": [
+    {
+      "teamId": "carabao-cup.everton",
+      "name": "Everton",
+      "shortName": "Everton",
+      "code": "EVE",
+      "played": 4,
+      "won": 4,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 12,
+      "goalsAgainst": 1,
+      "points": 12,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
     {
       "teamId": "carabao-cup.fleetwood-town",
       "name": "Fleetwood Town",
       "shortName": "Fleetwood Town",
       "code": "FLE",
-      "played": 4,
+      "played": 5,
       "won": 3,
       "drawn": 1,
-      "lost": 0,
+      "lost": 1,
       "goalsFor": 7,
-      "goalsAgainst": 1,
+      "goalsAgainst": 5,
       "points": 10,
       "form": [
         "W",
         "W",
         "W",
-        "D"
+        "D",
+        "L"
       ]
     },
     {
@@ -10322,16 +9538,16 @@
       ]
     },
     {
-      "teamId": "carabao-cup.everton",
-      "name": "Everton",
-      "shortName": "Everton",
-      "code": "EVE",
+      "teamId": "carabao-cup.crystal-palace",
+      "name": "Crystal Palace",
+      "shortName": "Crystal Palace",
+      "code": "CRY",
       "played": 3,
       "won": 3,
       "drawn": 0,
       "lost": 0,
-      "goalsFor": 8,
-      "goalsAgainst": 1,
+      "goalsFor": 5,
+      "goalsAgainst": 0,
       "points": 9,
       "form": [
         "W",
@@ -10376,6 +9592,24 @@
       ]
     },
     {
+      "teamId": "carabao-cup.liverpool",
+      "name": "Liverpool FC",
+      "shortName": "Liverpool",
+      "code": "LIV",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 8,
+      "goalsAgainst": 4,
+      "points": 7,
+      "form": [
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
       "teamId": "carabao-cup.peterborough-united",
       "name": "Peterborough United",
       "shortName": "Peterborough United",
@@ -10395,23 +9629,6 @@
       ]
     },
     {
-      "teamId": "carabao-cup.bournemouth",
-      "name": "Bournemouth",
-      "shortName": "Bournemouth",
-      "code": "BOU",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 0,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "carabao-cup.brentford",
       "name": "Brentford",
       "shortName": "Brentford",
@@ -10422,6 +9639,24 @@
       "lost": 1,
       "goalsFor": 10,
       "goalsAgainst": 5,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "carabao-cup.bournemouth",
+      "name": "Bournemouth",
+      "shortName": "Bournemouth",
+      "code": "BOU",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 9,
+      "goalsAgainst": 4,
       "points": 6,
       "form": [
         "W",
@@ -10466,23 +9701,6 @@
       ]
     },
     {
-      "teamId": "carabao-cup.crystal-palace",
-      "name": "Crystal Palace",
-      "shortName": "Crystal Palace",
-      "code": "CRY",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 0,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "carabao-cup.fulham",
       "name": "Fulham",
       "shortName": "Fulham",
@@ -10523,16 +9741,17 @@
       "name": "Sunderland",
       "shortName": "Sunderland",
       "code": "SUN",
-      "played": 2,
+      "played": 3,
       "won": 2,
       "drawn": 0,
-      "lost": 0,
+      "lost": 1,
       "goalsFor": 4,
-      "goalsAgainst": 2,
+      "goalsAgainst": 3,
       "points": 6,
       "form": [
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -10658,23 +9877,6 @@
         "D",
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "carabao-cup.liverpool",
-      "name": "Liverpool FC",
-      "shortName": "Liverpool",
-      "code": "LIV",
-      "played": 2,
-      "won": 1,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 2,
-      "points": 4,
-      "form": [
-        "W",
-        "D"
       ]
     },
     {

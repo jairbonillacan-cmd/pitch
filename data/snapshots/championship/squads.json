@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-18T16:37:00.083Z",
   "teams": [
     {
       "teamId": "championship.birmingham-city",
@@ -3185,7 +3185,7 @@
       "teamName": "Bristol City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.bristol-city.adam-randell",
@@ -3721,8 +3721,8 @@
           "nationality": "Switzerland",
           "nationalityCode": null,
           "photoKey": "pl-p:28885",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -4157,7 +4157,7 @@
       "teamName": "Burnley",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.burnley.aaron-ramsey",
@@ -7665,7 +7665,7 @@
       "teamName": "Derby County",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.derby-county.alex-mowatt",
@@ -7749,7 +7749,7 @@
           "jersey": "9",
           "positionGroup": "FWD",
           "positionLabel": "Delantero",
-          "age": 30,
+          "age": 31,
           "birthDate": "1995-12-16",
           "heightCm": 185,
           "weightKg": null,
@@ -8008,7 +8008,7 @@
           "jersey": "28",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 26,
+          "age": 27,
           "birthDate": "1999-12-15",
           "heightCm": 188,
           "weightKg": null,
@@ -8275,43 +8275,6 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6234",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
-        },
-        {
-          "id": "championship.derby-county.justin-oguntolu",
-          "slug": "justin-oguntolu",
-          "name": "Justin Oguntolu",
-          "shortName": "J. Oguntolu",
-          "jersey": "46",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 20,
-          "birthDate": "2006-10-29",
-          "heightCm": 169,
-          "weightKg": null,
-          "preferredFoot": "R",
-          "nationality": "England",
-          "nationalityCode": null,
-          "photoKey": "pl-p:68720",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -8850,6 +8813,43 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
+        },
+        {
+          "id": "championship.derby-county.sondre-langas",
+          "slug": "sondre-langas",
+          "name": "Sondre Langås",
+          "shortName": "S. K. Langås",
+          "jersey": "6",
+          "positionGroup": "DEF",
+          "positionLabel": "Defensa",
+          "age": 25,
+          "birthDate": "2001-02-02",
+          "heightCm": 190,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "Norway",
+          "nationalityCode": null,
+          "photoKey": "pl-p:6222",
+          "availability": "injured",
+          "injuryDetail": "Groin Injury",
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
         }
       ]
     },
@@ -8859,7 +8859,7 @@
       "teamName": "Lincoln City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.lincoln-city.adam-reach",
@@ -11136,7 +11136,7 @@
       "teamName": "Portsmouth",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.portsmouth.abu-kamara",
@@ -12330,7 +12330,7 @@
       "teamName": "Preston North End",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.preston-north-end.alfie-devine",
@@ -12607,8 +12607,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:6248",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -12866,8 +12866,8 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:8578",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -13265,7 +13265,7 @@
           "jersey": "20",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 23,
+          "age": 24,
           "birthDate": "2002-12-16",
           "heightCm": 178,
           "weightKg": null,
@@ -13339,11 +13339,11 @@
           "jersey": "33",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": null,
-          "birthDate": null,
+          "age": 18,
+          "birthDate": "2008-06-12",
           "heightCm": null,
           "weightKg": null,
-          "preferredFoot": null,
+          "preferredFoot": "L",
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:105733",
@@ -13421,8 +13421,8 @@
           "nationality": "Spain",
           "nationalityCode": null,
           "photoKey": "pl-p:6366",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Muscle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -14607,7 +14607,7 @@
       "teamName": "Southampton",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.southampton.aaron-ramsdale",
@@ -15653,7 +15653,7 @@
       "teamName": "Stoke City",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "championship.stoke-city.aaron-cresswell",
@@ -15663,7 +15663,7 @@
           "jersey": "3",
           "positionGroup": "DEF",
           "positionLabel": "Defensa",
-          "age": 36,
+          "age": 37,
           "birthDate": "1989-12-15",
           "heightCm": 170,
           "weightKg": null,

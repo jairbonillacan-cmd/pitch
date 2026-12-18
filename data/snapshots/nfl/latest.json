@@ -5,7 +5,7 @@
   "season": "nfl-2026",
   "seasonLabel": "2026",
   "periodLabel": "Semana 15",
-  "updatedAt": "2026-12-18T11:38:16.704Z",
+  "updatedAt": "2026-12-18T16:44:22.325Z",
   "source": "nflverse",
   "provenance": "derived",
   "isDemo": false,
@@ -1207,7 +1207,10 @@
           "away": 5
         }
       },
-      "picksAt": "2026-12-15T08:18:43.472Z"
+      "picksAt": "2026-12-15T08:18:43.472Z",
+      "matchContext": {
+        "referee": "Adrian Hill"
+      }
     },
     "nfl-2026-w15-seattle-seahawks-philadelphia-eagles": {
       "game": "nfl-2026-w15-seattle-seahawks-philadelphia-eagles",

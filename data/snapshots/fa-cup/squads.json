@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "fa-cup",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-18T16:37:00.083Z",
   "teams": [
     {
       "teamId": "fa-cup.bristol-rovers",
@@ -10,7 +10,7 @@
       "teamName": "Bristol Rovers",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.bristol-rovers.alfie-kilgour",
@@ -1093,7 +1093,7 @@
       "teamName": "Burton Albion",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.burton-albion.bodi-thistleton",
@@ -1910,21 +1910,21 @@
           "candidatePicks": []
         },
         {
-          "id": "fa-cup.burton-albion.raphael-rodrigues",
-          "slug": "raphael-rodrigues",
-          "name": "Raphael Rodrigues",
-          "shortName": "R. Rodrigues",
-          "jersey": "17",
-          "positionGroup": "MID",
-          "positionLabel": "Mediocampista",
-          "age": 23,
-          "birthDate": "2003-09-11",
-          "heightCm": 173,
+          "id": "fa-cup.burton-albion.millar-matthews-lewis",
+          "slug": "millar-matthews-lewis",
+          "name": "Millar Matthews-Lewis",
+          "shortName": "M. Matthews-Lewis",
+          "jersey": "28",
+          "positionGroup": "FWD",
+          "positionLabel": "Delantero",
+          "age": 22,
+          "birthDate": "2004-12-10",
+          "heightCm": 179,
           "weightKg": null,
           "preferredFoot": "R",
-          "nationality": "Australia",
+          "nationality": "England",
           "nationalityCode": null,
-          "photoKey": "pl-p:7085",
+          "photoKey": "pl-p:30006",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -1947,21 +1947,21 @@
           "candidatePicks": []
         },
         {
-          "id": "fa-cup.burton-albion.samuel-oyemade",
-          "slug": "samuel-oyemade",
-          "name": "Samuel Oyemade",
-          "shortName": "S. Oyemade",
-          "jersey": "60",
+          "id": "fa-cup.burton-albion.raphael-rodrigues",
+          "slug": "raphael-rodrigues",
+          "name": "Raphael Rodrigues",
+          "shortName": "R. Rodrigues",
+          "jersey": "17",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": null,
-          "birthDate": null,
-          "heightCm": null,
+          "age": 23,
+          "birthDate": "2003-09-11",
+          "heightCm": 173,
           "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "England",
+          "preferredFoot": "R",
+          "nationality": "Australia",
           "nationalityCode": null,
-          "photoKey": "pl-p:73650",
+          "photoKey": "pl-p:7085",
           "availability": "available",
           "injuryDetail": null,
           "expectedReturn": null,
@@ -2176,7 +2176,7 @@
       "teamName": "Grimsby Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.grimsby-town.alex-graham",
@@ -3333,7 +3333,7 @@
       "teamName": "Oldham Athletic",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.oldham-athletic.aston-wilson",
@@ -3602,7 +3602,7 @@
           "jersey": "11",
           "positionGroup": "MID",
           "positionLabel": "Mediocampista",
-          "age": 25,
+          "age": 26,
           "birthDate": "2000-12-14",
           "heightCm": 175,
           "weightKg": null,
@@ -4342,7 +4342,7 @@
       "teamName": "Reading",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.reading.andy-rinomhota",
@@ -5196,6 +5196,43 @@
           "candidatePicks": []
         },
         {
+          "id": "fa-cup.reading.matt-rowley",
+          "slug": "matt-rowley",
+          "name": "Matt Rowley",
+          "shortName": "M. Rowley",
+          "jersey": "25",
+          "positionGroup": "GK",
+          "positionLabel": "Portero",
+          "age": 22,
+          "birthDate": "2004-07-30",
+          "heightCm": 182,
+          "weightKg": null,
+          "preferredFoot": "R",
+          "nationality": "England",
+          "nationalityCode": null,
+          "photoKey": "pl-p:29025",
+          "availability": "available",
+          "injuryDetail": null,
+          "expectedReturn": null,
+          "stats": {
+            "appearances": 0,
+            "subIns": 0,
+            "goals": 0,
+            "assists": 0,
+            "shots": 0,
+            "shotsOnTarget": 0,
+            "foulsCommitted": 0,
+            "foulsSuffered": 0,
+            "yellowCards": 0,
+            "redCards": 0,
+            "offsides": 0,
+            "saves": 0,
+            "shotsFaced": 0,
+            "goalsConceded": 0
+          },
+          "candidatePicks": []
+        },
+        {
           "id": "fa-cup.reading.paddy-lane",
           "slug": "paddy-lane",
           "name": "Paddy Lane",
@@ -5351,7 +5388,7 @@
       "teamName": "Rotherham United",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.rotherham-united.aaron-nemane",
@@ -6323,7 +6360,7 @@
           "jersey": "1",
           "positionGroup": "GK",
           "positionLabel": "Portero",
-          "age": 25,
+          "age": 26,
           "birthDate": "2000-12-17",
           "heightCm": 188,
           "weightKg": null,
@@ -6397,7 +6434,7 @@
       "teamName": "Shrewsbury Town",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.shrewsbury-town.arkell-jude-boyd",
@@ -7369,7 +7406,7 @@
       "teamName": "Stockport County",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-14T02:21:48.761Z",
+      "updatedAt": "2026-12-18T16:37:00.083Z",
       "players": [
         {
           "id": "fa-cup.stockport-county.adama-sidibeh",

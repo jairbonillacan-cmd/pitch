@@ -1,28 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "segunda-espana",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-18T16:37:00.083Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "segunda-espana.girona",
-      "player": "Donny van de Beek",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Hamstring Injury",
-      "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "segunda-espana.girona",
-      "player": "Mauro Furtado",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
     {
       "teamId": "segunda-espana.burgos",
       "player": "David González",
@@ -30,7 +12,7 @@
       "status": "Baja",
       "detail": "Thigh Injury",
       "injuryType": "Thigh Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -39,7 +21,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.burgos",
@@ -48,7 +30,16 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.cadiz",
+      "player": "Alvaro Garcia-Pascual",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.cadiz",
@@ -57,16 +48,16 @@
       "status": "Duda",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.cordoba",
       "player": "Álex Martín",
       "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.cordoba",
@@ -75,7 +66,7 @@
       "status": "Baja",
       "detail": "Knee Injury",
       "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.cordoba",
@@ -84,7 +75,16 @@
       "status": "Baja",
       "detail": "Anterior Cruciate Ligament",
       "injuryType": "Anterior Cruciate Ligament",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.cordoba",
+      "player": "Juan Gutiérrez",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -93,16 +93,7 @@
       "status": "Duda",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "segunda-espana.las-palmas",
-      "player": "Edward Cedeño",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -111,7 +102,7 @@
       "status": "Baja",
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -120,7 +111,16 @@
       "status": "Baja",
       "detail": "fa_charge_of_improper_conduct",
       "injuryType": "fa_charge_of_improper_conduct",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.las-palmas",
+      "player": "Jesé Rodríguez",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -129,7 +129,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -138,7 +138,7 @@
       "status": "Duda",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -147,7 +147,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.las-palmas",
@@ -156,7 +156,16 @@
       "status": "Baja",
       "detail": "Meniscus Injury",
       "injuryType": "Meniscus Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.granada",
+      "player": "Gerard Gumbau",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.granada",
@@ -165,7 +174,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.granada",
@@ -174,7 +183,7 @@
       "status": "Duda",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.granada",
@@ -183,16 +192,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "segunda-espana.tenerife",
-      "player": "Baba",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     },
     {
       "teamId": "segunda-espana.tenerife",
@@ -201,7 +201,61 @@
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.castellon",
+      "player": "Fabrizio Brignani",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.castellon",
+      "player": "Íñigo Cordoba",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.castellon",
+      "player": "Matias Orozco",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Anaitz Arbilla",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Elijah Gift",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
+    },
+    {
+      "teamId": "segunda-espana.eibar",
+      "player": "Imanol García de Albéniz",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-18T16:37:00.083Z"
     }
   ]
 }
