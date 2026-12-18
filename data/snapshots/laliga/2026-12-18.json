@@ -5,7 +5,7 @@
   "season": "laliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 17",
-  "updatedAt": "2026-12-18T10:46:34.041Z",
+  "updatedAt": "2026-12-18T11:38:16.704Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -314,7 +314,7 @@
       "result": {
         "home": 3,
         "away": 3,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -347,7 +347,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -380,7 +380,7 @@
       "result": {
         "home": 0,
         "away": 6,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -413,7 +413,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -446,7 +446,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -479,7 +479,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -512,7 +512,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -545,7 +545,7 @@
       "result": {
         "home": 5,
         "away": 0,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-18T10:46:34.041Z",
+        "observedAt": "2026-12-18T11:38:16.704Z",
         "source": "bzzoiro"
       }
     },
@@ -14874,6 +14874,84 @@
     },
     "laliga-2026-27-md17-athletic-club-real-betis": {
       "game": "laliga-2026-27-md17-athletic-club-real-betis",
+      "cortex": {
+        "headline": "Athletic favorito en casa ante un Betis mejor ubicado",
+        "headlineOrigin": "ia",
+        "sections": [
+          {
+            "key": "lectura",
+            "title": "La lectura",
+            "text": "El Athletic llega con 39 % de probabilidad y una diferencia de +9, aunque es séptimo con 24 puntos. El Betis es cuarto con 31 puntos y diferencia de +5, pero de visita la balanza se inclina al local.",
+            "origin": "ia"
+          },
+          {
+            "key": "goles",
+            "title": "Goles",
+            "text": "Se espera un partido con 2.86 goles: 1.55 del Athletic y 1.31 del Betis. El 54 % de más de 2.5 y el 59 % de ambos anotan hablan de un juego con llegada de los dos lados, con el local algo más cargado.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Goles esperados",
+                "home": 1.55,
+                "away": 1.31
+              },
+              {
+                "label": "Ambos anotan",
+                "value": "59 %"
+              },
+              {
+                "label": "Más de 2.5 goles",
+                "value": "54 %"
+              }
+            ]
+          },
+          {
+            "key": "ritmo",
+            "title": "Ritmo del partido",
+            "text": "El Athletic empuja: 6.7 tiros de esquina por 4.1 del Betis, 10.8 en total. En faltas el local también corta más, 13.2 contra 9.8, con 23.0 de suma. Partido de contacto y con el balón parado presente.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Tiros de esquina",
+                "home": 6.7,
+                "away": 4.1
+              },
+              {
+                "label": "Faltas",
+                "home": 13.2,
+                "away": 9.8
+              },
+              {
+                "label": "Amarillas",
+                "home": 2.3,
+                "away": 2
+              }
+            ]
+          },
+          {
+            "key": "tabla",
+            "title": "Tabla y descanso",
+            "text": "El Betis está cuarto con 31 puntos en 16 jornadas y diferencia de +5. El Athletic es séptimo con 24 puntos y +9. El descanso es casi igual: 8 días para el local y 9 para el visitante.",
+            "origin": "ia",
+            "stats": [
+              {
+                "label": "Puntos",
+                "home": 24,
+                "away": 31
+              }
+            ]
+          },
+          {
+            "key": "cambia",
+            "title": "Qué podría cambiarlo",
+            "text": "Las alineaciones pueden ajustar el peso ofensivo de cada lado. El criterio del árbitro define cuánto se corta el juego con faltas. El primer gol cambia quién empuja y quién espera.",
+            "origin": "ia"
+          }
+        ],
+        "fingerprint": "84ea365b6c02fb12",
+        "generatedAt": "2026-12-18T11:38:42.008Z",
+        "version": "2"
+      },
       "counts": {
         "corners": {
           "home": 6.69,

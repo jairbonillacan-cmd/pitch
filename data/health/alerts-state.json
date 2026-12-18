@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-18T10:46:34.041Z",
+  "updatedAtUtc": "2026-12-18T11:38:16.704Z",
   "openIncidents": {
     "stale::calendario::nba": {
       "incidentKey": "stale::calendario::nba",
@@ -11,9 +11,9 @@
       "dataType": "calendario",
       "message": "Partidos ya jugados siguen sin marcador final tras 0 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-17T11:14:42.402Z",
-      "lastSeenAtUtc": "2026-12-18T10:46:34.041Z",
+      "lastSeenAtUtc": "2026-12-18T11:38:16.704Z",
       "emailedAtUtc": null,
-      "occurrences": 10
+      "occurrences": 11
     },
     "stale::calendario::nhl": {
       "incidentKey": "stale::calendario::nhl",
@@ -24,9 +24,9 @@
       "dataType": "calendario",
       "message": "Partidos ya jugados siguen sin marcador final tras 0 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-18T07:04:01Z",
-      "lastSeenAtUtc": "2026-12-18T10:46:34.041Z",
+      "lastSeenAtUtc": "2026-12-18T11:38:16.704Z",
       "emailedAtUtc": null,
-      "occurrences": 2
+      "occurrences": 3
     }
   }
 }
