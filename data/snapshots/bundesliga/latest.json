@@ -5,7 +5,7 @@
   "season": "bundesliga-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 14",
-  "updatedAt": "2026-12-18T16:44:22.325Z",
+  "updatedAt": "2026-12-18T21:17:55.832Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -257,7 +257,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -290,7 +290,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -323,7 +323,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -356,7 +356,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -389,7 +389,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -422,7 +422,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -455,7 +455,7 @@
       "result": {
         "home": 1,
         "away": 4,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -488,7 +488,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
     },
@@ -521,36 +521,9 @@
       "result": {
         "home": 0,
         "away": 3,
-        "observedAt": "2026-12-18T16:44:22.325Z",
+        "observedAt": "2026-12-18T21:17:55.832Z",
         "source": "bzzoiro"
       }
-    },
-    {
-      "id": "bundesliga-2026-27-md14-bayern-munchen-werder-bremen",
-      "league": "bundesliga",
-      "season": "bundesliga-2026-27",
-      "week": 14,
-      "round": "Jornada 14",
-      "startTime": "2026-12-18T19:30:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "bundesliga.bayern-munchen",
-        "league": "bundesliga",
-        "name": "FC Bayern München",
-        "shortName": "FC Bayern München",
-        "code": "BAY",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/79/?bg=transparent"
-      },
-      "away": {
-        "id": "bundesliga.werder-bremen",
-        "league": "bundesliga",
-        "name": "SV Werder Bremen",
-        "shortName": "SV Werder Bremen",
-        "code": "WER",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/88/?bg=transparent"
-      },
-      "venue": "Alemania",
-      "neutralSite": false
     },
     {
       "id": "bundesliga-2026-27-md14-elversberg-hamburger",
@@ -7504,758 +7477,6 @@
           "avgRed": 0.22,
           "avgFouls": 21.4,
           "avgGoals": 3.08
-        }
-      }
-    },
-    "bundesliga-2026-27-md14-bayern-munchen-werder-bremen": {
-      "game": "bundesliga-2026-27-md14-bayern-munchen-werder-bremen",
-      "cortex": {
-        "headline": "El Bayern manda en casa y el Werder llega con poco margen",
-        "headlineOrigin": "ia",
-        "sections": [
-          {
-            "key": "lectura",
-            "title": "La lectura",
-            "text": "El Bayern llega mejor: 80 % de probabilidad, cuarto con 26 puntos y diferencia de 19. El Werder es séptimo con 19 puntos y diferencia de 2, y ambos descansan los mismos 5 días.",
-            "origin": "ia"
-          },
-          {
-            "key": "goles",
-            "title": "Goles",
-            "text": "Se ve abierto: 3.95 goles esperados en total, con 2.95 del Bayern y 1.00 del Werder. El 76 % apunta a más de 2.5 y el 59 % a que ambos anotan, así que el aporte fuerte viene del local.",
-            "origin": "ia",
-            "stats": [
-              {
-                "label": "Goles esperados",
-                "home": 2.95,
-                "away": 1
-              },
-              {
-                "label": "Ambos anotan",
-                "value": "59 %"
-              },
-              {
-                "label": "Más de 2.5 goles",
-                "value": "76 %"
-              }
-            ]
-          },
-          {
-            "key": "ritmo",
-            "title": "Ritmo del partido",
-            "text": "El Bayern empuja con 7.2 tiros de esquina por 3.3 del Werder, 10.5 en total. Las faltas quedan parejas, 8.4 y 9.0 para 17.4, un partido con contacto pero no demasiado cortado.",
-            "origin": "ia",
-            "stats": [
-              {
-                "label": "Tiros de esquina",
-                "home": 7.2,
-                "away": 3.3
-              },
-              {
-                "label": "Faltas",
-                "home": 8.4,
-                "away": 9
-              },
-              {
-                "label": "Amarillas",
-                "home": 1.4,
-                "away": 1.9
-              }
-            ]
-          },
-          {
-            "key": "tabla",
-            "title": "Tabla y descanso",
-            "text": "El Bayern está cuarto con 26 puntos en 13 partidos y diferencia de 19. El Werder es séptimo con 19 puntos en 13 y diferencia de 2. Los dos llegan con 5 días de descanso.",
-            "origin": "ia",
-            "stats": [
-              {
-                "label": "Puntos",
-                "home": 26,
-                "away": 19
-              }
-            ]
-          },
-          {
-            "key": "cambia",
-            "title": "Qué podría cambiarlo",
-            "text": "Las alineaciones pueden ajustar el peso ofensivo del Bayern; el criterio del árbitro define cuánto se corta el juego con faltas; el primer gol decide si el Werder se estira o se encierra.",
-            "origin": "ia"
-          }
-        ],
-        "fingerprint": "3e62913750abf454",
-        "generatedAt": "2026-12-15T08:28:09.566Z",
-        "version": "2"
-      },
-      "counts": {
-        "corners": {
-          "home": 7.22,
-          "away": 3.3,
-          "total": 10.53,
-          "line": 10.5,
-          "pOver": 0.47,
-          "sample": {
-            "home": 148,
-            "away": 148
-          }
-        },
-        "fouls": {
-          "home": 8.44,
-          "away": 8.96,
-          "total": 17.4,
-          "line": 17.5,
-          "pOver": 0.473,
-          "sample": {
-            "home": 148,
-            "away": 148
-          }
-        },
-        "yellow": {
-          "home": 1.38,
-          "away": 1.91,
-          "total": 3.3,
-          "line": 3.5,
-          "pOver": 0.419,
-          "sample": {
-            "home": 148,
-            "away": 148
-          }
-        }
-      },
-      "model": {
-        "id": "pitchlab-statistical-bundesliga",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.9513517682511816,
-        "away": 0.9953311577911438,
-        "total": 3.9466829260423255,
-        "margin": 1.9560206104600377
-      },
-      "x12": [
-        0.7996616405811793,
-        0.12596439211587532,
-        0.07437396730294593
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "FC Bayern München gana",
-          "p": 0.7996616405811793,
-          "fairOdds": 1.250528910294132
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.12596439211587532,
-          "fairOdds": 7.938751445568004
-        },
-        {
-          "market": "h2h",
-          "selection": "SV Werder Bremen gana",
-          "p": 0.07437396730294593,
-          "fairOdds": 13.44556484296072
-        },
-        {
-          "market": "double_chance",
-          "selection": "FC Bayern München o empate",
-          "p": 0.9256260326970546,
-          "fairOdds": 1.0803499087922552
-        },
-        {
-          "market": "double_chance",
-          "selection": "SV Werder Bremen o empate",
-          "p": 0.20033835941882125,
-          "fairOdds": 4.991555301246281
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.8740356078841252,
-          "fairOdds": 1.1441181468805497
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.9067374921654672,
-          "fairOdds": 1.102855025451527
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5 goles",
-          "line": 2.5,
-          "p": 0.7589843440073528,
-          "fairOdds": 1.3175502339351446
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5 goles",
-          "line": 2.5,
-          "p": 0.24101565599264718,
-          "fairOdds": 4.149108056409861
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5 goles",
-          "line": 3.5,
-          "p": 0.562165347668159,
-          "fairOdds": 1.7788360740269087
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5 goles",
-          "line": 3.5,
-          "p": 0.43783465233184105,
-          "fairOdds": 2.2839672343752406
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5919401844383994,
-          "fairOdds": 1.6893598817737734
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.40805981556160065,
-          "fairOdds": 2.4506211145141297
-        },
-        {
-          "market": "team_totals",
-          "selection": "FC Bayern München más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.8122683541094341,
-          "fairOdds": 1.2311202263892131
-        },
-        {
-          "market": "team_totals",
-          "selection": "FC Bayern München menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.1877316458905659,
-          "fairOdds": 5.326752425016975
-        },
-        {
-          "market": "team_totals",
-          "selection": "SV Werder Bremen más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.2463815182484279,
-          "fairOdds": 4.058745993243268
-        },
-        {
-          "market": "team_totals",
-          "selection": "SV Werder Bremen menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.7536184817515721,
-          "fairOdds": 1.3269313640978975
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–0",
-          "p": 0.08734009933280489,
-          "fairOdds": 11.449494649525784
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.08693232219051421,
-          "fairOdds": 11.503201281204438
-        },
-        {
-          "market": "correct_score",
-          "selection": "3–0",
-          "p": 0.08592378553503587,
-          "fairOdds": 11.638220939325873
-        },
-        {
-          "market": "corners_total",
-          "selection": "Más de 10.5",
-          "line": 10.5,
-          "p": 0.47,
-          "fairOdds": 2.127659574468085
-        },
-        {
-          "market": "corners_total",
-          "selection": "Menos de 10.5",
-          "line": 10.5,
-          "p": 0.53,
-          "fairOdds": 1.8867924528301885
-        },
-        {
-          "market": "fouls_total",
-          "selection": "Más de 17.5",
-          "line": 17.5,
-          "p": 0.473,
-          "fairOdds": 2.1141649048625792
-        },
-        {
-          "market": "fouls_total",
-          "selection": "Menos de 17.5",
-          "line": 17.5,
-          "p": 0.527,
-          "fairOdds": 1.8975332068311195
-        },
-        {
-          "market": "yellow_total",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.419,
-          "fairOdds": 2.3866348448687353
-        },
-        {
-          "market": "yellow_total",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.581,
-          "fairOdds": 1.721170395869191
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "FC Bayern München gana",
-              "p": 0.7996616405811793,
-              "fairOdds": 1.250528910294132
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.12596439211587532,
-              "fairOdds": 7.938751445568004
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "SV Werder Bremen gana",
-              "p": 0.07437396730294593,
-              "fairOdds": 13.44556484296072
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "FC Bayern München o empate",
-              "p": 0.9256260326970546,
-              "fairOdds": 1.0803499087922552
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "SV Werder Bremen o empate",
-              "p": 0.20033835941882125,
-              "fairOdds": 4.991555301246281
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.8740356078841252,
-              "fairOdds": 1.1441181468805497
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.9067374921654672,
-              "fairOdds": 1.102855025451527
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5 goles",
-              "line": 2.5,
-              "p": 0.7589843440073528,
-              "fairOdds": 1.3175502339351446
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.24101565599264718,
-              "fairOdds": 4.149108056409861
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5 goles",
-              "line": 3.5,
-              "p": 0.562165347668159,
-              "fairOdds": 1.7788360740269087
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.43783465233184105,
-              "fairOdds": 2.2839672343752406
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5919401844383994,
-              "fairOdds": 1.6893598817737734
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.40805981556160065,
-              "fairOdds": 2.4506211145141297
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "FC Bayern München más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.8122683541094341,
-              "fairOdds": 1.2311202263892131
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "FC Bayern München menos de 1.5 goles",
-              "line": 1.5,
-              "p": 0.1877316458905659,
-              "fairOdds": 5.326752425016975
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "SV Werder Bremen más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.2463815182484279,
-              "fairOdds": 4.058745993243268
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "SV Werder Bremen menos de 1.5 goles",
-              "line": 1.5,
-              "p": 0.7536184817515721,
-              "fairOdds": 1.3269313640978975
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "2-0",
-              "label": "2–0",
-              "p": 0.08734009933280489,
-              "fairOdds": 11.449494649525784
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.08693232219051421,
-              "fairOdds": 11.503201281204438
-            },
-            {
-              "market": "correct_score",
-              "selection": "3-0",
-              "label": "3–0",
-              "p": 0.08592378553503587,
-              "fairOdds": 11.638220939325873
-            }
-          ]
-        },
-        {
-          "group": "Tiros de esquina 10.5",
-          "rows": [
-            {
-              "market": "corners_total",
-              "selection": "over",
-              "label": "Más de 10.5",
-              "line": 10.5,
-              "p": 0.47,
-              "fairOdds": 2.127659574468085
-            },
-            {
-              "market": "corners_total",
-              "selection": "under",
-              "label": "Menos de 10.5",
-              "line": 10.5,
-              "p": 0.53,
-              "fairOdds": 1.8867924528301885
-            }
-          ]
-        },
-        {
-          "group": "Faltas 17.5",
-          "rows": [
-            {
-              "market": "fouls_total",
-              "selection": "over",
-              "label": "Más de 17.5",
-              "line": 17.5,
-              "p": 0.473,
-              "fairOdds": 2.1141649048625792
-            },
-            {
-              "market": "fouls_total",
-              "selection": "under",
-              "label": "Menos de 17.5",
-              "line": 17.5,
-              "p": 0.527,
-              "fairOdds": 1.8975332068311195
-            }
-          ]
-        },
-        {
-          "group": "Tarjetas amarillas 3.5",
-          "rows": [
-            {
-              "market": "yellow_total",
-              "selection": "over",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.419,
-              "fairOdds": 2.3866348448687353
-            },
-            {
-              "market": "yellow_total",
-              "selection": "under",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.581,
-              "fairOdds": 1.721170395869191
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 2,
-        "away": 0,
-        "p": 0.08734009933280489
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.24 goles/partido",
-          "detail": "57 % más que la media · 13 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.43 concedidos/partido",
-          "detail": "en la media de la liga · 13 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "3 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.02 concedidos/partido",
-          "detail": "27 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.32",
-          "detail": "estimada de 474 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 3.0–5.1",
-          "detail": "local 64%–92% · 474 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "4.º · 26 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 19 pts",
-          "detail": "de 18 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-E-E-G-P · 8 pts",
-          "detail": "5 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-G-E-P-P · 4 pts",
-          "detail": "8 goles a favor · 9 en contra"
-        },
-        {
-          "key": "long_memory",
-          "label": "Memoria larga",
-          "value": "+3 pts al local",
-          "detail": "historia 83% / 12% / 5% · temporada 77% / 13% / 10%"
-        },
-        {
-          "key": "corners_expected",
-          "label": "Tiros de esquina",
-          "value": "10.5 tiros de esquina esperados",
-          "detail": "FC Bayern München 7.2 · SV Werder Bremen 3.3"
-        },
-        {
-          "key": "fouls_expected",
-          "label": "Faltas",
-          "value": "17.4 faltas esperados",
-          "detail": "FC Bayern München 8.4 · SV Werder Bremen 9.0"
-        },
-        {
-          "key": "yellow_expected",
-          "label": "Tarjetas amarillas",
-          "value": "3.3 amarillas esperados",
-          "detail": "FC Bayern München 1.4 · SV Werder Bremen 1.9"
-        }
-      ],
-      "steps": [
-        "Sincronizando Bundesliga · corte 14 dic 2026, 01:24",
-        "Fuerza ajustada por rival · BAY 1.57 / 0.73 · WER 0.97 / 1.01",
-        "Ponderando 185.5 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 2.95 – 1.00 · total 3.95",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 2–1"
-      ],
-      "inputsAsOf": "2026-12-14T01:24:11.761Z",
-      "publishedAt": "2026-12-14T01:24:11.761Z",
-      "source": "bzzoiro",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "FC Bayern München o empate",
-          "p": 0.9256260326970546,
-          "fairOdds": 1.0803499087922552
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.5919401844383994,
-          "fairOdds": 1.6893598817737734
-        },
-        {
-          "profile": "arriesgada",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5 goles",
-          "line": 3.5,
-          "p": 0.43783465233184105,
-          "fairOdds": 2.2839672343752406
-        }
-      ],
-      "confidence": {
-        "score": 90,
-        "level": "alta",
-        "reasons": [
-          "Favorito claro",
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 2,
-        "away": 1,
-        "p": 0.08693232219051421
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.9 goles: 3.0 de FC Bayern München y 1.0 de SV Werder Bremen.",
-          "FC Bayern München anota 57 % más que la media.",
-          "FC Bayern München concede 27 % menos que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-02-14",
-            "homeTeamId": "bundesliga.werder-bremen",
-            "awayTeamId": "bundesliga.bayern-munchen",
-            "homeGoals": 0,
-            "awayGoals": 3
-          },
-          {
-            "date": "2025-09-26",
-            "homeTeamId": "bundesliga.bayern-munchen",
-            "awayTeamId": "bundesliga.werder-bremen",
-            "homeGoals": 4,
-            "awayGoals": 0
-          },
-          {
-            "date": "2025-02-07",
-            "homeTeamId": "bundesliga.bayern-munchen",
-            "awayTeamId": "bundesliga.werder-bremen",
-            "homeGoals": 3,
-            "awayGoals": 0
-          },
-          {
-            "date": "2024-09-21",
-            "homeTeamId": "bundesliga.werder-bremen",
-            "awayTeamId": "bundesliga.bayern-munchen",
-            "homeGoals": 0,
-            "awayGoals": 5
-          },
-          {
-            "date": "2024-01-21",
-            "homeTeamId": "bundesliga.bayern-munchen",
-            "awayTeamId": "bundesliga.werder-bremen",
-            "homeGoals": 0,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 5,
-          "away": 5
-        }
-      },
-      "picksAt": "2026-12-14T01:24:11.761Z",
-      "matchContext": {
-        "referee": "Timo Gerach",
-        "refereeStats": {
-          "country": "Germany",
-          "matches": 45,
-          "avgYellow": 4.38,
-          "avgRed": 0.22,
-          "avgFouls": 20.7,
-          "avgGoals": 3.4
         }
       }
     },

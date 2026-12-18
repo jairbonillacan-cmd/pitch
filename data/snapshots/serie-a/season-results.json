@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-18T16:44:22.325Z",
+  "updatedAt": "2026-12-18T21:17:55.832Z",
   "matches": [
     {
       "id": "serie-a-2026-27-md1-udinese-como",
@@ -1652,6 +1652,17 @@
       "awayTeam": "serie-a.monza",
       "homeScore": 1,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a-2026-27-md16-frosinone-lazio",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T17:30:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "serie-a.frosinone",
+      "awayTeam": "serie-a.lazio",
+      "homeScore": 2,
+      "awayScore": 6,
       "neutralSite": false
     }
   ]
