@@ -61,7 +61,13 @@ export function shouldPreservePublishedAnalysis(
   const pubMs = new Date(previousAnalysis.publishedAt).getTime();
   const startMs = new Date(game.startTime).getTime();
   if (Number.isNaN(pubMs) || Number.isNaN(startMs)) return false;
-  return pubMs <= startMs;
+  if (pubMs > startMs) return false;
+  const inputsRaw = previousAnalysis.inputsAsOf;
+  if (typeof inputsRaw === "string" && inputsRaw.trim().length > 0) {
+    const inputsMs = new Date(inputsRaw).getTime();
+    if (!Number.isNaN(inputsMs) && inputsMs > startMs) return false;
+  }
+  return true;
 }
 function publishedAtFor(game: GameDTO, updatedAt: string): string {
   const gameStartMs = new Date(game.startTime).getTime();

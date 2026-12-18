@@ -16,6 +16,7 @@ export type PlayerMarketKey = z.infer<typeof PlayerMarketKeySchema>;
 export const SquadPlayerStatsSchema = z.object({
   appearances: z.number().int().nonnegative(),
   subIns: z.number().int().nonnegative(),
+  minutes: z.number().int().nonnegative().optional(),
   goals: z.number().int().nonnegative(),
   assists: z.number().int().nonnegative(),
   shots: z.number().int().nonnegative(),

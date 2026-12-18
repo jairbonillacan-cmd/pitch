@@ -70,7 +70,11 @@ import { getViewerAccess, type ViewerAccess } from "./viewer-access";
 import { buildSpacetimeSignals, resolveLiveOutlooksFilePath } from "./spacetime";
 import { buildMatchDetailV5 } from "./spacetime-v5";
 import { resolveServerFrozenMainPick } from "./frozen-picks";
-import { applyOutlook, outlookDetailFor } from "./outlook";
+import {
+  applyOutlook,
+  clearPureModelPreKickoffCacheForTests,
+  outlookDetailFor,
+} from "./outlook";
 import {
   BoundedStampCache,
   getCachedFileMtimeGeneration,
@@ -104,6 +108,7 @@ import {
   type CachedTeamHistoryEntry,
 } from "./pick-lab-bars";
 import { eq, publicWeeklyPicks } from "@pitchlab/db";
+import { resolveSpacetimeDataDir } from "./snapshots-config";
 import {
   findLeagueForGameIdInSnapshots,
   getCachedFileMtimeMs,
@@ -435,6 +440,16 @@ export function getPlatformDataFilesStamp(
   }
   const quotesMtime = getCachedQuotesMtimeMs(nowMs, ttlMs);
   const outlooksMtime = getCachedLiveOutlooksMtimeMs(nowMs, ttlMs);
+  let liveCausalMtime = 0;
+  try {
+    liveCausalMtime = getCachedFileMtimeMsWithTtl(
+      path.join(resolveSpacetimeDataDir(), "live_causal_state_v6_1.json"),
+      nowMs,
+      ttlMs,
+    );
+  } catch (err) {
+    void err;
+  }
   const includeNbaProps = leagues === PRODUCT_LEAGUES || leagues.includes("nba");
   const nbaPropsMtime = includeNbaProps ? getCachedNbaPlayerPropsMtimeMs(nowMs, ttlMs) : 0;
   const sidecarParts: string[] = [];
@@ -448,7 +463,7 @@ export function getPlatformDataFilesStamp(
     const srM = getCachedFileMtimeMsWithTtl(sidecars.sr, nowMs, ttlMs);
     sidecarParts.push(`${leagueKey}:${linesM}:${squadsM}:${srM}`);
   }
-  const stamp = `${snapStamp}|q:${quotesMtime}|o:${outlooksMtime}|np:${nbaPropsMtime}|sc:${sidecarParts.join(",")}`;
+  const stamp = `${snapStamp}|q:${quotesMtime}|o:${outlooksMtime}|lcs:${liveCausalMtime}|np:${nbaPropsMtime}|sc:${sidecarParts.join(",")}`;
   if (ttlMs > 0) {
     if (platformDataStampCache.size >= MAX_PLATFORM_STAMP_ENTRIES) {
       platformDataStampCache.clear();
@@ -1505,6 +1520,7 @@ export function clearPlatformDataCachesForTests(options?: {
   runRegisteredPropsExplorerCacheClearers();
   clearSnapshotSidecarsCachesForTests();
   clearPlatformHistoryCandidateCaches();
+  clearPureModelPreKickoffCacheForTests();
 }
 
 function isDatasetMemoFresh(memo: DatasetMemoBundle | null, now: number, stamp: string, mxDay: string): memo is DatasetMemoBundle {

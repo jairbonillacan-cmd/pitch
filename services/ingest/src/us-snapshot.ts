@@ -28,8 +28,8 @@ import type { UsGameRow, UsSport } from "./providers/bzzoiro-us.js";
 import { slugifyTeamName } from "./team-slug.js";
 import { divisionMetaForTeam, finalizeConferenceStandings } from "./us-divisions.js";
 export const US_MODEL_PARAMS: { nba: Partial<NbaOptions>; nhl: Partial<NhlOptions> } = {
-  nba: { k: 0.05, homeAdvantage: 1.6, sigmaMargin: 13, backToBack: 0, wellRested: 0, altitudeBonus: 1.5 },
-  nhl: { k: 0.01, homeAdvantage: 0.04, backToBack: 0.1, overtimeTilt: 0, seasonRegression: 0.3 },
+  nba: { k: 0.04, homeAdvantage: 1.6, sigmaMargin: 14.3, backToBack: 1.5, wellRested: 0.3, altitudeBonus: 1.0 },
+  nhl: { k: 0.015, leagueGoals: 2.95, homeAdvantage: 0.02, backToBack: 0.08, overtimeTilt: 0.12, seasonRegression: 0.3 },
 };
 
 const NBA_CODES: Readonly<Record<string, string>> = {
@@ -144,7 +144,7 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
       if (prev && shouldPreservePublishedAnalysis(prev, game)) {
         analyses[id] = GameAnalysisSchema.parse(prev);
       } else if (status === "scheduled") {
-        const publishedAt = updatedAt;
+        const publishedAt = Date.parse(updatedAt) > startMs ? game.startTime : updatedAt;
         analyses[id] = GameAnalysisSchema.parse(
           analyzeUsGame({
             sport,
@@ -156,7 +156,7 @@ export function buildUsLeagueSnapshot(params: BuildUsSnapshotParams): LeagueSnap
             inputsAsOf: publishedAt,
             publishedAt,
             source: "bzzoiro",
-            ...(sport === "nba" ? { sigmaMargin: US_MODEL_PARAMS.nba.sigmaMargin, sigmaTotal: 18.5 } : { pHomeOvertime: 0.5 }),
+            ...(sport === "nba" ? { sigmaMargin: US_MODEL_PARAMS.nba.sigmaMargin, sigmaTotal: 19.0 } : { pHomeOvertime: 0.5 }),
           }),
         );
       }

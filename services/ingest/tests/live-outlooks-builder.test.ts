@@ -342,4 +342,47 @@ describe("ADR-063 · live-outlooks-builder y validación anti-obsolescencia", ()
     expect(res.ok).toBe(false);
     expect(res.issues.some((i) => i.code === "STALE_FIXTURE_WINDOW")).toBe(true);
   });
+
+  it("A-01 (v6.2): con v6Context, recalibra outlooks de fútbol con Spacetime v6.2 y pasa validación estricta", () => {
+    const dir = createMinimalFixtureWorkspace();
+    const nowIso = "2026-12-10T12:00:00Z";
+    const nowMs = Date.parse(nowIso);
+    const soccer57Artifact = JSON.parse(
+      readFileSync(resolve(SPACETIME_DIR, "model_soccer_57_v6_0_candidate.json"), "utf8"),
+    );
+    const multisportArtifact = JSON.parse(
+      readFileSync(resolve(SPACETIME_DIR, "model_multisport_v6_0_candidate.json"), "utf8"),
+    );
+    const liveState = JSON.parse(
+      readFileSync(resolve(SPACETIME_DIR, "live_causal_state_v6_1.json"), "utf8"),
+    );
+
+    const builtV6 = buildLiveOutlooksSnapshot({
+      snapshotsRoot: dir,
+      teamMasterRecords: fixtureLive.team_master_records as TeamMasterFeatureRecord[],
+      footballModel,
+      nflModel,
+      validTicks: [],
+      activeSources: ["bzzoiro"],
+      nowIso,
+      nowMs,
+      maxQuoteAgeHours: 72,
+      timeseriesFilesScanned: 0,
+      startedAtMs: performance.now(),
+      extractRowMatchMeta,
+      teamSimilarityScore,
+      leagues: ["premier-league", "bundesliga"],
+      v6Context: { soccer57Artifact, multisportArtifact, liveState },
+    });
+
+    expect(builtV6.payload.outlooks.length).toBe(2);
+    const arsenalV6 = builtV6.payload.outlooks.find((o) => o.homeTeam === "Arsenal");
+    expect(arsenalV6?.dixonColesParams).not.toBeNull();
+    expect(arsenalV6?.dataQuality.coverageRatio).toBe(1);
+    const validation = validateLiveOutlooksCandidate(builtV6.payload, null, {
+      nowMs,
+      upcomingCount: builtV6.upcomingFixturesSeen,
+    });
+    expect(validation.ok).toBe(true);
+  });
 });

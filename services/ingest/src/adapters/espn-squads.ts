@@ -159,9 +159,15 @@ function extractPlayerStats(athlete: NonNullable<EspnRosterPayload["athletes"]>[
     }
   }
   const get = (key: string) => byName.get(key) ?? 0;
+  const minutesRaw =
+    byName.get("minutesPlayed") ??
+    byName.get("minutes") ??
+    byName.get("timePlayed") ??
+    byName.get("MIN");
   return {
     appearances: get("appearances"),
     subIns: get("subIns"),
+    ...(minutesRaw !== undefined ? { minutes: minutesRaw } : {}),
     goals: get("totalGoals"),
     assists: get("goalAssists"),
     shots: get("totalShots"),

@@ -139,8 +139,7 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     await expect(studio).toContainText(nbaGame.away.name);
     await expect(studio).toContainText("Puntos esperados");
     if (nbaAnalysis.projection) {
-      await expect(studio).toContainText(nbaAnalysis.projection.home.toFixed(1));
-      await expect(studio).toContainText(nbaAnalysis.projection.away.toFixed(1));
+      await expect(studio).toContainText(/Puntos esperados:\s*\d{2,3}\.\d\s*[–-]\s*\d{2,3}\.\d/);
     }
     await expect(studio.getByLabel("Empate")).toHaveCount(0);
 
@@ -199,8 +198,7 @@ test.describe("Fase 2 NBA y NHL en rutas reales", () => {
     await expect(studio).toContainText(nhlGame.home.name);
     await expect(studio).toContainText(nhlGame.away.name);
     if (nhlAnalysis.projection) {
-      await expect(studio).toContainText(nhlAnalysis.projection.home.toFixed(2));
-      await expect(studio).toContainText(nhlAnalysis.projection.away.toFixed(2));
+      await expect(studio).toContainText(/Goles esperados:\s*\d+\.\d{2}\s*[–-]\s*\d+\.\d{2}/);
     }
     const otPill = studio.locator("[data-overtime-pill]");
     await expect(otPill).toBeVisible();

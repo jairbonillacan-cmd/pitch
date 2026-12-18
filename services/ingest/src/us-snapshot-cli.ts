@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -12,8 +12,11 @@ import { loadRootEnvFiles } from "./env.js";
 import { writeUsMarketLinesSnapshotFile } from "./odds/the-odds-api.js";
 import { loadPreviousSnapshot, writeSnapshotFiles } from "./pipeline.js";
 import {
+  buildNbaPlayerPropSeedsFromEspnSquads,
   buildNbaPlayerPropsSnapshotFile,
   collectBzzoiroNbaRichBundle,
+  type EspnNbaSquadSeedSource,
+  type NbaPlayerPropSeed,
   type NbaRichCollectionResult,
   type NbaRichEventTarget,
 } from "./providers/bzzoiro-nba-rich.js";
@@ -187,11 +190,50 @@ export function writeNbaRichSidecarFiles(
     wroteMarketLines = true;
   }
 
-  if (rich.propSeeds.length > 0) {
-    mkdirSync(dir, { recursive: true });
-    const propsFile = buildNbaPlayerPropsSnapshotFile(rich.propSeeds, updatedAtIso);
-    writeFileSync(join(dir, "player-props.json"), JSON.stringify(propsFile, null, 2) + "\n");
-    wrotePlayerProps = true;
+  let effectiveSeeds: NbaPlayerPropSeed[] = [...rich.propSeeds];
+  if (effectiveSeeds.length < 40) {
+    const squadsPath = join(dir, "squads.json");
+    if (existsSync(squadsPath)) {
+      try {
+        const parsedSquads = JSON.parse(readFileSync(squadsPath, "utf8")) as EspnNbaSquadSeedSource;
+        const fallbackSeeds = buildNbaPlayerPropSeedsFromEspnSquads(parsedSquads);
+        if (fallbackSeeds.length > 0) {
+          const seenKeys = new Set(
+            effectiveSeeds.map((s) => `${s.teamSlug}|${s.player.toLowerCase()}|${s.statKey}`),
+          );
+          for (const seed of fallbackSeeds) {
+            const k = `${seed.teamSlug}|${seed.player.toLowerCase()}|${seed.statKey}`;
+            if (!seenKeys.has(k)) {
+              seenKeys.add(k);
+              effectiveSeeds.push(seed);
+            }
+          }
+        }
+      } catch (err) {
+        void err;
+      }
+    }
+  }
+
+  if (effectiveSeeds.length > 0) {
+    const propsPath = join(dir, "player-props.json");
+    let existingCount = 0;
+    if (existsSync(propsPath)) {
+      try {
+        const prev = JSON.parse(readFileSync(propsPath, "utf8")) as { seeds?: unknown[] };
+        existingCount = Array.isArray(prev.seeds) ? prev.seeds.length : 0;
+      } catch (err) {
+        void err;
+      }
+    }
+    const candidatePropsFile = buildNbaPlayerPropsSnapshotFile(effectiveSeeds, updatedAtIso);
+    const shouldWrite =
+      candidatePropsFile.seeds.length >= 10 || candidatePropsFile.seeds.length >= existingCount;
+    if (shouldWrite) {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(propsPath, JSON.stringify(candidatePropsFile, null, 2) + "\n");
+      wrotePlayerProps = true;
+    }
   }
 
   return { wroteMarketLines, wrotePlayerProps };

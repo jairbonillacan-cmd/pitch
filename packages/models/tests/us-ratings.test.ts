@@ -54,10 +54,11 @@ describe("NHL", () => {
     expect(regulationScore(g("2026-01-01", "A", "B", 4, 1))).toEqual({ home: 4, away: 1 });
   });
 
-  it("la probabilidad suma empate de regulación resuelto en tiempo extra", () => {
+  it("la probabilidad suma empate de regulación resuelto en tiempo extra con tasa realista NHL (~20-23%)", () => {
     const t = createNhlTracker({ overtimeTilt: 0 });
     const p = t.predict({ date: "2026-01-10", season: "2025-26", home: "A", away: "B" });
-    expect(p.pRegulationDraw).toBeGreaterThan(0.15);
+    expect(p.pRegulationDraw).toBeGreaterThan(0.19);
+    expect(p.pRegulationDraw).toBeLessThan(0.24);
     expect(p.pHome).toBeCloseTo(p.pHomeRegulation + p.pRegulationDraw / 2, 6);
     expect(p.pHome).toBeGreaterThan(0.5);
   });

@@ -47,6 +47,7 @@ import type {
   SgpCopulaAuditView,
 } from "@pitchlab/ui/types";
 import { readSpacetimeDataJson } from "./snapshots-config";
+import { extractNhlGoalieConfirmationV61 } from "./market-anchor-v61";
 import {
   evaluateNflMatchServerV6,
   evaluatePlayerLinkedSgpV6,
@@ -1209,6 +1210,7 @@ function buildMatchDetailV5Uncached(
     neutralSite: game.neutralSite,
     totalLine: game.goalLine?.line ?? null,
     livePHomeAnchor: livePHome,
+    nhlGoalies: msSport === "nhl" ? extractNhlGoalieConfirmationV61(game.preGame) : null,
   });
 
   const epAnchored = msEval.earlyPayoutAnchored;

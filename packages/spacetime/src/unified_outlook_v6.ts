@@ -67,6 +67,11 @@ import {
   type Soccer57ModelArtifactV60,
   type VennAbersPlayableEvaluationV60,
 } from "./soccer_57_v6_0";
+import {
+  evaluateSoccer57V61,
+  projectMultiSportMatchupV61,
+  type LiveCausalStateV61,
+} from "./v6_1_engine";
 
 export const UNIFIED_OUTLOOK_V6_SCHEMA_VERSION = "unified_match_intelligence_v6.0.0" as const;
 
@@ -79,6 +84,7 @@ export interface UnifiedArtifactsBundleV6 {
   readonly officialsArtifactV6: OfficialsFreezeModelArtifactV6;
   readonly epistemicArtifactV51: EpistemicConformalArtifactV51;
   readonly inplayArtifactV5: InPlayEarlyPayoutArtifactV5;
+  readonly liveStateV61?: LiveCausalStateV61 | null;
 }
 
 export interface FeaturedSoccerFieldPlayerInputV6 {
@@ -396,14 +402,29 @@ export function buildUnifiedSoccerMatchIntelligenceV6(
     socIn.rawX12 !== null &&
     socIn.rawX12 !== undefined
   ) {
-    const rec = recalibrateSoccer57PrekickoffV60({
-      league: input.league,
-      rawProjHome: socIn.rawProjHome,
-      rawProjAway: socIn.rawProjAway,
-      rawX12: socIn.rawX12,
-      causalLeagueEnvGoals: socIn.leagueEnvGoals,
-      artifact: artifacts.soccer57ArtifactV6,
-    });
+    const rec = artifacts.liveStateV61
+      ? evaluateSoccer57V61({
+          league: input.league,
+          homeTeam: input.homeTeam,
+          awayTeam: input.awayTeam,
+          homeTeamId: input.homeSlug,
+          awayTeamId: input.awaySlug,
+          rawProjHome: socIn.rawProjHome,
+          rawProjAway: socIn.rawProjAway,
+          rawX12: socIn.rawX12,
+          neutralSite: input.neutralSite,
+          causalLeagueEnvGoals: socIn.leagueEnvGoals,
+          soccer57Artifact: artifacts.soccer57ArtifactV6,
+          liveState: artifacts.liveStateV61,
+        })
+      : recalibrateSoccer57PrekickoffV60({
+          league: input.league,
+          rawProjHome: socIn.rawProjHome,
+          rawProjAway: socIn.rawProjAway,
+          rawX12: socIn.rawX12,
+          causalLeagueEnvGoals: socIn.leagueEnvGoals,
+          artifact: artifacts.soccer57ArtifactV6,
+        });
     pHomeTarget = rec.pHomeTarget;
     pDrawTarget = rec.pDrawTarget;
     pAwayTarget = rec.pAwayTarget;
@@ -764,16 +785,28 @@ export function buildUnifiedUsSportMatchIntelligenceV6(
       throw new Error(`Missing causal walkforward input for ${input.sport} match ${input.matchId}`);
     }
   } else {
-    msOut = projectMultiSportMatchupFromStateV60({
-      sport: input.sport,
-      homeTeam: input.homeSlug,
-      awayTeam: input.awaySlug,
-      gameDate: usIn.gameDate,
-      neutralSite: input.neutralSite,
-      totalLine: usIn.totalLine ?? undefined,
-      spreadLineHome: usIn.spreadLineHome ?? undefined,
-      artifact: artifacts.multisportArtifactV6,
-    });
+    msOut = artifacts.liveStateV61
+      ? projectMultiSportMatchupV61({
+          sport: input.sport,
+          homeTeam: input.homeSlug,
+          awayTeam: input.awaySlug,
+          gameDate: usIn.gameDate,
+          neutralSite: input.neutralSite,
+          totalLine: usIn.totalLine ?? undefined,
+          spreadLineHome: usIn.spreadLineHome ?? undefined,
+          artifact: artifacts.multisportArtifactV6,
+          liveState: artifacts.liveStateV61,
+        }).outlook
+      : projectMultiSportMatchupFromStateV60({
+          sport: input.sport,
+          homeTeam: input.homeSlug,
+          awayTeam: input.awaySlug,
+          gameDate: usIn.gameDate,
+          neutralSite: input.neutralSite,
+          totalLine: usIn.totalLine ?? undefined,
+          spreadLineHome: usIn.spreadLineHome ?? undefined,
+          artifact: artifacts.multisportArtifactV6,
+        });
   }
 
   const pHome = msOut.p_home;
