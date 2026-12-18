@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { parseStrictFiniteNumber, type LivePhase } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber, type LivePhase } from "@pitchlab/contracts/client";
 import type { LiveAsianPickState, LivePickLineupAlert } from "../atomic";
 import { useSafeEffect, useVisibilityPolling } from "../hooks";
 

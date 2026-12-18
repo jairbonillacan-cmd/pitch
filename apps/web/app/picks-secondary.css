@@ -226,9 +226,11 @@
     border-color var(--time-fast, 120ms) ease;
 }
 
-.pl-pick-lab-close:hover {
-  border-color: var(--pl-border-strong);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-close:hover {
+    border-color: var(--pl-border-strong);
+    background: var(--pl-surface-hover);
+  }
 }
 
 @media (max-width: 639px) {
@@ -438,9 +440,11 @@
     color var(--time-fast, 120ms) ease;
 }
 
-.pl-pick-lab-seg-btn:hover:not(:disabled) {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-seg-btn:hover:not(:disabled) {
+    color: var(--pl-text);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-pick-lab-seg-btn:disabled {
@@ -547,7 +551,7 @@
   }
 
   .pl-pick-lab-plot-wrap {
-    animation: pl-soft-reveal 220ms var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)) backwards;
+    animation: pl-soft-reveal 220ms var(--pl-ease-reveal) backwards;
   }
 }
 
@@ -666,7 +670,13 @@
     border-color var(--time-fast, 120ms) ease;
 }
 
-.pl-pick-lab-bar-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-bar-btn:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-border-strong);
+  }
+}
+
 .pl-pick-lab-bar-btn.is-selected {
   background: var(--pl-surface-hover);
   border-color: var(--pl-border-strong);
@@ -771,8 +781,10 @@
   user-select: none;
 }
 
-.pl-pick-lab-chart details > summary:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-chart details > summary:hover {
+    color: var(--pl-text);
+  }
 }
 
 .pl-pick-lab-swatch {
@@ -852,10 +864,12 @@
     color var(--time-fast, 120ms) ease;
 }
 
-.pl-pick-lab-chip:hover {
-  border-color: var(--pl-border-strong);
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-chip:hover {
+    border-color: var(--pl-border-strong);
+    color: var(--pl-text);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-pick-lab-chip.is-active {
@@ -921,8 +935,10 @@
     background-color var(--time-fast, 120ms) ease;
 }
 
-.pl-pick-lab-related-card:hover {
-  border-color: var(--pl-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-related-card:hover {
+    border-color: var(--pl-border-strong);
+  }
 }
 
 .pl-pick-lab-related-card.is-current {
@@ -1014,10 +1030,12 @@
     color var(--time-fast, 120ms) ease;
 }
 
-.pl-pick-lab-expand-btn:hover {
-  border-color: var(--pl-border-strong);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-pick-lab-expand-btn:hover {
+    border-color: var(--pl-border-strong);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-pick-lab-expand-btn :is(svg, .pl-pick-lab-expand-chevron) {

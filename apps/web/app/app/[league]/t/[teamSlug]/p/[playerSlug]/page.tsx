@@ -3,6 +3,7 @@ import "../../../../../../team-profile.css";
 import "../../../../../../atomic-core.css";
 import "../../../../../../atomic-table.css";
 import "../../../../../../atomic-betlab.css";
+import "../../../../../../editorial-primitives.css";
 import "../../../../../../props-betlab.css";
 import "../../../../../../match-deep-panels.css";
 import type { Metadata } from "next";

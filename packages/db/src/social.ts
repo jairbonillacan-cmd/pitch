@@ -114,6 +114,7 @@ export interface FeedPost {
 
 const HOUR = 3_600_000;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ISO_UTC_TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/;
 
 function unitsLabel(n: number): string {
   return `${n >= 0 ? "+" : ""}${n.toFixed(1)}u`;
@@ -616,6 +617,7 @@ export async function deleteSocialPost(db: Db, userId: string, postId: string): 
 export interface FeedQuery {
   limit?: number;
   before?: Date;
+  beforeId?: string | null;
   following?: boolean;
   authorHandle?: string;
   gameId?: string;
@@ -961,7 +963,15 @@ export async function listSocialFeed(db: Db, viewerUserId: string | null, query:
   const blockedFilter = notBlockedByViewer(viewerUserId, socialPosts.authorUserId);
   if (blockedFilter) conditions.push(blockedFilter);
   if (query.postId) conditions.push(eq(socialPosts.id, query.postId));
-  if (query.before) conditions.push(lt(socialPosts.createdAt, query.before));
+  const before = query.before instanceof Date && Number.isFinite(query.before.getTime()) ? query.before : null;
+  const beforeId = typeof query.beforeId === "string" && UUID_PATTERN.test(query.beforeId) ? query.beforeId : null;
+  const feedCursor =
+    before && beforeId
+      ? or(lt(socialPosts.createdAt, before), and(eq(socialPosts.createdAt, before), lt(socialPosts.id, beforeId)))
+      : before
+        ? lt(socialPosts.createdAt, before)
+        : undefined;
+  if (feedCursor) conditions.push(feedCursor);
   if (query.authorHandle) conditions.push(eq(users.handle, query.authorHandle.toLowerCase()));
   if (query.gameId) {
     const cleanGameId = query.gameId.trim();
@@ -1015,13 +1025,14 @@ export async function listSocialFeed(db: Db, viewerUserId: string | null, query:
       const leagueLabel = resolveLeagueFilterLabel(key.slice(0, sep));
       const rawSlug = key.slice(sep + 1).toLowerCase();
       const safeSlug = rawSlug.replace(/[^a-z0-9._-]/g, "");
+      const escapedSlug = safeSlug.replace(/[\\%_]/g, "\\$&");
       const safeToken = rawSlug.replace(/[^a-z0-9]+/g, " ").trim();
       if (!leagueLabel || safeToken.length < 2) continue;
       followingOr.push(
         and(
           eq(socialPosts.leagueLabel, leagueLabel),
           or(
-            safeSlug ? sql`lower(coalesce(${socialPosts.gameId}, '')) LIKE ${`%${safeSlug}%`}` : undefined,
+            escapedSlug ? sql`lower(coalesce(${socialPosts.gameId}, '')) LIKE ${`%${escapedSlug}%`} ESCAPE '\\'` : undefined,
             sql`translate(lower(${socialPosts.matchLabel}), 'áéíóúüñ', 'aeiouun') LIKE ${`%${safeToken}%`}`,
           )!,
         )!,
@@ -1351,6 +1362,7 @@ export interface SocialNotificationRow {
   postExcerpt: string | null;
   likeCount: number;
   createdAt: string;
+  cursorCreatedAt?: string;
   readAt: string | null;
   title?: string;
   body?: string;
@@ -1360,9 +1372,22 @@ export interface SocialNotificationRow {
 
 export interface ListInboxOptions {
   filter?: InboxNotificationFilter;
-  before?: Date | null;
+  before?: Date | string | null;
   beforeId?: string | null;
   includeMarketAlerts?: boolean;
+}
+
+function normalizeBeforeTimestampIso(value: Date | string | null | undefined): string | null {
+  if (value instanceof Date) {
+    return Number.isFinite(value.getTime()) ? value.toISOString() : null;
+  }
+  if (typeof value !== "string" || !ISO_UTC_TIMESTAMP_PATTERN.test(value)) return null;
+  const secondPrefix = value.slice(0, 19);
+  const parsedSecond = new Date(`${secondPrefix}Z`);
+  if (!Number.isFinite(parsedSecond.getTime()) || parsedSecond.toISOString() !== `${secondPrefix}.000Z`) {
+    return null;
+  }
+  return value;
 }
 
 function excerptOf(body: string | null): string | null {
@@ -1389,15 +1414,17 @@ export async function listSocialNotifications(
         : [...SOCIAL_NOTIFICATION_KINDS, ...PLATFORM_NOTIFICATION_KINDS];
   const kinds = includeMarketAlerts ? rawKinds : rawKinds.filter((kind) => kind !== "market_alert");
   if (kinds.length === 0) return [];
-  const before = options.before instanceof Date && Number.isFinite(options.before.getTime()) ? options.before : null;
+  const beforeIso = normalizeBeforeTimestampIso(options.before);
   const beforeId =
     typeof options.beforeId === "string" && UUID_PATTERN.test(options.beforeId) ? options.beforeId : null;
+  const beforeTs = beforeIso ? sql`${beforeIso}::timestamptz` : null;
   const cursorCondition =
-    before && beforeId
-      ? or(lt(notifications.createdAt, before), and(eq(notifications.createdAt, before), lt(notifications.id, beforeId)))
-      : before
-        ? lt(notifications.createdAt, before)
+    beforeTs && beforeId
+      ? sql`(${notifications.createdAt} < ${beforeTs} or (${notifications.createdAt} = ${beforeTs} and ${notifications.id} < ${beforeId}::uuid))`
+      : beforeTs
+        ? sql`${notifications.createdAt} < ${beforeTs}`
         : undefined;
+  const visibleLikeCondition = sql`${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId} and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${socialLikes.userId})`;
   const rows = await db
     .select({
       id: notifications.id,
@@ -1409,8 +1436,9 @@ export async function listSocialNotifications(
       meta: notifications.meta,
       postBody: socialPosts.body,
       commentBody: socialComments.body,
-      likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${socialLikes.postId} = ${notifications.postId} and ${socialLikes.userId} <> ${notifications.userId} and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${socialLikes.userId})) else 0 end`,
+      likeCount: sql<number>`case when ${notifications.kind} = 'like' and ${notifications.postId} is not null then (select count(*)::int from ${socialLikes} where ${visibleLikeCondition}) else 0 end`,
       createdAt: notifications.createdAt,
+      cursorCreatedAt: sql<string>`to_char(${notifications.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       readAt: notifications.readAt,
     })
     .from(notifications)
@@ -1423,6 +1451,7 @@ export async function listSocialNotifications(
         inArray(notifications.kind, [...kinds]),
         cursorCondition,
         sql`(${notifications.kind} in ('pick_settled', 'market_alert') or (${users.handle} is not null and ${users.socialPauseEnabled} = false and not exists (select 1 from ${socialBlocks} where ${socialBlocks.blockerUserId} = ${notifications.userId} and ${socialBlocks.blockedUserId} = ${notifications.actorUserId})))`,
+        sql`(${notifications.kind} <> 'like' or (${notifications.postId} is not null and exists (select 1 from ${socialLikes} where ${visibleLikeCondition})))`,
         sql`(${notifications.postId} is null or (${socialPosts.id} is not null and ${socialPosts.isHiddenByModeration} = false))`,
         sql`(${notifications.commentId} is null or (${socialComments.id} is not null and ${socialComments.isHiddenByModeration} = false))`,
       ),
@@ -1430,41 +1459,40 @@ export async function listSocialNotifications(
     .orderBy(desc(notifications.createdAt), desc(notifications.id))
     .limit(safeLimit);
 
-  return rows
-    .filter((r) => r.kind !== "like" || r.likeCount > 0)
-    .map((r): SocialNotificationRow => {
-      const base = {
-        id: r.id,
-        kind: r.kind as InboxNotificationKind,
-        postId: r.postId,
-        commentId: r.commentId ?? null,
-        likeCount: r.likeCount,
-        createdAt: r.createdAt.toISOString(),
-        readAt: r.readAt ? r.readAt.toISOString() : null,
-      };
-      if (r.kind === "pick_settled" || r.kind === "market_alert") {
-        const meta = r.meta;
-        return {
-          ...base,
-          actorHandle: null,
-          actorName: null,
-          postExcerpt: meta?.body ?? null,
-          title: meta?.title ?? "",
-          body: meta?.body ?? "",
-          href: meta?.href ?? "/app",
-          ...(meta?.tone ? { tone: meta.tone } : {}),
-        };
-      }
+  return rows.map((r): SocialNotificationRow => {
+    const base = {
+      id: r.id,
+      kind: r.kind as InboxNotificationKind,
+      postId: r.postId,
+      commentId: r.commentId ?? null,
+      likeCount: r.likeCount,
+      createdAt: r.createdAt.toISOString(),
+      cursorCreatedAt: r.cursorCreatedAt,
+      readAt: r.readAt ? r.readAt.toISOString() : null,
+    };
+    if (r.kind === "pick_settled" || r.kind === "market_alert") {
+      const meta = r.meta;
       return {
         ...base,
-        actorHandle: r.actorHandle,
-        actorName: r.actorName ?? r.actorHandle,
-        postExcerpt:
-          r.kind === "comment_reply" || r.kind === "mention"
-            ? excerptOf(r.commentBody ?? r.postBody)
-            : excerptOf(r.postBody),
+        actorHandle: null,
+        actorName: null,
+        postExcerpt: meta?.body ?? null,
+        title: meta?.title ?? "",
+        body: meta?.body ?? "",
+        href: meta?.href ?? "/app",
+        ...(meta?.tone ? { tone: meta.tone } : {}),
       };
-    });
+    }
+    return {
+      ...base,
+      actorHandle: r.actorHandle,
+      actorName: r.actorName ?? r.actorHandle,
+      postExcerpt:
+        r.kind === "comment_reply" || r.kind === "mention"
+          ? excerptOf(r.commentBody ?? r.postBody)
+          : excerptOf(r.postBody),
+    };
+  });
 }
 
 export async function markSocialNotificationsRead(

@@ -1,3 +1,4 @@
+import "../../editorial-primitives.css";
 import "../../tipster-admin.css";
 import React from "react";
 import { redirect } from "next/navigation";

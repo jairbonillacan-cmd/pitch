@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { CalibrationCurveChart } from "./components/CalibrationCurveChart";
 import { PlayerPropStreakCard } from "./components/PlayerPropStreakCard";
 import { TacticalPitchSvg } from "./components/TacticalPitchSvg";

@@ -66,30 +66,11 @@
 
   .pl-al-input,
   .pl-al-select {
-    inline-size: 100%;
-    min-inline-size: 0;
     min-block-size: 40px;
     padding: 8px 12px;
-    border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 0.875rem;
     line-height: 1.3;
     box-sizing: border-box;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-al-input::placeholder {
-    color: var(--pl-text-muted);
-  }
-
-  .pl-al-input:focus-visible,
-  .pl-al-select:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-al-copilot-input {
@@ -114,64 +95,33 @@
   }
 
   .pl-al-example-chip {
-    display: inline-flex;
-    align-items: center;
     min-block-size: 32px;
     max-inline-size: 100%;
     padding: 4px 10px;
     border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.75rem;
     font-weight: 600;
     text-align: start;
-    cursor: pointer;
     overflow-wrap: break-word;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-al-example-chip:hover {
-    background: var(--pl-surface-hover);
-    border-color: var(--pl-border-strong);
-    color: var(--pl-text);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-al-example-chip:hover {
+      background: var(--pl-surface-hover);
+      border-color: var(--pl-border-strong);
+      color: var(--pl-text);
+    }
   }
 
   .pl-al-source-pill,
   .pl-al-manual-badge,
   .pl-al-summary-pill {
-    display: inline-flex;
-    align-items: center;
     gap: 4px;
     padding: 3px 9px;
-    border-radius: var(--radius-pill, 999px);
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
-  }
-
-  .pl-al-source-pill {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border: 1px solid var(--pl-pill-info-border);
-  }
-
-  .pl-al-manual-badge {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border: 1px solid var(--pl-pill-brand-border);
-  }
-
-  .pl-al-summary-pill {
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    border: 1px solid var(--pl-border);
   }
 
   .pl-al-draft-card {
@@ -274,31 +224,12 @@
   }
 
   .pl-al-preset-btn {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     min-inline-size: 38px;
     min-block-size: 28px;
     padding: 2px 8px;
     border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-al-preset-btn.is-active {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border-color: var(--pl-pill-brand-border);
   }
 
   .pl-al-draft-footer {
@@ -337,24 +268,6 @@
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.4;
-  }
-
-  .pl-al-inline-alert.is-danger {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-al-inline-alert.is-success {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-al-inline-alert.is-info {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
   }
 
   .pl-al-list-section {
@@ -434,36 +347,6 @@
     font-size: 0.78rem;
     color: var(--pl-text-secondary);
     white-space: nowrap;
-  }
-
-  .pl-al-trigger-pill.is-sharp_steam {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border-color: var(--pl-pill-brand-border);
-  }
-
-  .pl-al-trigger-pill.is-stale_line_ev {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-al-trigger-pill.is-lineup_confirmed {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
-  }
-
-  .pl-al-trigger-pill.is-schedule_change {
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    border-color: var(--pl-pill-warning-border);
-  }
-
-  .pl-al-status-badge.is-active {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
   }
 
   .pl-al-status-badge.is-paused {
@@ -549,12 +432,6 @@
     text-wrap: pretty;
   }
 
-  .pl-al-example-chip:focus-visible,
-  .pl-al-preset-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-al-cell-main,
   .pl-al-cell-delivery,
   .pl-al-cell-status {
@@ -569,22 +446,6 @@
   .pl-al-cell-status small {
     font-size: 0.72rem;
     color: var(--pl-text-muted);
-    white-space: nowrap;
-  }
-
-  .pl-al-trigger-pill,
-  .pl-al-status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 8px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font-size: 0.7rem;
-    font-weight: 750;
-    line-height: 1.25;
     white-space: nowrap;
   }
 

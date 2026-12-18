@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { computeDeVigProbs, computeMarketOverroundPct } from "./bookmakers";
 import {
   orderHomeSports,

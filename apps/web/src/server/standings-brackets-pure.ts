@@ -6,153 +6,37 @@ import {
   type LeagueCapabilityContract,
   type LeagueSnapshot,
   type PlatformSport,
-  type StandingFormToken,
 } from "@pitchlab/contracts";
+import type {
+  BracketConferenceSection,
+  BracketFormat,
+  BracketLegDetail,
+  BracketMode,
+  BracketRound,
+  BracketTeamSlot,
+  BracketTie,
+  LeagueKnockoutBracketPayload as CanonicalLeagueKnockoutBracketPayload,
+  LeagueStandingsSplitsPayload as CanonicalLeagueStandingsSplitsPayload,
+  StandingsSplitRow,
+  StandingsZoneDef,
+  StandingsZoneTone,
+} from "@pitchlab/contracts/client";
 import type { ProductLeague } from "./snapshots";
 
-export type StandingsZoneTone = "ucl" | "uel" | "uecl" | "warn" | "rel";
-
-export interface StandingsZoneDef {
-  readonly id: string;
-  readonly label: string;
-  readonly tone: StandingsZoneTone;
-  readonly startRank: number;
-  readonly endRank: number;
-  readonly scope: "league" | "conference";
-}
-
-export interface StandingsSplitRow {
-  readonly rank: number;
-  readonly teamId: string;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly conference: string | null;
-  readonly division: string | null;
-  readonly played: number;
-  readonly won: number;
-  readonly drawn: number;
-  readonly lost: number;
-  readonly overtimeLosses?: number;
-  readonly goalsFor: number;
-  readonly goalsAgainst: number;
-  readonly goalDiff: number;
-  readonly points: number;
-  readonly winPct: number | null;
-  readonly gamesBehind: string | null;
-  readonly seed: number | null;
-  readonly form: readonly StandingFormToken[];
-  readonly zoneId: string | null;
-  readonly zoneLabel: string | null;
-  readonly zoneTone: StandingsZoneTone | null;
-}
-
-export interface LeagueStandingsSplitsPayload {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly roundLabel: string;
-  readonly updatedAt: string;
-  readonly hasRelegationZones: boolean;
-  readonly hasConferences: boolean;
-  readonly conferences: readonly string[];
-  readonly total: readonly StandingsSplitRow[];
-  readonly home: readonly StandingsSplitRow[];
-  readonly away: readonly StandingsSplitRow[];
-  readonly zones: readonly StandingsZoneDef[];
-}
-
-export type BracketMode = "active_knockout" | "projected_seeding";
-
-export type BracketFormat =
-  | "liga_mx_liguilla"
-  | "uefa_knockout"
-  | "conmebol_knockout"
-  | "nba_playoffs"
-  | "generic_knockout";
-
-export interface BracketTeamSlot {
-  readonly teamId: string | null;
-  readonly teamSlug: string | null;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly seed: number | null;
-  readonly conference: string | null;
-  readonly gamesBehind: string | null;
-  readonly teamHref: string | null;
-  readonly placeholder: string | null;
-}
-
-export interface BracketLegDetail {
-  readonly legNumber: number;
-  readonly matchSlug: string;
-  readonly dateIso: string;
-  readonly status: "NS" | "LIVE" | "FT";
-  readonly homeTeamSlug: string;
-  readonly awayTeamSlug: string;
-  readonly homeScore: number | null;
-  readonly awayScore: number | null;
-  readonly extraTimeScore: { readonly home: number; readonly away: number } | null;
-  readonly penaltyShootout: { readonly home: number; readonly away: number } | null;
-  readonly href: string;
-}
-
-export interface BracketTie {
-  readonly id: string;
-  readonly roundKey: string;
-  readonly conference: string | null;
-  readonly slotIndex: number;
-  readonly teamA: BracketTeamSlot;
-  readonly teamB: BracketTeamSlot;
-  readonly aggregateA: number | null;
-  readonly aggregateB: number | null;
-  readonly penaltiesA: number | null;
-  readonly penaltiesB: number | null;
-  readonly seriesWinsA: number | null;
-  readonly seriesWinsB: number | null;
-  readonly bestOf: number | null;
-  readonly legs: readonly BracketLegDetail[];
-  readonly status: "projected" | "scheduled" | "in_progress" | "decided";
-  readonly winnerSide: "A" | "B" | null;
-  readonly winnerTeamSlug: string | null;
-  readonly note: string | null;
-}
-
-export interface BracketRound {
-  readonly key: string;
-  readonly label: string;
-  readonly order: number;
-  readonly twoLegged: boolean;
-  readonly bestOf: number | null;
-  readonly ties: readonly BracketTie[];
-}
-
-export interface BracketConferenceSection {
-  readonly conference: string;
-  readonly label: string;
-  readonly playIn: readonly BracketTie[];
-  readonly rounds: readonly BracketRound[];
-}
-
-export interface LeagueKnockoutBracketPayload {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly mode: BracketMode;
-  readonly format: BracketFormat;
-  readonly hasRelegationZones: boolean;
-  readonly rounds: readonly BracketRound[];
-  readonly conferences: readonly BracketConferenceSection[];
-  readonly finalsTie: BracketTie | null;
-  readonly championSlug: string | null;
-  readonly championName: string | null;
-}
+export type {
+  BracketConferenceSection,
+  BracketFormat,
+  BracketLegDetail,
+  BracketMode,
+  BracketRound,
+  BracketTeamSlot,
+  BracketTie,
+  StandingsSplitRow,
+  StandingsZoneDef,
+  StandingsZoneTone,
+};
+export type LeagueStandingsSplitsPayload = CanonicalLeagueStandingsSplitsPayload<ProductLeague>;
+export type LeagueKnockoutBracketPayload = CanonicalLeagueKnockoutBracketPayload<ProductLeague>;
 
 export interface TeamMetaRecord {
   readonly teamId: string;

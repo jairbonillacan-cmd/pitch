@@ -1710,10 +1710,169 @@ export async function fetchBzzoiroNbaTeamPlayers(
   client: ProviderClient,
   providerTeamId: number,
 ): Promise<NormalizedNbaRosterPlayer[]> {
-  const raw = await client.get<
-    BzList<BzNbaPlayerListItemRaw> | { players?: readonly BzNbaPlayerListItemRaw[] }
-  >(`/basketball/api/v2/players/?team_id=${providerTeamId}&limit=30`, { cache: false });
-  return parseBzzoiroNbaTeamPlayers(raw, providerTeamId);
+  const candidateUrls = [
+    `/basketball/api/v2/players/?team=${providerTeamId}&league=${NBA_LEAGUE_ID}&limit=50`,
+    `/basketball/api/v2/teams/${providerTeamId}/players/`,
+    `/basketball/api/v2/players/?team_id=${providerTeamId}&limit=30`,
+  ];
+  for (const url of candidateUrls) {
+    try {
+      const raw = await client.get<
+        BzList<BzNbaPlayerListItemRaw> | { players?: readonly BzNbaPlayerListItemRaw[] }
+      >(url, { cache: false });
+      const parsed = parseBzzoiroNbaTeamPlayers(raw, providerTeamId);
+      if (parsed.length > 0) return parsed;
+    } catch (err) {
+      void err;
+    }
+  }
+  return [];
+}
+
+export interface EspnNbaSquadSeedSource {
+  readonly teams?: ReadonlyArray<{
+    readonly teamId?: string;
+    readonly teamSlug?: string;
+    readonly teamName?: string;
+    readonly players?: ReadonlyArray<{
+      readonly name?: string;
+      readonly positionLabel?: string;
+      readonly availability?: string | null;
+      readonly stats?: { readonly appearances?: number };
+      readonly seasonMetrics?: ReadonlyArray<{
+        readonly key?: string;
+        readonly label?: string;
+        readonly value?: string;
+      }>;
+      readonly recentGames?: ReadonlyArray<{
+        readonly stats?: ReadonlyArray<{ readonly label?: string; readonly value?: string }>;
+      }>;
+    }>;
+  }>;
+}
+
+export function buildNbaPlayerPropSeedsFromEspnSquads(
+  squads: EspnNbaSquadSeedSource | null | undefined,
+  minMinutes: number = DEFAULT_NBA_PROP_MIN_MINUTES,
+): NbaPlayerPropSeed[] {
+  if (!squads?.teams) return [];
+  const seeds: NbaPlayerPropSeed[] = [];
+  const metricVal = (
+    metrics: ReadonlyArray<{ readonly key?: string; readonly label?: string; readonly value?: string }> | undefined,
+    keys: readonly string[],
+  ): number | null => {
+    if (!metrics) return null;
+    for (const m of metrics) {
+      const mk = (m.key ?? "").trim().toLowerCase();
+      const ml = (m.label ?? "").trim().toLowerCase();
+      if (keys.includes(mk) || keys.includes(ml)) {
+        const parsed = parseStrictFiniteNumber(m.value);
+        if (parsed !== null) return parsed;
+      }
+    }
+    return null;
+  };
+  const roundHalfLine = (v: number): number => Math.max(0.5, Math.floor(v) + 0.5);
+
+  for (const team of squads.teams) {
+    const teamSlug =
+      team.teamSlug?.trim() ||
+      (team.teamId?.includes(".") ? team.teamId.slice(team.teamId.indexOf(".") + 1) : team.teamId ?? "");
+    const teamName = team.teamName?.trim() ?? "";
+    if (!teamSlug || !teamName) continue;
+
+    for (const p of team.players ?? []) {
+      const name = sanitizeClientText(p.name);
+      if (!name) continue;
+      if (p.availability === "injured" || p.availability === "suspended") continue;
+      const gp = p.stats?.appearances ?? metricVal(p.seasonMetrics, ["gp", "jj"]) ?? 0;
+      const mpg = metricVal(p.seasonMetrics, ["min", "minutes"]);
+      if (gp < 3 || mpg === null || mpg < minMinutes) continue;
+
+      const pts = metricVal(p.seasonMetrics, ["pts"]);
+      const reb = metricVal(p.seasonMetrics, ["reb"]);
+      const ast = metricVal(p.seasonMetrics, ["ast"]);
+      const pos = sanitizeClientText(p.positionLabel)?.slice(0, 16) ?? "NBA";
+
+      const glStat = (labels: readonly string[]): number[] => {
+        const vals: number[] = [];
+        for (const rg of p.recentGames ?? []) {
+          for (const st of rg.stats ?? []) {
+            const lbl = (st.label ?? "").trim().toUpperCase();
+            if (!labels.includes(lbl)) continue;
+            const raw = (st.value ?? "").trim();
+            const firstNum = raw.includes("-") ? raw.split("-")[0] : raw;
+            const parsed = parseStrictFiniteNumber(firstNum);
+            if (parsed !== null) {
+              vals.push(parsed);
+              break;
+            }
+          }
+        }
+        return vals;
+      };
+
+      const glPra = (): number[] => {
+        const vals: number[] = [];
+        for (const rg of p.recentGames ?? []) {
+          let pVal: number | null = null;
+          let rVal: number | null = null;
+          let aVal: number | null = null;
+          for (const st of rg.stats ?? []) {
+            const lbl = (st.label ?? "").trim().toUpperCase();
+            const raw = (st.value ?? "").trim();
+            const firstNum = raw.includes("-") ? raw.split("-")[0] : raw;
+            const parsed = parseStrictFiniteNumber(firstNum);
+            if (parsed === null) continue;
+            if (lbl === "PTS") pVal = parsed;
+            else if (lbl === "REB") rVal = parsed;
+            else if (lbl === "AST") aVal = parsed;
+          }
+          if (pVal !== null && rVal !== null && aVal !== null) {
+            vals.push(round2(pVal + rVal + aVal));
+          }
+        }
+        return vals;
+      };
+
+      const pushMetric = (
+        statKey: "pts" | "reb" | "ast" | "pra",
+        statLabel: string,
+        mean: number,
+        sdRatio: number,
+        minFloor: number,
+        lastSeries: number[],
+      ) => {
+        if (!Number.isFinite(mean) || mean < minFloor) return;
+        const cleanMean = round2(mean);
+        const sd = round2(Math.max(1.2, cleanMean * sdRatio));
+        const series = lastSeries.length >= 3 ? lastSeries.slice(0, 10) : [];
+        seeds.push({
+          player: name.slice(0, 120),
+          teamSlug,
+          teamName,
+          position: pos,
+          statKey,
+          statLabel,
+          baseLine: roundHalfLine(cleanMean - 0.35),
+          projectionMean: cleanMean,
+          projectionSd: sd,
+          last10: series,
+          avgMinutes: round2(mpg),
+          sampleGames: Math.round(gp),
+        });
+      };
+
+      if (pts !== null) pushMetric("pts", "Puntos", pts, 0.32, 8.0, glStat(["PTS"]));
+      if (reb !== null) pushMetric("reb", "Rebotes", reb, 0.38, 3.5, glStat(["REB"]));
+      if (ast !== null) pushMetric("ast", "Asistencias", ast, 0.42, 2.5, glStat(["AST"]));
+      if (pts !== null && reb !== null && ast !== null) {
+        const pra = pts + reb + ast;
+        pushMetric("pra", "Puntos + Rebotes + Asistencias", pra, 0.28, 15.0, glPra());
+      }
+    }
+  }
+  return unambiguousNbaSeeds(seeds);
 }
 
 export interface NbaPlayerPropsSnapshotFile {

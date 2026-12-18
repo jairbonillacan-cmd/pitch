@@ -1,4 +1,5 @@
 import React from "react";
+import { pluralEs } from "@pitchlab/contracts/client";
 import {
   getLeagueEmblemPath,
   getResolvedTeamEmblem,
@@ -163,7 +164,7 @@ function ParlayDemoCard({
             </span>
           ) : null}
           <span className="pl-lp-pill num">
-            {parlayDemo.legs.length} selecciones
+            {pluralEs(parlayDemo.legs.length, "selección", "selecciones")}
           </span>
         </div>
       </div>
@@ -761,7 +762,7 @@ export function ComunidadPageSurface({
                 <p className="pl-lp-post-text text-pretty">{creator.specialty}</p>
                 <p className="pl-lp-post-stamp num">
                   Unidades verificadas: <strong>{creator.verifiedUnits}</strong> · Ventaja{" "}
-                  {creator.clvAvg} · {creator.settledCount} picks calificados
+                  {creator.clvAvg} · {pluralEs(creator.settledCount, "pick calificado", "picks calificados")}
                 </p>
               </article>
             ))}

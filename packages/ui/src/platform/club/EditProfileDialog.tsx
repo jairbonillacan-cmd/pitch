@@ -3,6 +3,7 @@
 import React, { useId, useRef, useState } from "react";
 import {
   avatarPresetRef,
+  computePersonInitials,
   containsExternalLink,
   MAX_PROFILE_BIO_LENGTH,
   parseAvatarPresetRef,
@@ -14,7 +15,7 @@ import { Button } from "../../components/ui/primitives";
 import { Switch } from "../../components/ui/switch";
 import { LeagueBadge } from "../../sports-badges";
 import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
-import { useMediaQuery, useSafeEffect } from "../hooks";
+import { requestJson, useJsonMutation, useMediaQuery, useSafeEffect } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
 import { normalizeSignupHandle, useHandleAvailability } from "../public/use-handle-availability";
 import { AvatarPresetPicker } from "./AvatarPresetPicker";
@@ -121,14 +122,27 @@ export function EditProfileDialog({
   const [privacy, setPrivacy] = useState<ProfilePrivacy>(DEFAULT_PRIVACY);
   const [privacyLoaded, setPrivacyLoaded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const prefsRequestSeqRef = useRef(0);
   const id = useId();
-
-  useSafeEffect(() => {
-    return () => {
-      prefsRequestSeqRef.current += 1;
-    };
-  }, []);
+  const { run: loadPrefs } = useJsonMutation<
+    void,
+    ({ readonly preferences?: Partial<ProfilePrivacy> } & Partial<ProfilePrivacy>) | null
+  >(() => ({ url: "/api/me/preferences" }), {
+    cancelPrevious: true,
+    onSuccess: (data) => {
+      const p = data?.preferences ?? data;
+      if (p) {
+        setPrivacy({
+          favoriteLeagues:
+            Array.isArray(p.favoriteLeagues) && p.favoriteLeagues.length > 0
+              ? p.favoriteLeagues
+              : DEFAULT_PRIVACY.favoriteLeagues,
+          publicRecordVisible: p.publicRecordVisible ?? true,
+          showInRanking: p.showInRanking ?? true,
+        });
+      }
+    },
+    onSettled: () => setPrivacyLoaded(true),
+  });
 
   useSafeEffect(() => {
     return () => {
@@ -173,14 +187,10 @@ export function EditProfileDialog({
     ? null
     : (previewUrl ?? (selectedPreset ? avatarPresetRef(selectedPreset) : savedAvatarUrl));
   const activePreset = selectedFile ? null : (selectedPreset ?? (removePhoto ? null : parseAvatarPresetRef(savedAvatarUrl)));
-  const avatarInitials =
-    (displayName.trim() || profile.displayName)
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || "PL";
+  const avatarInitials = computePersonInitials(
+    displayName.trim() || profile.displayName,
+    cleanHandle || profile.handle,
+  );
 
   const openEditor = () => {
     setDisplayName(profile.displayName);
@@ -196,30 +206,7 @@ export function EditProfileDialog({
     setSaveIssue("");
     setOpen(true);
     setPrivacyLoaded(false);
-    const prefsSeq = prefsRequestSeqRef.current + 1;
-    prefsRequestSeqRef.current = prefsSeq;
-    void fetch("/api/me/preferences", { credentials: "same-origin" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: ({ preferences?: Partial<ProfilePrivacy> } & Partial<ProfilePrivacy>) | null) => {
-        if (prefsSeq !== prefsRequestSeqRef.current) return;
-        const p = data?.preferences ?? data;
-        if (p) {
-          setPrivacy({
-            favoriteLeagues:
-              Array.isArray(p.favoriteLeagues) && p.favoriteLeagues.length > 0
-                ? p.favoriteLeagues
-                : DEFAULT_PRIVACY.favoriteLeagues,
-            publicRecordVisible: p.publicRecordVisible ?? true,
-            showInRanking: p.showInRanking ?? true,
-          });
-        }
-      })
-      .catch((err: unknown) => {
-        void err;
-      })
-      .finally(() => {
-        if (prefsSeq === prefsRequestSeqRef.current) setPrivacyLoaded(true);
-      });
+    void loadPrefs();
   };
 
   const toggleLeague = (league: string) => {
@@ -281,49 +268,50 @@ export function EditProfileDialog({
     setPending(true);
     setError("");
     setSaveIssue("");
+    const genericSaveError = "No pudimos guardar tu perfil. Intenta de nuevo.";
+    const stepError = (status: number, fallback: string) => (status === 0 ? genericSaveError : fallback);
     try {
       let nextAvatarUrl = savedAvatarUrl;
       let avatarSavedOnServer = false;
       if (selectedFile) {
         const formData = new FormData();
         formData.append("file", selectedFile);
-        const uploadRes = await fetch("/api/me/avatar", {
-          method: "POST",
-          body: formData,
-        });
+        const uploadRes = await requestJson<{ readonly avatarUrl?: string | null } | null>(
+          "/api/me/avatar",
+          { method: "POST", body: formData },
+        );
         if (!uploadRes.ok) {
-          const uploadErr = (await uploadRes.json().catch(() => ({}))) as { error?: string };
+          const uploadErr = uploadRes.data as { error?: string } | null;
           setError(
-            AVATAR_ERRORS[uploadErr.error ?? ""] ??
-              "No pudimos subir tu foto. Intenta de nuevo.",
+            stepError(
+              uploadRes.status,
+              AVATAR_ERRORS[uploadErr?.error ?? ""] ?? "No pudimos subir tu foto. Intenta de nuevo.",
+            ),
           );
           return;
         }
-        const uploaded = (await uploadRes.json()) as { avatarUrl?: string | null };
-        nextAvatarUrl = uploaded.avatarUrl ?? null;
+        nextAvatarUrl = uploadRes.data?.avatarUrl ?? null;
         avatarSavedOnServer = true;
         setSavedAvatarUrl(nextAvatarUrl);
         setSelectedFile(null);
         setPreviewUrl(null);
       } else if (selectedPreset) {
-        const presetRes = await fetch("/api/me/avatar/preset", {
-          method: "PUT",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ presetId: selectedPreset }),
-        });
+        const presetRes = await requestJson<{ readonly avatarUrl?: string | null } | null>(
+          "/api/me/avatar/preset",
+          { method: "PUT", body: { presetId: selectedPreset } },
+        );
         if (!presetRes.ok) {
-          setError("No pudimos guardar tu avatar. Intenta de nuevo.");
+          setError(stepError(presetRes.status, "No pudimos guardar tu avatar. Intenta de nuevo."));
           return;
         }
-        const presetSaved = (await presetRes.json()) as { avatarUrl?: string | null };
-        nextAvatarUrl = presetSaved.avatarUrl ?? avatarPresetRef(selectedPreset);
+        nextAvatarUrl = presetRes.data?.avatarUrl ?? avatarPresetRef(selectedPreset);
         avatarSavedOnServer = true;
         setSavedAvatarUrl(nextAvatarUrl);
         setSelectedPreset(null);
       } else if (removePhoto && savedAvatarUrl) {
-        const delRes = await fetch("/api/me/avatar", { method: "DELETE" });
+        const delRes = await requestJson("/api/me/avatar", { method: "DELETE" });
         if (!delRes.ok) {
-          setError("No pudimos quitar tu foto. Intenta de nuevo.");
+          setError(stepError(delRes.status, "No pudimos quitar tu foto. Intenta de nuevo."));
           return;
         }
         nextAvatarUrl = null;
@@ -332,47 +320,41 @@ export function EditProfileDialog({
         setRemovePhoto(false);
       }
 
-      const response = await fetch("/api/me/profile", {
+      const response = await requestJson<EditableProfile | null>("/api/me/profile", {
         method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ displayName, handle: cleanHandle, bio }),
+        body: { displayName, handle: cleanHandle, bio },
       });
-      if (response.ok) {
-        const patched = (await response.json()) as EditableProfile;
+      if (response.ok && response.data) {
+        const patched = response.data;
+        const merged = {
+          ...patched,
+          avatarUrl: patched.avatarUrl !== undefined ? patched.avatarUrl : nextAvatarUrl,
+        };
         if (privacyLoaded) {
-          const prefRes = await fetch("/api/me/preferences", {
-            method: "PUT",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify(privacy),
-          });
+          const prefRes = await requestJson("/api/me/preferences", { method: "PUT", body: privacy });
           if (!prefRes.ok) {
             setError(
-              "Guardamos tu perfil, pero no tus ligas ni tu privacidad. Intenta de nuevo.",
+              stepError(
+                prefRes.status,
+                "Guardamos tu perfil, pero no tus ligas ni tu privacidad. Intenta de nuevo.",
+              ),
             );
-            onChange({
-              ...patched,
-              avatarUrl: patched.avatarUrl !== undefined ? patched.avatarUrl : nextAvatarUrl,
-            });
+            if (prefRes.status > 0) onChange(merged);
             return;
           }
         }
-        onChange({
-          ...patched,
-          avatarUrl: patched.avatarUrl !== undefined ? patched.avatarUrl : nextAvatarUrl,
-        });
+        onChange(merged);
         setOpen(false);
         return;
       }
-      if (avatarSavedOnServer) {
-        onChange({ ...profile, avatarUrl: nextAvatarUrl });
+      if (response.ok || response.status === 0) {
+        setError(genericSaveError);
+        return;
       }
-      const result = (await response.json()) as { error?: string };
-      const issue = result.error ?? "";
+      if (avatarSavedOnServer) onChange({ ...profile, avatarUrl: nextAvatarUrl });
+      const issue = (response.data as { error?: string } | null)?.error ?? "";
       setSaveIssue(issue);
-      setError(PROFILE_ERRORS[issue] ?? "No pudimos guardar tu perfil. Intenta de nuevo.");
-    } catch (err: unknown) {
-      void err;
-      setError("No pudimos guardar tu perfil. Intenta de nuevo.");
+      setError(PROFILE_ERRORS[issue] ?? genericSaveError);
     } finally {
       setPending(false);
     }
@@ -382,15 +364,19 @@ export function EditProfileDialog({
     if (pending || (!xEnabled && !profile.xUsername)) return;
     setPending(true);
     setError("");
+    const failMsg = profile.xUsername ? "No pudimos desconectar X." : "No pudimos conectar X.";
     try {
-      const response = await fetch("/api/me/profile/x", {
+      const response = await requestJson<{ readonly url?: string } | null>("/api/me/profile/x", {
         method: profile.xUsername ? "DELETE" : "POST",
       });
-      if (!response.ok) throw new Error(String(response.status));
+      if (!response.ok) {
+        setError(failMsg);
+        return;
+      }
       if (profile.xUsername) {
         onChange({ ...profile, xUsername: null });
       } else {
-        const result = (await response.json()) as { url?: string };
+        const result = response.data ?? {};
         const safeAuthUrl = (() => {
           const internal = sanitizeInternalHref(result.url);
           if (internal) return internal;
@@ -420,12 +406,12 @@ export function EditProfileDialog({
             return null;
           }
         })();
-        if (!safeAuthUrl) throw new Error("invalid_redirect_url");
+        if (!safeAuthUrl) {
+          setError(failMsg);
+          return;
+        }
         window.location.assign(safeAuthUrl);
       }
-    } catch (err: unknown) {
-      void err;
-      setError(profile.xUsername ? "No pudimos desconectar X." : "No pudimos conectar X.");
     } finally {
       setPending(false);
     }

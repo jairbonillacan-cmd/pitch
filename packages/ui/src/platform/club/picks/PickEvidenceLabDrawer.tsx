@@ -2,7 +2,7 @@
 
 import React, { useId, useMemo, useRef, useState } from "react";
 import type { LeagueId, PlatformSport } from "@pitchlab/contracts/client";
-import { parseStrictFiniteNumber, sportScoringUnit } from "@pitchlab/contracts/client";
+import { parseStrictFiniteNumber, pluralEs, sportScoringUnit } from "@pitchlab/contracts/client";
 import { Button } from "../../../components/ui/primitives";
 import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
@@ -13,6 +13,7 @@ import {
   type MarketCategoryIconName,
 } from "../../components/PackSportIcons";
 import { useSheetSwipeDismiss } from "../../components/use-sheet-swipe-dismiss";
+import { publicEngineLabel } from "../../engine-label";
 import { useAbortableJson, useMediaQuery, useSafeEffect } from "../../hooks";
 import type {
   CatalogPickItem,
@@ -965,8 +966,10 @@ export function PickEvidenceLabDrawer({
   const entitySubtitle =
     resolvedLabData?.entitySubtitle ??
     (activePick.playerMeta
-      ? `${activePick.playerMeta.teamName} · ${activePick.playerMeta.position} · ${leagueLabel}`
-      : `${leagueLabel} · ${activePick.kickoffLocal}`);
+      ? [activePick.playerMeta.teamName, activePick.playerMeta.position, leagueLabel]
+          .filter(Boolean)
+          .join(" · ")
+      : [leagueLabel, activePick.kickoffLocal].filter(Boolean).join(" · "));
   const entityPhotoKey =
     resolvedLabData?.entityPhotoKey ?? activePick.playerMeta?.photoKey ?? null;
   const entityTeamSlug =
@@ -1242,7 +1245,7 @@ export function PickEvidenceLabDrawer({
                     </strong>
                     <span className="pl-pick-lab-kpi-label">
                       {seriesSummary.total > 0
-                        ? `${seriesSummary.hits}/${seriesSummary.evaluated} partidos`
+                        ? `${seriesSummary.hits}/${seriesSummary.evaluated} ${seriesSummary.evaluated === 1 ? "partido" : "partidos"}`
                         : "Sin serie"}
                     </span>
                   </div>
@@ -1564,7 +1567,7 @@ export function PickEvidenceLabDrawer({
                           const minuteSuffix =
                             typeof bar.minutesPlayed === "number" &&
                             Number.isFinite(bar.minutesPlayed)
-                              ? `, ${Math.round(bar.minutesPlayed)} minutos`
+                              ? `, ${pluralEs(Math.round(bar.minutesPlayed), "minuto", "minutos")}`
                               : "";
                           const outcomeLabel = outcomeStatusText(
                             outcome,
@@ -1664,7 +1667,7 @@ export function PickEvidenceLabDrawer({
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="pl-pick-lab-swatch is-push" />
-                      Exacto (push)
+                      Exacto (reembolso)
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="pl-pick-lab-swatch is-line" />
@@ -1739,7 +1742,7 @@ export function PickEvidenceLabDrawer({
                                     {outcome === "hit"
                                       ? "Cumplió"
                                       : outcome === "push"
-                                        ? "Push"
+                                        ? "Reembolso"
                                         : "No cumplió"}
                                   </td>
                                 </tr>
@@ -2089,7 +2092,7 @@ export function PickEvidenceLabDrawer({
                               </p>
                             )}
                             <p className="pl-pick-lab-subtitle m-0">
-                              Spacetime {(rel.pricing.p * 100).toFixed(1)} % · Justo {relFair}
+                              {publicEngineLabel(rel.engineName)} {(rel.pricing.p * 100).toFixed(1)} % · Justo {relFair}
                               {rel.pricing.marketBookLabel && relHouse
                                 ? ` · ${rel.pricing.marketBookLabel} ${relHouse}`
                                 : ""}

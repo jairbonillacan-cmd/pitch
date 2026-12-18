@@ -30,6 +30,7 @@ import { TeamBadge } from "../../../sports-badges";
 import { isPickUnlocked, isPreGameIntelUnlocked } from "../../access-guard";
 import { AtomicFormStrip } from "../../atomic/AtomicFormStrip";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
 import { AtmosphereStage, ClubWorkspaceShell } from "../../components/ShellChrome";
 import {
   useLocalStorageState,
@@ -1386,9 +1387,14 @@ export function HomeClubView({
         initialHomeLeague={initialLeague}
       >
         {hasLivePendingJournal ? (
-          <Suspense fallback={null}>
-            <LazyLivePicksTrackerStrip journal={journal} games={games} onNavigate={navigateTo} />
-          </Suspense>
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos cargar tus picks en vivo"
+          >
+            <Suspense fallback={null}>
+              <LazyLivePicksTrackerStrip journal={journal} games={games} onNavigate={navigateTo} />
+            </Suspense>
+          </PanelErrorBoundary>
         ) : null}
 
         <HomeTrendingStrip
@@ -1491,19 +1497,26 @@ export function HomeClubView({
             />
 
             {filtersOpen ? (
-              <Suspense fallback={null}>
-                <LazyHomeFiltersModal
-                  open={filtersOpen}
-                  onClose={handleCloseFilters}
-                  statusFilter={statusFilter}
-                  signalFilter={signalFilter}
-                  selectedCountries={selectedCountries}
-                  selectedLeagues={selectedLeagues}
-                  countryOptions={countryOptions}
-                  leagueOptions={modalLeagueOptions}
-                  onApply={handleApplyFilters}
-                />
-              </Suspense>
+              <PanelErrorBoundary
+                variant="inline"
+                title="No pudimos abrir los filtros"
+                resetKeys={[filtersOpen]}
+                onClose={handleCloseFilters}
+              >
+                <Suspense fallback={null}>
+                  <LazyHomeFiltersModal
+                    open={filtersOpen}
+                    onClose={handleCloseFilters}
+                    statusFilter={statusFilter}
+                    signalFilter={signalFilter}
+                    selectedCountries={selectedCountries}
+                    selectedLeagues={selectedLeagues}
+                    countryOptions={countryOptions}
+                    leagueOptions={modalLeagueOptions}
+                    onApply={handleApplyFilters}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             ) : null}
           </div>
 
@@ -1587,33 +1600,38 @@ export function HomeClubView({
                       {effectiveRightMode === "match" ? (
                         <div className="pl-home-md-mode-panel-inner">
                           {isDesktop && detailPanelReady ? (
-                            <Suspense
-                              fallback={
-                                <HomeMatchDetailFallback
+                            <PanelErrorBoundary
+                              title="No pudimos cargar el detalle del partido"
+                              resetKeys={[panelSelectedGame.id, effectiveRightMode]}
+                            >
+                              <Suspense
+                                fallback={
+                                  <HomeMatchDetailFallback
+                                    game={panelSelectedGame}
+                                    liveEntry={liveByGameId.get(panelSelectedGame.id)}
+                                    viewerRole={viewerRole}
+                                    userTimezone={userTimezone}
+                                    isWatched={watchlistSet.has(panelSelectedGame.id)}
+                                    homeForm={selectedHomeForm}
+                                    awayForm={selectedAwayForm}
+                                    onNavigate={navigateTo}
+                                    onToggleWatchlist={toggleWatchlistGame}
+                                  />
+                                }
+                              >
+                                <LazyHomeMatchDetailPanel
                                   game={panelSelectedGame}
                                   liveEntry={liveByGameId.get(panelSelectedGame.id)}
-                                  viewerRole={viewerRole}
-                                  userTimezone={userTimezone}
                                   isWatched={watchlistSet.has(panelSelectedGame.id)}
-                                  homeForm={selectedHomeForm}
-                                  awayForm={selectedAwayForm}
-                                  onNavigate={navigateTo}
                                   onToggleWatchlist={toggleWatchlistGame}
+                                  parlayPickIds={parlayPickIds}
+                                  onToggleParlay={handleToggleParlayPick}
+                                  onSealPick={handleSealPick}
+                                  homeFormFallback={selectedHomeForm}
+                                  awayFormFallback={selectedAwayForm}
                                 />
-                              }
-                            >
-                              <LazyHomeMatchDetailPanel
-                                game={panelSelectedGame}
-                                liveEntry={liveByGameId.get(panelSelectedGame.id)}
-                                isWatched={watchlistSet.has(panelSelectedGame.id)}
-                                onToggleWatchlist={toggleWatchlistGame}
-                                parlayPickIds={parlayPickIds}
-                                onToggleParlay={handleToggleParlayPick}
-                                onSealPick={handleSealPick}
-                                homeFormFallback={selectedHomeForm}
-                                awayFormFallback={selectedAwayForm}
-                              />
-                            </Suspense>
+                              </Suspense>
+                            </PanelErrorBoundary>
                           ) : (
                             <HomeMatchDetailFallback
                               game={panelSelectedGame}
@@ -1640,20 +1658,25 @@ export function HomeClubView({
                   >
                     {isDesktop && effectiveRightMode === "parlay" ? (
                       <div className="pl-home-md-mode-panel-inner">
-                        <Suspense fallback={<HomeRightRailFallback embedded />}>
-                          <LazyHomeRightRail
-                            visibleGames={visible}
-                            allGames={dataset.games}
-                            selectedDay={day}
-                            today={today}
-                            isPastDay={isPast}
-                            activeLeague={league === ALL ? null : league}
-                            topPicks={top}
-                            valuePicks={value}
-                            embedded
-                            onSelectGame={handleSelectDesktopGame}
-                          />
-                        </Suspense>
+                        <PanelErrorBoundary
+                          title="No pudimos cargar el panel de parlay"
+                          resetKeys={[effectiveRightMode, day, league]}
+                        >
+                          <Suspense fallback={<HomeRightRailFallback embedded />}>
+                            <LazyHomeRightRail
+                              visibleGames={visible}
+                              allGames={dataset.games}
+                              selectedDay={day}
+                              today={today}
+                              isPastDay={isPast}
+                              activeLeague={league === ALL ? null : league}
+                              topPicks={top}
+                              valuePicks={value}
+                              embedded
+                              onSelectGame={handleSelectDesktopGame}
+                            />
+                          </Suspense>
+                        </PanelErrorBoundary>
                       </div>
                     ) : null}
                   </div>
@@ -1668,18 +1691,23 @@ export function HomeClubView({
               style={{ minBlockSize: "640px" }}
             >
               {mobileRailReady ? (
-                <Suspense fallback={<HomeRightRailFallback />}>
-                  <LazyHomeRightRail
-                    visibleGames={visible}
-                    allGames={dataset.games}
-                    selectedDay={day}
-                    today={today}
-                    isPastDay={isPast}
-                    activeLeague={league === ALL ? null : league}
-                    topPicks={top}
-                    valuePicks={value}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  title="No pudimos cargar el panel de parlay"
+                  resetKeys={[day, league]}
+                >
+                  <Suspense fallback={<HomeRightRailFallback />}>
+                    <LazyHomeRightRail
+                      visibleGames={visible}
+                      allGames={dataset.games}
+                      selectedDay={day}
+                      today={today}
+                      isPastDay={isPast}
+                      activeLeague={league === ALL ? null : league}
+                      topPicks={top}
+                      valuePicks={value}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : (
                 <HomeRightRailFallback />
               )}

@@ -1,4 +1,4 @@
-import { canonicalGameHref, type LeagueId } from "@pitchlab/contracts";
+import { canonicalGameHref, type LeagueId } from "@pitchlab/contracts/client";
 import type { PlatformGame } from "./types";
 export type RefereeRigorTier = "estricto" | "promedio" | "permisivo";
 export interface RefereeUpcomingAssignment {

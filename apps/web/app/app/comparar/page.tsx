@@ -1,4 +1,5 @@
 import "../../atomic-core.css";
+import "../../editorial-primitives.css";
 import "../../momios-compare.css";
 import React, { Suspense } from "react";
 import type { Metadata } from "next";

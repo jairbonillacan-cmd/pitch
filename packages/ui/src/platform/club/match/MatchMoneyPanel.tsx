@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { formatOddsCaptureEs, sportHasDraw } from "@pitchlab/contracts";
+import { formatOddsCaptureEs, sportHasDraw } from "@pitchlab/contracts/client";
 import { PBar, TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import {

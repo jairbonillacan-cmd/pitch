@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId, COMPETITION_CATALOG, type LeagueId } from "@pitchlab/contracts";
+import { asLeagueId, COMPETITION_CATALOG, type LeagueId } from "@pitchlab/contracts/client";
 import { badgeFactsFromEntries, computeBadges, publicBadges } from "./badges";
 import type { OwnBadgesState } from "./club/badges/ProfileBadges";
 import { BadgePickerDialog } from "./components/BadgePickerDialog";

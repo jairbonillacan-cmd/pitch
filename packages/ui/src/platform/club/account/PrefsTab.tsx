@@ -8,7 +8,7 @@ import {
   parseStrictFiniteNumber,
   type LeagueId,
   type PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -36,11 +36,11 @@ import {
   type AccountSupportModalKind,
 } from "../../components/FeedbackSupportDialog";
 import { ExampleBadge, MaestroIcon } from "../../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import { LazyConfirmActionDialog } from "../../components/LazyConfirmActionDialog";
 import { TopLayerModalDialog } from "../../components/TopLayerModalDialog";
 import { SettingsGroup, SettingsRow } from "../../components/SettingsGroup";
 import { scrollNearestIntoView as scrollNavChipIntoView } from "../../components/scroll-helpers";
-import { useAbortableJson, useSafeEffect } from "../../hooks";
+import { requestJson, useAbortableJson, useJsonMutation, useSafeEffect } from "../../hooks";
 import { handleRovingTablistKeyDown } from "../../navigation-helpers";
 import {
   useJournalEntries,
@@ -474,7 +474,6 @@ export function PrefsTab({
   const [leagueSportFilter, setLeagueSportFilter] = useState<LeagueSportFilter>("all");
   const [accountActionNote, setAccountActionNote] = useState<string | null>(null);
   const [exportBusy, setExportBusy] = useState<boolean>(false);
-  const [deleteBusy, setDeleteBusy] = useState<boolean>(false);
 
   const navRef = useRef<HTMLElement | null>(null);
   const unitDebounceRef = useRef<number | null>(null);
@@ -729,21 +728,13 @@ export function PrefsTab({
   const persistServerPrefs = useCallback(
     async (patch: Record<string, unknown>, onError?: () => void): Promise<boolean> => {
       if (!canPersistServer) return true;
-      try {
-        const res = await fetch("/api/me/preferences", {
-          method: "PUT",
-          credentials: "same-origin",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(patch),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return true;
-      } catch (err) {
-        void err;
+      const res = await requestJson("/api/me/preferences", { method: "PUT", body: patch });
+      if (!res.ok) {
         onError?.();
         pushToast("No se pudo guardar tu preferencia en el servidor.", "warning");
         return false;
       }
+      return true;
     },
     [canPersistServer, pushToast],
   );
@@ -1248,6 +1239,16 @@ export function PrefsTab({
   const exportBusyRef = useRef<boolean>(false);
   const deleteBusyRef = useRef<boolean>(false);
   const prefsModalBodyRef = useRef<HTMLDivElement | null>(null);
+  const { run: runArcoDelete, busy: deleteBusy } = useJsonMutation<
+    void,
+    { readonly message?: string; readonly error?: string } | null
+  >(() => ({
+    url: "/api/me/deletion-request",
+    method: "POST",
+    body: { reason: "Solicitud ARCO desde Preferencias" },
+    fallbackError: "No pudimos registrar tu solicitud. Intenta de nuevo.",
+    networkError: "Error de conexión al enviar la solicitud.",
+  }));
 
   const handleConfirmExport = useCallback(() => {
     if (exportBusyRef.current || exportBusy) return;
@@ -1299,40 +1300,23 @@ export function PrefsTab({
       return;
     }
     deleteBusyRef.current = true;
-    setDeleteBusy(true);
-    void (async () => {
-      try {
-        const res = await fetch("/api/me/deletion-request", {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ reason: "Solicitud ARCO desde Preferencias" }),
-        });
-        const json = (await res.json().catch(() => null)) as {
-          message?: string;
-          error?: string;
-        } | null;
+    void runArcoDelete()
+      .then((res) => {
+        if (!res) return;
         if (!res.ok) {
-          pushToast(
-            json?.error ?? "No pudimos registrar tu solicitud. Intenta de nuevo.",
-            "warning",
-          );
+          if (!res.aborted) pushToast(res.error, "warning");
           return;
         }
         const okMsg =
-          json?.message ??
+          res.data?.message ??
           "Solicitud registrada; procesamos la baja y borrado en un máximo de 72 horas hábiles.";
         setAccountActionNote(okMsg);
         pushToast(okMsg, "success");
-      } catch (err) {
-        void err;
-        pushToast("Error de conexión al enviar la solicitud.", "warning");
-      } finally {
+      })
+      .finally(() => {
         deleteBusyRef.current = false;
-        setDeleteBusy(false);
-      }
-    })();
-  }, [canPersistServer, deleteBusy, pushToast]);
+      });
+  }, [canPersistServer, deleteBusy, pushToast, runArcoDelete]);
 
   const generalModalMeta: {
     readonly title: string;
@@ -2224,7 +2208,7 @@ export function PrefsTab({
                     <div className="min-w-0 flex-1">
                       <p className="pl-acct-prefs-lead m-0">
                         Mostramos primero el mejor momio capturado entre tus casas frente al momio
-                        justo de Spacetime v5.1 ({boundedPreferredBooks.length}/
+                        justo de PitchLab ({boundedPreferredBooks.length}/
                         {MAX_PREFERRED_BOOKMAKERS_PREF} activas, sin enlaces de afiliado).
                       </p>
                     </div>
@@ -2559,7 +2543,7 @@ export function PrefsTab({
         onErrorToast={(err) => pushToast(err, "warning")}
       />
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmKind === "export"}
         title="Descargar mis datos"
         description="Descargaremos un archivo JSON con tu perfil, preferencias, bitácora, transferencias, cupones y actividad registrada en PitchLab."
@@ -2572,7 +2556,7 @@ export function PrefsTab({
         }}
       />
 
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={confirmKind === "delete"}
         title="¿Solicitar eliminación definitiva de cuenta?"
         description="Esta solicitud ARCO inicia la baja definitiva de tu perfil, tu bitácora y tus publicaciones en un máximo de 72 horas hábiles. No se puede deshacer."

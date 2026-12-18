@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextResponse } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Db } from "@pitchlab/db";
@@ -5,7 +7,11 @@ import { resetAuthForTests, type PitchLabAuth } from "../src/server/auth";
 import { loadServerDataHealthReport } from "../src/server/data-health";
 import { resetRateLimitsForTests } from "../src/server/request-security";
 import { setSessionDbForTests } from "../src/server/session-user";
-import { PRODUCT_LEAGUES, loadLeagueSnapshotEnvelope } from "../src/server/snapshots";
+import {
+  PRODUCT_LEAGUES,
+  loadLeagueSnapshotEnvelope,
+  resolveSnapshotsRoot,
+} from "../src/server/snapshots";
 
 const sessionMocks = vi.hoisted(() => ({
   requireAdminOverride: null as
@@ -34,9 +40,39 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+function resolvePinnedDataHealthNowMs(): number {
+  const snapshotsRoot = resolveSnapshotsRoot();
+  const candidates: ReadonlyArray<readonly [string, "updatedAt" | "builtAt"]> = [
+    ["nba/latest.json", "updatedAt"],
+    ["nhl/latest.json", "updatedAt"],
+    ["nfl/latest.json", "updatedAt"],
+    ["mlb/latest.json", "updatedAt"],
+    ["premier-league/latest.json", "updatedAt"],
+    ["nba/market-lines.json", "updatedAt"],
+    ["nhl/market-lines.json", "updatedAt"],
+    ["shell-index.json", "builtAt"],
+  ];
+  let maxMs = 0;
+  for (const [relPath, field] of candidates) {
+    const fullPath = path.join(snapshotsRoot, relPath);
+    if (!fs.existsSync(fullPath)) continue;
+    const parsed = JSON.parse(fs.readFileSync(fullPath, "utf8")) as Record<string, unknown>;
+    const rawTs = parsed[field];
+    if (typeof rawTs === "string") {
+      const ms = Date.parse(rawTs);
+      if (Number.isFinite(ms) && ms > maxMs) {
+        maxMs = ms;
+      }
+    }
+  }
+  return maxMs;
+}
+
 describe("Salud de datos en servidor y bajas nominales en snapshots", () => {
   it("carga el reporte de Salud de datos con los 2 workflows, las 7 ligas y alineaciones apagadas", () => {
-    const report = loadServerDataHealthReport();
+    const pinnedNowMs = resolvePinnedDataHealthNowMs();
+    expect(pinnedNowMs).toBeGreaterThan(0);
+    const report = loadServerDataHealthReport(pinnedNowMs);
     expect(report.schemaVersion).toBe(1);
     expect(report.workflows.map((w) => w.workflowId)).toEqual([
       "odds-refresh",

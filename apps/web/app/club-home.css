@@ -1581,8 +1581,8 @@
   scale: 1;
   transform-origin: top right;
   transition:
-    translate 130ms cubic-bezier(0.22, 1, 0.36, 1),
-    scale 130ms cubic-bezier(0.22, 1, 0.36, 1);
+    translate 130ms var(--ease-out),
+    scale 130ms var(--ease-out);
 }
 
 @starting-style {
@@ -1918,7 +1918,7 @@
   height: 16px;
   border-radius: 5px;
   background: var(--pl-text);
-  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+  transition: transform 170ms var(--ease-out), background-color 160ms ease;
 }
 
 .pl-home-switch:checked {
@@ -2290,6 +2290,7 @@
 @media (pointer: coarse), (max-width: 767px) {
   .pl-astro-league-head {
     min-block-size: 60px;
+    padding: 6px 16px;
   }
 }
 
@@ -2910,19 +2911,11 @@
   -webkit-user-select: none;
 }
 
-@media (max-width: 767px), (pointer: coarse) {
-.pl-astro-fav-btn,
-  .pl-astro-collapse-btn {
-    width: 40px;
-    height: 40px;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
 .pl-home-status-pill,
 .pl-home-filter-btn {
     transition:
-      transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 120ms var(--ease-out),
       background-color 150ms ease,
       border-color 150ms ease,
       color 150ms ease;
@@ -2991,7 +2984,8 @@
       min-inline-size: 44px;
     }
 
-.pl-home-cal-day {
+.pl-home-cal-day,
+.pl-astro-league-link {
       min-block-size: 44px;
     }
 
@@ -3228,7 +3222,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .pl-home-cal-popover {
-      animation: pl-home-cal-pop-in 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: pl-home-cal-pop-in 140ms var(--ease-out) both;
     }
   }
 
@@ -3633,7 +3627,7 @@
 
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
     .pl-home-cal-popover {
-      animation: pl-home-cal-sheet-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: pl-home-cal-sheet-in 160ms var(--ease-drawer) both;
     }
   }
 
@@ -3706,8 +3700,8 @@
 .pl-home-md-panel,
 .pl-astro-league-block {
       transition:
-        opacity var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)),
-        translate var(--time-mid, 210ms) var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1));
+        opacity var(--time-mid, 210ms) var(--pl-ease-reveal),
+        translate var(--time-mid, 210ms) var(--pl-ease-reveal);
     }
 
 @starting-style {

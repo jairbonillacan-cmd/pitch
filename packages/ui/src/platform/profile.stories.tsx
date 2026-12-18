@@ -1,5 +1,5 @@
 import type { Meta } from "@storybook/react-vite";
-import { avatarPresetRef, type PublicMemberProfile } from "@pitchlab/contracts";
+import { avatarPresetRef, type PublicMemberProfile } from "@pitchlab/contracts/client";
 import { badgeFactsFromEntries, computeBadges, publicBadges } from "./badges";
 import { AnalystProfileClubView } from "./club/AnalystProfileClubView";
 import { EditProfileDialog } from "./club/EditProfileDialog";
@@ -145,3 +145,79 @@ export const EditarPerfilAvatarEditorialOscuro = { globals: { theme: "dark" }, r
 export const EditarPerfilAvatarEditorialClaro = { globals: { theme: "light" }, render: () => <EditorStory linked={false} withPreset /> };
 export const PerfilPublicoAvatarEditorialOscuro = { globals: { theme: "dark" }, render: () => <PublicProfileStory withPreset /> };
 export const PerfilPublicoAvatarEditorialClaro = { globals: { theme: "light" }, render: () => <PublicProfileStory withPreset /> };
+
+const WORST_CASE_MEMBER: PublicMemberProfile = {
+  displayName: "Christopher Alexander Montgomery III",
+  handle: "thisisaverylongusernamethatisallowed",
+  bio: "Seguimiento continuo de mercados de goles, tiros y totales con verificación pública para bartholomew.fitzgerald@northwind-industries-holdings.example.com",
+  avatarUrl: null,
+  xUsername: "thisisaverylongusernamethatisallowed",
+  joinedAt: "2026-10-10T12:00:00Z",
+  isTipster: false,
+  followers: 99999,
+  following: 0,
+};
+
+const WORST_CASE_EMOJI_MEMBER: PublicMemberProfile = {
+  displayName: "🦊 Fox",
+  handle: "fox_caso_extremo_test",
+  bio: null,
+  avatarUrl: null,
+  xUsername: null,
+  joinedAt: "2026-11-01T12:00:00Z",
+  isTipster: false,
+  followers: 0,
+  following: 1,
+};
+
+export const WorstCaseOscuro = {
+  globals: { theme: "dark" },
+  render: () => (
+    <PlatformProvider dataset={dataset} initialRole="member">
+      <div style={{ padding: 20, background: "var(--pl-stage-bg)", minHeight: "100vh" }}>
+        <AnalystProfileClubView
+          handle={WORST_CASE_MEMBER.handle}
+          memberProfile={WORST_CASE_MEMBER}
+          avatarEnabled={false}
+          publicRecord={{
+            hidden: false,
+            settled: 1,
+            view: publicRecordView(
+              computeRecordStats(SAMPLE_ENTRIES.slice(0, 1), 1),
+              SAMPLE_ENTRIES.slice(0, 1),
+              normalizeRecordPrivacy(DEFAULT_RECORD_PRIVACY),
+            ),
+          }}
+          badges={{
+            public: SAMPLE_PUBLIC_BADGES,
+            featured: SAMPLE_PUBLIC_BADGES.slice(0, 3),
+          }}
+        />
+      </div>
+    </PlatformProvider>
+  ),
+};
+
+export const WorstCaseClaro = {
+  ...WorstCaseOscuro,
+  globals: { theme: "light" },
+};
+
+export const WorstCaseEmojiEditorOscuro = {
+  globals: { theme: "dark" },
+  render: () => (
+    <EditProfileDialog
+      profile={WORST_CASE_EMOJI_MEMBER}
+      avatarEnabled={false}
+      xEnabled={false}
+      initialOpen
+      checkHandle={false}
+      onChange={() => undefined}
+    />
+  ),
+};
+
+export const WorstCaseEmojiEditorClaro = {
+  ...WorstCaseEmojiEditorOscuro,
+  globals: { theme: "light" },
+};

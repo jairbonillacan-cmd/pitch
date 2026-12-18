@@ -1,5 +1,5 @@
 import React from "react";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import {
   TeamProfileClubView,
   type TeamProfileData,

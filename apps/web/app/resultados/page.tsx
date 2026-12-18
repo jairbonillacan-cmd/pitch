@@ -1,6 +1,7 @@
 import "../public-surfaces.css";
 import "../sofascore-kit.css";
 import "../daily-calendar.css";
+import "../editorial-primitives.css";
 import "../editorial-verificacion.css";
 import React from "react";
 import type { Metadata } from "next";

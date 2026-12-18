@@ -109,6 +109,7 @@ describe("CSS dividido por ruta", () => {
       "alerts.css",
       "referees.css",
       "standings-brackets.css",
+      "editorial-primitives.css",
       "launch-screen.css",
     ]) {
       expect(read(rel).trimStart().startsWith("@layer components"), rel).toBe(true);
@@ -124,11 +125,12 @@ describe("CSS dividido por ruta", () => {
       expect(src, rel).not.toMatch(/atomic-(?:kit|table|pitch|betlab|livebar)\.css/);
     }
 
-    for (const rel of ["app/lab/page.tsx", "app/picks/page.tsx"]) {
-      const src = read(rel);
-      expect(src, rel).toContain("atomic-livebar.css");
-      expect(src, rel).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab)\.css/);
-    }
+    const lab = read("app/lab/page.tsx");
+    expect(lab).toContain("atomic-livebar.css");
+    expect(lab).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab)\.css/);
+
+    const picks = read("app/picks/page.tsx");
+    expect(picks).not.toMatch(/atomic-(?:kit|core|table|pitch|betlab|livebar)\.css/);
 
     for (const rel of [
       "app/props/page.tsx",
@@ -147,6 +149,29 @@ describe("CSS dividido por ruta", () => {
     expect(match).toContain("atomic-table.css");
     expect(match).toContain("atomic-pitch.css");
     expect(match).not.toMatch(/atomic-(?:kit|betlab|livebar)\.css/);
+
+    const precio = read("precio/page.tsx");
+    expect(precio).not.toContain("sofascore-kit.css");
+    expect(precio).not.toContain("editorial-primitives.css");
+    expect(read("app/layout.tsx")).not.toContain("editorial-primitives.css");
+    expect(read("sofascore-kit.css")).not.toContain(".pl-sf-pill");
+    expect(read("sofascore-kit.css")).not.toContain(".pl-sf-settings-row");
+
+    const previewPath = path.resolve(APP, "../../../packages/ui/.storybook/preview.ts");
+    const previewSrc = fs.readFileSync(previewPath, "utf8");
+    const sfIdx = previewSrc.indexOf("sofascore-kit.css");
+    const epIdx = previewSrc.indexOf("editorial-primitives.css");
+    expect(sfIdx).toBeGreaterThanOrEqual(0);
+    expect(epIdx).toBeGreaterThan(sfIdx);
+
+    const standingsChunk = fs.readFileSync(
+      path.resolve(APP, "../src/client/css-chunks/standings-brackets.ts"),
+      "utf8",
+    );
+    expect(standingsChunk.indexOf("editorial-primitives.css")).toBeGreaterThanOrEqual(0);
+    expect(standingsChunk.indexOf("editorial-primitives.css")).toBeLessThan(
+      standingsChunk.indexOf("standings-brackets.css"),
+    );
 
     const alertas = read("app/alertas/page.tsx");
     expect(alertas).toContain("alerts.css");
@@ -195,5 +220,14 @@ describe("CSS dividido por ruta", () => {
       expect(wrapper, key).toContain(`"../../../app/${sheet}"`);
       expect(fs.existsSync(path.join(APP, sheet)), sheet).toBe(true);
     }
+
+    const picksUiRoot = path.resolve(APP, "../../../packages/ui/src/platform/club");
+    const picksFinder = fs.readFileSync(path.join(picksUiRoot, "PicksFinderView.tsx"), "utf8");
+    const picksWidgets = fs.readFileSync(
+      path.join(picksUiRoot, "picks/PicksScreenerWidgets.tsx"),
+      "utf8",
+    );
+    expect(picksFinder).toContain('ensureLazyCss("atomic-livebar")');
+    expect(picksWidgets).toContain('ensureLazyCss("atomic-livebar")');
   });
 });

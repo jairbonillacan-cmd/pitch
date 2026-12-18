@@ -695,3 +695,80 @@ export const CanjearCuponCuentaDistintaOscuro = {
     />
   ),
 };
+
+const WORST_CASE_ACCOUNT_OVERRIDE: AccountReferralsClubViewProps["storyOverride"] = {
+  accountsEnabled: true,
+  profile: {
+    handle: "thisisaverylongusernamethatisallowed",
+    displayName:
+      "Aleksandra Wiśniewska-Kowalczyk · Análisis Cuantitativo Deportivo Internacional Extendido de Larga Longitud",
+    email: "bartholomew.fitzgerald@northwind-industries-holdings.example.com",
+  },
+  invite: {
+    accountsEnabled: true,
+    referralCode: "ALEKSANDRA-99999",
+    paidFriends: 99999,
+    pendingFriends: 0,
+    loading: false,
+  },
+  prefs: {
+    accountsEnabled: true,
+    email: "bartholomew.fitzgerald@northwind-industries-holdings.example.com",
+    blockedUsers: [
+      {
+        userId: "wc-emoji",
+        handle: "fox_ejemplo_sin_fecha_valida",
+        displayName: "🦊 Fox",
+        avatarUrl: null,
+        blockedAt: "invalid-date",
+      },
+      {
+        userId: "wc-suffix",
+        handle: "thisisaverylongusernamethatisallowed",
+        displayName: "Christopher Alexander Montgomery III",
+        avatarUrl: null,
+        blockedAt: "2026-12-10T18:00:00.000Z",
+      },
+    ],
+  },
+};
+
+export const WorstCaseOscuro = {
+  render: () => (
+    <AccountStoryFrame
+      theme="dark"
+      accountsEnabled={true}
+      viewProps={{
+        initialTab: "prefs",
+        storyOverride: WORST_CASE_ACCOUNT_OVERRIDE,
+      }}
+    />
+  ),
+};
+
+export const WorstCaseClaro = {
+  globals: { theme: "light" },
+  render: () => (
+    <AccountStoryFrame
+      theme="light"
+      accountsEnabled={true}
+      viewProps={{
+        initialTab: "prefs",
+        storyOverride: WORST_CASE_ACCOUNT_OVERRIDE,
+      }}
+    />
+  ),
+};
+
+export const WorstCaseInvitarOscuro = {
+  render: () => (
+    <AccountStoryFrame
+      theme="dark"
+      accountsEnabled={true}
+      viewProps={{
+        initialTab: "referrals",
+        storyOverride: WORST_CASE_ACCOUNT_OVERRIDE,
+      }}
+    />
+  ),
+};

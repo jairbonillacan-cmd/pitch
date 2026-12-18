@@ -1,30 +1,31 @@
 # Patrones de interacción y movimiento
 
-> **Propósito:** cómo se comporta cada interacción aprobada en D1. La implementación debe reproducir estos tiempos y estados.
-> **Referencia viva:** `design/d1/assets/*.js`. **Consumidores:** agentes de UI y QA.
+> **Propósito:** cómo se comporta cada interacción de PitchLab.
+> **Vigencia (2026-12-18):** este documento conserva los flujos D1 originales como referencia histórica. En todo conflicto de movimiento, rendimiento, voz o plataforma mandan **`ADR-053`** (cero *jank*), **`ADR-064`** (voz sin slop), **`ADR-065`** (estándar de movimiento) y **`ADR-066`** (`modern-web-guidance`).
+> **Consumidores:** agentes de UI y QA.
 
-## 1. Movimiento global
+## 1. Movimiento global (`ADR-065` y `ADR-053`)
 
-| Elemento | Animación | Duración / curva |
+**Principio rector:** frecuencia antes que estética. Las superficies de alta frecuencia (buscador `Cmd/Ctrl+K`, atajos de teclado, cambio de pestañas, filtros, filas de partidos y barras de datos) **no animan**; el movimiento se reserva a transiciones con causa espacial (modales, hojas, cajones, menús, tooltips y respuesta táctil).
+
+| Elemento | Regla vigente (`ADR-065`) | Duración / curva |
 |---|---|---|
-| Entrada de página (hero, encabezado de liga) | Fade + `translateY(16px)` escalonado (0, 60, 120, 180, 260 ms) | 640 ms `--ease-out` |
-| Revelado al hacer scroll (`.reveal`) | Fade + `translateY(12px)` con IntersectionObserver (umbral 0.15), escalonado de 60–90 ms | 520 ms |
-| Trayectoria del hero | `stroke-dashoffset` de 1400 → 0, una vez | 2.4 s |
-| Mascota | Flotación de ±8 px | 6 s en bucle (2.4 s en la traza de cálculo) |
-| Barras de probabilidad | Ancho de 0 → valor, escalonado de 25 ms | 700 ms |
-| Porcentajes | Conteo de 0 → valor (ease-out cúbico) | 650 ms |
-| Tarjeta de partido (hover) | Sube 3 px más sombra; «Analizar →» aparece | 180 ms |
-| Botón primario (hover) | Anillo `--glow` de 4 px y la flecha avanza 3 px | 120 ms |
-| Barra flotante | Entra desde −12 px; se compacta (60 → 54 px) tras 24 px de scroll | 600 / 180 ms |
-| Indicadores de frescura y beta | Pulso de opacidad | 2.4 s en bucle |
-| Cambio de tema | Transición de fondo y color | 180 ms |
+| Buscador `Cmd/Ctrl+K`, pestañas, filtros y tarjetas de partido | Sin animación de entrada, sin desplazamiento hover ni conteos al cargar | `0 ms` (inmediato) |
+| Respuesta al presionar (`:active`) | `transform: scale(0.97)` solo con `prefers-reduced-motion: no-preference` | `100–160 ms` `var(--ease-out)` |
+| Tooltips y popovers | `opacity` + `scale(0.95) → 1` creciendo desde su disparador | `125–200 ms` `var(--ease-out)` |
+| Menús y transiciones dentro de pantalla | Solo propiedades de compositor (`transform`, `opacity`, `color`, `background-color`, `border-color`) | `150–250 ms` `var(--ease-out)` / `var(--ease-in-out)` |
+| Modales, hojas y cajones (`<dialog>`, `useSheetSwipeDismiss`) | Capa superior con `overlay`/`display` + `transition-behavior: allow-discrete` aparte (`ADR-066`) | `200–500 ms` `var(--ease-drawer)` |
+| Hover en escritorio | Acotado a `@media (hover: hover) and (pointer: fine)`; sin `box-shadow` animado ni `translateY` en filas | `120–180 ms` `var(--ease-out)` |
+| Parallax en landing pública (`ADR-065` §7) | Solo CSS `animation-timeline: view()` en `@supports`, máx. 3 capas `transform`, nunca en `/app/**` | Ligado al scroll |
+| Prohibido en CSS de producción | `cubic-bezier(...)` crudos, `ease-in`, rebotes (`y2 > 1`), `backdrop-filter`, `box-shadow` animado, `scale(0)` y bucles decorativos infinitos (`> 5 s` sin pausa) | Bloqueado por `no-css-jank` |
 
-**Movimiento reducido** (`prefers-reduced-motion`): sin desplazamientos ni bucles, sin traza de cálculo (se muestra el resultado) y sin conteos (valor final directo). Todo sigue siendo legible.
+- **Tokens canónicos (`@pitchlab/tokens`):** `--ease-out` (`0.23, 1, 0.32, 1`), `--ease-in-out` (`0.77, 0, 0.175, 1`) y `--ease-drawer` (`0.32, 0.72, 0, 1`).
+- **Movimiento reducido (`prefers-reduced-motion: reduce`):** se eliminan desplazamientos y transformaciones espaciales, conservando transiciones breves de opacidad o color sin usar `animation-duration: 0.01ms !important` global. Todo sigue siendo legible e inmediato.
 
 ## 2. Análisis de partido (modal con traza de cálculo)
 
 1. **Clic en una tarjeta:**
-   - Se abre `<dialog>` modal: el fondo se oscurece y se desenfoca (180 ms) y la ventana pasa de `translateY(12px) scale(.975)` a su lugar (240 ms).
+   - Se abre `<dialog>` modal con `showModal()` y `closedby="any"` (o `"closerequest"` en acciones destructivas) + respaldo de rectángulo para Safari (`ADR-066`): el fondo se oscurece (`180 ms`, sin `backdrop-filter` por `ADR-053`) y la ventana entra con `opacity` + `scale(0.95) → 1` (`var(--ease-out)`).
    - La URL cambia a `#liga/partido`.
 2. **Traza de cálculo** (solo si el partido no ha terminado y no hay movimiento reducido):
    - Radar con su tableta, el título «Calculando {local} vs {visitante}» y una barra de progreso.
@@ -53,7 +54,7 @@
    - **Error:** sacudida de 420 ms y casillas en rojo con «Ese código no es. Revisa con quien te invitó.»; se limpia a los 650 ms.
    - **5 errores:** teclado deshabilitado 30 s.
    - **Éxito:** casillas en verde, Radar salta, «Listo. Bienvenido a PitchLab.», barra de progreso de 900 ms y redirección a `next` (por defecto el panel, conservando la liga pedida).
-4. **Producción** (FD-17): la validación ocurre en el servidor (`PREVIEW_ACCESS_CODE`), con cookie HttpOnly firmada y límite de intentos por IP. El prototipo compara un hash en el navegador solo como vitrina.
+4. **Producción** (`FD-17`, `ADR-067`): la validación ocurre en el servidor (`PITCHLAB_BETA_CODE`), con cookie HttpOnly firmada y límite de intentos por IP. Con cuentas activas el PIN se apaga solo en producción salvo que `PITCHLAB_ALLOW_BETA_PIN_IN_PROD=1`.
 5. **Panel protegido:** sin acceso redirige a `login.html?next=…`. «Salir» borra el acceso.
 
 ## 4. Navegación y filtros
@@ -63,10 +64,9 @@
 - **Filtro de día:** chips con contador, pegajosos bajo el header. «Toda la jornada/semana» por defecto.
 - **Demo de la landing («Con PitchLab»):** 3 partidos en chips. Al elegir uno se muestra una traza corta (5 pasos, 130 ms) y luego la tabla con barras.
 
-## 5. Formularios bloqueados (login y crear cuenta)
+## 5. Formularios de cuenta (`/login` y `/signup`)
 
-- `fieldset disabled` con opacidad .55 y cursor `not-allowed`. Un aviso informativo explica cuándo abren. El CTA activo de la página es «Entrar a la beta».
-- La fecha de nacimiento y la casilla de 18+ ya están en el diseño (cumplimiento C-07), aunque deshabilitadas.
+- Las cuentas reales (`better-auth`, `ADR-032`) están activas en `/login` y `/signup` junto con fecha de nacimiento en `<select>` nativos (`autoComplete="bday-day|month|year"`, `font-size >= 16 px`, `min-block-size >= 44 px`) y casilla de `18+` (cumplimiento C-07). El estado histórico D1 con `fieldset disabled` a opacidad `.55` solo aplicó al prototipo pre-lanzamiento.
 
 ## 6. Estados vacíos y de error
 

@@ -9,7 +9,6 @@ import { AuthNavBridge } from "../../src/client/auth-nav-bridge";
 import { authPageRedirect } from "../../src/server/auth-page";
 import { sanitizeNextPath } from "../../src/server/beta-auth";
 import { accountsEnabled } from "../../src/server/runtime-flags";
-import { loadLoginPreviewData } from "../../src/server/public-site-data";
 import { getViewerAccess } from "../../src/server/viewer-access";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +36,7 @@ export default async function LoginPage({
   const nextPath = sanitizeNextPath(next);
   const initialPromoCode = (ref ?? invite ?? code ?? "").trim();
   const isAccountsEnabled = accountsEnabled();
+  const { loadLoginPreviewData } = await import("../../src/server/public-site-data");
   const previewData = await loadLoginPreviewData();
 
   const previewSlot = previewData.primaryCard ? (

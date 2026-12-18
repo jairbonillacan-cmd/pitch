@@ -45,17 +45,6 @@
   resize: vertical;
 }
 
-.pl-profile-editor-field .input:focus-visible,
-.pl-profile-editor-field .textarea:focus-visible,
-.pl-profile-editor button:focus-visible,
-
-.pl-profile-editor-field .input:focus-visible,
-.pl-profile-editor-field .textarea:focus-visible,
-.pl-profile-editor button:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-profile-editor-field[data-invalid] .input,
 .pl-profile-editor-field[data-invalid] .textarea {
   border-color: var(--pl-danger);
@@ -174,10 +163,6 @@
   color: var(--pl-text);
   background: color-mix(in oklab, var(--pl-brand) 12%, transparent);
 }
-.pl-profile-editor-chip:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
 .pl-profile-editor-chip:disabled {
   opacity: 0.6;
   cursor: default;
@@ -224,14 +209,11 @@
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.pl-prof-badges-btn:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
-}
-
-.pl-prof-badges-btn:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-badges-btn:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-bm-section {
@@ -406,14 +388,14 @@
   transition:
     border-color 180ms ease,
     background-color 180ms ease,
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 180ms var(--ease-out);
 }
 .pl-bm-toggle {
   transition:
     background-color 160ms ease,
     border-color 160ms ease,
     color 160ms ease,
-    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 140ms var(--ease-out);
 }
 .pl-bm-toggle:active:not(:disabled) {
   transform: scale(0.96);
@@ -526,8 +508,10 @@
   transition: color 150ms ease, border-color 150ms ease;
 }
 
-.pl-utab:hover {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-utab:hover {
+    color: var(--pl-text);
+  }
 }
 
 .pl-utab[aria-selected="true"] {
@@ -614,14 +598,6 @@
   display: none;
 }
 
-.pl-prof a:focus-visible,
-.pl-prof button:focus-visible,
-.pl-prof select:focus-visible,
-.pl-prof summary:focus-visible {
-  outline: 2px solid var(--pl-brand);
-  outline-offset: 2px;
-}
-
 .pl-prof-head-card {
   overflow: visible;
 }
@@ -706,10 +682,12 @@
   text-decoration: none;
 }
 
-.pl-profile-x-link:hover {
-  color: var(--pl-brand);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .pl-profile-x-link:hover {
+    color: var(--pl-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 }
 
 .pl-prof-bio {
@@ -777,9 +755,11 @@ button.pl-prof-badges-btn {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-button.pl-prof-badges-btn:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  button.pl-prof-badges-btn:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-badges {
@@ -823,10 +803,12 @@ button.pl-prof-badges-btn:hover {
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
-.pl-prof-rank-link:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-rank-link:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
 }
 
 .pl-prof-receipt-card {
@@ -951,9 +933,11 @@ button.pl-prof-badges-btn:hover {
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pl-prof-shortcut:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-shortcut:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prof-shortcut--weekly {
@@ -1043,9 +1027,11 @@ button.pl-prof-badges-btn:hover {
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.pl-prof-chip:hover {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-prof-chip:hover {
+    color: var(--pl-text);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-prof-chip[aria-pressed="true"] {
@@ -1401,25 +1387,7 @@ button.pl-prof-badges-btn:hover {
   color: var(--pl-text-secondary);
 }
 
-@keyframes pl-tab-fade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.pl-tabpanel.pl-auth-fade {
-  animation: pl-tab-fade 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .pl-tabpanel.pl-auth-fade {
-    animation: none;
-  }
   .pl-utab,
   .pl-prof-btn,
   button.pl-prof-badges-btn,

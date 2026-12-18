@@ -20,6 +20,13 @@ import {
   type OddsSnapshotRow,
   type TeamMasterFeatureRecord,
 } from "@pitchlab/spacetime";
+import {
+  evaluateSoccer57V61,
+  projectMultiSportMatchupV61,
+  type LiveCausalStateV61,
+  type MultiSportModelArtifactV60,
+  type Soccer57ModelArtifactV60,
+} from "@pitchlab/spacetime/v6";
 import type { CanonicalLeague } from "../mappings.js";
 import {
   BLOCKED_BOOK_IDS,
@@ -82,6 +89,7 @@ export interface LiveOutlookFixture {
   readonly awayTeam: string;
   readonly kickoffUtc: string;
   readonly kickoffMs: number;
+  readonly neutralSite?: boolean;
 }
 
 interface TeamSeasonAggregate {
@@ -120,6 +128,12 @@ export interface LiveTickMatchMeta {
   readonly awayTeamName: string;
 }
 
+export interface LiveOutlooksV6Context {
+  readonly soccer57Artifact: Soccer57ModelArtifactV60;
+  readonly multisportArtifact: MultiSportModelArtifactV60;
+  readonly liveState: LiveCausalStateV61 | null;
+}
+
 export interface BuildLiveOutlooksParams {
   readonly snapshotsRoot: string;
   readonly teamMasterRecords: readonly TeamMasterFeatureRecord[];
@@ -135,6 +149,7 @@ export interface BuildLiveOutlooksParams {
   readonly extractRowMatchMeta: (row: OddsSnapshotRow) => LiveTickMatchMeta | null;
   readonly teamSimilarityScore: (a: string, b: string) => number;
   readonly leagues?: readonly CanonicalLeague[];
+  readonly v6Context?: LiveOutlooksV6Context | null;
 }
 
 export interface BuildLiveOutlooksResult {
@@ -232,6 +247,7 @@ export function loadLiveOutlookFixtures(
           awayTeam: game.away.name,
           kickoffUtc: new Date(kickoffMs).toISOString().replace(".000Z", "Z"),
           kickoffMs,
+          neutralSite: Boolean(game.neutralSite ?? false),
         });
       }
     } catch (err) {
@@ -750,8 +766,47 @@ export function buildLiveOutlooksSnapshot(params: BuildLiveOutlooksParams): Buil
         event_id: matchId,
       }));
 
+    const v6Ctx = params.v6Context;
     const outlook = isNfl
       ? (() => {
+          if (v6Ctx?.liveState) {
+            try {
+              const nflProj = projectMultiSportMatchupV61({
+                sport: "nfl",
+                homeTeam: fixture.homeTeam,
+                awayTeam: fixture.awayTeam,
+                gameDate: fixture.kickoffUtc.slice(0, 10),
+                neutralSite: fixture.neutralSite,
+                artifact: v6Ctx.multisportArtifact,
+                liveState: v6Ctx.liveState,
+                marketAnchor: null,
+              });
+              if (nflProj.usedLiveState && nflProj.modelOutlook.sport === "nfl") {
+                const mod = nflProj.modelOutlook;
+                return buildMatchOutlook({
+                  matchId,
+                  sport: "nfl",
+                  league: v3League,
+                  homeTeam: fixture.homeTeam,
+                  awayTeam: fixture.awayTeam,
+                  tsDecision: params.nowIso,
+                  kickoffUtc: fixture.kickoffUtc,
+                  nfl: {
+                    pHome: mod.nfl_3way.p_home,
+                    pDraw: mod.nfl_3way.p_tie,
+                    pAway: mod.nfl_3way.p_away,
+                    expectedMargin: mod.expected_margin,
+                    expectedTotal: mod.expected_total,
+                    featureCoverageRatio: 1.0,
+                  },
+                  oddsSnapshots: matchedTicks,
+                  maxQuoteAgeMinutes: params.maxQuoteAgeHours * 60,
+                });
+              }
+            } catch (err) {
+              void err;
+            }
+          }
           const homeSlug = slugToken(homeMaster?.team_name ?? fixture.homeTeam);
           const awaySlug = slugToken(awayMaster?.team_name ?? fixture.awayTeam);
           const homeAbbr = teamIndex.nflSlugToAbbr.get(homeSlug) ?? "";
@@ -792,6 +847,56 @@ export function buildLiveOutlooksSnapshot(params: BuildLiveOutlooksParams): Buil
             params.footballModel,
             SERVICE_CONSTANTS_V3_2,
           );
+          if (
+            v6Ctx?.liveState &&
+            Object.prototype.hasOwnProperty.call(
+              v6Ctx.soccer57Artifact.competitions,
+              fixture.league,
+            )
+          ) {
+            try {
+              const idxLamH = params.footballModel.features.indexOf("dc_lam_home");
+              const idxLamA = params.footballModel.features.indexOf("dc_lam_away");
+              const rawLamH =
+                idxLamH >= 0 ? parseStrictFiniteNumber(synth.row.features[idxLamH]) : null;
+              const rawLamA =
+                idxLamA >= 0 ? parseStrictFiniteNumber(synth.row.features[idxLamA]) : null;
+              const v6Eval = evaluateSoccer57V61({
+                league: fixture.league,
+                homeTeam: fixture.homeTeam,
+                awayTeam: fixture.awayTeam,
+                homeTeamId: fixture.homeTeamId,
+                awayTeamId: fixture.awayTeamId,
+                rawProjHome: rawLamH !== null && rawLamH > 0.1 ? rawLamH : null,
+                rawProjAway: rawLamA !== null && rawLamA > 0.1 ? rawLamA : null,
+                neutralSite: fixture.neutralSite,
+                soccer57Artifact: v6Ctx.soccer57Artifact,
+                liveState: v6Ctx.liveState,
+                marketAnchor: null,
+              });
+              if (v6Eval.usedLiveWalkforward) {
+                return buildMatchOutlook({
+                  matchId,
+                  sport: "football",
+                  league: v3League,
+                  homeTeam: fixture.homeTeam,
+                  awayTeam: fixture.awayTeam,
+                  tsDecision: params.nowIso,
+                  kickoffUtc: fixture.kickoffUtc,
+                  football: {
+                    lamHome: v6Eval.muHome,
+                    lamAway: v6Eval.muAway,
+                    rho: v6Eval.rhoEff,
+                    featureCoverageRatio: 1.0,
+                  },
+                  oddsSnapshots: matchedTicks,
+                  maxQuoteAgeMinutes: params.maxQuoteAgeHours * 60,
+                });
+              }
+            } catch (err) {
+              void err;
+            }
+          }
           return buildMatchOutlook({
             matchId,
             sport: "football",

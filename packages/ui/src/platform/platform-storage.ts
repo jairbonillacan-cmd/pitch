@@ -1,3 +1,4 @@
+import { MAX_PARLAY_LEGS } from "@pitchlab/contracts/client";
 import {
   DEFAULT_STORED_PREFS_V1,
   formatKickoffByTimezone,
@@ -19,7 +20,7 @@ export const STORAGE_KEYS = {
   ownPosts: "pl-own-posts-v1",
 } as const;
 
-export const MAX_PARLAY_LEGS = 6;
+export { MAX_PARLAY_LEGS };
 
 export interface FollowAlerts {
   kickoff: boolean;

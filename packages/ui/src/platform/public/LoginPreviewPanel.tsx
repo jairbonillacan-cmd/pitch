@@ -5,7 +5,6 @@ import {
   hasLeagueAsset,
 } from "@pitchlab/sports-assets";
 import { ProbSplit, PublicLeagueBadge, PublicTeamBadge } from "../../public-badges";
-import { CountUpNumber } from "./CountUpNumber";
 import type { LandingHeroLeagueCard } from "./landing-builders";
 
 function formatFairAmericanFromProb(probability: number): string {
@@ -27,6 +26,7 @@ export function LoginPreviewPanel({
   primaryCard,
   secondaryCard = null,
 }: LoginPreviewPanelProps): React.JSX.Element {
+  const primaryPct = (primaryCard.mostProbable.p * 100).toFixed(1);
   const primaryAmerican =
     primaryCard.mostProbable.fairAmerican ||
     formatFairAmericanFromProb(primaryCard.mostProbable.p);
@@ -124,7 +124,7 @@ export function LoginPreviewPanel({
               </p>
             </div>
             <p className="pl-auth-most-pct num">
-              <CountUpNumber value={primaryCard.mostProbable.p * 100} delayMs={560} />
+              {primaryPct}
               <span className="pl-auth-most-pct-unit">%</span>
             </p>
           </div>
@@ -180,7 +180,7 @@ export function LoginPreviewPanel({
               </p>
             </div>
             <p className="pl-auth-secondary-pct num">
-              <CountUpNumber value={secondaryCard.mostProbable.p * 100} delayMs={760} /> %
+              {secondaryPct} %
             </p>
           </div>
         ) : null}

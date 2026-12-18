@@ -1,10 +1,8 @@
 "use client";
 
-import React, { Suspense, lazy, useState } from "react";
-
-const LazyPublicReferralCard3D = lazy(() =>
-  import("./ReferralCard3D").then((m) => ({ default: m.ReferralCard3D })),
-);
+import React, { useState } from "react";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
+import { ReferralCard3D } from "./ReferralCard3D";
 
 export function UltraPassCardStageIsland(): React.JSX.Element {
   const [flipped, setFlipped] = useState(false);
@@ -12,18 +10,18 @@ export function UltraPassCardStageIsland(): React.JSX.Element {
   return (
     <div className="pl-lp-ultra-3d-stage">
       <div className="pl-referral-glass-horizon" aria-hidden="true" />
-      <button
-        type="button"
-        className="pl-lp-ultra-3d-btn"
-        aria-label={
-          flipped
-            ? "Tarjeta Pase PitchLab Ultra, reverso. Clic para ver el frente"
-            : "Tarjeta Pase PitchLab Ultra. Arrastra para inclinar o haz clic para voltear"
-        }
-        onClick={() => setFlipped((prev) => !prev)}
-      >
-        <Suspense fallback={<div className="pl-referral-card-fallback" aria-hidden="true" />}>
-          <LazyPublicReferralCard3D
+      <PanelErrorBoundary variant="inline" title="No pudimos cargar la tarjeta 3D">
+        <button
+          type="button"
+          className="pl-lp-ultra-3d-btn"
+          aria-label={
+            flipped
+              ? "Tarjeta Pase PitchLab Ultra, reverso. Clic para ver el frente"
+              : "Tarjeta Pase PitchLab Ultra. Arrastra para inclinar o haz clic para voltear"
+          }
+          onClick={() => setFlipped((prev) => !prev)}
+        >
+          <ReferralCard3D
             code="ACCESO TOTAL"
             tierLabel="ULTRA"
             bottomLeftLabel="Pase Ultra"
@@ -33,8 +31,8 @@ export function UltraPassCardStageIsland(): React.JSX.Element {
             asDecorativeChild
             autoRotate
           />
-        </Suspense>
-      </button>
+        </button>
+      </PanelErrorBoundary>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import { SofascoreCard } from "../../../components/ui/primitives";
 import { EmblemSurfaceProvider } from "../../../sports";
 import { useSafeEffect } from "../../hooks";

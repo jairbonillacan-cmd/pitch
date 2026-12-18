@@ -50,6 +50,7 @@ import "../../../apps/web/app/club-home-shared.css";
 import "../../../apps/web/app/club-home.css";
 import "../../../apps/web/app/club-home-detail.css";
 import "../../../apps/web/app/sofascore-kit.css";
+import "../../../apps/web/app/editorial-primitives.css";
 import "../../../apps/web/app/parlays-builder.css";
 import "../../../apps/web/app/props-betlab.css";
 import "../../../apps/web/app/momios-compare.css";

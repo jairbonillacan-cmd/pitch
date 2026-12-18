@@ -17,3 +17,7 @@
 ## Consecuencias
 - Arranque en frío serverless reducido a una lectura JSON con invalidación segura por `mtime`.
 - Preferencias consistentes entre móvil y escritorio sin requerir cambios destructivos en Neon producción.
+
+## Enmienda (2026-12-17)
+
+`ADR-071` (`15af30e8`, `79a3dcf6`, `9e1db5fd`, `cc4de7a6`, rama `perf/ultra-speed-2026-12-17`) extiende `build-shell-index-cli.ts` para precomputar `data/snapshots/shell-league-meta.json` (`19.7 KB`) y `data/snapshots/shell-calendar-index.json` (`~813 KB`), añade shards por liga en `data/odds_timeseries/by-league/` (`4.57 MiB`), archiva `826` snapshots fechados en sidecars compactos (`referee-window.json`, `history-teams.json`, `causality-rescue.json` + `finals-archive.json`), incorpora catálogos derivados `data/derived/compact-cat-v1-{m,v}.json` (`Cero-Fuga`) en `Dockerfile` y workflows de ingesta, y retira por completo los lectores productivos de `readShellIndexEntryFast` en `apps/web/`.

@@ -93,7 +93,7 @@
     background-color 180ms ease,
     border-color 180ms ease,
     color 180ms ease,
-    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 160ms var(--ease-out);
 }
 
 .pl-live-follow-btn:hover {
@@ -118,19 +118,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pl-live-follow-btn.is-pulsing {
-    animation: pl-follow-btn-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
   .pl-live-follow-ico {
-    animation: pl-follow-ico-swap 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pl-follow-ico-swap 240ms var(--ease-out) both;
   }
-}
-
-@keyframes pl-follow-btn-pop {
-  0% { transform: scale(1); }
-  38% { transform: scale(0.93); }
-  74% { transform: scale(1.04); }
-  100% { transform: scale(1); }
 }
 
 @keyframes pl-follow-ico-swap {
@@ -151,7 +141,7 @@
   grid-template-columns: 1fr;
   opacity: 1;
   transition:
-    grid-template-columns 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    grid-template-columns 250ms var(--ease-out),
     opacity 200ms ease;
 }
 
@@ -197,9 +187,9 @@
   translate: 0 0;
   scale: 1;
   transition:
-    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--chip-idx, 0) * 42ms),
-    translate 240ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--chip-idx, 0) * 42ms),
-    scale 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--chip-idx, 0) * 42ms),
+    opacity 220ms var(--ease-out) calc(var(--chip-idx, 0) * 42ms),
+    translate 240ms var(--ease-out) calc(var(--chip-idx, 0) * 42ms),
+    scale 220ms var(--ease-out) calc(var(--chip-idx, 0) * 42ms),
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease;

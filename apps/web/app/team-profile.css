@@ -232,7 +232,7 @@
   border-radius: 8px;
   transition:
     color 170ms ease,
-    transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 170ms var(--ease-out);
 }
 .pl-team-hero-meta-link:hover {
   color: var(--pl-brand);

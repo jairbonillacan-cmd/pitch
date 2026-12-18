@@ -679,9 +679,10 @@ export function projectParlayExtendPayload(
 
 export function projectShellPick(
   pk: MatchPick,
-  opts: { includeQuotes: boolean; nowMs: number },
+  opts: { includeQuotes: boolean; nowMs: number; bypassFreshness?: boolean },
 ): MatchPick {
   const roundedP = roundFiniteDecimals(pk.p, 10_000);
+  const bypassFreshness = opts.bypassFreshness === true;
   let compactQuotes: MatchPick["bookQuotes"] = undefined;
 
   if (opts.includeQuotes && !pk.isRedacted && pk.bookQuotes && pk.bookQuotes.length > 0) {
@@ -693,7 +694,7 @@ export function projectShellPick(
           q.decimal <= MAX_POSITIVE_DECIMAL_ODDS &&
           ALLOWED_BOOKMAKER_IDS.has(q.book) &&
           isPermittedMarketQuoteBook(q.book, q.bookLabel) &&
-          isMarketFresh(q.capturedAtUtc, opts.nowMs),
+          (bypassFreshness || isMarketFresh(q.capturedAtUtc, opts.nowMs)),
       )
       .slice(0, 3)
       .map((q) => ({
@@ -725,7 +726,7 @@ export function projectShellPick(
     topBookLabel.length > 0 &&
     !isBlockedMarketQuoteBook(topBookPrimary, topBookLabel) &&
     isPermittedMarketQuoteBook(topBookPrimary, topBookLabel) &&
-    isMarketFresh(pk.marketCapturedAtUtc, opts.nowMs);
+    (bypassFreshness || isMarketFresh(pk.marketCapturedAtUtc, opts.nowMs));
 
   const roundedEdge =
     topMarketAllowed && pk.edgePts !== null && Number.isFinite(pk.edgePts)
@@ -778,14 +779,20 @@ export function projectShellPick(
 
 export function projectShellGame(
   g: PlatformGame,
-  opts: { keepParlayCandidates: boolean; isVisitorRedacted: boolean; nowMs: number },
+  opts: {
+    keepParlayCandidates: boolean;
+    isVisitorRedacted: boolean;
+    nowMs: number;
+    preserveAllFinishedPicks?: boolean;
+  },
 ): PlatformGame {
   const isFinished = g.status === "FT";
+  const preserveAllFinished = isFinished && opts.preserveAllFinishedPicks === true;
   const hasPromoOpenPick = g.picks.some(
     (p) => Boolean(p.isDailyOpenPromo) || Boolean(p.isTipsterWeeklyOpen),
   );
   const lockedVisitorGame = opts.isVisitorRedacted && !isFinished && !hasPromoOpenPick;
-  const shellPicks = isFinished ? g.picks.slice(0, 2) : g.picks;
+  const shellPicks = isFinished && !preserveAllFinished ? g.picks.slice(0, 2) : g.picks;
 
   const projectedParlayCandidates =
     opts.keepParlayCandidates &&
@@ -857,6 +864,7 @@ export function projectShellGame(
       projectShellPick(pk, {
         includeQuotes: !isFinished && !lockedVisitorGame,
         nowMs: opts.nowMs,
+        bypassFreshness: preserveAllFinished,
       }),
     ),
     ...(projectedParlayCandidates ? { parlayCandidates: projectedParlayCandidates } : {}),

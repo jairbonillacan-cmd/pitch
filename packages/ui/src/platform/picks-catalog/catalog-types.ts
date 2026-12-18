@@ -2,7 +2,7 @@ import type {
   LeagueId,
   MarketFamilyId,
   PlatformSport,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import type {
   BookQuoteItem,
   MatchInjuryItem,
@@ -28,7 +28,7 @@ export {
   type NflMarketFamilyId,
   type NhlMarketFamilyId,
   type UsMarketFamilyId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 
 export type CatalogCategoryKey =
   | "resultado"

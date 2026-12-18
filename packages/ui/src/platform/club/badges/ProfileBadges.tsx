@@ -11,7 +11,7 @@ import {
 } from "../../badges";
 import { BadgeInfoTrigger } from "../../components/BadgeInfoTrigger";
 import { resolveBadgeIconSlug } from "../../components/badge-pack-slug";
-import { useAbortableJson, useSafeEffect } from "../../hooks";
+import { useAbortableJson, useJsonMutation, useSafeEffect } from "../../hooks";
 
 export function BadgeGlyph({
   family,
@@ -454,10 +454,21 @@ export function useOwnBadges({
     publicIds: string[];
     featuredIds: string[];
   } | null>(null);
-  const [saving, setSaving] = React.useState(false);
   const serverRef = React.useRef(server);
   serverRef.current = server;
-  const seqRef = React.useRef(0);
+  const { run: saveFeatured, busy: saving } = useJsonMutation<{
+    readonly next: string[];
+    readonly prev: string[];
+  }>(
+    ({ next }) => ({ url: "/api/me/preferences", method: "PUT", body: { featuredBadges: next } }),
+    {
+      cancelPrevious: true,
+      onError: (_failure, { prev }) => {
+        setServer((s) => (s ? { ...s, featuredIds: prev } : s));
+        onError("No se pudo guardar tu selección de insignias.");
+      },
+    },
+  );
 
   useSafeEffect(() => {
     const data = badgesQuery.data;
@@ -480,30 +491,10 @@ export function useOwnBadges({
         ? prev.filter((x) => x !== id)
         : [...prev, id].slice(0, BADGE_RULES.maxFeatured);
       if (next.length === prev.length && next.every((v, i) => v === prev[i])) return;
-      const seq = ++seqRef.current;
       setServer({ ...current, featuredIds: next });
-      setSaving(true);
-      void fetch("/api/me/preferences", {
-        method: "PUT",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ featuredBadges: next }),
-      })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        })
-        .catch((err: unknown) => {
-          void err;
-          if (seqRef.current === seq) {
-            setServer((s) => (s ? { ...s, featuredIds: prev } : s));
-            onError("No se pudo guardar tu selección de insignias.");
-          }
-        })
-        .finally(() => {
-          if (seqRef.current === seq) setSaving(false);
-        });
+      void saveFeatured({ next, prev });
     },
-    [onError],
+    [saveFeatured],
   );
 
   if (!enabled) return { own: null, featured: [], toggle };

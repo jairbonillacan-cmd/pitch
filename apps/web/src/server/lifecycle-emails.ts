@@ -449,8 +449,8 @@ export async function runMonthlyRecordJob(
     const decided = wins + losses;
     const hitsLabel =
       decided > 0
-        ? `${wins} de ${decided}${voids > 0 ? ` (${voids} push)` : ""}`
-        : `0 de 0 (${voids} push)`;
+        ? `${wins} de ${decided}${voids > 0 ? ` (${voids} ${voids === 1 ? "reembolso" : "reembolsos"})` : ""}`
+        : `0 de 0 (${voids} ${voids === 1 ? "reembolso" : "reembolsos"})`;
     const clvLabel =
       clvVals.length > 0
         ? formatPoints(clvVals.reduce((acc, v) => acc + v, 0) / clvVals.length)

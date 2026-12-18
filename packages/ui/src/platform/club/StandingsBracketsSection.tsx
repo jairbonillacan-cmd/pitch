@@ -1,8 +1,26 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
-import type { StandingFormToken } from "@pitchlab/contracts";
-import { isSafePublicLabel, type PlatformSport } from "@pitchlab/contracts/client";
+import {
+  isSafePublicLabel,
+  type AttackDefenseMetricScore,
+  type BracketConferenceSection as BracketConferenceSectionData,
+  type BracketFormat,
+  type BracketLegDetail as BracketLegDetailData,
+  type BracketMode,
+  type BracketRound as BracketRoundData,
+  type BracketTeamSlot as BracketTeamSlotData,
+  type BracketTie as BracketTieData,
+  type LeagueAttackDefenseTeamRow as LeagueAttackDefenseTeamData,
+  type LeagueKnockoutBracketPayload as LeagueKnockoutBracketData,
+  type LeagueStandingsSplitsPayload as LeagueStandingsSplitsData,
+  type StandingsSplitKey,
+  type StandingsSplitRow,
+  type StandingsZoneDef,
+  type StandingsZoneTone,
+  type TeamAttackDefenseBlock as TeamAttackDefenseData,
+  type TeamAttackDefenseMetricRow as TeamAttackDefenseMetricData,
+} from "@pitchlab/contracts/client";
 import {
   SofascoreCard,
   SofascoreEmptyState,
@@ -20,202 +38,25 @@ import { ensureLazyCss } from "../lazy-css-registry";
 
 ensureLazyCss("standings-brackets");
 
-export type StandingsSplitKey = "total" | "home" | "away";
-export type StandingsZoneTone = "ucl" | "uel" | "uecl" | "warn" | "rel";
-export type BracketMode = "active_knockout" | "projected_seeding";
-export type BracketFormat =
-  | "liga_mx_liguilla"
-  | "uefa_knockout"
-  | "conmebol_knockout"
-  | "nba_playoffs"
-  | "generic_knockout";
-
-export interface StandingsZoneDef {
-  readonly id: string;
-  readonly label: string;
-  readonly tone: StandingsZoneTone;
-  readonly startRank: number;
-  readonly endRank: number;
-  readonly scope: "league" | "conference";
-}
-
-export interface StandingsSplitRow {
-  readonly rank: number;
-  readonly teamId: string;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly conference: string | null;
-  readonly division: string | null;
-  readonly played: number;
-  readonly won: number;
-  readonly drawn: number;
-  readonly lost: number;
-  readonly goalsFor: number;
-  readonly goalsAgainst: number;
-  readonly goalDiff: number;
-  readonly points: number;
-  readonly winPct: number | null;
-  readonly gamesBehind: string | null;
-  readonly seed: number | null;
-  readonly form: readonly StandingFormToken[];
-  readonly zoneId: string | null;
-  readonly zoneLabel: string | null;
-  readonly zoneTone: StandingsZoneTone | null;
-}
-
-export interface LeagueStandingsSplitsData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly roundLabel: string;
-  readonly updatedAt: string;
-  readonly hasRelegationZones: boolean;
-  readonly hasConferences: boolean;
-  readonly conferences: readonly string[];
-  readonly total: readonly StandingsSplitRow[];
-  readonly home: readonly StandingsSplitRow[];
-  readonly away: readonly StandingsSplitRow[];
-  readonly zones: readonly StandingsZoneDef[];
-}
-
-export interface AttackDefenseMetricScore {
-  readonly value: number | null;
-  readonly rank: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-}
-
-export interface LeagueAttackDefenseTeamData {
-  readonly teamId: string;
-  readonly teamSlug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly teamHref: string;
-  readonly played: number;
-  readonly attackRank: number;
-  readonly defenseRank: number;
-  readonly overallRank: number;
-  readonly goalsForPerGame: AttackDefenseMetricScore;
-  readonly expectedGoalsFor: AttackDefenseMetricScore;
-  readonly shotsPerGame: AttackDefenseMetricScore;
-  readonly shotsOnTargetPerGame: AttackDefenseMetricScore;
-  readonly goalsAgainstPerGame: AttackDefenseMetricScore;
-  readonly expectedGoalsAgainst: AttackDefenseMetricScore;
-  readonly cleanSheets: AttackDefenseMetricScore;
-  readonly cleanSheetPct: AttackDefenseMetricScore;
-}
-
-export interface TeamAttackDefenseMetricData {
-  readonly key: string;
-  readonly category: "attack" | "defense";
-  readonly label: string;
-  readonly valueA: number | null;
-  readonly valueB: number | null;
-  readonly leagueAverage: number | null;
-  readonly rankA: number | null;
-  readonly rankB: number | null;
-  readonly leagueSize: number;
-  readonly lowerIsBetter: boolean;
-  readonly digits: number;
-  readonly pct: boolean;
-}
-
-export interface TeamAttackDefenseData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly leagueSize: number;
-  readonly teamA: LeagueAttackDefenseTeamData;
-  readonly teamB: LeagueAttackDefenseTeamData | null;
-  readonly attackMetrics: readonly TeamAttackDefenseMetricData[];
-  readonly defenseMetrics: readonly TeamAttackDefenseMetricData[];
-  readonly metrics: readonly TeamAttackDefenseMetricData[];
-}
-
-export interface BracketTeamSlotData {
-  readonly teamId: string | null;
-  readonly teamSlug: string | null;
-  readonly name: string;
-  readonly shortName: string;
-  readonly code: string;
-  readonly seed: number | null;
-  readonly conference: string | null;
-  readonly gamesBehind: string | null;
-  readonly teamHref: string | null;
-  readonly placeholder: string | null;
-}
-
-export interface BracketLegDetailData {
-  readonly legNumber: number;
-  readonly matchSlug: string;
-  readonly dateIso: string;
-  readonly status: "NS" | "LIVE" | "FT";
-  readonly homeTeamSlug: string;
-  readonly awayTeamSlug: string;
-  readonly homeScore: number | null;
-  readonly awayScore: number | null;
-  readonly extraTimeScore: { readonly home: number; readonly away: number } | null;
-  readonly penaltyShootout: { readonly home: number; readonly away: number } | null;
-  readonly href: string;
-}
-
-export interface BracketTieData {
-  readonly id: string;
-  readonly roundKey: string;
-  readonly conference: string | null;
-  readonly slotIndex: number;
-  readonly teamA: BracketTeamSlotData;
-  readonly teamB: BracketTeamSlotData;
-  readonly aggregateA: number | null;
-  readonly aggregateB: number | null;
-  readonly penaltiesA: number | null;
-  readonly penaltiesB: number | null;
-  readonly seriesWinsA: number | null;
-  readonly seriesWinsB: number | null;
-  readonly bestOf: number | null;
-  readonly legs: readonly BracketLegDetailData[];
-  readonly status: "projected" | "scheduled" | "in_progress" | "decided";
-  readonly winnerSide: "A" | "B" | null;
-  readonly winnerTeamSlug: string | null;
-  readonly note: string | null;
-}
-
-export interface BracketRoundData {
-  readonly key: string;
-  readonly label: string;
-  readonly order: number;
-  readonly twoLegged: boolean;
-  readonly bestOf: number | null;
-  readonly ties: readonly BracketTieData[];
-}
-
-export interface BracketConferenceSectionData {
-  readonly conference: string;
-  readonly label: string;
-  readonly playIn: readonly BracketTieData[];
-  readonly rounds: readonly BracketRoundData[];
-}
-
-export interface LeagueKnockoutBracketData {
-  readonly league: string;
-  readonly leagueLabel: string;
-  readonly sport: PlatformSport;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly mode: BracketMode;
-  readonly format: BracketFormat;
-  readonly hasRelegationZones: boolean;
-  readonly rounds: readonly BracketRoundData[];
-  readonly conferences: readonly BracketConferenceSectionData[];
-  readonly finalsTie: BracketTieData | null;
-  readonly championSlug: string | null;
-  readonly championName: string | null;
-}
+export type {
+  AttackDefenseMetricScore,
+  BracketConferenceSectionData,
+  BracketFormat,
+  BracketLegDetailData,
+  BracketMode,
+  BracketRoundData,
+  BracketTeamSlotData,
+  BracketTieData,
+  LeagueAttackDefenseTeamData,
+  LeagueKnockoutBracketData,
+  LeagueStandingsSplitsData,
+  StandingsSplitKey,
+  StandingsSplitRow,
+  StandingsZoneDef,
+  StandingsZoneTone,
+  TeamAttackDefenseData,
+  TeamAttackDefenseMetricData,
+};
 
 export interface StandingsSplitsPanelProps {
   readonly standings: LeagueStandingsSplitsData;
@@ -259,6 +100,8 @@ const SVG_UNIT_HEIGHT = 82;
 const SVG_HEAD_HEIGHT = 34;
 const SVG_PAD_X = 14;
 const SVG_PAD_Y = 12;
+const COMPACT_SINGLE_CONF_CAP = 22;
+const COMPACT_SINGLE_CONF_WINDOW = 16;
 
 function safeLabel(raw: string | null | undefined, fallback: string): string {
   if (!raw) return fallback;
@@ -335,6 +178,39 @@ function bracketFormatSubtitle(bracket: LeagueKnockoutBracketData): string {
     : "Llave proyectada";
 }
 
+function resolveCompactDefaultConference(
+  standings: LeagueStandingsSplitsData,
+  compact: boolean,
+  highlightTeamSlug: string | null,
+): string {
+  if (
+    !compact ||
+    !highlightTeamSlug ||
+    !standings.hasConferences ||
+    standings.conferences.length <= 1
+  ) {
+    return "all";
+  }
+  const match = standings.total.find((row) => row.teamSlug === highlightTeamSlug);
+  if (match?.conference && standings.conferences.includes(match.conference)) {
+    return match.conference;
+  }
+  return "all";
+}
+
+function sliceCompactStandingsRows(
+  rows: readonly StandingsSplitRow[],
+  highlightTeamSlug: string | null,
+  windowSize: number,
+): readonly StandingsSplitRow[] {
+  if (rows.length <= windowSize) return rows;
+  const idx = highlightTeamSlug ? rows.findIndex((row) => row.teamSlug === highlightTeamSlug) : -1;
+  if (idx < 0) return rows.slice(0, windowSize);
+  const half = Math.floor(windowSize / 2);
+  const start = Math.max(0, Math.min(rows.length - windowSize, idx - half));
+  return rows.slice(start, start + windowSize);
+}
+
 export function StandingsSplitsPanel({
   standings,
   highlightTeamSlug = null,
@@ -345,7 +221,14 @@ export function StandingsSplitsPanel({
 }: StandingsSplitsPanelProps): React.JSX.Element {
   const platformActions = useOptionalPlatformActions();
   const [split, setSplit] = useState<StandingsSplitKey>(defaultSplit);
-  const [selectedConference, setSelectedConference] = useState<string>("all");
+  const conferenceScopeKey = `${standings.league}:${highlightTeamSlug ?? ""}`;
+  const [conferenceSelection, setConferenceSelection] = useState<{
+    readonly scopeKey: string;
+    readonly conference: string;
+  } | null>(null);
+  const expandScopeKey = `${conferenceScopeKey}:${split}`;
+  const [expandedScopeKey, setExpandedScopeKey] = useState<string | null>(null);
+  const expandedCompact = expandedScopeKey === expandScopeKey;
 
   const navigateSafe = useCallback(
     (href: string) => {
@@ -375,9 +258,18 @@ export function StandingsSplitsPanel({
     [standings.total.length, standings.home.length, standings.away.length],
   );
 
+  const defaultConference = resolveCompactDefaultConference(
+    standings,
+    compact,
+    highlightTeamSlug,
+  );
+  const activeSelection =
+    conferenceSelection && conferenceSelection.scopeKey === conferenceScopeKey
+      ? conferenceSelection.conference
+      : defaultConference;
   const effectiveConference =
-    selectedConference !== "all" && standings.conferences.includes(selectedConference)
-      ? selectedConference
+    activeSelection !== "all" && standings.conferences.includes(activeSelection)
+      ? activeSelection
       : "all";
 
   const activeRows = useMemo(() => {
@@ -392,6 +284,20 @@ export function StandingsSplitsPanel({
     }
     return base.filter((row) => row.conference === effectiveConference);
   }, [split, standings, effectiveConference]);
+
+  const isCompactTruncated =
+    compact &&
+    !standings.hasConferences &&
+    activeRows.length > COMPACT_SINGLE_CONF_CAP &&
+    !expandedCompact;
+
+  const displayedRows = useMemo(
+    () =>
+      isCompactTruncated
+        ? sliceCompactStandingsRows(activeRows, highlightTeamSlug, COMPACT_SINGLE_CONF_WINDOW)
+        : activeRows,
+    [activeRows, highlightTeamSlug, isCompactTruncated],
+  );
 
   const safeZones = useMemo(
     () =>
@@ -619,7 +525,9 @@ export function StandingsSplitsPanel({
                 type="button"
                 className={`pl-sb-conf-btn${effectiveConference === "all" ? " is-active" : ""}`}
                 aria-pressed={effectiveConference === "all"}
-                onClick={() => setSelectedConference("all")}
+                onClick={() =>
+                  setConferenceSelection({ scopeKey: conferenceScopeKey, conference: "all" })
+                }
               >
                 Todas
               </button>
@@ -629,7 +537,9 @@ export function StandingsSplitsPanel({
                   type="button"
                   className={`pl-sb-conf-btn${effectiveConference === conf ? " is-active" : ""}`}
                   aria-pressed={effectiveConference === conf}
-                  onClick={() => setSelectedConference(conf)}
+                  onClick={() =>
+                    setConferenceSelection({ scopeKey: conferenceScopeKey, conference: conf })
+                  }
                 >
                   {safeLabel(conf, conf)}
                 </button>
@@ -641,7 +551,7 @@ export function StandingsSplitsPanel({
         <SofascoreTable
           caption={`Tabla de posiciones ${split} de ${safeLeagueLabel}`}
           columns={columns}
-          rows={activeRows}
+          rows={displayedRows}
           rowKey={(row) => `${split}:${row.teamSlug}`}
           density="compact"
           onRowClick={(row) => navigateSafe(row.teamHref)}
@@ -653,6 +563,19 @@ export function StandingsSplitsPanel({
             />
           }
         />
+
+        {isCompactTruncated ? (
+          <div className="pl-sb-conf-pills">
+            <button
+              type="button"
+              className="pl-sb-conf-btn min-h-11"
+              data-standings-expand=""
+              onClick={() => setExpandedScopeKey(expandScopeKey)}
+            >
+              Ver tabla completa ({activeRows.length})
+            </button>
+          </div>
+        ) : null}
 
         {safeZones.length > 0 ? (
           <ul className="pl-sb-zone-legend" aria-label="Zonas de clasificación">
@@ -970,6 +893,7 @@ export function KnockoutBracketSvgPanel({
       ? (bracket.conferences[0]?.conference ?? "all")
       : "all";
   const [scopeTab, setScopeTab] = useState<string>(defaultScope);
+  const [detailsOpen, setDetailsOpen] = useState<boolean>(false);
 
   const navigateSafe = useCallback(
     (href: string) => {
@@ -1119,9 +1043,13 @@ export function KnockoutBracketSvgPanel({
         />
 
         {allDisplayTies.length > 0 ? (
-          <details className="pl-sb-bracket-details">
+          <details
+            className="pl-sb-bracket-details"
+            onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
+          >
             <summary>Ver detalle tabular de cruces ({allDisplayTies.length})</summary>
-            <div className="pl-sb-details-list">
+            {detailsOpen ? (
+              <div className="pl-sb-details-list">
               {allDisplayTies.map(({ roundLabel, tie }) => {
                 const latestLeg = tie.legs[tie.legs.length - 1] ?? null;
                 const latestLegHref = latestLeg ? sanitizeInternalHref(latestLeg.href) : null;
@@ -1153,7 +1081,8 @@ export function KnockoutBracketSvgPanel({
                   </div>
                 );
               })}
-            </div>
+              </div>
+            ) : null}
           </details>
         ) : null}
       </div>

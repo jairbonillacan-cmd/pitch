@@ -2,7 +2,7 @@ import {
   isBlockedMarketQuoteBook,
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { ALLOWED_BOOKMAKER_IDS, normalizeBookKey } from "../bookmakers";
 
 export const MAX_SHARP_EV_PCT = 18;

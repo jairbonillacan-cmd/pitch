@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { Button, SofascoreCard, SofascoreEmptyState } from "../../../components/ui/primitives";
-import { ConfirmActionDialog } from "../../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../../components/LazyConfirmActionDialog";
 import { useAbortableJson } from "../../hooks";
 import { invalidateClientJsonCache } from "../../hooks/useClientJsonCache";
 import { useOptionalPlatformActions } from "../../platform-provider";
@@ -18,7 +21,12 @@ interface BlockedEnvelope {
   readonly blocked?: readonly BlockedSocialUserView[];
 }
 
-const BLOCKED_DATE = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short", year: "numeric" });
+const BLOCKED_DATE = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "America/Mexico_City",
+});
 
 function formatBlockedAt(iso: string): string {
   const ms = Date.parse(iso);
@@ -83,30 +91,34 @@ export function BlockedUsersSection({ enabled, initialBlocked, fetcher }: Blocke
         <SofascoreEmptyState title="No has bloqueado a nadie. Puedes hacerlo desde el menú de cualquier publicación o perfil." />
       ) : (
         <ul className="pl-acct-blocked-list pl-soft-reveal" aria-label="Usuarios bloqueados">
-          {blocked.map((user) => (
-            <li key={user.userId} className="pl-acct-blocked-row" data-blocked-user={user.handle}>
-              <span className="pl-acct-blocked-copy">
-                <b className="pl-acct-prefs-row-title">{user.displayName}</b>
-                <span className="pl-acct-prefs-row-detail num">
-                  @{user.handle}
-                  {user.blockedAt ? ` · ${formatBlockedAt(user.blockedAt)}` : ""}
+          {blocked.map((user) => {
+            const blockedLabel = user.blockedAt ? formatBlockedAt(user.blockedAt) : "";
+            return (
+              <li key={user.userId} className="pl-acct-blocked-row" data-blocked-user={user.handle}>
+                <span className="pl-acct-blocked-copy">
+                  <b className="pl-acct-prefs-row-title">{user.displayName}</b>
+                  <span className="pl-acct-prefs-row-detail num">
+                    {[`@${user.handle}`, blockedLabel].filter(Boolean).join(" · ")}
+                  </span>
                 </span>
-              </span>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                className="pl-acct-blocked-btn"
-                aria-label={`Desbloquear a @${user.handle}`}
-                onClick={() => setPending(user)}
-              >
-                Desbloquear
-              </Button>
-            </li>
-          ))}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="pl-acct-blocked-btn"
+                  aria-label={`Desbloquear a @${user.handle}`}
+                  onPointerEnter={prefetchConfirmActionDialog}
+                  onFocus={prefetchConfirmActionDialog}
+                  onClick={() => setPending(user)}
+                >
+                  Desbloquear
+                </Button>
+              </li>
+            );
+          })}
         </ul>
       )}
-      <ConfirmActionDialog
+      <LazyConfirmActionDialog
         open={pending !== null}
         title={pending ? `¿Desbloquear a @${pending.handle}?` : "Desbloquear usuario"}
         description="Volverás a ver su actividad en Comunidad y podrá seguirte e interactuar contigo de nuevo."

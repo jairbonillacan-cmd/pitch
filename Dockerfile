@@ -47,7 +47,8 @@ ENV NEXT_PUBLIC_VAPID_PUBLIC_KEY=$NEXT_PUBLIC_VAPID_PUBLIC_KEY
 ENV NEXT_PUBLIC_TELEGRAM_URL=$NEXT_PUBLIC_TELEGRAM_URL
 
 # Compilar tokens, assets y @pitchlab/web en modo standalone (verificando gate anti-demo)
-RUN node scripts/check-no-demo-prod.mjs \
+RUN mkdir -p /app/data/derived \
+ && node scripts/check-no-demo-prod.mjs \
  && pnpm --filter @pitchlab/web... build
 
 # ── Etapa final mínima de ejecución ──────────────────────────────────────────
@@ -73,6 +74,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/data/snapshots /app/data/snapshot
 COPY --from=builder --chown=nextjs:nodejs /app/data/history/*.jsonl /app/data/history/
 COPY --from=builder --chown=nextjs:nodejs /app/data/health /app/data/health
 COPY --from=builder --chown=nextjs:nodejs /app/data/odds_timeseries /app/data/odds_timeseries
+COPY --from=builder --chown=nextjs:nodejs /app/data/derived /app/data/derived
 COPY --from=builder --chown=nextjs:nodejs /app/packages/spacetime/data/live_matchday_v3_snapshot.json /app/packages/spacetime/data/live_matchday_v3_snapshot.json
 
 USER nextjs

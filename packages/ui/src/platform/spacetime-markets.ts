@@ -1,4 +1,4 @@
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 const DC_RHO = -0.11;
 const MAX_GOALS = 10;
 const NFL_TOTAL_SD = 13.5;

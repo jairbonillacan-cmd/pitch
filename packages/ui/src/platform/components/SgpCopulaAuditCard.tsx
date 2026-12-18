@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import { parseStrictFiniteNumber } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import { formatOddsValue } from "../access-guard";
 import { useSafeEffect } from "../hooks";
 import type { OddsFormat, ParlayLeg, SgpCopulaAuditView } from "../types";

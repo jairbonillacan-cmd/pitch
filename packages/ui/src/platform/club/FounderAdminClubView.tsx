@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useId, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useId, useMemo, useState } from "react";
 import { Switch } from "../../components/ui/switch";
 import type { DataHealthReport } from "@pitchlab/contracts";
 import {
@@ -15,7 +15,7 @@ import {
   type SofascoreTableColumn,
 } from "../../components/ui/primitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson } from "../hooks";
 import {
@@ -30,15 +30,66 @@ import {
 } from "../spacetime-catalog";
 import type { SocialReportReason } from "../types";
 import { AdminDataHealthSection } from "./AdminDataHealthSection";
-import {
-  AdminPaymentsCouponsSection,
-  type AdminPaymentsStoryOverride,
-} from "./AdminPaymentsCouponsSection";
-import {
-  AdminSecurityAbuseSection,
-  type AdminSecurityAbuseResponse,
-} from "./AdminSecurityAbuseSection";
+import type { AdminPaymentsStoryOverride } from "./AdminPaymentsCouponsSection";
+import type { AdminSecurityAbuseResponse } from "./AdminSecurityAbuseSection";
 import { SOCIAL_REPORT_REASON_OPTIONS } from "./community-ui";
+
+const loadAdminPaymentsCouponsSection = () =>
+  import("./AdminPaymentsCouponsSection").then((mod) => ({
+    default: mod.AdminPaymentsCouponsSection,
+  }));
+const LazyAdminPaymentsCouponsSection = lazy(loadAdminPaymentsCouponsSection);
+
+const loadAdminSecurityAbuseSection = () =>
+  import("./AdminSecurityAbuseSection").then((mod) => ({
+    default: mod.AdminSecurityAbuseSection,
+  }));
+const LazyAdminSecurityAbuseSection = lazy(loadAdminSecurityAbuseSection);
+
+const loadConfirmActionDialog = () =>
+  import("../components/CoreOverlays").then((mod) => ({
+    default: mod.ConfirmActionDialog,
+  }));
+const LazyConfirmActionDialog = lazy(loadConfirmActionDialog);
+
+let adminTabsPreloaded = false;
+function prefetchAdminSecondaryTabs(): void {
+  if (adminTabsPreloaded) return;
+  adminTabsPreloaded = true;
+  void loadAdminSecurityAbuseSection().catch((err) => {
+    void err;
+    adminTabsPreloaded = false;
+  });
+  void loadAdminPaymentsCouponsSection().catch((err) => {
+    void err;
+    adminTabsPreloaded = false;
+  });
+}
+
+function prefetchConfirmActionDialog(): void {
+  void loadConfirmActionDialog().catch((err) => {
+    void err;
+  });
+}
+
+function AdminSectionFallback({
+  label,
+}: {
+  readonly label: string;
+}): React.JSX.Element {
+  return (
+    <div
+      className="pl-skel-card rounded-2xl p-5 space-y-3"
+      style={{ minBlockSize: "320px" }}
+      role="status"
+      aria-busy="true"
+      aria-label={label}
+    >
+      <div className="pl-skel-bar h-5 w-48 rounded-md" />
+      <div className="pl-skel-bar h-32 rounded-xl" />
+    </div>
+  );
+}
 
 export type AdminMainTabKey = "health" | "security" | "payments" | "members";
 
@@ -639,15 +690,21 @@ export function FounderAdminClubView({
 
           <SofascoreKpiStrip items={topKpis} />
 
-          <SofascoreTabs
-            items={mainTabs}
-            value={activeTab}
-            onChange={(next) => {
-              if (isAdminMainTabKey(next)) setActiveTab(next);
-            }}
-            variant="underline"
-            ariaLabel="Secciones de la Consola del fundador"
-          />
+          <div
+            style={{ minInlineSize: 0 }}
+            onPointerEnter={prefetchAdminSecondaryTabs}
+            onFocus={prefetchAdminSecondaryTabs}
+          >
+            <SofascoreTabs
+              items={mainTabs}
+              value={activeTab}
+              onChange={(next) => {
+                if (isAdminMainTabKey(next)) setActiveTab(next);
+              }}
+              variant="underline"
+              ariaLabel="Secciones de la Consola del fundador"
+            />
+          </div>
 
           {activeTab === "health" ? (
             <div
@@ -800,10 +857,17 @@ export function FounderAdminClubView({
               role="tabpanel"
               aria-label="Seguridad y anti-scraping"
             >
-              <AdminSecurityAbuseSection
-                storyData={storySecurityAbuse}
-                enableLiveFetch={!storySecurityAbuse}
-              />
+              <PanelErrorBoundary
+                title="No pudimos cargar el panel de seguridad"
+                resetKeys={[activeTab, "security"]}
+              >
+                <Suspense fallback={<AdminSectionFallback label="Cargando panel de seguridad" />}>
+                  <LazyAdminSecurityAbuseSection
+                    storyData={storySecurityAbuse}
+                    enableLiveFetch={!storySecurityAbuse}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
 
               <SofascoreCard
                 title="Política de prueba gratis y anti-abuso"
@@ -828,7 +892,11 @@ export function FounderAdminClubView({
                       según el entorno y huella por dispositivo.
                     </p>
                   </div>
-                  <div className="pl-ta-switch-wrap">
+                  <div
+                    className="pl-ta-switch-wrap"
+                    onPointerEnter={prefetchConfirmActionDialog}
+                    onFocus={prefetchConfirmActionDialog}
+                  >
                     <Switch
                       isSelected={month1NoCardMode}
                       onChange={(nextVal) => requestPolicySwitch(nextVal)}
@@ -846,11 +914,18 @@ export function FounderAdminClubView({
                 </div>
               </SofascoreCard>
 
-              <AdminPaymentsCouponsSection
-                allowedTabs={["audit"]}
-                embedded
-                storyOverride={storyPaymentsOverride}
-              />
+              <PanelErrorBoundary
+                title="No pudimos cargar la auditoría administrativa"
+                resetKeys={[activeTab, "audit"]}
+              >
+                <Suspense fallback={<AdminSectionFallback label="Cargando auditoría administrativa" />}>
+                  <LazyAdminPaymentsCouponsSection
+                    allowedTabs={["audit"]}
+                    embedded
+                    storyOverride={storyPaymentsOverride}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </div>
           ) : null}
 
@@ -860,11 +935,18 @@ export function FounderAdminClubView({
               role="tabpanel"
               aria-label="Pagos y cupones"
             >
-              <AdminPaymentsCouponsSection
-                allowedTabs={["transfers", "coupons", "payouts"]}
-                embedded
-                storyOverride={storyPaymentsOverride}
-              />
+              <PanelErrorBoundary
+                title="No pudimos cargar pagos y cupones"
+                resetKeys={[activeTab, "payments"]}
+              >
+                <Suspense fallback={<AdminSectionFallback label="Cargando pagos y cupones" />}>
+                  <LazyAdminPaymentsCouponsSection
+                    allowedTabs={["transfers", "coupons", "payouts"]}
+                    embedded
+                    storyOverride={storyPaymentsOverride}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
             </div>
           ) : null}
 
@@ -874,11 +956,18 @@ export function FounderAdminClubView({
               role="tabpanel"
               aria-label="Socios y moderación"
             >
-              <AdminPaymentsCouponsSection
-                allowedTabs={["members", "inbox"]}
-                embedded
-                storyOverride={storyPaymentsOverride}
-              />
+              <PanelErrorBoundary
+                title="No pudimos cargar la gestión de socios"
+                resetKeys={[activeTab, "members"]}
+              >
+                <Suspense fallback={<AdminSectionFallback label="Cargando gestión de socios" />}>
+                  <LazyAdminPaymentsCouponsSection
+                    allowedTabs={["members", "inbox"]}
+                    embedded
+                    storyOverride={storyPaymentsOverride}
+                  />
+                </Suspense>
+              </PanelErrorBoundary>
 
               <SofascoreCard
                 id={modHeadingId}
@@ -1268,17 +1357,28 @@ export function FounderAdminClubView({
           ) : null}
         </div>
 
-        <ConfirmActionDialog
-          open={pendingConfirm !== null}
-          title={pendingConfirm?.title ?? ""}
-          description={pendingConfirm?.description ?? ""}
-          confirmLabel={pendingConfirm?.confirmLabel ?? "Confirmar"}
-          tone={pendingConfirm?.tone ?? "danger"}
-          onConfirm={() => {
-            pendingConfirm?.onConfirm();
-          }}
-          onCancel={() => setPendingConfirm(null)}
-        />
+        {pendingConfirm !== null ? (
+          <PanelErrorBoundary
+            variant="inline"
+            title="No pudimos abrir el diálogo de confirmación"
+            resetKeys={[pendingConfirm.title]}
+            onClose={() => setPendingConfirm(null)}
+          >
+            <Suspense fallback={null}>
+              <LazyConfirmActionDialog
+                open
+                title={pendingConfirm.title}
+                description={pendingConfirm.description}
+                confirmLabel={pendingConfirm.confirmLabel ?? "Confirmar"}
+                tone={pendingConfirm.tone ?? "danger"}
+                onConfirm={() => {
+                  pendingConfirm.onConfirm();
+                }}
+                onCancel={() => setPendingConfirm(null)}
+              />
+            </Suspense>
+          </PanelErrorBoundary>
+        ) : null}
       </ClubWorkspaceShell>
     </AtmosphereStage>
   );

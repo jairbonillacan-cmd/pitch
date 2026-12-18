@@ -1,5 +1,5 @@
-import "../../atomic-livebar.css";
 import "../../picks-evidence.css";
+import "../../editorial-primitives.css";
 import "../../picks-screener.css";
 import React, { Suspense } from "react";
 import { PlatformGamesSupplement } from "@pitchlab/ui/games-supplement";
@@ -11,7 +11,7 @@ import {
   type MatchPicksCatalog,
 } from "@pitchlab/ui/picks-catalog";
 import { PicksSkeleton } from "@pitchlab/ui/route-skeletons";
-import type { MatchPick, PlatformGame } from "@pitchlab/ui/types";
+import type { MatchPick, PlatformDataset, PlatformGame } from "@pitchlab/ui/types";
 import { yieldForStreamFlush } from "../../../src/server/club-shell-viewer";
 import {
   hasWarmInitialShellCache,
@@ -159,6 +159,56 @@ function getOrBuildSlimCatalogBundle(
   return entry;
 }
 
+interface MemoizedSupplementalBundle {
+  readonly hasCatalogs: boolean;
+  readonly missingIds: readonly string[];
+  readonly supplementalGames: readonly PlatformGame[] | null;
+}
+
+const supplementalGamesMemo = new WeakMap<
+  PlatformDataset,
+  WeakMap<Readonly<Record<string, MatchPicksCatalog>>, MemoizedSupplementalBundle>
+>();
+
+function getOrBuildSupplementalMeta(
+  stage1: PlatformDataset,
+  initialCatalogs: Readonly<Record<string, MatchPicksCatalog>>,
+  slimInitialCatalogs: Readonly<Record<string, MatchPicksCatalog>>,
+  hasCatalogs: boolean,
+): MemoizedSupplementalBundle {
+  let byCatalog = supplementalGamesMemo.get(stage1);
+  if (byCatalog) {
+    const cached = byCatalog.get(initialCatalogs);
+    if (cached) return cached;
+  } else {
+    byCatalog = new WeakMap();
+    supplementalGamesMemo.set(stage1, byCatalog);
+  }
+  const catalogGameIds = hasCatalogs ? Object.keys(initialCatalogs) : [];
+  const stage1Ids = hasCatalogs ? new Set(stage1.games.map((g) => g.id)) : null;
+  const missingIds = stage1Ids ? catalogGameIds.filter((id) => !stage1Ids.has(id)) : [];
+  const supplementalGames: readonly PlatformGame[] | null =
+    missingIds.length === 0
+      ? hasCatalogs
+        ? stage1.games.map((game) =>
+            slimGameForPicksSsr(
+              game,
+              Boolean(
+                slimInitialCatalogs[game.id] && slimInitialCatalogs[game.id]!.picks.length > 0,
+              ),
+            ),
+          )
+        : stage1.games
+      : null;
+  const entry: MemoizedSupplementalBundle = {
+    hasCatalogs,
+    missingIds,
+    supplementalGames,
+  };
+  byCatalog.set(initialCatalogs, entry);
+  return entry;
+}
+
 async function PicksScreenerStreamContent(): Promise<React.JSX.Element> {
   const access = await getViewerAccess();
   const isWarm =
@@ -168,31 +218,41 @@ async function PicksScreenerStreamContent(): Promise<React.JSX.Element> {
     fullAccess: access.fullAccess,
   });
   const stage1 = loadInitialShellDatasetForAccess(access.fullAccess);
-  const catalogGameIds = Object.keys(initialCatalogs);
-  const hasCatalogs = catalogGameIds.length > 0;
-  const stage1Ids = new Set(stage1.games.map((g) => g.id));
-  const missingIds = catalogGameIds.filter((id) => !stage1Ids.has(id));
-  const extraSummaries = (
-    await Promise.all(missingIds.map((id) => loadGameSummary(id)))
-  ).filter((g): g is NonNullable<typeof g> => g !== null);
-  const slimExtra =
-    extraSummaries.length > 0
-      ? withoutGameDetail({ ...stage1, games: extraSummaries }).games
-      : [];
-  const rawSupplementalGames =
-    slimExtra.length > 0 ? [...stage1.games, ...slimExtra] : stage1.games;
+  const hasCatalogsInitial = Object.keys(initialCatalogs).length > 0;
   const { initialPicksOfTheDay, slimInitialCatalogs } = getOrBuildSlimCatalogBundle(
     initialCatalogs,
-    hasCatalogs,
+    hasCatalogsInitial,
   );
-  const supplementalGames = hasCatalogs
-    ? rawSupplementalGames.map((game) =>
-        slimGameForPicksSsr(
-          game,
-          Boolean(slimInitialCatalogs[game.id] && slimInitialCatalogs[game.id]!.picks.length > 0),
-        ),
-      )
-    : rawSupplementalGames;
+  const meta = getOrBuildSupplementalMeta(
+    stage1,
+    initialCatalogs,
+    slimInitialCatalogs,
+    hasCatalogsInitial,
+  );
+  let supplementalGames: readonly PlatformGame[];
+  if (meta.supplementalGames !== null) {
+    supplementalGames = meta.supplementalGames;
+  } else {
+    const extraSummaries = (
+      await Promise.all(meta.missingIds.map((id) => loadGameSummary(id)))
+    ).filter((g): g is NonNullable<typeof g> => g !== null);
+    const slimExtra =
+      extraSummaries.length > 0
+        ? withoutGameDetail({ ...stage1, games: extraSummaries }).games
+        : [];
+    const rawSupplementalGames =
+      slimExtra.length > 0 ? [...stage1.games, ...slimExtra] : stage1.games;
+    supplementalGames = meta.hasCatalogs
+      ? rawSupplementalGames.map((game) =>
+          slimGameForPicksSsr(
+            game,
+            Boolean(
+              slimInitialCatalogs[game.id] && slimInitialCatalogs[game.id]!.picks.length > 0,
+            ),
+          ),
+        )
+      : rawSupplementalGames;
+  }
 
   return (
     <PlatformGamesSupplement

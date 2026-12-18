@@ -1,4 +1,5 @@
 import { parseStrictFiniteNumber } from "@pitchlab/contracts/client";
+import { requestJson } from "./hooks";
 import type { SocialFeedScope } from "./platform-storage";
 import type { JournalEntry } from "./types";
 
@@ -66,6 +67,7 @@ export function fromServerRow(row: ServerJournalRow): JournalEntry {
     sealedAt: new Date(row.sealedAt).toLocaleString("es-MX", {
       dateStyle: "short",
       timeStyle: "short",
+      timeZone: "America/Mexico_City",
     }),
     sealedAtIso: new Date(row.sealedAt).toISOString(),
     settledAtIso: row.settledAt ? new Date(row.settledAt).toISOString() : null,
@@ -74,14 +76,8 @@ export function fromServerRow(row: ServerJournalRow): JournalEntry {
 }
 
 export async function getJson<T>(url: string): Promise<T | null> {
-  try {
-    const res = await fetch(url, { credentials: "same-origin" });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch (err) {
-    void err;
-    return null;
-  }
+  const res = await requestJson<T>(url);
+  return res.ok ? res.data : null;
 }
 
 export async function postJson(url: string, body: unknown): Promise<Response | null> {
@@ -101,25 +97,28 @@ export async function postJson(url: string, body: unknown): Promise<Response | n
 export async function sealOnServer(
   entry: JournalEntry,
 ): Promise<{ ok: boolean; id?: string; reason?: string }> {
-  const res = await postJson("/api/me/journal", {
-    pickId: entry.pickId,
-    gameId: entry.gameId,
-    leagueLabel: entry.leagueLabel,
-    matchLabel: entry.matchLabel,
-    pickLabel: entry.pickLabel,
-    origin: entry.origin,
-    units: entry.units,
-    userDecimal: entry.userDecimal,
-    fairDecimal: entry.fairDecimal,
-    pickKind: entry.pickKind ?? "single",
-    ...(entry.pickKind === "parlay" && entry.parlayLegs
-      ? { parlayLegs: entry.parlayLegs.map((l) => ({ gameId: l.gameId, pickId: l.pickId })) }
-      : {}),
-    note: entry.note,
+  const res = await requestJson<unknown>("/api/me/journal", {
+    method: "POST",
+    body: {
+      pickId: entry.pickId,
+      gameId: entry.gameId,
+      leagueLabel: entry.leagueLabel,
+      matchLabel: entry.matchLabel,
+      pickLabel: entry.pickLabel,
+      origin: entry.origin,
+      units: entry.units,
+      userDecimal: entry.userDecimal,
+      fairDecimal: entry.fairDecimal,
+      pickKind: entry.pickKind ?? "single",
+      ...(entry.pickKind === "parlay" && entry.parlayLegs
+        ? { parlayLegs: entry.parlayLegs.map((l) => ({ gameId: l.gameId, pickId: l.pickId })) }
+        : {}),
+      note: entry.note,
+    },
   });
-  if (!res || res.status >= 500) return { ok: false, reason: "no_confirmado" };
+  if (res.status === 0 || res.status >= 500) return { ok: false, reason: "no_confirmado" };
   if (res.status === 401) return { ok: false, reason: "sin_sesion" };
-  const raw: unknown = await res.json().catch(() => null);
+  const raw: unknown = res.data;
   if (raw && typeof raw === "object" && !Array.isArray(raw)) {
     const id = Reflect.get(raw, "id");
     if (res.ok && Reflect.get(raw, "ok") === true && typeof id === "string" && id.trim()) {

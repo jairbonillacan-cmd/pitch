@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import { LazyConfirmActionDialog } from "../components/LazyConfirmActionDialog";
 import { useOptionalPlatformActions } from "../platform-provider";
 
 export interface BlockUserConfirmDialogProps {
@@ -12,7 +12,7 @@ export interface BlockUserConfirmDialogProps {
 
 export function BlockUserConfirmDialog({ handle, onConfirm, onCancel }: BlockUserConfirmDialogProps): React.JSX.Element | null {
   return (
-    <ConfirmActionDialog
+    <LazyConfirmActionDialog
       open={handle !== null}
       title={handle ? `¿Bloquear a @${handle}?` : "Bloquear usuario"}
       description="Dejarás de ver sus publicaciones, comentarios y votos en Comunidad, no podrá seguirte ni enviarte avisos. Puedes desbloquearlo después en Preferencias."

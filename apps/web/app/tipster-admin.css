@@ -225,48 +225,12 @@
   }
 
   .pl-ta-badge {
-    display: inline-flex;
-    align-items: center;
     gap: 5px;
     padding: 3px 9px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.25;
     white-space: nowrap;
-  }
-
-  .pl-ta-badge[data-tone="success"] {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-ta-badge[data-tone="warning"] {
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    border-color: var(--pl-pill-warning-border);
-  }
-
-  .pl-ta-badge[data-tone="danger"] {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-ta-badge[data-tone="brand"] {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border-color: var(--pl-pill-brand-border);
-  }
-
-  .pl-ta-badge[data-tone="info"] {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
   }
 
   .pl-ta-field {
@@ -286,15 +250,7 @@
   .pl-ta-input,
   .pl-ta-select,
   .pl-ta-textarea {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 8px 12px;
-    border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 16px;
     line-height: 1.35;
     box-sizing: border-box;
@@ -306,19 +262,6 @@
   .pl-ta-textarea {
     min-block-size: 88px;
     resize: vertical;
-  }
-
-  .pl-ta-input::placeholder,
-  .pl-ta-textarea::placeholder {
-    color: var(--pl-text-muted);
-  }
-
-  .pl-ta-input:focus-visible,
-  .pl-ta-select:focus-visible,
-  .pl-ta-textarea:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-ta-input-upper {
@@ -669,11 +612,6 @@
     border-radius: 1.5px;
     background: var(--pl-brand);
     pointer-events: none;
-  }
-
-  .pl-ta-pick-option:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-ta-ticket-preview {

@@ -200,7 +200,7 @@ const KICKOFF_TIME_MX = new Intl.DateTimeFormat("es-MX", {
   timeZone: "America/Mexico_City",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
 });
 
 const ENGINE_BY_SPORT: Readonly<Record<PlatformSport, string>> = {
@@ -211,9 +211,40 @@ const ENGINE_BY_SPORT: Readonly<Record<PlatformSport, string>> = {
   baseball: "Motor MLB · Pitcheo y carreras",
 };
 
+export const HISTORY_TEAMS_FILE = "history-teams.json";
+
+interface HistoryTeamSide {
+  readonly id: string;
+  readonly name: string;
+  readonly shortName: string;
+}
+
+interface HistoryTeamResult {
+  readonly home: number;
+  readonly away: number;
+  readonly periods?: readonly unknown[];
+}
+
+interface HistoryTeamGame {
+  readonly id: string;
+  readonly status: string;
+  readonly startTime: string;
+  readonly round?: string;
+  readonly week?: number;
+  readonly neutralSite: boolean;
+  readonly home: HistoryTeamSide;
+  readonly away: HistoryTeamSide;
+  readonly result?: HistoryTeamResult;
+}
+
+interface HistoryTeamSnapshotLike {
+  readonly games: readonly HistoryTeamGame[];
+}
+
 const historyCache = new Map<string, { mtimeMs: number; entries: HistoryJsonlEntry[] }>();
 const datedFileListCache = new BoundedStampCache<readonly string[]>(64);
-const datedSnapshotsCache = new BoundedStampCache<readonly LeagueSnapshot[]>(64);
+const datedSnapshotsCache = new BoundedStampCache<readonly HistoryTeamSnapshotLike[]>(64);
+const historyTeamsCache = new BoundedStampCache<HistoryTeamSnapshotLike | null>(64);
 const teamInjuriesByLeagueCache = new BoundedStampCache<ReadonlyMap<string, readonly TeamInjuryItem[]>>(64);
 
 export function isProductLeague(raw: string): raw is ProductLeague {
@@ -379,10 +410,102 @@ function buildTeamMap(snapshot: LeagueSnapshot): {
   return { bySlug, byCanonical, rankById };
 }
 
-function loadLeagueDatedSnapshots(league: ProductLeague, latest: LeagueSnapshot): LeagueSnapshot[] {
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function parseHistoryTeamSide(raw: unknown): HistoryTeamSide | null {
+  if (!isPlainObject(raw)) return null;
+  if (
+    typeof raw.id !== "string" ||
+    raw.id.length === 0 ||
+    typeof raw.name !== "string" ||
+    typeof raw.shortName !== "string"
+  ) {
+    return null;
+  }
+  return { id: raw.id, name: raw.name, shortName: raw.shortName };
+}
+
+function parseHistoryTeamGame(raw: unknown): HistoryTeamGame | null {
+  if (!isPlainObject(raw)) return null;
+  if (
+    typeof raw.id !== "string" ||
+    raw.id.length === 0 ||
+    raw.status !== "final" ||
+    typeof raw.startTime !== "string" ||
+    raw.startTime.length < 8
+  ) {
+    return null;
+  }
+  const home = parseHistoryTeamSide(raw.home);
+  const away = parseHistoryTeamSide(raw.away);
+  if (!home || !away || !isPlainObject(raw.result)) return null;
+  if (
+    typeof raw.result.home !== "number" ||
+    !Number.isFinite(raw.result.home) ||
+    typeof raw.result.away !== "number" ||
+    !Number.isFinite(raw.result.away)
+  ) {
+    return null;
+  }
+  return {
+    id: raw.id,
+    status: "final",
+    startTime: raw.startTime,
+    ...(typeof raw.round === "string" ? { round: raw.round } : {}),
+    ...(typeof raw.week === "number" && Number.isFinite(raw.week) ? { week: raw.week } : {}),
+    neutralSite: Boolean(raw.neutralSite),
+    home,
+    away,
+    result: {
+      home: raw.result.home,
+      away: raw.result.away,
+      ...(Array.isArray(raw.result.periods) ? { periods: raw.result.periods } : {}),
+    },
+  };
+}
+
+function readHistoryTeamsSidecar(
+  dir: string,
+  league: ProductLeague,
+): HistoryTeamSnapshotLike | null {
+  const filePath = path.join(dir, HISTORY_TEAMS_FILE);
+  const mtimeMs = getCachedFileMtimeMs(filePath);
+  if (mtimeMs <= 0) return null;
+  const stamp = String(mtimeMs);
+  const cached = historyTeamsCache.get(filePath, stamp);
+  if (cached !== undefined) return cached;
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (!isPlainObject(raw) || raw.schemaVersion !== 1 || !Array.isArray(raw.games)) {
+      historyTeamsCache.set(filePath, stamp, null);
+      return null;
+    }
+    const games: HistoryTeamGame[] = [];
+    for (let i = 0; i < raw.games.length; i += 1) {
+      const parsed = parseHistoryTeamGame(raw.games[i]);
+      if (parsed) games.push(parsed);
+    }
+    const value: HistoryTeamSnapshotLike | null = games.length > 0 ? { games } : null;
+    historyTeamsCache.set(filePath, stamp, value);
+    return value;
+  } catch (err) {
+    logSecurityEvent("warn", "team_profile_history_sidecar_invalid", { league, error: err });
+    historyTeamsCache.set(filePath, stamp, null);
+    return null;
+  }
+}
+
+function loadLeagueDatedSnapshots(
+  league: ProductLeague,
+  latest: LeagueSnapshot,
+): HistoryTeamSnapshotLike[] {
   const dir = path.join(resolveSnapshotsRoot(), league);
   const dirMtime = getCachedFileMtimeMs(dir);
   if (dirMtime <= 0) return [latest];
+  const historySnap = readHistoryTeamsSidecar(dir, league);
+  const base: HistoryTeamSnapshotLike[] = historySnap ? [latest, historySnap] : [latest];
   try {
     const dirStamp = String(dirMtime);
     let dated = datedFileListCache.get(dir, dirStamp);
@@ -394,15 +517,15 @@ function loadLeagueDatedSnapshots(league: ProductLeague, latest: LeagueSnapshot)
         .slice(-8);
       datedFileListCache.set(dir, dirStamp, dated);
     }
-    if (dated.length === 0) return [latest];
+    if (dated.length === 0) return base;
     const filesStamp = dated
       .map((file) => `${file}:${getCachedFileMtimeMs(path.join(dir, file))}`)
       .join("|");
     const cachedSnaps = datedSnapshotsCache.get(dir, filesStamp);
     if (cachedSnaps) {
-      return [latest, ...cachedSnaps];
+      return [...base, ...cachedSnaps];
     }
-    const parsed: LeagueSnapshot[] = [];
+    const parsed: HistoryTeamSnapshotLike[] = [];
     for (const file of dated) {
       try {
         const raw = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as LeagueSnapshot;
@@ -412,10 +535,10 @@ function loadLeagueDatedSnapshots(league: ProductLeague, latest: LeagueSnapshot)
       }
     }
     datedSnapshotsCache.set(dir, filesStamp, parsed);
-    return [latest, ...parsed];
+    return [...base, ...parsed];
   } catch (err) {
     logSecurityEvent("warn", "team_profile_snapshots_list_failed", { league, error: err });
-    return [latest];
+    return base;
   }
 }
 
@@ -1760,6 +1883,26 @@ function readCachedNbaPropSeeds(): NbaPlayerPropSeed[] {
   }
 }
 
+const squadTeamsBySlugCache = new WeakMap<
+  LeagueSquadsFile,
+  ReadonlyMap<string, TeamSquadEntry>
+>();
+
+function getSquadTeamsBySlug(
+  squadsFile: LeagueSquadsFile,
+): ReadonlyMap<string, TeamSquadEntry> {
+  const cached = squadTeamsBySlugCache.get(squadsFile);
+  if (cached) return cached;
+  const bySlug = new Map<string, TeamSquadEntry>();
+  for (const team of squadsFile.teams) {
+    if (!bySlug.has(team.teamSlug)) {
+      bySlug.set(team.teamSlug, team);
+    }
+  }
+  squadTeamsBySlugCache.set(squadsFile, bySlug);
+  return bySlug;
+}
+
 export function loadLeaguePlayerProps(games: readonly PlatformGame[]): PlayerPropItem[] {
   const items: PlayerPropItem[] = [];
   const soccerUpcoming = games
@@ -1786,8 +1929,9 @@ export function loadLeaguePlayerProps(games: readonly PlatformGame[]): PlayerPro
       { slug: game.away.slug, name: game.away.name, opponent: game.home.shortName },
     ];
 
+    const teamsBySlug = getSquadTeamsBySlug(squadsFile);
     for (const side of sides) {
-      const teamEntry = squadsFile.teams.find((t) => t.teamSlug === side.slug);
+      const teamEntry = teamsBySlug.get(side.slug);
       if (!teamEntry) continue;
 
       let pickedForSide = 0;
@@ -1953,16 +2097,18 @@ function leagueStandingsMetaStamp(league: ProductLeague): string {
   const leagueDir = path.join(root, league);
   const latestM = getCachedFileMtimeMs(path.join(leagueDir, "latest.json"));
   const srM = getCachedFileMtimeMs(path.join(leagueDir, "season-results.json"));
+  const histSidecarM = getCachedFileMtimeMs(path.join(leagueDir, HISTORY_TEAMS_FILE));
   const dirM = getCachedFileMtimeMs(leagueDir);
   const histFilename = HISTORY_FILENAME_OVERRIDES[league] ?? `${league}.jsonl`;
   const histM = getCachedFileMtimeMs(path.join(resolveHistoryRoot(), histFilename));
-  return `${root}|${league}|${latestM}|${srM}|${dirM}|${histM}`;
+  return `${root}|${league}|${latestM}|${srM}|${histSidecarM}|${dirM}|${histM}`;
 }
 
 export function clearTeamProfileCachesForTests(): void {
   historyCache.clear();
   datedFileListCache.clear();
   datedSnapshotsCache.clear();
+  historyTeamsCache.clear();
   teamInjuriesByLeagueCache.clear();
   standingsMetaCache.clear();
   nbaPropsFileCache = null;

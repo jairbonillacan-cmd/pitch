@@ -1,6 +1,7 @@
 import "../../club-account-pages.css";
 import "../../badges.css";
 import "../../referral-card.css";
+import "../../editorial-primitives.css";
 import "../../account-v2.css";
 import React, { Suspense } from "react";
 import { eq, myReferrals, users } from "@pitchlab/db";

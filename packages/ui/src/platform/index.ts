@@ -34,6 +34,11 @@ export * from "./public/SignupPreviewPanel";
 export * from "./public/SignupSurfaceV4";
 export * from "./public/AuthAndOnboardingSurfaces";
 export * from "./public/ReferralCard3D";
+export {
+  downloadReferralStoryPng,
+  renderReferralStoryCanvas,
+  type ReferralStoryCanvasOptions,
+} from "./public/referral-card-export";
 export * from "./public/ReferralInviteSurface";
 
 export * from "./club/CoreMatchViews";

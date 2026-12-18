@@ -6,10 +6,13 @@ import {
   EditorialCard,
 } from "../../components/ui/primitives";
 import { MaestroIcon } from "../components/MaestroPrimitives";
-import { ConfirmActionDialog } from "../components/CoreOverlays";
+import {
+  LazyConfirmActionDialog,
+  prefetchConfirmActionDialog,
+} from "../components/LazyConfirmActionDialog";
 import { SettingsGroup, SettingsRow } from "../components/SettingsGroup";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
-import { useAbortableJson, useSafeEffect } from "../hooks";
+import { useAbortableJson, useJsonMutation, useSafeEffect } from "../hooks";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
 import {
   formatUntilMx,
@@ -75,7 +78,11 @@ export function ClubResponsiblePlayView({
   const [prefs, setPrefs] = useState<StoredAccountPrefsV1>(() => readStoredPrefs());
   const [pauseUntilIso, setPauseUntilIso] = useState<string | null>(null);
   const [pendingPause, setPendingPause] = useState<Exclude<PauseChoice, null> | null>(null);
-  const [busy, setBusy] = useState<boolean>(false);
+  const { run: savePrefs, busy } = useJsonMutation<Record<string, unknown>>((patch) => ({
+    url: "/api/me/preferences",
+    method: "PUT",
+    body: patch,
+  }));
   const hydratedRef = useRef<unknown>(null);
 
   const shouldFallbackFetchPrefs = Boolean(
@@ -130,30 +137,25 @@ export function ClubResponsiblePlayView({
   const persistServer = useCallback(
     async (patch: Record<string, unknown>, onRevert: () => void): Promise<boolean> => {
       if (!canPersistServer) return true;
-      setBusy(true);
-      try {
-        const res = await fetch("/api/me/preferences", {
-          method: "PUT",
-          credentials: "same-origin",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(patch),
-        });
-        if (!res.ok) {
-          onRevert();
-          pushToast("No pudimos guardar el cambio en tu cuenta.", "warning");
-          return false;
-        }
-        return true;
-      } catch (err) {
-        void err;
+      const res = await savePrefs(patch);
+      if (!res) {
         onRevert();
-        pushToast("Error de conexión al guardar en tu cuenta.", "warning");
         return false;
-      } finally {
-        setBusy(false);
       }
+      if (!res.ok) {
+        if (res.aborted) return false;
+        onRevert();
+        pushToast(
+          res.status > 0
+            ? "No pudimos guardar el cambio en tu cuenta."
+            : "Error de conexión al guardar en tu cuenta.",
+          "warning",
+        );
+        return false;
+      }
+      return true;
     },
-    [canPersistServer, pushToast],
+    [canPersistServer, pushToast, savePrefs],
   );
 
   const handleConfirmPause = useCallback(() => {
@@ -363,6 +365,8 @@ export function ClubResponsiblePlayView({
                         aria-pressed={active}
                         className="pl-rp-pause-btn"
                         data-rp-pause={option.value}
+                        onPointerEnter={prefetchConfirmActionDialog}
+                        onFocus={prefetchConfirmActionDialog}
                         onClick={() => setPendingPause(option.value)}
                       >
                         <span className="num">{option.label}</span>
@@ -500,7 +504,7 @@ export function ClubResponsiblePlayView({
           </div>
         </div>
 
-        <ConfirmActionDialog
+        <LazyConfirmActionDialog
           open={pendingPause !== null}
           title={
             pendingPause

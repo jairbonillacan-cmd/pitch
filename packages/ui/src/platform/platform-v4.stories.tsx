@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { asLeagueId, asMarketKey, type LiveScoreboardEntry, type MatchAnalysis } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey, type LiveScoreboardEntry, type MatchAnalysis } from "@pitchlab/contracts/client";
 import { STORY_DATASET, makeStoryMatch } from "./story-fixtures";
 import { redactDatasetForVisitor } from "./access-guard";
 import {
@@ -1168,3 +1168,76 @@ export const MarcadorPendienteOscuro = {
 };
 
 export const MarcadorPendienteClaro = { ...MarcadorPendienteOscuro, globals: { theme: "light" } };
+
+const WORST_CASE_LONG_RATIONALE =
+  "El conjunto local mantiene un ritmo ofensivo sostenido con generación superior a dos goles esperados por encuentro y cierre favorable en las últimas jornadas frente a rivales de zona alta.";
+
+const WORST_CASE_RAW_DATASET = buildPlatformDataset([
+  {
+    league: asLeagueId("liga-mx"),
+    leagueLabel: "Primera División Internacional de Temporada Regular",
+    sport: "football",
+    season: "Apertura 2026",
+    roundLabel: "Jornada 16",
+    generatedAt: "2026-11-10T18:00:00Z",
+    games: [
+      makeStoryMatch({
+        id: "wc-bmg-asl",
+        league: "liga-mx",
+        leagueLabel: "Primera División Internacional de Temporada Regular",
+        sport: "football",
+        status: "NS",
+        homeSlug: "borussia-monchengladbach",
+        homeName: "Borussia Mönchengladbach",
+        homeCode: "BMG",
+        awaySlug: "atletico-san-luis-potosi",
+        awayName: "Club Atlético de San Luis Potosí Sub-23 Femenil",
+        awayCode: "ASL",
+        x12: [0.58, 0.24, 0.18],
+        proj: { home: 1.92, away: 1.08, total: 3.0 },
+      }),
+    ],
+    standings: [],
+  },
+]);
+
+const WORST_CASE_DATASET = {
+  ...WORST_CASE_RAW_DATASET,
+  games: WORST_CASE_RAW_DATASET.games.map((game) => ({
+    ...game,
+    picks: game.picks.slice(0, 1).map((pick) => ({
+      ...pick,
+      rationale: WORST_CASE_LONG_RATIONALE,
+    })),
+  })),
+};
+
+export const WorstCaseInicioOscuro = {
+  globals: { theme: "dark" },
+  render: () => (
+    <PlatformProvider dataset={WORST_CASE_DATASET} initialRole="member" allowRoleSimulation>
+      <ClubLayoutShell activePath="/app">
+        <HomeClubView />
+      </ClubLayoutShell>
+    </PlatformProvider>
+  ),
+};
+
+export const WorstCaseInicioClaro = {
+  ...WorstCaseInicioOscuro,
+  globals: { theme: "light" },
+};
+
+export const WorstCasePicksOscuro = {
+  globals: { theme: "dark" },
+  render: () => (
+    <PlatformProvider dataset={WORST_CASE_DATASET} initialRole="member" allowRoleSimulation>
+      <MultiPicksClubView />
+    </PlatformProvider>
+  ),
+};
+
+export const WorstCasePicksClaro = {
+  ...WorstCasePicksOscuro,
+  globals: { theme: "light" },
+};

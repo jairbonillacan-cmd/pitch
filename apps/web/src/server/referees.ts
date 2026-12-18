@@ -14,6 +14,18 @@ import {
   type LeagueSquadsFile,
   type TeamSquadEntry,
 } from "@pitchlab/contracts";
+import type {
+  LeagueRefereeRankingItem as CanonicalLeagueRefereeRankingItem,
+  LeagueRefereeRankingResponse as CanonicalLeagueRefereeRankingResponse,
+  RefereeBookablePlayer,
+  RefereeCompetitionBreakdownItem as CanonicalRefereeCompetitionBreakdownItem,
+  RefereeLastMatchSummary as CanonicalRefereeLastMatchSummary,
+  RefereeNextAssignment as CanonicalRefereeNextAssignment,
+  RefereeOfficialPriorSummary,
+  RefereeProfilePayload as CanonicalRefereeProfilePayload,
+  RefereeProfileTier,
+  RefereeSearchHit as CanonicalRefereeSearchHit,
+} from "@pitchlab/contracts/client";
 import {
   clearSnapshotSidecarsCachesForTests,
   loadCachedLeagueSquads,
@@ -23,8 +35,9 @@ import {
   getCachedFileMtimeMs,
   getSnapshotsRootStamp,
   LEAGUE_LABELS,
+  peekWarmShellIndexEntry,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
+  readShellLeagueIndexMetaFast,
   resolveSnapshotsRoot,
   type ProductLeague,
 } from "./snapshots";
@@ -45,23 +58,11 @@ const DEFAULT_PRIOR_RED = 0.21;
 const DEFAULT_PRIOR_PENALTIES = 0.28;
 export const MAX_DATED_SNAPSHOTS_PER_LEAGUE = 16;
 export const REFEREE_WINDOW_DIR = "referee-window";
+export const REFEREE_WINDOW_FILE = "referee-window.json";
 const DATED_SNAPSHOT_NAME = /^\d{4}-\d{2}-\d{2}\.json$/;
 const DIRECTORY_TTL_MS = 5 * 60 * 1000;
 
-export type RefereeProfileTier = "estricto" | "promedio" | "permisivo";
-
-export interface RefereeOfficialPriorSummary {
-  readonly source: "historial_verificado" | "base_competicion";
-  readonly historicalGames: number;
-  readonly yellowMultiplier: number;
-  readonly redMultiplier: number;
-  readonly foulsMultiplier: number;
-  readonly bookingPointsExpected: number | null;
-  readonly pRedCardOver05: number | null;
-  readonly pBookingPointsOver355: number | null;
-  readonly pBookingPointsOver455: number | null;
-  readonly pBookingPointsOver555: number | null;
-}
+export type { RefereeBookablePlayer, RefereeOfficialPriorSummary, RefereeProfileTier };
 
 export interface RefereeOfficialPriorLookup {
   readonly league: ProductLeague;
@@ -82,172 +83,13 @@ export interface RefereeOfficialPriorLookup {
   readonly pBookingPointsOver555: number | null;
 }
 
-export interface RefereeLastMatchSummary {
-  readonly matchSlug: string;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly dateIso: string;
-  readonly dateLabel: string;
-  readonly round: string | null;
-  readonly homeTeam: string;
-  readonly awayTeam: string;
-  readonly homeSlug: string;
-  readonly awaySlug: string;
-  readonly score: { readonly home: number; readonly away: number } | null;
-  readonly status: "NS" | "LIVE" | "FT";
-  readonly href: string;
-}
-
-export interface RefereeNextAssignment {
-  readonly matchSlug: string;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly kickoffUtc: string;
-  readonly dateLabel: string;
-  readonly round: string | null;
-  readonly venue: string | null;
-  readonly homeTeam: string;
-  readonly homeSlug: string;
-  readonly awayTeam: string;
-  readonly awaySlug: string;
-  readonly status: "NS" | "LIVE";
-  readonly href: string;
-}
-
-export interface LeagueRefereeRankingItem {
-  readonly slug: string;
-  readonly name: string;
-  readonly country: string | null;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly href: string;
-  readonly matches: number;
-  readonly sampleGamesObserved: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly avgFouls: number | null;
-  readonly avgGoals: number | null;
-  readonly leagueMeanYellow: number;
-  readonly leagueMeanRed: number;
-  readonly leagueMeanPenalties: number;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly rigorPercentile: number;
-  readonly rank: number;
-  readonly totalInLeague: number;
-  readonly lastMatch: RefereeLastMatchSummary | null;
-  readonly nextAssignment: RefereeNextAssignment | null;
-  readonly officialPrior?: RefereeOfficialPriorSummary | null;
-}
-
-export interface LeagueRefereeRankingResponse {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly season: string;
-  readonly updatedAt: string;
-  readonly kappa: number;
-  readonly leagueMeanYellow: number;
-  readonly leagueMeanRed: number;
-  readonly leagueMeanPenalties: number;
-  readonly totalReferees: number;
-  readonly referees: readonly LeagueRefereeRankingItem[];
-}
-
-export interface RefereeCompetitionBreakdownItem {
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly matchesObserved: number;
-  readonly sampleMatches: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly avgFouls: number | null;
-  readonly avgGoals: number | null;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly rankInLeague: number | null;
-  readonly totalInLeague: number;
-}
-
-export interface RefereeBookablePlayer {
-  readonly id: string;
-  readonly slug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly teamSlug: string;
-  readonly teamName: string;
-  readonly side: "home" | "away";
-  readonly positionGroup: "GK" | "DEF" | "MID" | "FWD";
-  readonly positionLabel: string;
-  readonly appearances: number;
-  readonly yellowCards: number;
-  readonly redCards: number;
-  readonly foulsCommitted: number;
-  readonly yellowsPerMatch: number;
-  readonly foulsPerMatch: number;
-  readonly disciplineScore: number;
-  readonly href: string;
-}
-
-export interface RefereeProfilePayload {
-  readonly slug: string;
-  readonly name: string;
-  readonly country: string | null;
-  readonly primaryLeague: ProductLeague;
-  readonly primaryLeagueLabel: string;
-  readonly href: string;
-  readonly kappa: number;
-  readonly matches: number;
-  readonly observedMatches: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly avgFouls: number | null;
-  readonly avgGoals: number | null;
-  readonly leagueMeanYellow: number;
-  readonly leagueMeanRed: number;
-  readonly leagueMeanPenalties: number;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly rigorPercentile: number;
-  readonly rankInPrimaryLeague: number | null;
-  readonly totalInPrimaryLeague: number;
-  readonly recentMatches: readonly RefereeLastMatchSummary[];
-  readonly competitionBreakdown: readonly RefereeCompetitionBreakdownItem[];
-  readonly nextAssignment: RefereeNextAssignment | null;
-  readonly bookablePlayers: readonly RefereeBookablePlayer[];
-  readonly officialPrior?: RefereeOfficialPriorSummary | null;
-}
-
-export interface RefereeSearchHit {
-  readonly slug: string;
-  readonly name: string;
-  readonly country: string | null;
-  readonly league: ProductLeague;
-  readonly leagueLabel: string;
-  readonly competitions: readonly ProductLeague[];
-  readonly matches: number;
-  readonly avgYellow: number | null;
-  readonly ebYellow: number | null;
-  readonly avgRed: number | null;
-  readonly ebRed: number | null;
-  readonly avgPenalties: number | null;
-  readonly ebPenalties: number | null;
-  readonly tier: RefereeProfileTier;
-  readonly tierLabel: string;
-  readonly href: string;
-  readonly hasNextAssignment: boolean;
-}
+export type RefereeLastMatchSummary = CanonicalRefereeLastMatchSummary<ProductLeague>;
+export type RefereeNextAssignment = CanonicalRefereeNextAssignment<ProductLeague>;
+export type LeagueRefereeRankingItem = CanonicalLeagueRefereeRankingItem<ProductLeague>;
+export type LeagueRefereeRankingResponse = CanonicalLeagueRefereeRankingResponse<ProductLeague>;
+export type RefereeCompetitionBreakdownItem = CanonicalRefereeCompetitionBreakdownItem<ProductLeague>;
+export type RefereeProfilePayload = CanonicalRefereeProfilePayload<ProductLeague>;
+export type RefereeSearchHit = CanonicalRefereeSearchHit<ProductLeague>;
 
 interface RawRefereeStats {
   readonly country?: string;
@@ -304,6 +146,7 @@ interface CachedRefereeRecord {
 
 interface RefereeDirectoryCache {
   readonly root: string;
+  readonly stamp: string;
   readonly builtAtMs: number;
   readonly rankingsByLeague: Map<ProductLeague, LeagueRefereeRankingResponse>;
   readonly profilesBySlug: Map<string, CachedRefereeRecord>;
@@ -341,6 +184,7 @@ const DATE_FMT_MX = new Intl.DateTimeFormat("es-MX", {
 
 interface CachedLeagueRefereeData {
   readonly root: string;
+  readonly stamp: string;
   readonly builtAtMs: number;
   readonly data: {
     readonly ranking: LeagueRefereeRankingResponse;
@@ -537,7 +381,7 @@ function teamSlugFromId(teamId: string): string {
   return cleanTeamRouteSlug(teamId);
 }
 
-function canonicalTeamAlias(rawSlugOrId: string): string {
+export function canonicalTeamAlias(rawSlugOrId: string): string {
   const slug = cleanTeamRouteSlug(rawSlugOrId);
   return SLUG_CANONICAL_ALIASES[slug] ?? slug;
 }
@@ -633,6 +477,10 @@ function listLeagueSnapshotFiles(root: string, league: ProductLeague): string[] 
   if (!fs.existsSync(dir)) return [];
   const files: string[] = [];
   try {
+    const mergedPath = path.join(dir, REFEREE_WINDOW_FILE);
+    if (fs.existsSync(mergedPath)) {
+      files.push(mergedPath);
+    }
     const byName = new Map<string, string>();
     const windowDir = path.join(dir, REFEREE_WINDOW_DIR);
     if (fs.existsSync(windowDir)) {
@@ -781,6 +629,10 @@ function buildLeagueRefereeData(
         updatedAt = rawSnap.updatedAt;
       }
       const rawAnalyses = isRecordObject(rawSnap.analyses) ? rawSnap.analyses : null;
+      const rawWindowStats = isRecordObject(rawSnap.refereeStatsBySlug)
+        ? rawSnap.refereeStatsBySlug
+        : null;
+      const mergedWindowStatsSlugs = rawWindowStats ? new Set<string>() : null;
 
       for (const rawGame of rawSnap.games) {
         if (!isRecordObject(rawGame)) continue;
@@ -892,6 +744,10 @@ function buildLeagueRefereeData(
             gamesByKey: new Map(),
           };
           accumulators.set(refSlug, acc);
+        }
+        if (rawWindowStats && mergedWindowStatsSlugs && !mergedWindowStatsSlugs.has(refSlug)) {
+          mergedWindowStatsSlugs.add(refSlug);
+          mergeStats(acc, parseRawRefereeStatsFast(rawWindowStats[refSlug]));
         }
         mergeStats(acc, parseRawRefereeStatsFast(matchContextRaw?.refereeStats));
 
@@ -1065,6 +921,10 @@ function buildLeagueRefereeData(
   };
 }
 
+function leagueRefereeCacheStamp(root: string, league: ProductLeague): string {
+  return `${getSnapshotsRootStamp([league])}|${getCachedFileMtimeMs(path.join(root, league, REFEREE_WINDOW_FILE))}`;
+}
+
 function getLeagueRefereeData(
   root: string,
   league: ProductLeague,
@@ -1073,21 +933,31 @@ function getLeagueRefereeData(
   readonly ranking: LeagueRefereeRankingResponse;
   readonly matchesBySlug: Map<string, ObservedRefereeMatch[]>;
 } | null {
+  const stamp = leagueRefereeCacheStamp(root, league);
   const cached = leagueDataCache.get(league);
-  if (cached && cached.root === root && nowMs - cached.builtAtMs < DIRECTORY_TTL_MS) {
+  if (
+    cached &&
+    cached.root === root &&
+    cached.stamp === stamp &&
+    nowMs >= cached.builtAtMs &&
+    nowMs - cached.builtAtMs < DIRECTORY_TTL_MS
+  ) {
     return cached.data;
   }
   const built = buildLeagueRefereeData(root, league);
-  leagueDataCache.set(league, { root, builtAtMs: nowMs, data: built });
+  leagueDataCache.set(league, { root, stamp, builtAtMs: nowMs, data: built });
   return built;
 }
 
 function getRefereeDirectory(): RefereeDirectoryCache {
   const root = resolveSnapshotsRoot();
+  const stamp = getSnapshotsRootStamp();
   const nowMs = Date.now();
   if (
     directoryCache &&
     directoryCache.root === root &&
+    directoryCache.stamp === stamp &&
+    nowMs >= directoryCache.builtAtMs &&
     nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS
   ) {
     return directoryCache;
@@ -1174,6 +1044,7 @@ function getRefereeDirectory(): RefereeDirectoryCache {
 
   directoryCache = {
     root,
+    stamp,
     builtAtMs: nowMs,
     rankingsByLeague,
     profilesBySlug,
@@ -1239,29 +1110,51 @@ function hasRefereeDataForLeagueFast(
   root: string,
   league: ProductLeague,
   nowMs: number,
-  shellIndex: ReturnType<typeof readShellIndexEntryFast>,
+  shellIndex: ReturnType<typeof peekWarmShellIndexEntry>,
+  leagueMeta: ReturnType<typeof readShellLeagueIndexMetaFast>,
 ): boolean {
-  if (directoryCache && directoryCache.root === root && nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS) {
+  if (
+    directoryCache &&
+    directoryCache.root === root &&
+    nowMs >= directoryCache.builtAtMs &&
+    nowMs - directoryCache.builtAtMs < DIRECTORY_TTL_MS &&
+    directoryCache.stamp === getSnapshotsRootStamp()
+  ) {
     return (directoryCache.rankingsByLeague.get(league)?.referees.length ?? 0) > 0;
   }
   const cachedLeague = leagueDataCache.get(league);
-  if (cachedLeague && cachedLeague.root === root && nowMs - cachedLeague.builtAtMs < DIRECTORY_TTL_MS) {
+  if (
+    cachedLeague &&
+    cachedLeague.root === root &&
+    nowMs >= cachedLeague.builtAtMs &&
+    nowMs - cachedLeague.builtAtMs < DIRECTORY_TTL_MS &&
+    cachedLeague.stamp === leagueRefereeCacheStamp(root, league)
+  ) {
     return (cachedLeague.data?.ranking.referees.length ?? 0) > 0;
   }
   const latestPath = path.join(root, league, "latest.json");
+  const latestMtime = getCachedFileMtimeMs(latestPath);
+  let checkedLatest = false;
   const shellEnv = shellIndex?.root === root ? shellIndex.leagues[league] : undefined;
   const shellData = shellEnv?.data;
-  if (shellData && getCachedFileMtimeMs(latestPath) <= (shellIndex?.mtime ?? 0)) {
+  if (shellData && shellIndex && latestMtime <= shellIndex.mtime) {
     for (const g of shellData.games) {
       if (isValidRefereeName(g.referee ?? g.matchContext?.referee ?? "")) {
         return true;
       }
     }
+    checkedLatest = true;
+  } else if (leagueMeta && leagueMeta.root === root && latestMtime <= leagueMeta.mtime) {
+    const meta = leagueMeta.leagues[league];
+    if (meta && typeof meta.hasReferee === "boolean") {
+      if (meta.hasReferee) return true;
+      checkedLatest = true;
+    }
   }
   const files = listLeagueSnapshotFiles(root, league);
   for (let i = files.length - 1; i >= 0; i -= 1) {
     const filePath = files[i]!;
-    if (filePath === latestPath && shellData && getCachedFileMtimeMs(latestPath) <= (shellIndex?.mtime ?? 0)) {
+    if (filePath === latestPath && checkedLatest) {
       continue;
     }
     if (snapshotFileHasRefereeFast(filePath)) return true;
@@ -1339,6 +1232,7 @@ export function listAvailableRefereeLeaguesCached(): readonly AvailableRefereeLe
   if (
     availableRefereeLeaguesCache &&
     availableRefereeLeaguesCache.key === key &&
+    nowMs >= availableRefereeLeaguesCache.builtAtMs &&
     nowMs - availableRefereeLeaguesCache.builtAtMs < DIRECTORY_TTL_MS
   ) {
     return availableRefereeLeaguesCache.options;
@@ -1349,11 +1243,12 @@ export function listAvailableRefereeLeaguesCached(): readonly AvailableRefereeLe
     availableRefereeLeaguesCache = { key, builtAtMs: nowMs, options };
     return options;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = peekWarmShellIndexEntry();
+  const leagueMeta = shellIndex ? null : readShellLeagueIndexMetaFast();
   const leagueIds: ProductLeague[] = [];
   for (const league of PRODUCT_LEAGUES) {
     if (!isFootballRefereeLeague(league)) continue;
-    if (hasRefereeDataForLeagueFast(root, league, nowMs, shellIndex)) {
+    if (hasRefereeDataForLeagueFast(root, league, nowMs, shellIndex, leagueMeta)) {
       leagueIds.push(league);
     }
   }

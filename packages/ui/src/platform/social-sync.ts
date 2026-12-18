@@ -59,7 +59,11 @@ export function relativeTimeLabel(iso: string, now: Date): string {
   if (h < 24) return `Hace ${h} h`;
   const d = Math.floor(h / 24);
   if (d < 7) return `Hace ${d} d`;
-  return new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+  return new Date(t).toLocaleDateString("es-MX", {
+    day: "numeric",
+    month: "short",
+    timeZone: "America/Mexico_City",
+  });
 }
 export function pickStatusFor(
   pick: ServerSocialPick,
@@ -69,8 +73,8 @@ export function pickStatusFor(
   if (serverPickStatus && serverPickStatus !== "open") return serverPickStatus;
   const game = games.find((g) => g.id === pick.gameId);
   const matchPick = game?.picks.find((p) => p.id === pick.pickId);
-  if (!matchPick || matchPick.gameStatus !== "FT") return "open";
-  return matchPick.result === "miss" ? "lost" : "won";
+  if (!matchPick || matchPick.gameStatus !== "FT" || !matchPick.result) return "open";
+  return matchPick.result === "hit" ? "won" : matchPick.result === "miss" ? "lost" : "open";
 }
 const ROLE_BADGES: readonly SocialPost["roleBadge"][] = [
   "Tipster Oficial",

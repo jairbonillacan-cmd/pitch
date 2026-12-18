@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useCallback, useId, useState } from "react";
+import React, { Suspense, lazy, useCallback, useId, useState } from "react";
 import {
-  SofascoreCard,
   SofascoreTabs,
   type SofascoreTabItem,
 } from "../../../components/ui/primitives";
 import { formatOddsValue } from "../../access-guard";
-import { DailyResultsCalendar } from "../../components/DailyResultsCalendar";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
+import {
+  PublicRecordSummaryCard,
+  formatShortIsoDay,
+  formatSignedPctValue,
+  formatSignedUnits,
+} from "../../components/PublicRecordSummaryCard";
 import {
   buildMonthlyRecordCalendar,
   type CurvePoint,
@@ -33,23 +38,22 @@ const PUBLIC_VIEW_TABS: readonly SofascoreTabItem[] = [
   { id: "calendar", label: "Calendario" },
 ];
 
-export function formatSignedUnits(u: number): string {
-  if (Object.is(u, -0) || u === 0) return "0.00u";
-  return u > 0 ? `+${u.toFixed(2)}u` : `−${Math.abs(u).toFixed(2)}u`;
-}
+export { formatShortIsoDay, formatSignedPctValue, formatSignedUnits };
 
-export function formatSignedPctValue(v: number, digits = 1): string {
-  if (Math.abs(v) < 0.0005) return `0.${"0".repeat(digits)} %`;
-  return v > 0 ? `+${v.toFixed(digits)} %` : `−${Math.abs(v).toFixed(digits)} %`;
-}
+const loadDailyResultsCalendar = () =>
+  import("../../components/DailyResultsCalendar").then((mod) => ({
+    default: mod.DailyResultsCalendar,
+  }));
+const LazyDailyResultsCalendar = lazy(loadDailyResultsCalendar);
 
-export function formatShortIsoDay(day: string | null | undefined): string {
-  if (!day) return "";
-  const d = new Date(`${day.slice(0, 10)}T12:00:00Z`);
-  if (Number.isNaN(d.getTime())) return day;
-  return new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "short" })
-    .format(d)
-    .replace(".", "");
+let publicCalendarPrefetched = false;
+function prefetchDailyResultsCalendar(): void {
+  if (publicCalendarPrefetched) return;
+  publicCalendarPrefetched = true;
+  void loadDailyResultsCalendar().catch((err) => {
+    void err;
+    publicCalendarPrefetched = false;
+  });
 }
 
 export function BalanceCurveFigure({
@@ -344,168 +348,39 @@ export function PublicRecordPreviewCard({
     [showPublicUnits, view?.settledPicks],
   );
 
-  if (hidden || !view) {
+  if (hidden || !view || summaryOnly) {
     return (
-      <div data-public-record-state="hidden">
-        <SofascoreCard
-          as="div"
-          title={isPreview ? "Así ven los demás tu récord" : "Récord privado"}
-          meta={<span className="pl-pill">Privado</span>}
-        >
-          <p className="pl-rec-hint [text-wrap:pretty]">
-            {isPreview
-              ? `Con el interruptor principal apagado, nadie ve el récord ni los picks de @${handle} en su perfil.`
-              : `@${handle} eligió mantener su récord en privado.`}
-          </p>
-        </SofascoreCard>
-      </div>
+      <PublicRecordSummaryCard
+        handle={handle}
+        hidden={hidden}
+        settled={settled}
+        view={view}
+        oddsFormat={oddsFormat}
+        isPreview={isPreview}
+      />
     );
   }
 
-  const statItems: Array<{
-    key: string;
-    label: string;
-    value: string;
-    sub: string;
-    tone?: "pos" | "neg";
-  }> = [];
-
-  if (view.netUnits !== null) {
-    statItems.push({
-      key: "netUnits",
-      label: "Saldo",
-      value: formatSignedUnits(view.netUnits),
-      sub: "En unidades",
-      tone: view.netUnits > 0 ? "pos" : view.netUnits < 0 ? "neg" : undefined,
-    });
-  }
-  if (view.wonLost !== null) {
-    statItems.push({
-      key: "wonLost",
-      label: "Ganados y perdidos",
-      value: `${view.wonLost.won}G – ${view.wonLost.lost}P`,
-      sub: `${view.wonLost.settled} cerrados`,
-    });
-  }
-  if (view.hitRatePct !== null) {
-    statItems.push({
-      key: "hitRate",
-      label: "Acierto",
-      value: `${view.hitRatePct.toFixed(1)} %`,
-      sub: "Sobre cerrados",
-    });
-  }
-  if (view.yieldPct !== null) {
-    statItems.push({
-      key: "yield",
-      label: "Rendimiento",
-      value: formatSignedPctValue(view.yieldPct),
-      sub: "Sobre unidades jugadas",
-      tone: view.yieldPct > 0 ? "pos" : view.yieldPct < 0 ? "neg" : undefined,
-    });
-  }
-  if (view.roiPct !== null) {
-    statItems.push({
-      key: "roi",
-      label: "Retorno sobre banca",
-      value: formatSignedPctValue(view.roiPct),
-      sub: "En unidades (sin pesos)",
-      tone: view.roiPct > 0 ? "pos" : view.roiPct < 0 ? "neg" : undefined,
-    });
-  }
-  if (view.avgClvPct !== null) {
-    statItems.push({
-      key: "clv",
-      label: "Ventaja promedio",
-      value: formatSignedPctValue(view.avgClvPct),
-      sub: "CLV contra momio justo",
-      tone: view.avgClvPct > 0 ? "pos" : view.avgClvPct < 0 ? "neg" : undefined,
-    });
-  }
-  if (view.avgOddsDecimal !== null) {
-    statItems.push({
-      key: "avgOdds",
-      label: "Momio promedio",
-      value: formatOddsValue(view.avgOddsDecimal, oddsFormat),
-      sub: "Picks cerrados",
-    });
-  }
-  if (view.streaks !== null) {
-    const cur = view.streaks.current;
-    const curLabel =
-      cur.kind === "won"
-        ? `${cur.length}G seguidos`
-        : cur.kind === "lost"
-          ? `${cur.length}P seguidos`
-          : "—";
-    statItems.push({
-      key: "streaks",
-      label: "Racha",
-      value: curLabel,
-      sub: `Mejor racha: ${view.streaks.bestWin}G`,
-      tone: cur.kind === "won" ? "pos" : cur.kind === "lost" ? "neg" : undefined,
-    });
-  }
-
   const hasMonths = Boolean(view.months && (view.months.best || view.months.worst));
-  const hasAnyBlock = summaryOnly
-    ? statItems.length > 0
-    : statItems.length > 0 ||
-      (view.curve && view.curve.length > 0) ||
+  const hasExtraBlocks = Boolean(
+    (view.curve && view.curve.length > 0) ||
       (view.byLeague && view.byLeague.length > 0) ||
       (view.byMarket && view.byMarket.length > 0) ||
       hasMonths ||
-      (view.settledPicks && view.settledPicks.length > 0);
+      (view.settledPicks && view.settledPicks.length > 0),
+  );
 
   return (
-    <div data-public-record-state="visible">
-      <SofascoreCard
-        as="div"
-        title={isPreview ? "Así ven los demás tu récord" : `Récord público de @${handle}`}
-        meta={<span className="pl-pill pl-pill--success">Público</span>}
-      >
-        <div className="space-y-3.5">
-          <p className="pl-rec-card-meta">
-            @{handle} · {settled} {settled === 1 ? "pick cerrado" : "picks cerrados"} · cero montos
-            en pesos
-          </p>
-
-          {!hasAnyBlock ? (
-            <p className="pl-rec-hint [text-wrap:pretty]">
-              {settled === 0
-                ? "Todavía no hay picks cerrados para mostrar."
-                : isPreview
-                  ? "Apagaste todos los datos individuales: tu perfil se ve activo, pero sin cifras del récord."
-                  : `@${handle} mantiene estas cifras en privado.`}
-            </p>
-          ) : null}
-
-          {statItems.length > 0 ? (
-            <dl className="pl-rec-pub-grid num">
-              {statItems.map((item) => (
-                <div key={item.key} className="pl-rec-pub-stat">
-                  <dt className="pl-rec-pub-dt">{item.label}</dt>
-                  <dd
-                    className={[
-                      "pl-rec-pub-dd",
-                      item.tone === "pos"
-                        ? "pl-rec-pos"
-                        : item.tone === "neg"
-                          ? "pl-rec-neg"
-                          : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                  >
-                    {item.value}
-                  </dd>
-                  <dd className="pl-rec-pub-sub">{item.sub}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          {!summaryOnly && hasMonths && view.months ? (
+    <PublicRecordSummaryCard
+      handle={handle}
+      hidden={hidden}
+      settled={settled}
+      view={view}
+      oddsFormat={oddsFormat}
+      isPreview={isPreview}
+      hasExtraBlocks={hasExtraBlocks}
+    >
+      {hasMonths && view.months ? (
             <div className="pl-rec-metric-pair num">
               {view.months.best ? (
                 <div className="pl-rec-pub-stat">
@@ -530,7 +405,7 @@ export function PublicRecordPreviewCard({
             </div>
           ) : null}
 
-          {!summaryOnly && view.curve && view.curve.length > 0 ? (
+          {view.curve && view.curve.length > 0 ? (
             <div className="space-y-2">
               <h3 className="m-0 text-xs font-bold" style={{ color: "var(--pl-text-secondary)" }}>
                 Curva de saldo (unidades)
@@ -539,7 +414,7 @@ export function PublicRecordPreviewCard({
             </div>
           ) : null}
 
-          {!summaryOnly && view.byLeague && view.byLeague.length > 0 ? (
+          {view.byLeague && view.byLeague.length > 0 ? (
             <div className="space-y-2">
               <h3 className="m-0 text-xs font-bold" style={{ color: "var(--pl-text-secondary)" }}>
                 Acierto por liga
@@ -551,7 +426,7 @@ export function PublicRecordPreviewCard({
             </div>
           ) : null}
 
-          {!summaryOnly && view.byMarket && view.byMarket.length > 0 ? (
+          {view.byMarket && view.byMarket.length > 0 ? (
             <div className="space-y-2">
               <h3 className="m-0 text-xs font-bold" style={{ color: "var(--pl-text-secondary)" }}>
                 Acierto por mercado
@@ -563,14 +438,18 @@ export function PublicRecordPreviewCard({
             </div>
           ) : null}
 
-          {!summaryOnly && view.settledPicks && view.settledPicks.length > 0 ? (
+          {view.settledPicks && view.settledPicks.length > 0 ? (
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="m-0 text-xs font-bold" style={{ color: "var(--pl-text-secondary)" }}>
                   Últimos picks cerrados ({view.settledPicks.length})
                 </h3>
                 {!isPreview ? (
-                  <div data-public-record-view-toggle="">
+                  <div
+                    data-public-record-view-toggle=""
+                    onPointerEnter={prefetchDailyResultsCalendar}
+                    onFocus={prefetchDailyResultsCalendar}
+                  >
                     <SofascoreTabs
                       items={PUBLIC_VIEW_TABS}
                       value={picksViewMode}
@@ -584,10 +463,29 @@ export function PublicRecordPreviewCard({
                 ) : null}
               </div>
               {!isPreview && picksViewMode === "calendar" ? (
-                <DailyResultsCalendar
-                  buildMonth={buildPublicCalendarMonth}
-                  mode={showPublicUnits ? "units" : "counts"}
-                />
+                <PanelErrorBoundary
+                  title="No pudimos cargar el calendario"
+                  resetKeys={[handle, picksViewMode]}
+                >
+                  <Suspense
+                    fallback={
+                      <div
+                        className="pl-skel-card rounded-2xl p-4"
+                        style={{ minBlockSize: "380px" }}
+                        role="status"
+                        aria-busy="true"
+                        aria-label="Cargando calendario de resultados"
+                      >
+                        <div className="pl-skel-bar h-5 w-40 rounded-md" />
+                      </div>
+                    }
+                  >
+                    <LazyDailyResultsCalendar
+                      buildMonth={buildPublicCalendarMonth}
+                      mode={showPublicUnits ? "units" : "counts"}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : (
                 <ul className="pl-rec-pub-picks num" role="list">
                   {view.settledPicks.slice(0, isPreview ? 4 : 15).map((p, idx) => {
@@ -623,8 +521,6 @@ export function PublicRecordPreviewCard({
               )}
             </div>
           ) : null}
-        </div>
-      </SofascoreCard>
-    </div>
+    </PublicRecordSummaryCard>
   );
 }

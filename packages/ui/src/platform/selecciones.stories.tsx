@@ -4,7 +4,7 @@ import {
   asMarketKey,
   probabilityToFairOdds,
   type MatchAnalysis,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { EmblemSurfaceProvider } from "../sports";
 import {
   MatchStudioClubView,

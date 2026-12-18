@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useId, useMemo, useRef, useState } from "react";
+import { pluralEs } from "@pitchlab/contracts/client";
 import { Button } from "../../components/ui/primitives";
 import { useMediaQuery } from "../hooks";
 import {
@@ -232,8 +233,8 @@ export function DailyResultsCalendar({
           <h4 className="m-0 text-sm font-extrabold">{formatDayHeadingEs(cell.dateIso)}</h4>
           <p className="m-0 text-xs num" style={{ color: "var(--pl-text-muted)" }}>
             {mode === "model"
-              ? `${cell.wonCount} cumplidos de ${cell.settledCount} calificados`
-              : `${cell.wonCount}G – ${cell.lostCount}P${cell.openCount > 0 ? ` · ${cell.openCount} ${cell.openCount === 1 ? "abierto" : "abiertos"}` : ""}`}
+              ? `${pluralEs(cell.wonCount, "cumplido", "cumplidos")} de ${pluralEs(cell.settledCount, "calificado", "calificados")}`
+              : `${cell.wonCount}G – ${cell.lostCount}P${cell.openCount > 0 ? ` · ${pluralEs(cell.openCount, "abierto", "abiertos")}` : ""}`}
           </p>
         </div>
         {mode === "units" && cell.settledCount > 0 ? (
@@ -443,8 +444,8 @@ export function DailyResultsCalendar({
                   cell.settledCount === 0 && cell.openCount === 0
                     ? `${cell.dateIso}, sin actividad`
                     : mode === "units"
-                      ? `${cell.dateIso}, saldo ${formatCompactSignedUnits(cell.netUnits)}, ${cell.wonCount} ganados, ${cell.lostCount} perdidos${cell.openCount > 0 ? `, ${cell.openCount} abiertos` : ""}`
-                      : `${cell.dateIso}, ${cell.wonCount} cumplidos de ${cell.settledCount}`;
+                      ? `${cell.dateIso}, saldo ${formatCompactSignedUnits(cell.netUnits)}, ${pluralEs(cell.wonCount, "ganado", "ganados")}, ${pluralEs(cell.lostCount, "perdido", "perdidos")}${cell.openCount > 0 ? `, ${pluralEs(cell.openCount, "abierto", "abiertos")}` : ""}`
+                      : `${cell.dateIso}, ${pluralEs(cell.wonCount, "cumplido", "cumplidos")} de ${cell.settledCount}`;
 
                 return (
                   <div key={cell.dateIso} role="gridcell" className="pl-cal-cell-wrap">

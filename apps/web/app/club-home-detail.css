@@ -462,7 +462,7 @@
 @media (prefers-reduced-motion: no-preference) {
 
   .pl-home-md-pane-reveal {
-    animation: pl-soft-reveal 210ms var(--pl-ease-reveal, cubic-bezier(0.23, 1, 0.32, 1)) backwards;
+    animation: pl-soft-reveal 210ms var(--pl-ease-reveal) backwards;
   }
 }
 
@@ -602,6 +602,10 @@
   .pl-home-md-retry-btn {
     min-block-size: 44px;
     min-inline-size: 44px;
+  }
+
+  .pl-home-md-conservative-summary {
+    min-block-size: 44px;
   }
 }
 }

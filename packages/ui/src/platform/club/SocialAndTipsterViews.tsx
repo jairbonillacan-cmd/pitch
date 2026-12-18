@@ -22,7 +22,6 @@ import {
 } from "../components/MaestroPrimitives";
 import { PlSelect } from "../components/PlSelect";
 import { TopLayerModalDialog } from "../components/TopLayerModalDialog";
-import { downloadTicketPng } from "../components/share-ticket-raster";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { useAbortableJson } from "../hooks";
 import { sanitizeInternalHref } from "../navigation-helpers";
@@ -1027,33 +1026,37 @@ export function TipsterPortalClubView({
                     onClick={() => {
                       const card = previewCardRef.current;
                       if (!card) return;
-                      downloadTicketPng(
-                        {
-                          aspect: previewRatio,
-                          leagueLabel: "PICK GRATIS SEMANAL",
-                          title: `${activeTipster.name} · @${activeTipster.handle}`,
-                          subtitle: previewMatchTitle,
-                          badge: isSpacetimeOrigin
-                            ? `Respaldado por ${publicEngineLabel(activePick?.engineName)}`
-                            : "Análisis propio registrado en PitchLab",
-                          badgeTone: "success",
-                          units: "",
-                          mainLine: previewSelectionLabel,
-                          detailLine: `Prob. ${(previewProb * 100).toFixed(1)} % · ${previewOddsText}`,
-                          footerLine: `Código ${activeTipster.promoCode} · ${activeTipster.freeDays} días gratis`,
-                          footerSub: "Desbloquea los demás picks en pitchlab.mx",
-                          watermark: "18+",
-                        },
-                        card,
-                        `pitchlab-${activeTipster.handle}-${previewRatio === "9:16" ? "9x16" : "4x5"}.png`,
-                      ).then(
-                        () =>
-                          pushToast(
-                            `Boleto ${previewRatio === "9:16" ? "1080×1920" : "1080×1350"} con código ${activeTipster.promoCode} descargado.`,
-                            "success",
+                      void import("../components/share-ticket-raster")
+                        .then(({ downloadTicketPng }) =>
+                          downloadTicketPng(
+                            {
+                              aspect: previewRatio,
+                              leagueLabel: "PICK GRATIS SEMANAL",
+                              title: `${activeTipster.name} · @${activeTipster.handle}`,
+                              subtitle: previewMatchTitle,
+                              badge: isSpacetimeOrigin
+                                ? `Respaldado por ${publicEngineLabel(activePick?.engineName)}`
+                                : "Análisis propio registrado en PitchLab",
+                              badgeTone: "success",
+                              units: "",
+                              mainLine: previewSelectionLabel,
+                              detailLine: `Prob. ${(previewProb * 100).toFixed(1)} % · ${previewOddsText}`,
+                              footerLine: `Código ${activeTipster.promoCode} · ${activeTipster.freeDays} días gratis`,
+                              footerSub: "Desbloquea los demás picks en pitchlab.mx",
+                              watermark: "18+",
+                            },
+                            card,
+                            `pitchlab-${activeTipster.handle}-${previewRatio === "9:16" ? "9x16" : "4x5"}.png`,
                           ),
-                        () => pushToast("No se pudo generar la imagen del boleto.", "danger"),
-                      );
+                        )
+                        .then(
+                          () =>
+                            pushToast(
+                              `Boleto ${previewRatio === "9:16" ? "1080×1920" : "1080×1350"} con código ${activeTipster.promoCode} descargado.`,
+                              "success",
+                            ),
+                          () => pushToast("No se pudo generar la imagen del boleto.", "danger"),
+                        );
                     }}
                   >
                     <MaestroIcon name="download" size={14} />

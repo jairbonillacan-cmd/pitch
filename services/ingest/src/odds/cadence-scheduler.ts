@@ -31,6 +31,7 @@ export const ACTIVE_APP_LEAGUES: readonly CanonicalLeague[] = [
   "liga-mx",
 ];
 export type OddsCadenceRegime =
+  | "prekickoff_15m"
   | "prekickoff_1h"
   | "prekickoff_4h"
   | "matchday_8h"
@@ -48,9 +49,15 @@ export interface RegimePolicy {
 }
 export const ODDS_CADENCE_REGIMES: readonly RegimePolicy[] = [
   {
+    regime: "prekickoff_15m",
+    maxMinutesToKickoff: 20,
+    minRefreshIntervalMinutes: 3.5,
+    descriptionEs: "Cierre inmediato T-20m antes del inicio (alimenta referencia de cierre CLV)",
+  },
+  {
     regime: "prekickoff_1h",
     maxMinutesToKickoff: 75,
-    minRefreshIntervalMinutes: 15,
+    minRefreshIntervalMinutes: 10,
     descriptionEs: "Última hora antes del inicio (alimenta el congelado T-60m)",
   },
   {
@@ -215,7 +222,10 @@ export function buildOddsCadencePlan(params: {
         : "Sin partidos próximos por jugar.";
     } else if (windowMode === "prekickoff") {
       const inPrekickoff =
-        regime === "prekickoff_1h" || regime === "prekickoff_4h" || regime === "matchday_8h";
+        regime === "prekickoff_15m" ||
+        regime === "prekickoff_1h" ||
+        regime === "prekickoff_4h" ||
+        regime === "matchday_8h";
       if (!inPrekickoff) {
         shouldFetch = false;
         reason = `Fuera de ventana previa (< 9 h); régimen actual '${regime}'.`;
@@ -232,6 +242,7 @@ export function buildOddsCadencePlan(params: {
       }
     } else if (windowMode === "matchday") {
       const inMatchday =
+        regime === "prekickoff_15m" ||
         regime === "prekickoff_1h" ||
         regime === "prekickoff_4h" ||
         regime === "matchday_8h" ||

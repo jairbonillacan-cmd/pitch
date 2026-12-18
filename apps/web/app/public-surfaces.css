@@ -2580,7 +2580,7 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
 }
 @media (prefers-reduced-motion: no-preference) {
   .pl-lp--clean {
-    --pl-landing-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --pl-landing-ease: var(--ease-out);
   }
 
   .pl-lp--clean .pl-lp-mobile-menu {
@@ -2595,37 +2595,13 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
 
   .pl-lp--clean .pl-lp-btn {
     touch-action: manipulation;
-    transition: transform 180ms var(--pl-landing-ease), background-color 180ms ease,
-      color 180ms ease;
+    transition: transform 150ms var(--pl-landing-ease), background-color 150ms ease,
+      color 150ms ease;
   }
 
   .pl-lp--clean .pl-lp-btn:active {
     transform: scale(0.98);
     transition-duration: 0ms;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .pl-lp--clean .pl-lp-btn:hover:not(:active, :focus-visible) {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgb(0 0 0 / 0.18);
-    }
-
-  }
-
-  @supports (animation-timeline: view()) {
-    .pl-lp--clean:not(.pl-lp--landing) :is(
-      .pl-lp-pricing-compare-grid > article,
-      .pl-clean-faq details,
-      .pl-clean-banner-copy,
-      .pl-clean-banner-render,
-      .pl-clean-footer-links > div,
-      .pl-clean-footer-note
-    ):not(:focus-within) {
-      animation: pl-landing-scroll linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 88%;
-    }
-
   }
 
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
@@ -2650,11 +2626,6 @@ html[data-theme="light"] .pl-stage.pl-lp.pl-lp--clean {
 
 @keyframes pl-landing-panel {
   from { opacity: 0.55; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pl-landing-scroll {
-  from { opacity: var(--pl-reveal-opacity, 1); transform: translateY(var(--pl-reveal-offset, 20px)); }
   to { opacity: 1; transform: translateY(0); }
 }
 

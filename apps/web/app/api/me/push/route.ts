@@ -105,10 +105,10 @@ export const POST = withActivePaseMutation(
       return NextResponse.json(
         {
           ok: false,
-          error: "Suscripción Web Push incompleta o inválida.",
+          error: "Suscripción de notificaciones incompleta o inválida.",
           ...createSanitizedErrorPayload(
             "INVALID_JSON",
-            "Suscripción Web Push incompleta o inválida.",
+            "Suscripción de notificaciones incompleta o inválida.",
           ),
         },
         { status: 400 },
@@ -121,10 +121,10 @@ export const POST = withActivePaseMutation(
       return NextResponse.json(
         {
           ok: false,
-          error: "Suscripción Web Push incompleta o inválida.",
+          error: "Suscripción de notificaciones incompleta o inválida.",
           ...createSanitizedErrorPayload(
             "INVALID_PUSH_SUBSCRIPTION",
-            "Suscripción Web Push incompleta o inválida.",
+            "Suscripción de notificaciones incompleta o inválida.",
           ),
         },
         { status: 400 },
@@ -166,10 +166,10 @@ export const POST = withActivePaseMutation(
       return NextResponse.json(
         {
           ok: false,
-          error: "No se pudo guardar la suscripción push.",
+          error: "No se pudo guardar la suscripción de notificaciones.",
           ...createSanitizedErrorPayload(
             "PUSH_SUBSCRIBE_FAILED",
-            "No se pudo guardar la suscripción push.",
+            "No se pudo guardar la suscripción de notificaciones.",
           ),
         },
         { status: 500 },
@@ -207,8 +207,8 @@ export const DELETE = withActivePaseMutation(
       return NextResponse.json(
         {
           ok: false,
-          error: "Endpoint push inválido.",
-          ...createSanitizedErrorPayload("INVALID_JSON", "Endpoint push inválido."),
+          error: "Dirección de notificaciones inválida.",
+          ...createSanitizedErrorPayload("INVALID_JSON", "Dirección de notificaciones inválida."),
         },
         { status: 400 },
       );
@@ -219,8 +219,8 @@ export const DELETE = withActivePaseMutation(
         return NextResponse.json(
           {
             ok: false,
-            error: "Endpoint push inválido.",
-            ...createSanitizedErrorPayload("INVALID_PUSH_ENDPOINT", "Endpoint push inválido."),
+            error: "Dirección de notificaciones inválida.",
+            ...createSanitizedErrorPayload("INVALID_PUSH_ENDPOINT", "Dirección de notificaciones inválida."),
           },
           { status: 400 },
         );
@@ -234,8 +234,8 @@ export const DELETE = withActivePaseMutation(
       return NextResponse.json(
         {
           ok: false,
-          error: "Endpoint push inválido.",
-          ...createSanitizedErrorPayload("INVALID_PUSH_ENDPOINT", "Endpoint push inválido."),
+          error: "Dirección de notificaciones inválida.",
+          ...createSanitizedErrorPayload("INVALID_PUSH_ENDPOINT", "Dirección de notificaciones inválida."),
         },
         { status: 400 },
       );

@@ -3,7 +3,7 @@
 > **Propósito:** el contrato visual aprobado (D1, 2026-11-08) que implementan `packages/tokens`, `packages/ui`, `packages/sports-ui` y `packages/charts`. Toda pantalla nueva parte de aquí.
 > **Fuente visual de referencia:** `design/d1/` (landing, login, crear cuenta, panel). Si este documento y el prototipo difieren, manda este documento.
 > **Consumidores:** prompt 00 (Design System y Shell), pre-MVP y todos los agentes de UI.
-> **Jerarquía:** marca oficial (`pitchlab-brand/`) → este documento → `UI_LIBRARIES.md` (HeroUI + Astryx + shadcn) → componentes → pantallas.
+> **Jerarquía:** marca oficial (`pitchlab-brand/`) → este documento → `UI_LIBRARIES.md` (primitivas nativas de `@pitchlab/ui` sobre `@pitchlab/tokens`) → componentes → pantallas.
 
 ## 1. Temas
 
@@ -51,7 +51,7 @@
 - Espaciado en la escala `--space-*` de la marca. Contenedor máximo de 1440 px. Márgenes laterales de 32 / 24 / 16 px (≥ 1200 / ≥ 768 / móvil).
 - **Radios:** controles `--radius-control` (8), paneles `--radius-panel` (12), overlays `--radius-overlay` (16), PIN 24, píldoras `--radius-pill`.
 - **Elevación:** borde de 1 px (`--border-default`) en paneles. La sombra `--shadow-overlay` solo en overlays (modal, PIN, tarjetas flotantes del hero).
-- **Vidrio:** solo en la barra flotante y en barras pegajosas (fondo al 72–92 % más `backdrop-filter: blur`), nunca en tarjetas de contenido.
+- **Superficies planas editoriales (`ADR-053`, `ADR-054`, `ADR-062`):** prohibido `backdrop-filter` y transiciones sobre `box-shadow` en CSS de producción. La separación entre capas (barras flotantes, pegajosas y tarjetas) se resuelve con fondos sólidos o semitransparentes sobre tokens `--pl-*` y borde nativo de `1 px` (sin `mask-composite` en `.glass-ring`).
 
 ## 4. Motivo y color de datos
 
@@ -75,9 +75,9 @@
 | `Notice` | ui | info | Formularios bloqueados |
 | `Field` | ui | default · disabled | Etiqueta siempre visible |
 | `TeamBadge` / `LeagueBadge` | sports-ui | 16–56 px y fallback | Emblemas de `pitchlab-brand` |
-| `MatchCard` | sports-ui | próximo · finalizado · hover (sube 3 px) | Muestra el favorito con la etiqueta «Favorito» y la cifra en Pulso |
+| `MatchCard` | sports-ui | próximo · finalizado | Muestra el favorito con la etiqueta «Favorito» y la cifra en Pulso (sin desplazamiento vertical en hover, `ADR-065`) |
 | `ProbSplit` (1X2) | sports-ui | 2 o 3 segmentos | Solo el segmento líder en Pulso, separadores a 45° y `aria-label` con los tres valores |
-| `ProbBar` | charts | normal · lead · grow (animación) | Marcas al 25/50/75 % y remate a 45° |
+| `ProbBar` | charts | normal · lead | Barras planas sin gradientes (`ADR-054`), marcas al 25/50/75 % y remate a 45° |
 | `MarketTable` | sports-ui | grupos · fila líder · fila seleccionada | La fila es un botón (Enter/Espacio) que alimenta `OddsCompare` |
 | `OddsCompare` | sports-ui | vacío · cuota válida · inválida | Decimal o americana; no se guarda |
 | `CalcTrace` | sports-ui | pasos (spinner → check), progreso, esqueleto, «Saltar» | Ver `INTERACTION_PATTERNS.md` §2 |
@@ -98,7 +98,7 @@ Cada componente tiene stories de todos sus estados en los dos temas (ADR-004).
 
 - Siempre decorativa (`alt=""`). Nunca tapa cifras ni controles.
 - Halo `--glow` detrás para legibilidad sobre oscuro.
-- Flota (6 s) solo si no hay movimiento reducido.
+- Estática en superficies de producto (`ADR-065`: sin bucles flotantes ni decorativos continuos).
 - Archivos: `pitchlab-brand/mascot/web/*.webp` (se sirven versionados).
 
 ## 7. Copy (voz aprobada)
@@ -106,13 +106,14 @@ Cada componente tiene stories de todos sus estados en los dos temas (ADR-004).
 - Directo, concreto y en español de México. Frases cortas.
 - Nunca «pick seguro», «gana», «cobra» ni montos como recomendación.
 - La protección legal se dice en positivo («Información para decidir», «No somos casa de apuestas», «Historial íntegro», «Solo mayores de 18»).
-- **FD-16 (actualizado 2026-11-11):** los 5 motores propios (`Tachyon`, `Singularity`, `Minkowski`, `Geodesic` y `Cortex IA`) **sí se nombran** en la UI pública y del club como argumento para preferir PitchLab. Los proveedores de datos (`nflverse`, `openfootball`, `api-football`, `Polymarket`, `Kalshi`, `Understat`, `ESPN`) y las fórmulas internas crudas (`Poisson`, `Dixon-Coles`, `LightGBM`, `Platt`, `Pitágoras`, `Log5`) **nunca se nombran** en la UI.
+- **FD-16 y voz sin slop (`ADR-064`):** los 5 motores propios (`Tachyon`, `Singularity`, `Minkowski`, `Geodesic` y `Cortex IA`) **sí se nombran** en la UI pública y del club, siempre traduciendo etiquetas internas vía `publicEngineLabel()` (`packages/ui/src/platform/engine-label.ts`). Los proveedores de datos (`nflverse`, `openfootball`, `api-football`, `Polymarket`, `Kalshi`, `Understat`, `ESPN`), nombres internos de motor y jerga estadística (`Spacetime`, `ECE`, `Brier`, `log-loss`, `Elo`, `Monte Carlo`, `Poisson`, `Dixon-Coles`, `LightGBM`, `Platt`, `Pitágoras`, `Log5`, «pick seguro») **nunca aparecen en texto visible** (bloqueado automáticamente por `no-forbidden-math-jargon` en `12` términos). Vocabulario editorial obligatorio (`ADR-064` §4): `pts` (no `pp`), `Caída fuerte` (no `Steam`), `reembolso` (no `push`), `entradas extra` (no `extra innings`), `portería vacía` (no `empty-net`), `cara a cara` (no `H2H` en prosa), `notificaciones` (no `Web Push`/`VAPID`).
 - En la beta se usa la etiqueta «Beta cerrada».
 
 ## 8. Anti-defaults (prohibidos)
 
-- Gradientes decorativos (salvo el halo de Radar y el degradado de la barra líder y de la scrollbar).
-- Glassmorphism en tarjetas de contenido.
+- Gradientes decorativos en datos o barras de estadísticas (`ADR-054`: barras planas sin gradientes; solo el halo discreto de Radar).
+- `backdrop-filter`, glassmorphism en tarjetas y transiciones sobre `box-shadow` (`ADR-053`).
+- Curvas `cubic-bezier` crudas, `ease-in`, rebotes (`y2 > 1`) y animaciones en bucle infinito decorativo (`ADR-065`: solo `--ease-out`, `--ease-in-out` y `--ease-drawer` de `@pitchlab/tokens`, verificado por `no-css-jank`).
 - «LIVE» o «tiempo real» sobre datos que no lo son.
 - Robots o mascotas ajenas, mascotas de la competencia o teatralidad sin datos.
 - Tarjetas de features en 3 columnas con iconos genéricos.

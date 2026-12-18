@@ -55,6 +55,8 @@ import { MaestroIcon, type MaestroIconName } from "./MaestroIcon";
 import { UltraTag, VerifiedBadge } from "./MaestroPrimitives";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { NotificationBell } from "./NotificationInbox";
+import { PanelErrorBoundary } from "./PanelErrorBoundary";
+import { Avatar as UserAvatar } from "./UserAvatar";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
 const LazyRoleSimulatorBar = lazy(() =>
@@ -76,11 +78,30 @@ const LazyPickComposerModal = lazy(() =>
 const LazyShareTicketModal = lazy(() =>
   import("./ShareTicketModal").then((m) => ({ default: m.ShareTicketModal })),
 );
-const loadCommandPalette = () =>
-  import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
+const loadCommandPalette = () => {
+  ensureLazyCss("cmd-palette");
+  return import("./CommandPaletteModal").then((m) => ({ default: m.CommandPaletteModal }));
+};
 const LazyCommandPaletteModal = lazy(loadCommandPalette);
+const CMDK_IDLE_DELAY_MS = 600;
+const CMDK_IDLE_TIMEOUT_MS = 2_500;
+const CMDK_IDLE_FALLBACK_MS = 1_500;
+function canIdlePrefetchCommandPalette(): boolean {
+  if (typeof navigator === "undefined" || !("connection" in navigator)) return true;
+  const connection: unknown = navigator.connection;
+  if (typeof connection !== "object" || connection === null) return true;
+  if ("saveData" in connection && connection.saveData === true) return false;
+  if (
+    "effectiveType" in connection &&
+    (connection.effectiveType === "2g" || connection.effectiveType === "slow-2g")
+  ) {
+    return false;
+  }
+  return true;
+}
 let cmdkPreloaded = false;
 function prepareCommandPalette() {
+  ensureLazyCss("cmd-palette");
   if (cmdkPreloaded) return;
   cmdkPreloaded = true;
   void loadCommandPalette().catch((err) => {
@@ -96,9 +117,15 @@ function LazyParlayDockSlot(): React.JSX.Element | null {
   const { parlaySummary } = useParlayState();
   if (parlaySummary.legs.length === 0) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyParlayFloatingDock />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos cargar el boleto flotante"
+      resetKeys={[parlaySummary.legs.length]}
+    >
+      <Suspense fallback={null}>
+        <LazyParlayFloatingDock />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -110,9 +137,15 @@ function LazyRoleSimulatorSlot({
   const { allowRoleSimulation } = usePlatformAccountMeta();
   if (!allowRoleSimulation) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyRoleSimulatorBar activePath={activePath} />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos cargar el simulador de rol"
+      resetKeys={[activePath ?? ""]}
+    >
+      <Suspense fallback={null}>
+        <LazyRoleSimulatorBar activePath={activePath} />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -126,9 +159,15 @@ function LazyToastViewportSlot(): React.JSX.Element | null {
   }, [everShown, toasts.length]);
   if (!everShown && toasts.length === 0) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyToastViewport />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos mostrar las notificaciones"
+      resetKeys={[toasts.length]}
+    >
+      <Suspense fallback={null}>
+        <LazyToastViewport />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -169,6 +208,64 @@ function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Eleme
   const { composerPick, shareTicket, cmdkOpen, betaPinOpen } = useModalOverlayState();
   const { requestFullShell } = usePlatformActions();
   const [cmdkMounted, setCmdkMounted] = useState(false);
+
+  useSafeEffect(() => {
+    if (!inClubApp || typeof window === "undefined") return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        prepareCommandPalette();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [inClubApp]);
+
+  useSafeEffect(() => {
+    if (!inClubApp || cmdkPreloaded || typeof window === "undefined") return undefined;
+    if (!canIdlePrefetchCommandPalette()) return undefined;
+    let cancelled = false;
+    let delayTimer: number | null = null;
+    let idleHandle: number | null = null;
+    let fallbackTimer: number | null = null;
+    const run = () => {
+      if (!cancelled && !cmdkPreloaded && canIdlePrefetchCommandPalette()) {
+        prepareCommandPalette();
+      }
+    };
+    const scheduleIdle = () => {
+      if (cancelled || cmdkPreloaded) return;
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(run, { timeout: CMDK_IDLE_TIMEOUT_MS });
+      } else {
+        fallbackTimer = window.setTimeout(run, CMDK_IDLE_FALLBACK_MS);
+      }
+    };
+    const armDelay = () => {
+      if (cancelled || cmdkPreloaded || delayTimer !== null) return;
+      delayTimer = window.setTimeout(scheduleIdle, CMDK_IDLE_DELAY_MS);
+    };
+    const waitForLoad = typeof document !== "undefined" && document.readyState !== "complete";
+    if (waitForLoad) {
+      window.addEventListener("load", armDelay, { once: true });
+    } else {
+      armDelay();
+    }
+    return () => {
+      cancelled = true;
+      if (waitForLoad) {
+        window.removeEventListener("load", armDelay);
+      }
+      if (delayTimer !== null) {
+        window.clearTimeout(delayTimer);
+      }
+      if (idleHandle !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+  }, [inClubApp]);
 
   useSafeEffect(() => {
     if (!inClubApp || !cmdkOpen || typeof window === "undefined") return;
@@ -213,14 +310,20 @@ function LazyAppOverlays({ inClubApp }: { inClubApp: boolean }): React.JSX.Eleme
   }, [inClubApp, cmdkOpen, cmdkMounted]);
 
   return (
-    <Suspense fallback={null}>
-      {inClubApp && composerPick ? <LazyPickComposerModal /> : null}
-      {inClubApp && shareTicket ? <LazyShareTicketModal /> : null}
-      {inClubApp && (cmdkOpen || cmdkMounted) ? (
-        <LazyCommandPaletteModal deferSecondaryOnMount />
-      ) : null}
-      {betaPinOpen ? <LazyBetaPinModal /> : null}
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos abrir el panel"
+      resetKeys={[inClubApp, Boolean(composerPick), Boolean(shareTicket), cmdkOpen, betaPinOpen]}
+    >
+      <Suspense fallback={null}>
+        {inClubApp && composerPick ? <LazyPickComposerModal /> : null}
+        {inClubApp && shareTicket ? <LazyShareTicketModal /> : null}
+        {inClubApp && (cmdkOpen || cmdkMounted) ? (
+          <LazyCommandPaletteModal deferSecondaryOnMount />
+        ) : null}
+        {betaPinOpen ? <LazyBetaPinModal /> : null}
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 
@@ -846,7 +949,7 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
   const roleLabel =
     viewerRole === "tipster" ? "Tipster verificado" : viewerRole === "admin" ? "Admin" : "Socio";
   const profileSubline = viewerIdentity
-    ? `${viewerIdentity.displayName} · ${roleLabel}`
+    ? [viewerIdentity.displayName.trim(), roleLabel].filter(Boolean).join(" · ")
     : viewerRole === "tipster"
       ? "Sofía Méndez · Tipster verificado"
       : roleLabel;
@@ -918,21 +1021,28 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
     <>
       {viewerRole === "visitor" && hasAccountSession && viewerIdentity ? (
         <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
-          <div className="flex items-center gap-3">
-            <span
-              className="pl-acct-avatar size-10 text-xs"
-              style={{ background: profileGrad }}
-              aria-hidden="true"
-            >
-              {viewerIdentity.initials}
-            </span>
-            <div className="min-w-0">
-              <strong className="pl-profile-menu-name">
+          <div className="flex items-start gap-3">
+            <UserAvatar
+              initials={viewerIdentity.initials}
+              gradVar={profileGrad}
+              avatarUrl={viewerIdentity.avatarUrl}
+              size={40}
+              loading="lazy"
+              fetchPriority="low"
+              className="pl-acct-avatar text-xs overflow-hidden"
+            />
+            <div className="min-w-0 flex-1">
+              <strong className="pl-profile-menu-name" title={viewerIdentity.displayName}>
                 {viewerIdentity.displayName}
               </strong>
               <span className="pl-profile-menu-sub">
-                {viewerIdentity.handle ? `@${viewerIdentity.handle} · ` : ""}
-                Prueba finalizada · SIN PASE
+                {[
+                  viewerIdentity.handle ? `@${viewerIdentity.handle}` : "",
+                  "Prueba finalizada",
+                  "SIN PASE",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </span>
             </div>
           </div>
@@ -1033,7 +1143,9 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
           </span>
           <div className="min-w-0 flex-1">
             <div className="pl-profile-menu-name">
-              <span className="truncate">{profileHandle}</span>
+              <span className="truncate min-w-0" title={profileHandle}>
+                {profileHandle}
+              </span>
               {viewerRole === "tipster" ? <VerifiedBadge size={15} /> : null}
               <UltraTag />
             </div>
@@ -1482,9 +1594,15 @@ function MobileParlaySheetSlot(): React.JSX.Element | null {
   const { parlayLegs } = useParlayState();
   if (parlayLegs.length === 0) return null;
   return (
-    <Suspense fallback={null}>
-      <LazyMobileParlaySheet />
-    </Suspense>
+    <PanelErrorBoundary
+      variant="inline"
+      title="No pudimos abrir el boleto móvil"
+      resetKeys={[parlayLegs.length]}
+    >
+      <Suspense fallback={null}>
+        <LazyMobileParlaySheet />
+      </Suspense>
+    </PanelErrorBoundary>
   );
 }
 

@@ -19,11 +19,12 @@ afterEach(() => {
 });
 
 describe("The Odds API · deportes US (NBA, NHL, MLB)", () => {
-  it("mapea NBA, NHL y MLB a sus sport keys oficiales", () => {
+  it("mapea NBA, NHL, MLB y NFL a sus sport keys oficiales", () => {
     expect(US_LEAGUE_TO_THE_ODDS_SPORT_KEY).toEqual({
       nba: "basketball_nba",
       nhl: "icehockey_nhl",
       mlb: "baseball_mlb",
+      nfl: "americanfootball_nfl",
     });
   });
 

@@ -336,4 +336,24 @@
   flex-direction: column;
   gap: 6px;
 }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-daily-parlay.is-embedded .pl-daily-style-btn {
+    min-block-size: 44px;
+    padding-inline: 8px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .pl-daily-parlay-actions > button {
+    min-block-size: 44px;
+  }
+
+  .pl-parlay-auto-summary {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
 }

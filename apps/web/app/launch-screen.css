@@ -202,25 +202,25 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .pl-launch-body {
-    animation: pl-launch-in 280ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+    animation: pl-launch-in 280ms var(--ease-out) 120ms both;
   }
   .pl-launch:not([data-confirmed]) .pl-launch-ring {
-    animation: pl-launch-spin 1.15s cubic-bezier(0.42, 0.14, 0.58, 0.86) infinite;
+    animation: pl-launch-spin 1.15s var(--ease-in-out) infinite;
   }
   .pl-launch:not([data-confirmed]) .pl-launch-iso {
     animation: pl-launch-pulse 1.8s ease-in-out infinite;
   }
   .pl-launch-status-text {
-    animation: pl-launch-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: pl-launch-fade-up 280ms var(--ease-out) both;
   }
   .pl-launch-slow {
-    transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 280ms;
+    transition: opacity 280ms var(--ease-out), visibility 0s linear 280ms;
   }
   .pl-launch-slow[data-visible] {
-    transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 280ms var(--ease-out);
   }
   .pl-launch-check {
-    animation: pl-launch-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms both;
+    animation: pl-launch-pop 320ms var(--ease-out) 120ms both;
   }
 }
 @keyframes pl-launch-in {

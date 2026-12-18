@@ -1,4 +1,4 @@
-import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts/client";
 import { redactDatasetForVisitor } from "./access-guard";
 import { groupMatchesByDayAndLeague } from "./club/home/home-model";
 import { MatchList } from "./components/MatchList";

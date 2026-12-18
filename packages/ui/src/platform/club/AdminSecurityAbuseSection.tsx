@@ -96,7 +96,7 @@ const DATE_TIME_FMT = new Intl.DateTimeFormat("es-MX", {
   month: "short",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
   timeZone: "America/Mexico_City",
 });
 

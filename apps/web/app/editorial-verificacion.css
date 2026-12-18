@@ -141,11 +141,6 @@
     border-color: var(--pl-border-strong);
   }
 
-  .pl-ed-link-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-ed-link-btn--primary {
     border-color: var(--pl-brand);
     background: var(--pl-brand);
@@ -158,37 +153,15 @@
   }
 
   .pl-ed-badge {
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
     min-block-size: 24px;
     padding: 2px 7px;
     border-radius: 6px;
     border: 0;
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
-  }
-
-  .pl-ed-badge--ok {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-ed-badge--miss {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-ed-badge--info {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
   }
 
   .pl-ed-badge-dot {
@@ -266,41 +239,13 @@
   }
 
   .pl-ed-league-btn {
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
     flex: 0 0 auto;
     min-block-size: 38px;
     min-inline-size: 44px;
-    padding: 0 12px;
-    border-radius: 8px;
-    border: 0;
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.8125rem;
     font-weight: 650;
     white-space: nowrap;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-ed-league-btn:hover {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-ed-league-btn[aria-pressed="true"] {
-    background: var(--pl-surface-active);
-    color: var(--pl-brand);
-  }
-
-  .pl-ed-league-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-ed-match-cell {
@@ -622,11 +567,6 @@
     cursor: pointer;
   }
 
-  .pl-ed-range:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
   .pl-ed-guarantees {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
@@ -759,15 +699,8 @@
 
   .pl-ver-input,
   .pl-ver-textarea {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 10px 12px;
-    border-radius: var(--radius-control, 8px);
     border: 1px solid var(--pl-border-strong);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 0.9375rem;
     line-height: 1.45;
     transition:
@@ -781,13 +714,6 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.875rem;
     overflow-wrap: anywhere;
-  }
-
-  .pl-ver-input:focus-visible,
-  .pl-ver-textarea:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-ver-input:user-invalid,
@@ -937,40 +863,25 @@
   }
 
   .pl-rp-pause-btn {
-    display: inline-flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     gap: 2px;
     min-block-size: 48px;
     min-inline-size: 44px;
     padding: 8px 12px;
     border-radius: var(--radius-control, 8px);
-    border: 0;
-    background: var(--pl-surface-elevated);
     color: var(--pl-text);
-    font: inherit;
     font-size: 0.875rem;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-rp-pause-btn:hover {
     background: var(--pl-surface-hover);
   }
 
+  .pl-ed-league-btn[aria-pressed="true"],
   .pl-rp-pause-btn[aria-pressed="true"] {
     background: var(--pl-surface-active);
     color: var(--pl-brand);
-  }
-
-  .pl-rp-pause-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-rp-pause-sub {
@@ -1000,35 +911,17 @@
   }
 
   .pl-rp-switch {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     gap: 8px;
-    min-block-size: 44px;
     min-inline-size: 96px;
     padding: 0 14px;
-    border-radius: 8px;
-    border: 0;
-    background: var(--pl-surface-elevated);
     color: var(--pl-text);
-    font: inherit;
     font-size: 0.8125rem;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-rp-switch[aria-checked="true"] {
     background: var(--pl-brand);
     color: var(--pl-on-primary, var(--on-primary));
-  }
-
-  .pl-rp-switch:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-rp-helplines {
@@ -1061,11 +954,6 @@
   .pl-rp-tel-btn:hover {
     background: var(--pl-surface-hover);
     border-color: var(--pl-brand);
-  }
-
-  .pl-rp-tel-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-rp-tel-btn--primary {
@@ -1160,11 +1048,6 @@
     text-align: start;
     cursor: pointer;
     touch-action: manipulation;
-  }
-
-  .pl-ed-faq-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-ed-faq-body {

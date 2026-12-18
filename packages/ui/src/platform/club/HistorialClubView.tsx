@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useId, useMemo, useState } from "react";
-import { canonicalGameHref } from "@pitchlab/contracts";
+import React, { Suspense, lazy, useCallback, useId, useMemo, useState } from "react";
+import { canonicalGameHref, pluralEs } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -17,15 +17,25 @@ import {
 } from "../../components/ui/primitives";
 import { LeagueBadge } from "../../sports-badges";
 import { formatOddsValue } from "../access-guard";
-import { DailyResultsCalendar } from "../components/DailyResultsCalendar";
 import { MaestroIcon } from "../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../components/PanelErrorBoundary";
+import {
+  formatShortIsoDay,
+  formatSignedPctValue,
+} from "../components/PublicRecordSummaryCard";
 import { AtmosphereStage, ClubWorkspaceShell } from "../components/ShellChrome";
 import { usePlatformActions, usePlatformCore } from "../platform-provider";
 import { buildModelDailyCalendar } from "../record-stats";
-import type { MatchPick, PlatformGame } from "../types";
+import type { PlatformGame } from "../types";
 import { DailyParlaysResultsSection } from "./DailyParlaysResultsSection";
 import { PicksWorkspaceNav } from "./picks/PicksWorkspaceNav";
-import { formatShortIsoDay, formatSignedPctValue } from "./record/PublicRecordSections";
+import {
+  decodeHistorialWire,
+  toHistorialAuditMatchPick,
+  type HistorialDecodedGame,
+  type HistorialDecodedPick,
+  type HistorialWirePayload,
+} from "./record/historial-wire";
 import {
   classifyMarketFamily,
   computePickEvPct,
@@ -35,6 +45,22 @@ import {
   type AuditPickStatus,
   type MarketFamilyTag,
 } from "./record/record-audit-helpers";
+
+const loadDailyResultsCalendar = () =>
+  import("../components/DailyResultsCalendar").then((mod) => ({
+    default: mod.DailyResultsCalendar,
+  }));
+const LazyDailyResultsCalendar = lazy(loadDailyResultsCalendar);
+
+let historialCalendarPrefetched = false;
+function prefetchDailyResultsCalendar(): void {
+  if (historialCalendarPrefetched) return;
+  historialCalendarPrefetched = true;
+  void loadDailyResultsCalendar().catch((err) => {
+    void err;
+    historialCalendarPrefetched = false;
+  });
+}
 
 type OutcomeFilter = "all" | AuditPickStatus;
 type BreakdownTab = "league" | "market";
@@ -84,9 +110,11 @@ export function groupRates<T>(
   return Array.from(m.values()).sort((a, b) => b.total - a.total);
 }
 
+const EMPTY_PLATFORM_GAMES: readonly PlatformGame[] = [];
+
 interface AuditedFinishedGame {
-  readonly game: PlatformGame;
-  readonly pick: MatchPick | undefined;
+  readonly game: HistorialDecodedGame;
+  readonly pick: HistorialDecodedPick | undefined;
   readonly auditStatus: AuditPickStatus;
   readonly family: MarketFamilyTag;
   readonly evPct: number | null;
@@ -94,7 +122,13 @@ interface AuditedFinishedGame {
   readonly href: string;
 }
 
-export function HistorialClubView(): React.JSX.Element {
+export interface HistorialClubViewProps {
+  readonly initialWire?: HistorialWirePayload;
+}
+
+export function HistorialClubView({
+  initialWire,
+}: HistorialClubViewProps = {}): React.JSX.Element {
   const uid = useId();
   const leagueSelectId = `${uid}-hist-league`;
   const marketSelectId = `${uid}-hist-market`;
@@ -117,14 +151,31 @@ export function HistorialClubView(): React.JSX.Element {
     return map;
   }, [dataset.leagues]);
 
+  const decodedWireGames = useMemo(
+    () => (initialWire ? decodeHistorialWire(initialWire) : null),
+    [initialWire],
+  );
+
+  const sourceGames = useMemo<readonly HistorialDecodedGame[]>(
+    () =>
+      decodedWireGames ??
+      dataset.games.filter(
+        (g): g is PlatformGame & { readonly status: "FT" } => g.status === "FT",
+      ),
+    [dataset.games, decodedWireGames],
+  );
+
   const finishedAudited = useMemo<AuditedFinishedGame[]>(
     () =>
-      dataset.games
-        .filter((g) => g.status === "FT")
+      sourceGames
+        .slice()
         .sort((a, b) => Date.parse(b.kickoffUtc) - Date.parse(a.kickoffUtc))
         .map((game) => {
           const pick = game.picks[0];
-          const auditStatus = resolveFinishedPickAuditStatus(pick, game.score);
+          const auditStatus = resolveFinishedPickAuditStatus(
+            pick ? toHistorialAuditMatchPick(game, pick, 0) : undefined,
+            game.score,
+          );
           const family: MarketFamilyTag = pick
             ? classifyMarketFamily({
                 market: pick.market,
@@ -137,7 +188,7 @@ export function HistorialClubView(): React.JSX.Element {
           const href = canonicalGameHref(game.league, game);
           return { game, pick, auditStatus, family, evPct, bookLabel, href };
         }),
-    [dataset.games],
+    [sourceGames],
   );
 
   const scoped = useMemo(
@@ -316,8 +367,12 @@ export function HistorialClubView(): React.JSX.Element {
       }
     >();
     for (const item of scoped) {
-      for (const pick of item.game.picks) {
-        const st = resolveFinishedPickAuditStatus(pick, item.game.score);
+      for (let i = 0; i < item.game.picks.length; i += 1) {
+        const pick = item.game.picks[i]!;
+        const st = resolveFinishedPickAuditStatus(
+          toHistorialAuditMatchPick(item.game, pick, i),
+          item.game.score,
+        );
         if (st === "pending") continue;
         const fam = classifyMarketFamily({
           market: pick.market,
@@ -366,7 +421,10 @@ export function HistorialClubView(): React.JSX.Element {
     (ym: string) =>
       buildModelDailyCalendar(
         decidedScoped
-          .filter((item): item is AuditedFinishedGame & { pick: MatchPick } => Boolean(item.pick))
+          .filter(
+            (item): item is AuditedFinishedGame & { pick: HistorialDecodedPick } =>
+              Boolean(item.pick),
+          )
           .map((item) => {
             const g = item.game;
             const scoreText = g.score ? `${g.score.home}–${g.score.away}` : "FT";
@@ -395,8 +453,8 @@ export function HistorialClubView(): React.JSX.Element {
         value: String(scoped.length),
         delta:
           league === "all"
-            ? `${byLeague.length} ligas · ${decidedScoped.length} calificados`
-            : `${decidedScoped.length} calificados`,
+            ? `${pluralEs(byLeague.length, "liga", "ligas")} · ${pluralEs(decidedScoped.length, "calificado", "calificados")}`
+            : pluralEs(decidedScoped.length, "calificado", "calificados"),
       },
       {
         id: "hit",
@@ -632,7 +690,11 @@ export function HistorialClubView(): React.JSX.Element {
                     : `Partidos terminados · ${listed.length}`
                 }
                 meta={
-                  <div data-historial-view-toggle="">
+                  <div
+                    data-historial-view-toggle=""
+                    onPointerEnter={prefetchDailyResultsCalendar}
+                    onFocus={prefetchDailyResultsCalendar}
+                  >
                     <SofascoreTabs
                       items={HISTORIAL_VIEW_TABS}
                       value={viewMode}
@@ -645,11 +707,30 @@ export function HistorialClubView(): React.JSX.Element {
               >
                 <div className="space-y-3">
                   {viewMode === "calendar" ? (
-                    <DailyResultsCalendar
-                      buildMonth={buildModelCalendar}
-                      mode="model"
-                      onNavigateItem={navigateTo}
-                    />
+                    <PanelErrorBoundary
+                      title="No pudimos cargar el calendario"
+                      resetKeys={[viewMode]}
+                    >
+                      <Suspense
+                        fallback={
+                          <div
+                            className="pl-skel-card rounded-2xl p-4"
+                            style={{ minBlockSize: "380px" }}
+                            role="status"
+                            aria-busy="true"
+                            aria-label="Cargando calendario de resultados"
+                          >
+                            <div className="pl-skel-bar h-5 w-40 rounded-md" />
+                          </div>
+                        }
+                      >
+                        <LazyDailyResultsCalendar
+                          buildMonth={buildModelCalendar}
+                          mode="model"
+                          onNavigateItem={navigateTo}
+                        />
+                      </Suspense>
+                    </PanelErrorBoundary>
                   ) : (
                     <>
                       <div
@@ -763,7 +844,8 @@ export function HistorialClubView(): React.JSX.Element {
 
             <aside className="pl-hist-rail" aria-label="Parlays y desglose de rendimiento">
               <DailyParlaysResultsSection
-                games={dataset.games}
+                games={initialWire ? EMPTY_PLATFORM_GAMES : dataset.games}
+                initialGradedDays={initialWire?.p}
                 oddsFormat={oddsFormat}
                 timeZone={userTimezone || "America/Mexico_City"}
                 compact
@@ -786,7 +868,7 @@ export function HistorialClubView(): React.JSX.Element {
                         ariaLabel="Agrupación del rendimiento"
                       />
                     ) : (
-                      <span>{activeBreakdownRows.length} mercados</span>
+                      <span>{pluralEs(activeBreakdownRows.length, "mercado", "mercados")}</span>
                     )
                   }
                 >

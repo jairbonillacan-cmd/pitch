@@ -51,3 +51,13 @@ La primera versión de esta ADR decía que solo 3 de 11 diálogos cerraban al to
 - Hay una sola implementación base de diálogo, y los demás heredan cierre, foco y animación.
 - El respaldo por rectángulo no se puede quitar mientras Safari no soporte `closedby`.
 - Prueba de que lo pendiente terminó: 0 `role="switch"` fuera de la primitiva, 0 `AbortController` usados solo como tiempo de espera y `lib` en `ES2023`.
+
+---
+
+## Enmienda (2026-12-16)
+
+- Complementada por **`ADR-069`** (y **`ADR-070`**): en CSS fuera de `ZONA PROTEGIDA` se adoptan primitivas `:where()` `(0,0,0)` dentro de `@layer components`, acotado estricto de `:hover` bajo `@media (hover: hover) and (pointer: fine)` (`103 → 0` sin guardia, `104` acotadas), transiciones y feedback `:active` condicionados a `prefers-reduced-motion: no-preference`, barras animadas en GPU con `scaleX` y `transform-origin: left center` (`.pl-acct-progress-fill`), `touch-action: manipulation` y foco visible `--focus-ring` (`B6` `cfdfd9ae`). Además, `no-unpinned-intl-datetime` y `no-window-in-usestate-init` refuerzan `hourCycle: "h23"` y determinismo SSR (`B4` `abad2bbc`).
+
+## Enmienda (2026-12-18)
+
+- **Cierre de P2.4 y estado real de P2.3 (`A4-web` `bb006d8a`, rama `polish/anti-slop-a-2026-12-18`):** se reemplazó `AbortController` + `setTimeout` por `AbortSignal.timeout()` en `apps/web/src/server/cortex.ts` y `market-alerts-copilot.ts` (`0` controladores solo-timeout en todo el repositorio) y se añadió `{ cause: err }` (retirando el cast `as Error`) en `apps/web/src/server/blog.ts`. En P2.3, la primitiva `packages/ui/src/components/ui/switch.tsx` ya renderiza `<input type="checkbox" role="switch" switch="">` y `HomeFilterBar.tsx` ya usa `<input type="checkbox" role="switch">`; únicamente restan `3` botones píldora `.pl-rp-switch` (`ClubResponsiblePlayView.tsx` ×2 y `ResponsiblePlayControls.tsx` ×1) y `lib: ES2023` (P2.5), ambos diferidos a Opción B.

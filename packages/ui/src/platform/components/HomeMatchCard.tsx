@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { canonicalGameHref, canonicalTeamHref, formatLiveClock, isLivePhaseActive, sportHasDraw, sportScoringUnit, type LiveScoreboardEntry } from "@pitchlab/contracts";
+import { canonicalGameHref, canonicalTeamHref, formatLiveClock, isLivePhaseActive, sportHasDraw, sportScoringUnit, type LiveScoreboardEntry } from "@pitchlab/contracts/client";
 import { getTeamColors } from "@pitchlab/sports-assets";
 import { LeagueBadge, PBar, ProbSplit, TeamBadge } from "../../sports";
 import { formatOddsValue, isPickUnlocked, isPreGameIntelUnlocked } from "../access-guard";

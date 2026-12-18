@@ -11,6 +11,8 @@ import {
   probabilityToFairOdds,
   toMarketPulseView,
   assertNotDemoInProduction,
+  isSafePublicLabel,
+  parseCanonicalPublicSlug,
   snapshotToMatchAnalyses,
   sportForLeague,
   sportHasDraw,
@@ -539,8 +541,16 @@ function applySealedRecordToMatch(
   };
 }
 
+export const CAUSALITY_RESCUE_FILE = "causality-rescue.json";
 const DATED_SNAPSHOT_RE = /^\d{4}-\d{2}-\d{2}\.json$/;
 const MAX_HISTORICAL_SNAPSHOTS_FOR_RESCUE = 8;
+
+interface StoredCausalityRescueEntryV6 {
+  readonly fileDay: string;
+  readonly generatedAtMs: number | null;
+  readonly status: string;
+  readonly payload: PreKickoffAnalysisPayloadV6;
+}
 
 interface CompactHistoricalRescueEntryV6 {
   readonly status: string;
@@ -582,6 +592,10 @@ interface GameReconciliationInputV6 {
 }
 
 const historicalDatedFileCache = new Map<string, CachedDatedSnapshotIndexV6>();
+const causalityRescueCache = new Map<
+  string,
+  { readonly mtime: number; readonly entries: ReadonlyMap<string, StoredCausalityRescueEntryV6> }
+>();
 const latestCausalityMetaCache = new Map<string, CachedLatestCausalityMetaV6>();
 const shellIndexReconciledCache = new Map<
   string,
@@ -596,7 +610,7 @@ function extractSlugFromTeamId(rawId: string): string {
   return dotIdx >= 0 ? rawId.slice(dotIdx + 1) : rawId;
 }
 
-function extractCompactPayloadFromRawAnalysis(
+export function extractCompactPayloadFromRawAnalysis(
   rawAnalysis: unknown,
   hasDraw: boolean,
 ): PreKickoffAnalysisPayloadV6 | null {
@@ -781,6 +795,93 @@ function readLatestCausalityMetaCached(
   }
 }
 
+function parseStoredCausalityRescueEntry(raw: unknown): StoredCausalityRescueEntryV6 | null {
+  if (!isPlainRecord(raw)) return null;
+  if (typeof raw.fileDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw.fileDay)) return null;
+  const generatedAtMs =
+    raw.generatedAtMs === null
+      ? null
+      : typeof raw.generatedAtMs === "number" && Number.isFinite(raw.generatedAtMs)
+        ? raw.generatedAtMs
+        : undefined;
+  if (generatedAtMs === undefined) return null;
+  if (typeof raw.status !== "string" || raw.status.length === 0) return null;
+  if (!isPlainRecord(raw.payload)) return null;
+  const inputsAsOfUtc = raw.payload.inputsAsOfUtc;
+  if (typeof inputsAsOfUtc !== "string" || inputsAsOfUtc.trim().length === 0) return null;
+  if (!isPlainRecord(raw.payload.probabilities) || !isPlainRecord(raw.payload.projection)) {
+    return null;
+  }
+  const pHome = parseStrictFiniteNumber(raw.payload.probabilities.pHome);
+  const pAway = parseStrictFiniteNumber(raw.payload.probabilities.pAway);
+  const rawPDraw = raw.payload.probabilities.pDraw;
+  const pDraw = rawPDraw === null ? null : parseStrictFiniteNumber(rawPDraw);
+  if (pHome === null || pAway === null || (rawPDraw !== null && pDraw === null)) return null;
+  const rawPOver25 = raw.payload.probabilities.pOver25;
+  const pOver25 = rawPOver25 !== undefined ? parseStrictFiniteNumber(rawPOver25) : null;
+  if (rawPOver25 !== undefined && pOver25 === null) return null;
+
+  const projHome = parseStrictFiniteNumber(raw.payload.projection.home);
+  const projAway = parseStrictFiniteNumber(raw.payload.projection.away);
+  const projTotal = parseStrictFiniteNumber(raw.payload.projection.total);
+  if (projHome === null || projAway === null || projTotal === null) return null;
+  const rawMargin = raw.payload.projection.margin;
+  const projMargin = rawMargin !== undefined ? parseStrictFiniteNumber(rawMargin) : null;
+  if (rawMargin !== undefined && projMargin === null) return null;
+
+  return {
+    fileDay: raw.fileDay,
+    generatedAtMs,
+    status: raw.status,
+    payload: {
+      inputsAsOfUtc,
+      probabilities: {
+        pHome,
+        pDraw,
+        pAway,
+        ...(pOver25 !== null ? { pOver25 } : {}),
+      },
+      projection: {
+        home: projHome,
+        away: projAway,
+        total: projTotal,
+        ...(projMargin !== null ? { margin: projMargin } : {}),
+      },
+    },
+  };
+}
+
+function readCausalityRescueFileCached(
+  leagueDir: string,
+): ReadonlyMap<string, StoredCausalityRescueEntryV6> | null {
+  const filePath = path.join(leagueDir, CAUSALITY_RESCUE_FILE);
+  const mtime = fileMtime(filePath);
+  if (mtime <= 0) {
+    causalityRescueCache.delete(filePath);
+    return null;
+  }
+  const cached = causalityRescueCache.get(filePath);
+  if (cached && cached.mtime === mtime) {
+    return cached.entries;
+  }
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (!isPlainRecord(raw) || raw.schemaVersion !== 1 || !isPlainRecord(raw.entries)) {
+      return null;
+    }
+    const entries = new Map<string, StoredCausalityRescueEntryV6>();
+    for (const [gameId, rawEntry] of Object.entries(raw.entries)) {
+      const parsed = parseStoredCausalityRescueEntry(rawEntry);
+      if (parsed) entries.set(gameId, parsed);
+    }
+    causalityRescueCache.set(filePath, { mtime, entries });
+    return entries;
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
 function findNewestCausalHistoricalRescuesFromDisk(
   leagueDir: string,
   targetKickoffsByGameId: ReadonlyMap<string, number>,
@@ -792,6 +893,42 @@ function findNewestCausalHistoricalRescuesFromDisk(
   let maxTargetKoMs = Number.NEGATIVE_INFINITY;
   for (const koMs of targetKickoffsByGameId.values()) {
     if (koMs > maxTargetKoMs) maxTargetKoMs = koMs;
+  }
+
+  const rescuedFileDay = new Map<string, string>();
+  const rescueSidecar = readCausalityRescueFileCached(leagueDir);
+  if (rescueSidecar) {
+    for (const [gameId, koMs] of targetKickoffsByGameId.entries()) {
+      const stored = rescueSidecar.get(gameId);
+      if (!stored) continue;
+      const fileDayMs = Date.parse(`${stored.fileDay}T00:00:00.000Z`);
+      if (
+        Number.isFinite(fileDayMs) &&
+        Number.isFinite(maxTargetKoMs) &&
+        fileDayMs - 36 * 3_600_000 > maxTargetKoMs
+      ) {
+        continue;
+      }
+      if (stored.generatedAtMs !== null && stored.generatedAtMs > koMs) continue;
+      const iaoMs = parseIsoUtcEpochMs(stored.payload.inputsAsOfUtc);
+      if (iaoMs === null || iaoMs > koMs) continue;
+      rescued.set(gameId, {
+        status: stored.status,
+        payload: {
+          inputsAsOfUtc: stored.payload.inputsAsOfUtc,
+          probabilities: {
+            pHome: stored.payload.probabilities.pHome,
+            pDraw: hasDraw ? (stored.payload.probabilities.pDraw ?? 0) : null,
+            pAway: stored.payload.probabilities.pAway,
+            ...(stored.payload.probabilities.pOver25 !== undefined
+              ? { pOver25: stored.payload.probabilities.pOver25 }
+              : {}),
+          },
+          projection: stored.payload.projection,
+        },
+      });
+      rescuedFileDay.set(gameId, stored.fileDay);
+    }
   }
 
   let datedFiles: string[];
@@ -807,10 +944,21 @@ function findNewestCausalHistoricalRescuesFromDisk(
     return rescued;
   }
 
+  if (datedFiles.length === 0) return rescued;
+
   const remaining = new Map(targetKickoffsByGameId);
   for (const fileName of datedFiles) {
     if (remaining.size === 0) break;
-    const fileDayMs = Date.parse(`${fileName.slice(0, 10)}T00:00:00.000Z`);
+    const fileDay = fileName.slice(0, 10);
+    let hasNewerCandidate = false;
+    for (const gameId of remaining.keys()) {
+      if ((rescuedFileDay.get(gameId) ?? "") < fileDay) {
+        hasNewerCandidate = true;
+        break;
+      }
+    }
+    if (!hasNewerCandidate) continue;
+    const fileDayMs = Date.parse(`${fileDay}T00:00:00.000Z`);
     if (
       Number.isFinite(fileDayMs) &&
       Number.isFinite(maxTargetKoMs) &&
@@ -821,12 +969,14 @@ function findNewestCausalHistoricalRescuesFromDisk(
     const idx = readDatedSnapshotIndexCached(path.join(leagueDir, fileName), hasDraw);
     if (!idx) continue;
     for (const [gameId, koMs] of Array.from(remaining.entries())) {
+      if ((rescuedFileDay.get(gameId) ?? "") >= fileDay) continue;
       if (idx.generatedAtMs !== null && idx.generatedAtMs > koMs) continue;
       const entry = idx.byGameId.get(gameId);
       if (!entry) continue;
       const iaoMs = parseIsoUtcEpochMs(entry.payload.inputsAsOfUtc);
       if (iaoMs !== null && iaoMs <= koMs) {
         rescued.set(gameId, entry);
+        rescuedFileDay.set(gameId, fileDay);
         remaining.delete(gameId);
       }
     }
@@ -1509,12 +1659,14 @@ export function clearSnapshotCausalityCachesForTests(): void {
   allSnapshotsMemo = null;
   shellIndexCache = null;
   shellLeagueMetaCache = null;
+  shellCalendarIndexCache = null;
   causalityCutDiskMemo = null;
   preKickoffSealLedger.clear();
   sealVersionByLeague.clear();
   sealLedgerGeneration = 0;
   leagueCausalityAuditCache.clear();
   historicalDatedFileCache.clear();
+  causalityRescueCache.clear();
   latestCausalityMetaCache.clear();
   shellIndexReconciledCache.clear();
   rawSnapshotCache.clear();
@@ -1543,11 +1695,13 @@ export interface ShellLeagueMeta {
   readonly upcomingDays: readonly string[];
   readonly leaderName?: string;
   readonly leaderPoints?: number;
+  readonly hasReferee?: boolean;
 }
 
 export interface CachedShellLeagueMetaEntry {
   readonly root: string;
   readonly mtime: number;
+  readonly size?: number;
   readonly leagues: Readonly<Record<string, ShellLeagueMeta>>;
 }
 
@@ -1571,8 +1725,357 @@ function isProductLeagueKey(raw: string): raw is ProductLeague {
   return PRODUCT_LEAGUE_SET.has(raw);
 }
 
+export interface ShellCalendarTeamSide {
+  readonly slug: string;
+  readonly name: string;
+  readonly shortName: string;
+}
+
+export interface ShellCalendarStandingTeam {
+  readonly teamId: string;
+  readonly name: string;
+  readonly shortName: string;
+}
+
+export interface ShellCalendarGame {
+  readonly id: string;
+  readonly league: LeagueId;
+  readonly sport: PlatformSport;
+  readonly status: "NS" | "FT" | "LIVE";
+  readonly day: string;
+  readonly kickoffUtc: string;
+  readonly hasForecast?: boolean;
+  readonly hasSignalOrPicks?: boolean;
+  readonly home: ShellCalendarTeamSide;
+  readonly away: ShellCalendarTeamSide;
+}
+
+export interface ShellCalendarLeagueData {
+  readonly league: LeagueId;
+  readonly leagueLabel: string;
+  readonly logoUrl?: string;
+  readonly sport: PlatformSport;
+  readonly season: string;
+  readonly roundLabel: string;
+  readonly generatedAt: string;
+  readonly leaderName?: string;
+  readonly leaderPoints?: number;
+  readonly standingTeams?: readonly ShellCalendarStandingTeam[];
+  readonly games: readonly ShellCalendarGame[];
+}
+
+export interface ShellCalendarLeagueEntry {
+  readonly state: SnapshotEnvelope["state"];
+  readonly data?: ShellCalendarLeagueData;
+}
+
+export interface CachedShellCalendarIndexEntry {
+  readonly root: string;
+  readonly mtime: number;
+  readonly size: number;
+  readonly leagues: Readonly<Record<string, ShellCalendarLeagueEntry>>;
+}
+
+interface ShellCalendarIndexDiskFile {
+  readonly schemaVersion: 1;
+  readonly root: string;
+  readonly indexMtime: number;
+  readonly indexSize: number;
+  readonly leagues: Record<string, ShellCalendarLeagueEntry>;
+}
+
 let shellIndexCache: CachedShellIndexEntry | null = null;
 let shellLeagueMetaCache: CachedShellLeagueMetaEntry | null = null;
+let shellCalendarIndexCache: CachedShellCalendarIndexEntry | null = null;
+const shellCalendarGameToLeagueCache = new WeakMap<
+  CachedShellCalendarIndexEntry,
+  ReadonlyMap<string, ProductLeague>
+>();
+const SHELL_INDEX_BUILT_AT_RE = /"builtAt"\s*:\s*"([^"]+)"/;
+
+function readShellIndexBuiltAtHeader(indexPath: string): string | null {
+  let fd = -1;
+  try {
+    fd = fs.openSync(indexPath, "r");
+    const buf = Buffer.allocUnsafe(256);
+    const bytesRead = fs.readSync(fd, buf, 0, 256, 0);
+    if (bytesRead <= 0) return null;
+    const match = SHELL_INDEX_BUILT_AT_RE.exec(buf.toString("utf8", 0, bytesRead));
+    return match?.[1] ?? null;
+  } catch (err) {
+    void err;
+    return null;
+  } finally {
+    if (fd >= 0) {
+      try {
+        fs.closeSync(fd);
+      } catch (closeErr) {
+        void closeErr;
+      }
+    }
+  }
+}
+
+function getShellCalendarGameToLeague(
+  entry: CachedShellCalendarIndexEntry,
+): ReadonlyMap<string, ProductLeague> {
+  const cached = shellCalendarGameToLeagueCache.get(entry);
+  if (cached) return cached;
+  const map = new Map<string, ProductLeague>();
+  for (const league of PRODUCT_LEAGUES) {
+    const games = entry.leagues[league]?.data?.games;
+    if (!games) continue;
+    for (let i = 0; i < games.length; i += 1) {
+      const id = games[i]?.id;
+      if (id && !map.has(id)) {
+        map.set(id, league);
+      }
+    }
+  }
+  shellCalendarGameToLeagueCache.set(entry, map);
+  return map;
+}
+
+function isValidShellRefereeName(rawRefName: string): boolean {
+  const trimmed = rawRefName.trim();
+  if (!trimmed || !isSafePublicLabel(trimmed)) return false;
+  const slug = trimmed
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 96)
+    .replace(/-+$/g, "");
+  return Boolean(slug && parseCanonicalPublicSlug(slug));
+}
+
+function shellCalendarIndexDiskPath(root: string): string {
+  return path.join(
+    os.tmpdir(),
+    `pitchlab-shell-calendar-index-v1-${sha256Hex(root).slice(0, 16)}.json`,
+  );
+}
+
+function buildShellCalendarIndexMap(
+  leagues: Readonly<Record<string, SnapshotEnvelope>>,
+): Record<string, ShellCalendarLeagueEntry> {
+  const out: Record<string, ShellCalendarLeagueEntry> = {};
+  for (const [leagueKey, env] of Object.entries(leagues)) {
+    if (!isProductLeagueKey(leagueKey) || !env) continue;
+    const data = env.data;
+    if (!data) {
+      out[leagueKey] = { state: env.state };
+      continue;
+    }
+    const leader = data.standings?.[0];
+    const standingTeams =
+      data.standings && data.standings.length > 0
+        ? data.standings.map((row) => ({
+            teamId: row.teamId,
+            name: row.name,
+            shortName: row.shortName,
+          }))
+        : undefined;
+    const games: ShellCalendarGame[] = data.games.map((g) => {
+      const hasSignalOrPicks = Boolean(g.x12 || g.projection || (g.picks?.length ?? 0) > 0);
+      return {
+        id: g.id,
+        league: g.league,
+        sport: g.sport,
+        status: g.status,
+        day: g.day,
+        kickoffUtc: g.kickoffUtc,
+        ...(g.hasForecast !== undefined ? { hasForecast: g.hasForecast } : {}),
+        ...(hasSignalOrPicks ? { hasSignalOrPicks: true } : {}),
+        home: { slug: g.home.slug, name: g.home.name, shortName: g.home.shortName },
+        away: { slug: g.away.slug, name: g.away.name, shortName: g.away.shortName },
+      };
+    });
+    out[leagueKey] = {
+      state: env.state,
+      data: {
+        league: data.league,
+        leagueLabel: data.leagueLabel,
+        ...(data.logoUrl ? { logoUrl: data.logoUrl } : {}),
+        sport: data.sport,
+        season: data.season,
+        roundLabel: data.roundLabel,
+        generatedAt: data.generatedAt,
+        ...(leader?.name ? { leaderName: leader.name } : {}),
+        ...(leader?.points !== undefined ? { leaderPoints: leader.points } : {}),
+        ...(standingTeams ? { standingTeams } : {}),
+        games,
+      },
+    };
+  }
+  return out;
+}
+
+function isValidShellCalendarTeamSide(value: unknown): value is ShellCalendarTeamSide {
+  return (
+    isPlainRecord(value) &&
+    typeof value.slug === "string" &&
+    typeof value.name === "string" &&
+    typeof value.shortName === "string"
+  );
+}
+
+function isValidShellCalendarStandingTeam(value: unknown): value is ShellCalendarStandingTeam {
+  return (
+    isPlainRecord(value) &&
+    typeof value.teamId === "string" &&
+    typeof value.name === "string" &&
+    typeof value.shortName === "string"
+  );
+}
+
+function isValidShellCalendarSport(value: unknown): value is PlatformSport {
+  return (
+    value === "football" ||
+    value === "basketball" ||
+    value === "american-football" ||
+    value === "ice-hockey" ||
+    value === "baseball"
+  );
+}
+
+function isValidShellCalendarGame(value: unknown): value is ShellCalendarGame {
+  if (!isPlainRecord(value)) return false;
+  return (
+    typeof value.id === "string" &&
+    typeof value.league === "string" &&
+    isProductLeagueKey(value.league) &&
+    isValidShellCalendarSport(value.sport) &&
+    (value.status === "NS" || value.status === "FT" || value.status === "LIVE") &&
+    typeof value.day === "string" &&
+    typeof value.kickoffUtc === "string" &&
+    (value.hasForecast === undefined || typeof value.hasForecast === "boolean") &&
+    (value.hasSignalOrPicks === undefined || typeof value.hasSignalOrPicks === "boolean") &&
+    isValidShellCalendarTeamSide(value.home) &&
+    isValidShellCalendarTeamSide(value.away)
+  );
+}
+
+function isValidShellCalendarLeagueData(value: unknown): value is ShellCalendarLeagueData {
+  if (!isPlainRecord(value)) return false;
+  if (
+    typeof value.league !== "string" ||
+    !isProductLeagueKey(value.league) ||
+    typeof value.leagueLabel !== "string" ||
+    (value.logoUrl !== undefined && typeof value.logoUrl !== "string") ||
+    !isValidShellCalendarSport(value.sport) ||
+    typeof value.season !== "string" ||
+    typeof value.roundLabel !== "string" ||
+    typeof value.generatedAt !== "string" ||
+    (value.leaderName !== undefined && typeof value.leaderName !== "string") ||
+    (value.leaderPoints !== undefined && typeof value.leaderPoints !== "number") ||
+    !Array.isArray(value.games)
+  ) {
+    return false;
+  }
+  if (value.standingTeams !== undefined) {
+    if (!Array.isArray(value.standingTeams)) return false;
+    for (let i = 0; i < value.standingTeams.length; i += 1) {
+      if (!isValidShellCalendarStandingTeam(value.standingTeams[i])) return false;
+    }
+  }
+  for (let i = 0; i < value.games.length; i += 1) {
+    if (!isValidShellCalendarGame(value.games[i])) return false;
+  }
+  return true;
+}
+
+function isValidShellCalendarLeagueEntry(value: unknown): value is ShellCalendarLeagueEntry {
+  if (!isPlainRecord(value)) return false;
+  if (value.state !== "ready" && value.state !== "empty" && value.state !== "error") {
+    return false;
+  }
+  return value.data === undefined || isValidShellCalendarLeagueData(value.data);
+}
+
+function readPrebuiltShellCalendarIndexFile(
+  root: string,
+  indexMtime: number,
+  indexSize: number,
+): CachedShellCalendarIndexEntry | null {
+  if (indexMtime <= 0 || indexSize <= 0) return null;
+  const prebuiltPath = path.join(root, "shell-calendar-index.json");
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(prebuiltPath, "utf8"));
+    if (
+      !isPlainRecord(raw) ||
+      raw.schemaVersion !== 1 ||
+      raw.indexSize !== indexSize ||
+      !isPlainRecord(raw.leagues)
+    ) {
+      return null;
+    }
+    if (typeof raw.indexBuiltAt === "string" && raw.indexBuiltAt.length > 0) {
+      const headerBuiltAt = readShellIndexBuiltAtHeader(path.join(root, "shell-index.json"));
+      if (headerBuiltAt !== raw.indexBuiltAt) {
+        return null;
+      }
+    }
+    const leagues: Record<string, ShellCalendarLeagueEntry> = {};
+    for (const [k, entry] of Object.entries(raw.leagues)) {
+      if (!isProductLeagueKey(k) || !isValidShellCalendarLeagueEntry(entry)) {
+        return null;
+      }
+      leagues[k] = entry;
+    }
+    return { root, mtime: indexMtime, size: indexSize, leagues };
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+function readShellCalendarIndexDiskFile(
+  root: string,
+  indexMtime: number,
+  indexSize: number,
+): CachedShellCalendarIndexEntry | null {
+  if (indexMtime <= 0 || indexSize <= 0) return null;
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(shellCalendarIndexDiskPath(root), "utf8"));
+    if (!isPlainRecord(raw)) return null;
+    if (
+      raw.schemaVersion !== 1 ||
+      raw.root !== root ||
+      raw.indexMtime !== indexMtime ||
+      raw.indexSize !== indexSize ||
+      !isPlainRecord(raw.leagues)
+    ) {
+      return null;
+    }
+    const leagues: Record<string, ShellCalendarLeagueEntry> = {};
+    for (const [k, entry] of Object.entries(raw.leagues)) {
+      if (!isProductLeagueKey(k) || !isValidShellCalendarLeagueEntry(entry)) {
+        return null;
+      }
+      leagues[k] = entry;
+    }
+    return { root, mtime: indexMtime, size: indexSize, leagues };
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
+function persistShellCalendarIndexDiskFile(entry: CachedShellCalendarIndexEntry): void {
+  try {
+    writeJsonFileAtomic(shellCalendarIndexDiskPath(entry.root), {
+      schemaVersion: 1,
+      root: entry.root,
+      indexMtime: entry.mtime,
+      indexSize: entry.size,
+      leagues: entry.leagues,
+    } satisfies ShellCalendarIndexDiskFile);
+  } catch (err) {
+    void err;
+  }
+}
 
 function shellLeagueMetaDiskPath(): string {
   return path.join(os.tmpdir(), "pitchlab-shell-league-meta-v1.json");
@@ -1590,8 +2093,12 @@ function buildShellLeagueMetaMap(
     let upcomingCount = 0;
     let finishedCount = 0;
     let hasLive = false;
+    let hasReferee = false;
     const upcomingDaysSet = new Set<string>();
     for (const game of data.games) {
+      if (!hasReferee && isValidShellRefereeName(game.referee ?? game.matchContext?.referee ?? "")) {
+        hasReferee = true;
+      }
       if (game.status === "FT") {
         finishedCount += 1;
         continue;
@@ -1618,6 +2125,7 @@ function buildShellLeagueMetaMap(
       upcomingDays: Array.from(upcomingDaysSet).sort(),
       ...(leader?.name ? { leaderName: leader.name } : {}),
       ...(leader?.points !== undefined ? { leaderPoints: leader.points } : {}),
+      hasReferee,
     };
   }
   return out;
@@ -1633,7 +2141,8 @@ function isValidShellLeagueMeta(value: unknown): value is ShellLeagueMeta {
     typeof value.upcomingCount === "number" &&
     typeof value.finishedCount === "number" &&
     typeof value.hasLive === "boolean" &&
-    Array.isArray(value.upcomingDays)
+    Array.isArray(value.upcomingDays) &&
+    (value.hasReferee === undefined || typeof value.hasReferee === "boolean")
   );
 }
 
@@ -1652,6 +2161,7 @@ function extractValidShellLeagueMetaMap(
 function readPrebuiltShellLeagueMetaFile(
   root: string,
   indexMtime: number,
+  indexSize: number,
 ): CachedShellLeagueMetaEntry | null {
   if (indexMtime <= 0) return null;
   const metaPath = path.join(root, "shell-league-meta.json");
@@ -1662,16 +2172,33 @@ function readPrebuiltShellLeagueMetaFile(
     if (!isPlainRecord(raw) || raw.schemaVersion !== 1 || !isPlainRecord(raw.leagues)) {
       return null;
     }
-    const matchesMtime =
-      (typeof raw.indexMtime === "number" && raw.indexMtime === indexMtime) ||
-      (raw.indexMtime === undefined && metaMtime >= indexMtime);
-    if (!matchesMtime) {
-      return null;
+    if (typeof raw.indexSize === "number") {
+      if (indexSize <= 0 || raw.indexSize !== indexSize) {
+        return null;
+      }
+      if (typeof raw.indexBuiltAt === "string" && raw.indexBuiltAt.length > 0) {
+        const headerBuiltAt = readShellIndexBuiltAtHeader(path.join(root, "shell-index.json"));
+        if (headerBuiltAt !== raw.indexBuiltAt) {
+          return null;
+        }
+      }
+    } else {
+      const matchesMtime =
+        (typeof raw.indexMtime === "number" && raw.indexMtime === indexMtime) ||
+        (raw.indexMtime === undefined && metaMtime >= indexMtime);
+      if (!matchesMtime) {
+        return null;
+      }
+      if (typeof raw.root === "string" && raw.root.length > 0 && raw.root !== root && metaMtime < indexMtime) {
+        return null;
+      }
     }
-    if (typeof raw.root === "string" && raw.root.length > 0 && raw.root !== root && metaMtime < indexMtime) {
-      return null;
-    }
-    return { root, mtime: indexMtime, leagues: extractValidShellLeagueMetaMap(raw.leagues) };
+    return {
+      root,
+      mtime: indexMtime,
+      size: indexSize,
+      leagues: extractValidShellLeagueMetaMap(raw.leagues),
+    };
   } catch (err) {
     void err;
     return null;
@@ -1730,23 +2257,120 @@ function readFreshShellIndex(root: string): CachedShellIndexEntry | null {
   return null;
 }
 
+export function peekWarmShellIndexEntry(): CachedShellIndexEntry | null {
+  if (!shellIndexCache) return null;
+  const root = resolveSnapshotsRoot();
+  if (shellIndexCache.root !== root) return null;
+  const mtime = getCachedFileMtimeMs(path.join(root, "shell-index.json"));
+  if (mtime <= 0 || shellIndexCache.mtime !== mtime) return null;
+  return shellIndexCache;
+}
+
 export function readShellIndexEntryFast(): CachedShellIndexEntry | null {
   return readFreshShellIndex(resolveSnapshotsRoot());
 }
 
+export function readShellCalendarIndexFast(): CachedShellCalendarIndexEntry | null {
+  const root = resolveSnapshotsRoot();
+  const indexPath = path.join(root, "shell-index.json");
+  const ttlMs = getEffectiveStampTtlMs();
+  const mtime = getCachedFileMtimeMs(indexPath);
+  if (mtime <= 0) {
+    shellCalendarIndexCache = null;
+    return null;
+  }
+  if (
+    ttlMs > 0 &&
+    shellCalendarIndexCache &&
+    shellCalendarIndexCache.root === root &&
+    shellCalendarIndexCache.mtime === mtime
+  ) {
+    return shellCalendarIndexCache;
+  }
+  const { mtimeMs: exactMtime, size: indexSize } = safeStatMtimeAndSize(indexPath);
+  if (exactMtime <= 0 || indexSize <= 0) {
+    shellCalendarIndexCache = null;
+    return null;
+  }
+  if (
+    shellCalendarIndexCache &&
+    shellCalendarIndexCache.root === root &&
+    shellCalendarIndexCache.mtime === exactMtime &&
+    shellCalendarIndexCache.size === indexSize
+  ) {
+    return shellCalendarIndexCache;
+  }
+  if (shellIndexCache && shellIndexCache.root === root && shellIndexCache.mtime === exactMtime) {
+    const entry: CachedShellCalendarIndexEntry = {
+      root,
+      mtime: exactMtime,
+      size: indexSize,
+      leagues: buildShellCalendarIndexMap(shellIndexCache.leagues),
+    };
+    shellCalendarIndexCache = entry;
+    persistShellCalendarIndexDiskFile(entry);
+    return entry;
+  }
+  const fromPrebuilt = readPrebuiltShellCalendarIndexFile(root, exactMtime, indexSize);
+  if (fromPrebuilt) {
+    shellCalendarIndexCache = fromPrebuilt;
+    return fromPrebuilt;
+  }
+  const fromDisk = readShellCalendarIndexDiskFile(root, exactMtime, indexSize);
+  if (fromDisk) {
+    shellCalendarIndexCache = fromDisk;
+    return fromDisk;
+  }
+  const fullIndex = readFreshShellIndex(root);
+  if (!fullIndex) return null;
+  const resolvedSize =
+    fullIndex.mtime === exactMtime ? indexSize : safeStatMtimeAndSize(indexPath).size;
+  const entry: CachedShellCalendarIndexEntry = {
+    root,
+    mtime: fullIndex.mtime,
+    size: resolvedSize > 0 ? resolvedSize : indexSize,
+    leagues: buildShellCalendarIndexMap(fullIndex.leagues),
+  };
+  shellCalendarIndexCache = entry;
+  if (resolvedSize > 0) {
+    persistShellCalendarIndexDiskFile(entry);
+  }
+  return entry;
+}
+
 export function readShellLeagueIndexMetaFast(): CachedShellLeagueMetaEntry | null {
   const root = resolveSnapshotsRoot();
-  const mtime = fileMtime(path.join(root, "shell-index.json"));
-  if (!mtime) {
+  const indexPath = path.join(root, "shell-index.json");
+  const ttlMs = getEffectiveStampTtlMs();
+  const cachedMtime = getCachedFileMtimeMs(indexPath);
+  if (cachedMtime <= 0) {
     shellLeagueMetaCache = null;
     return null;
   }
-  if (shellLeagueMetaCache && shellLeagueMetaCache.root === root && shellLeagueMetaCache.mtime === mtime) {
+  if (
+    ttlMs > 0 &&
+    shellLeagueMetaCache &&
+    shellLeagueMetaCache.root === root &&
+    shellLeagueMetaCache.mtime === cachedMtime
+  ) {
+    return shellLeagueMetaCache;
+  }
+  const { mtimeMs: mtime, size: indexSize } = safeStatMtimeAndSize(indexPath);
+  if (mtime <= 0 || indexSize <= 0) {
+    shellLeagueMetaCache = null;
+    return null;
+  }
+  if (
+    shellLeagueMetaCache &&
+    shellLeagueMetaCache.root === root &&
+    shellLeagueMetaCache.mtime === mtime &&
+    shellLeagueMetaCache.size === indexSize
+  ) {
     return shellLeagueMetaCache;
   }
   if (shellIndexCache && shellIndexCache.root === root && shellIndexCache.mtime === mtime) {
     const leagues = buildShellLeagueMetaMap(shellIndexCache.leagues);
-    shellLeagueMetaCache = { root, mtime, leagues };
+    shellLeagueMetaCache = { root, mtime, size: indexSize, leagues };
     writeJsonFileAtomic(shellLeagueMetaDiskPath(), {
       schemaVersion: 1,
       root,
@@ -1755,24 +2379,24 @@ export function readShellLeagueIndexMetaFast(): CachedShellLeagueMetaEntry | nul
     } satisfies ShellLeagueMetaDiskFile);
     return shellLeagueMetaCache;
   }
-  const fromPrebuilt = readPrebuiltShellLeagueMetaFile(root, mtime);
+  const fromPrebuilt = readPrebuiltShellLeagueMetaFile(root, mtime, indexSize);
   if (fromPrebuilt) {
     shellLeagueMetaCache = fromPrebuilt;
     return fromPrebuilt;
   }
   const fromDisk = readShellLeagueMetaDiskFile(root, mtime);
   if (fromDisk) {
-    shellLeagueMetaCache = fromDisk;
-    return fromDisk;
+    shellLeagueMetaCache = { ...fromDisk, size: indexSize };
+    return shellLeagueMetaCache;
   }
   const fullIndex = readFreshShellIndex(root);
   if (!fullIndex) return null;
   const leagues = buildShellLeagueMetaMap(fullIndex.leagues);
-  shellLeagueMetaCache = { root, mtime, leagues };
+  shellLeagueMetaCache = { root, mtime: fullIndex.mtime, size: indexSize, leagues };
   writeJsonFileAtomic(shellLeagueMetaDiskPath(), {
     schemaVersion: 1,
     root,
-    indexMtime: mtime,
+    indexMtime: fullIndex.mtime,
     leagues,
   } satisfies ShellLeagueMetaDiskFile);
   return shellLeagueMetaCache;
@@ -1781,9 +2405,9 @@ export function readShellLeagueIndexMetaFast(): CachedShellLeagueMetaEntry | nul
 export function findLeagueForGameIdInSnapshots(gameId: string): ProductLeague | null {
   if (!gameId) return null;
   const root = resolveSnapshotsRoot();
-  const precompiled = readFreshShellIndex(root);
-  if (precompiled) {
-    const indexed = precompiled.gameToLeague.get(gameId);
+  const warmShell = peekWarmShellIndexEntry();
+  if (warmShell) {
+    const indexed = warmShell.gameToLeague.get(gameId);
     if (indexed) {
       return indexed;
     }
@@ -1796,19 +2420,33 @@ export function findLeagueForGameIdInSnapshots(gameId: string): ProductLeague | 
       }
     }
   }
-  for (const league of PRODUCT_LEAGUES) {
-    const env = precompiled?.leagues[league] ?? loadLeagueSnapshotEnvelope(league);
-    if (env?.state === "ready" && env.data?.games.some((g) => g.id === gameId)) {
-      return league;
+  const calIndex = warmShell ? null : readShellCalendarIndexFast();
+  if (calIndex) {
+    const indexed = getShellCalendarGameToLeague(calIndex).get(gameId);
+    if (indexed) {
+      return indexed;
     }
-    if (precompiled) {
-      const latestPath = path.join(root, league, "latest.json");
-      const latestM = fileMtime(latestPath);
-      if (latestM > precompiled.mtime) {
-        const freshEnv = loadLeagueSnapshotEnvelope(league);
-        if (freshEnv.state === "ready" && freshEnv.data?.games.some((g) => g.id === gameId)) {
-          return league;
-        }
+  }
+  const indexMtime = warmShell?.mtime ?? calIndex?.mtime ?? 0;
+  for (const league of PRODUCT_LEAGUES) {
+    const inIndex = warmShell
+      ? warmShell.leagues[league] !== undefined
+      : calIndex
+        ? calIndex.leagues[league] !== undefined
+        : false;
+    if (!inIndex) {
+      const env = loadLeagueSnapshotEnvelope(league);
+      if (env.state === "ready" && env.data?.games.some((g) => g.id === gameId)) {
+        return league;
+      }
+      continue;
+    }
+    const latestPath = path.join(root, league, "latest.json");
+    const latestM = getCachedFileMtimeMs(latestPath);
+    if (latestM > indexMtime) {
+      const freshEnv = loadLeagueSnapshotEnvelope(league);
+      if (freshEnv.state === "ready" && freshEnv.data?.games.some((g) => g.id === gameId)) {
+        return league;
       }
     }
   }

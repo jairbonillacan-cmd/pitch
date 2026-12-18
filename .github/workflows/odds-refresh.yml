@@ -13,6 +13,9 @@ on:
     - cron: "0 8 * * 0,6"
     - cron: "30 11,13,15,17,19,21,23 * * 0,6"
     - cron: "30 0,2 * * 0,1"
+    # Cierres T-15m/T-60m antes de bloques pico de inicio (reduce mediana de cierre Pinnacle <= 15 min)
+    - cron: "45 12,14,16,17,19,20,22 * * 0,6"
+    - cron: "45 19,23 * * 1,2,3,4,5"
   workflow_dispatch:
     inputs:
       window:
@@ -94,9 +97,18 @@ jobs:
           if [ "${{ inputs.odds_only }}" = "true" ]; then
             ODDS_ONLY_ARG="--odds-only"
           fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              45\ *)
+                WINDOW_ARG="--window=prekickoff"
+                ODDS_ONLY_ARG="--odds-only"
+                ;;
+            esac
+          fi
           pnpm --filter @pitchlab/ingest odds:refresh "$WINDOW_ARG" $FORCE_ARG $ODDS_ONLY_ARG --skip-tier1-cups
 
       - name: Refrescar momios de copas Tier 1 y expansión (--odds-only)
+        if: github.event_name != 'schedule' || !startsWith(github.event.schedule, '45 ')
         continue-on-error: true
         env:
           BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
@@ -114,6 +126,9 @@ jobs:
 
       - name: Actualizar el índice derivado
         run: pnpm --filter @pitchlab/ingest snapshot:shell-index
+
+      - name: Precompilar catálogos compactos derivados (member/visitor)
+        run: pnpm --filter @pitchlab/web snapshots:derived-catalogs
 
       - name: Respaldo de Salud de datos ante caída abrupta
         if: failure()
@@ -137,7 +152,7 @@ jobs:
           git config user.email "bot@pitchlab.app"
 
           DATA_CHANGED="false"
-          if ! git diff --quiet -- data/odds_timeseries data/snapshots || [ -n "$(git ls-files --others --exclude-standard data/odds_timeseries data/snapshots)" ]; then
+          if ! git diff --quiet -- data/odds_timeseries data/snapshots data/derived || [ -n "$(git ls-files --others --exclude-standard data/odds_timeseries data/snapshots data/derived)" ]; then
             DATA_CHANGED="true"
           fi
 
@@ -147,7 +162,7 @@ jobs:
           fi
 
           if [ "$DATA_CHANGED" = "true" ] || [ "$ALERT_CHANGED" = "true" ]; then
-            git add data/odds_timeseries data/snapshots data/health
+            git add data/odds_timeseries data/snapshots data/derived data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(momios): actualizar cuotas verificadas, copas Tier 1, NBA rich y salud"
               STRAY_DIRTY="$(git status --short --untracked-files=no)"

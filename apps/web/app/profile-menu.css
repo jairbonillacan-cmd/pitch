@@ -77,9 +77,16 @@ html[data-theme="light"] .pl-profile-menu {
 
 .pl-profile-menu-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 11px;
   padding: 9px 10px 8px;
+}
+
+.pl-profile-menu .pl-avatar-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 a.pl-profile-menu-head--link {
@@ -92,8 +99,10 @@ a.pl-profile-menu-head--link {
   transition: background-color var(--time-fast) ease;
 }
 
-a.pl-profile-menu-head--link:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  a.pl-profile-menu-head--link:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 a.pl-profile-menu-head--link[aria-current="page"] {
@@ -136,7 +145,8 @@ a.pl-profile-menu-head--link[aria-current="page"] {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-width: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -145,6 +155,8 @@ a.pl-profile-menu-head--link[aria-current="page"] {
 .pl-profile-menu-sub {
   display: block;
   margin-top: 2px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: 0.78rem;
   line-height: 1.35;
   color: var(--pl-text-muted);
@@ -219,9 +231,11 @@ a.pl-profile-menu-head--link[aria-current="page"] {
   color: var(--pl-text-muted);
 }
 
-.pl-profile-menu-group a:hover,
-.pl-profile-menu-logout:hover {
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-profile-menu-group a:hover,
+  .pl-profile-menu-logout:hover {
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-profile-menu-group a[aria-current="page"] {
@@ -394,9 +408,11 @@ a.pl-profile-menu-head--link[aria-current="page"] {
     cursor: pointer;
   }
 
-  .pl-profile-menu-close:hover {
-    color: var(--pl-text);
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-profile-menu-close:hover {
+      color: var(--pl-text);
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-profile-menu-setting--mobile-only {
@@ -437,6 +453,21 @@ a.pl-profile-menu-head--link[aria-current="page"] {
       translate: 0 28px;
       scale: 1;
     }
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-profile-menu-cta {
+    min-block-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.pl-profile-menu-head--link:active,
+  .pl-profile-menu-cta:active:not(:disabled),
+  .pl-profile-menu-logout:active:not(:disabled),
+  .pl-profile-menu-close:active:not(:disabled) {
+    transform: scale(0.985);
   }
 }
 }

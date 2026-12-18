@@ -19,6 +19,7 @@ import { isCredibleClvPct } from "@pitchlab/ui/record-stats";
 import type { PlatformDataset, PlatformGame } from "@pitchlab/ui/types";
 import { buildServerRawPlatformDataset } from "./platform-data";
 import { indexGameKickoffs } from "./game-kickoff";
+import { getPureModelPreKickoffAnchorV6 } from "./outlook";
 
 const SHARP_CLOSING_BOOK_PRIORITY: Readonly<Record<string, number>> = {
   pinnacle: 3,
@@ -1066,20 +1067,29 @@ export function buildEnginePreKickoffProbsFromDatasetV6(
   const byEvent: Record<string, EnginePreKickoffEventProbsV6> = {};
   for (const game of dataset.games) {
     if (game.hasForecast === false || !game.x12) continue;
+    const pureModel = getPureModelPreKickoffAnchorV6(game.id);
+    const x12Src = pureModel?.x12 ?? game.x12;
     const probs: Record<string, number> = {
-      pHome: game.x12[0],
-      pDraw: game.x12[1],
-      pAway: game.x12[2],
+      pHome: x12Src[0],
+      pDraw: x12Src[1],
+      pAway: x12Src[2],
     };
-    for (const row of game.markets) {
-      if (!(row.p > 0 && row.p < 1)) continue;
-      const norm = normalizeClosingSelectionAndLine(row.market, row.selection, row.line);
-      if (norm.market === "btts" && norm.selection === "yes") {
-        probs.pBttsYes = row.p;
-      } else if (norm.market === "totals" && norm.selection === "over" && norm.lineKey) {
-        const lineNum = parseStrictFiniteNumber(norm.lineKey);
-        if (lineNum !== null) {
-          probs[`pOver${lineNum.toFixed(1).replace(".", "")}`] = row.p;
+    if (pureModel?.soccerModelMarkets) {
+      probs.pBttsYes = pureModel.soccerModelMarkets.btts.yes;
+      probs.pOver15 = pureModel.soccerModelMarkets.totals_1_5.over;
+      probs.pOver25 = pureModel.soccerModelMarkets.totals_2_5.over;
+      probs.pOver35 = pureModel.soccerModelMarkets.totals_3_5.over;
+    } else {
+      for (const row of game.markets) {
+        if (!(row.p > 0 && row.p < 1)) continue;
+        const norm = normalizeClosingSelectionAndLine(row.market, row.selection, row.line);
+        if (norm.market === "btts" && norm.selection === "yes") {
+          probs.pBttsYes = row.p;
+        } else if (norm.market === "totals" && norm.selection === "over" && norm.lineKey) {
+          const lineNum = parseStrictFiniteNumber(norm.lineKey);
+          if (lineNum !== null) {
+            probs[`pOver${lineNum.toFixed(1).replace(".", "")}`] = row.p;
+          }
         }
       }
     }

@@ -19,10 +19,16 @@ import { GET as screenerGET } from "../app/api/picks/screener/route";
 import { resetScrapingVelocityForTests } from "../src/server/api-guards";
 import {
   clearPlatformDataCachesForTests,
+  getCompactCatalogDiskPathForTests,
+  getPlatformDataFilesStamp,
+  getShellExtendDiskPathForTests,
+  loadExtendedShellSerializedBuffer,
   loadExtendedShellSerializedJson,
   loadGameDetail,
   loadGameSummary,
   loadInitialShellDatasetForAccess,
+  loadLeagueStandings,
+  loadScreenerApiPage,
   loadServerPicksCatalogsForScreener,
   loadShellPlayerProps,
   withoutGameDetail,
@@ -36,9 +42,12 @@ import { resetRateLimitsForTests } from "../src/server/request-security";
 import {
   clearSnapshotCausalityCachesForTests,
   getCachedLeagueCausalityAuditV6,
+  invalidateSnapshotsStampCache,
   loadAllActiveLeagueSnapshots,
   loadLeagueSnapshotEnvelope,
   readShellIndexEntryFast,
+  resolveSnapshotsRoot,
+  setSnapshotsStampTtlMsForTests,
 } from "../src/server/snapshots";
 import type { ViewerAccess } from "../src/server/viewer-access";
 
@@ -558,5 +567,314 @@ describe("API wire compression, shell pruning, snapshot cut, props fast-scan and
       expect(g.home.form?.length).toBeGreaterThan(0);
       expect(g.away.form?.length).toBeGreaterThan(0);
     }
+  });
+
+  it("os.tmpdir() L2 compact catalog cache separa estrictamente member vs visitor y rechaza tampering (Cero-Fuga)", async () => {
+    clearSnapshotCausalityCachesForTests();
+    clearPlatformDataCachesForTests();
+
+    const memberPath = getCompactCatalogDiskPathForTests(true);
+    const visitorPath = getCompactCatalogDiskPathForTests(false);
+    expect(memberPath).not.toBe(visitorPath);
+    expect(path.basename(memberPath)).toMatch(/^pitchlab-compact-cat-v1-m-[0-9a-f]{16}\.json$/);
+    expect(path.basename(visitorPath)).toMatch(/^pitchlab-compact-cat-v1-v-[0-9a-f]{16}\.json$/);
+    expect(fs.existsSync(memberPath)).toBe(false);
+    expect(fs.existsSync(visitorPath)).toBe(false);
+
+    const memberCold = await loadServerPicksCatalogsForScreener({ fullAccess: true });
+    expect(Object.keys(memberCold).length).toBeGreaterThan(0);
+    expect(fs.existsSync(memberPath)).toBe(true);
+    expect(fs.existsSync(visitorPath)).toBe(false);
+
+    const memberRaw = JSON.parse(fs.readFileSync(memberPath, "utf8")) as {
+      schemaVersion: number;
+      accessMode: string;
+      root: string;
+      entries: Record<string, { stamp: string; catalog: MatchPicksCatalog }>;
+    };
+    expect(memberRaw.schemaVersion).toBe(1);
+    expect(memberRaw.accessMode).toBe("member");
+    expect(memberRaw.root).toBe(resolveSnapshotsRoot());
+
+    clearPlatformDataCachesForTests({ preserveCompactCatalogDiskCache: true });
+    const readSpy = vi.spyOn(fs, "readFileSync");
+    const writeSpy = vi.spyOn(fs, "writeFileSync");
+    const memberWarm = await loadServerPicksCatalogsForScreener({ fullAccess: true });
+    expect(memberWarm).toEqual(memberCold);
+    expect(readSpy.mock.calls.some((call) => call[0] === memberPath)).toBe(true);
+    expect(readSpy.mock.calls.some((call) => call[0] === visitorPath)).toBe(false);
+    expect(
+      writeSpy.mock.calls.some(
+        (call) => typeof call[0] === "string" && call[0].startsWith(`${memberPath}.tmp-`),
+      ),
+    ).toBe(false);
+
+    readSpy.mockClear();
+    const visitorCatalogs = await loadServerPicksCatalogsForScreener({ fullAccess: false });
+    expect(Object.keys(visitorCatalogs).length).toBeGreaterThan(0);
+    expect(readSpy.mock.calls.some((call) => call[0] === memberPath)).toBe(false);
+    expect(fs.existsSync(visitorPath)).toBe(true);
+
+    const assertVisitorRedacted = (catalogs: Record<string, MatchPicksCatalog>) => {
+      const nonFt = Object.values(catalogs).filter((c) => c.gameStatus !== "FT");
+      expect(nonFt.length).toBeGreaterThan(0);
+      for (const cat of nonFt) {
+        expect(cat.isRedactedForVisitor).toBe(true);
+        for (const pk of cat.picks) {
+          if (!pk.isDailyOpenPromo && !pk.isTipsterWeeklyOpen) {
+            expect(pk.isRedacted).toBe(true);
+          }
+        }
+      }
+    };
+    assertVisitorRedacted(visitorCatalogs);
+
+    vi.restoreAllMocks();
+    fs.copyFileSync(memberPath, visitorPath);
+    clearPlatformDataCachesForTests({ preserveCompactCatalogDiskCache: true });
+    const visitorAfterCopy = await loadServerPicksCatalogsForScreener({ fullAccess: false });
+    assertVisitorRedacted(visitorAfterCopy);
+
+    fs.writeFileSync(
+      visitorPath,
+      JSON.stringify({
+        schemaVersion: 1,
+        accessMode: "visitor",
+        root: memberRaw.root,
+        entries: memberRaw.entries,
+      }),
+      "utf8",
+    );
+    clearPlatformDataCachesForTests({ preserveCompactCatalogDiskCache: true });
+    const visitorAfterSpoof = await loadServerPicksCatalogsForScreener({ fullAccess: false });
+    assertVisitorRedacted(visitorAfterSpoof);
+  });
+
+  it("screener mantiene paridad con unlockedPickTokens perezoso y leaguesById (q vacio y no vacio)", () => {
+    clearSnapshotCausalityCachesForTests();
+    clearPlatformDataCachesForTests();
+
+    const stripTs = (res: ScreenerExtendedApiResponse) => ({
+      fullAccess: res.fullAccess,
+      totalMatchedGames: res.totalMatchedGames,
+      totalMatchedPicks: res.totalMatchedPicks,
+      tabCounts: res.tabCounts,
+      leagueFacets: res.leagueFacets,
+      picksOfTheDay: res.picksOfTheDay,
+      catalogs: res.catalogs,
+    });
+
+    const base = loadScreenerApiPage({ fullAccess: true, page: 1, pageSize: 24, tab: "all" });
+    const emptyQ = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      q: "",
+    });
+    const blankQ = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      q: "   ",
+    });
+    expect(stripTs(emptyQ)).toEqual(stripTs(base));
+    expect(stripTs(blankQ)).toEqual(stripTs(base));
+
+    const teamOnly = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      pickType: "team_match",
+    });
+    const playerOnly = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 24,
+      tab: "all",
+      pickType: "player",
+    });
+    expect(teamOnly.tabCounts).toEqual(base.tabCounts);
+    expect(playerOnly.tabCounts).toEqual(base.tabCounts);
+    expect(teamOnly.totalMatchedPicks + playerOnly.totalMatchedPicks).toBe(base.totalMatchedPicks);
+
+    let pickQuery = "";
+    let expectedPickId = "";
+    for (const [gameId, cat] of Object.entries(base.catalogs)) {
+      if (cat.gameStatus === "FT") continue;
+      const g = base.games[gameId];
+      if (!g) continue;
+      const gameText = `${g.home.name} ${g.home.shortName} ${g.away.name} ${g.away.shortName} ${g.leagueLabel}`.toLowerCase();
+      for (const pk of cat.picks) {
+        if (pk.isRedacted || pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) continue;
+        const candidate = (pk.playerMeta?.playerName ?? pk.label).trim();
+        const words = candidate.split(/\s+/).filter((w) => w.length >= 5);
+        const uniqueWord = words.find((w) => !gameText.includes(w.toLowerCase()));
+        if (uniqueWord) {
+          pickQuery = uniqueWord;
+          expectedPickId = pk.id;
+          break;
+        }
+      }
+      if (pickQuery) break;
+    }
+    expect(pickQuery.length).toBeGreaterThanOrEqual(5);
+
+    const search1 = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 40,
+      tab: "all",
+      q: pickQuery,
+    });
+    const search2 = loadScreenerApiPage({
+      fullAccess: true,
+      page: 1,
+      pageSize: 40,
+      tab: "all",
+      q: pickQuery.toUpperCase(),
+    });
+    expect(stripTs(search2)).toEqual(stripTs(search1));
+    const matchedIds = Object.values(search1.catalogs).flatMap((c) => c.picks.map((p) => p.id));
+    expect(matchedIds).toContain(expectedPickId);
+
+    const visitorSearch = loadScreenerApiPage({
+      fullAccess: false,
+      page: 1,
+      pageSize: 40,
+      tab: "all",
+      q: pickQuery,
+    });
+    for (const cat of Object.values(visitorSearch.catalogs)) {
+      if (cat.gameStatus === "FT") continue;
+      for (const pk of cat.picks) {
+        if (!pk.isDailyOpenPromo && !pk.isTipsterWeeklyOpen) {
+          expect(pk.id).not.toBe(expectedPickId);
+        }
+      }
+    }
+
+    const standings = loadLeagueStandings("liga-mx");
+    expect(Array.isArray(standings)).toBe(true);
+    expect(standings.length).toBeGreaterThan(0);
+  });
+
+  it("getPlatformDataFilesStamp memoiza el sello completo dentro del TTL e invalida via invalidateSnapshotsStampCache", () => {
+    try {
+      setSnapshotsStampTtlMsForTests(30_000);
+      const first = getPlatformDataFilesStamp();
+      expect(first.length).toBeGreaterThan(0);
+
+      const joinSpy = vi.spyOn(path, "join");
+      const statSpy = vi.spyOn(fs, "statSync");
+      for (let i = 0; i < 10; i += 1) {
+        expect(getPlatformDataFilesStamp()).toBe(first);
+      }
+      expect(statSpy).not.toHaveBeenCalled();
+      expect(joinSpy).not.toHaveBeenCalled();
+
+      invalidateSnapshotsStampCache();
+      const after = getPlatformDataFilesStamp();
+      expect(after).toBe(first);
+      expect(statSpy.mock.calls.length).toBeGreaterThan(0);
+    } finally {
+      setSnapshotsStampTtlMsForTests(null);
+    }
+  });
+
+  it("os.tmpdir() L2 shell-extend cache separa m/v x base/parlays, sirve sin reconstruir 57 ligas y rechaza tampering", () => {
+    clearSnapshotCausalityCachesForTests();
+    clearPlatformDataCachesForTests();
+
+    const mBase = getShellExtendDiskPathForTests(true, "base");
+    const vBase = getShellExtendDiskPathForTests(false, "base");
+    const mParlays = getShellExtendDiskPathForTests(true, "parlays");
+    const vParlays = getShellExtendDiskPathForTests(false, "parlays");
+    expect(new Set([mBase, vBase, mParlays, vParlays]).size).toBe(4);
+    expect(path.basename(mBase)).toMatch(/^pitchlab-shell-extend-v1-m-base-[0-9a-f]{16}\.ndjson$/);
+    expect(path.basename(vBase)).toMatch(/^pitchlab-shell-extend-v1-v-base-[0-9a-f]{16}\.ndjson$/);
+    expect(path.basename(mParlays)).toMatch(/^pitchlab-shell-extend-v1-m-parlays-[0-9a-f]{16}\.ndjson$/);
+    expect(path.basename(vParlays)).toMatch(/^pitchlab-shell-extend-v1-v-parlays-[0-9a-f]{16}\.ndjson$/);
+    expect(fs.existsSync(mBase)).toBe(false);
+    expect(fs.existsSync(vBase)).toBe(false);
+
+    const coldMemberBuf = loadExtendedShellSerializedBuffer(true, "base");
+    const coldMemberJson = Buffer.from(coldMemberBuf).toString("utf8");
+    expect(coldMemberBuf.byteLength).toBeGreaterThan(1_000);
+    expect(fs.existsSync(mBase)).toBe(true);
+    expect(fs.existsSync(vBase)).toBe(false);
+    expect(fs.existsSync(mParlays)).toBe(false);
+
+    clearSnapshotCausalityCachesForTests();
+    clearPlatformDataCachesForTests({ preserveShellExtendDiskCache: true });
+    const readSpy = vi.spyOn(fs, "readFileSync");
+    const writeSpy = vi.spyOn(fs, "writeFileSync");
+
+    const warmMemberBuf1 = loadExtendedShellSerializedBuffer(true, "base");
+    const warmMemberBuf2 = loadExtendedShellSerializedBuffer(true, "base");
+    expect(warmMemberBuf2).toBe(warmMemberBuf1);
+    expect(Buffer.from(warmMemberBuf1).toString("utf8")).toBe(coldMemberJson);
+    expect(loadExtendedShellSerializedJson(true, "base")).toBe(coldMemberJson);
+    expect(readSpy.mock.calls.some((call) => call[0] === mBase)).toBe(true);
+    expect(readSpy.mock.calls.some((call) => call[0] === vBase)).toBe(false);
+    expect(
+      readSpy.mock.calls.some(
+        (call) => typeof call[0] === "string" && call[0].endsWith("latest.json"),
+      ),
+    ).toBe(false);
+    expect(
+      writeSpy.mock.calls.some(
+        (call) => typeof call[0] === "string" && call[0].startsWith(`${mBase}.tmp-`),
+      ),
+    ).toBe(false);
+
+    vi.restoreAllMocks();
+    const coldVisitorBuf = loadExtendedShellSerializedBuffer(false, "base");
+    const coldVisitorParsed = JSON.parse(
+      Buffer.from(coldVisitorBuf).toString("utf8"),
+    ) as ExtendWireBody;
+    expect(coldVisitorParsed.isRedactedForVisitor).toBe(true);
+    expect(fs.existsSync(vBase)).toBe(true);
+
+    const assertVisitorSafe = (buf: Uint8Array<ArrayBuffer>) => {
+      const parsed = JSON.parse(Buffer.from(buf).toString("utf8")) as ExtendWireBody;
+      expect(parsed.isRedactedForVisitor).toBe(true);
+      const locked = parsed.games.find(
+        (g) =>
+          g.status !== "FT" &&
+          !g.picks.some((p) => Boolean(p.isDailyOpenPromo || p.isTipsterWeeklyOpen)),
+      );
+      expect(locked).toBeDefined();
+      if (locked) {
+        expect(locked.parlayCandidates).toBeUndefined();
+        for (const pk of locked.picks) {
+          expect(pk.marketDecimal).toBeNull();
+          expect(pk.edgePts).toBeNull();
+        }
+      }
+    };
+
+    fs.copyFileSync(mBase, vBase);
+    clearPlatformDataCachesForTests({ preserveShellExtendDiskCache: true });
+    assertVisitorSafe(loadExtendedShellSerializedBuffer(false, "base"));
+
+    const memberRaw = fs.readFileSync(mBase);
+    const nlIdx = memberRaw.indexOf(0x0a);
+    expect(nlIdx).toBeGreaterThan(0);
+    const memberMeta = JSON.parse(memberRaw.toString("utf8", 0, nlIdx)) as Record<string, unknown>;
+    const memberPayload = memberRaw.subarray(nlIdx + 1);
+    const spoofedHeader = Buffer.from(
+      `${JSON.stringify({ ...memberMeta, accessMode: "visitor", isRedactedForVisitor: true })}\n`,
+      "utf8",
+    );
+    fs.writeFileSync(vBase, Buffer.concat([spoofedHeader, memberPayload]));
+    clearPlatformDataCachesForTests({ preserveShellExtendDiskCache: true });
+    assertVisitorSafe(loadExtendedShellSerializedBuffer(false, "base"));
+
+    clearPlatformDataCachesForTests();
+    expect(fs.existsSync(mBase)).toBe(false);
+    expect(fs.existsSync(vBase)).toBe(false);
   });
 });

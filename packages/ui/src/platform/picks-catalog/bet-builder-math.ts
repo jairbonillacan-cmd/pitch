@@ -1,4 +1,4 @@
-import type { PlatformSport } from "@pitchlab/contracts";
+import { clamp, round1, round2, round4, type PlatformSport } from "@pitchlab/contracts/client";
 import { decimalToAmericanInt } from "../access-guard";
 import { normalCdf } from "../spacetime-markets";
 import type { MatchPick } from "../types";
@@ -110,19 +110,6 @@ const GL12_HALF_WEIGHTS = [
   0.1069393259953184,
   0.0471753363865118,
 ] as const;
-function clamp(v: number, lo: number, hi: number): number {
-  if (!Number.isFinite(v)) return lo;
-  return Math.min(hi, Math.max(lo, v));
-}
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
-}
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-function round4(v: number): number {
-  return Math.round(v * 10_000) / 10_000;
-}
 
 function normalInvCdf(p: number): number {
   const safe = clamp(Number.isFinite(p) ? p : 0.5, 1e-6, 1 - 1e-6);
@@ -1492,7 +1479,8 @@ export function evaluateBetBuilder(
       const sumP = gameLegs.reduce((acc, l) => acc + l.p, 0);
       const minP = gameLegs.reduce((acc, l) => Math.min(acc, l.p), 1);
       const frechetLo = Math.max(0.0001, sumP - (k - 1));
-      const adjusted = clamp(gameIndep * Math.exp(logMultiplierSum), frechetLo, minP);
+      const rawAdjusted = gameIndep * Math.exp(logMultiplierSum);
+      const adjusted = clamp(Number.isFinite(rawAdjusted) ? rawAdjusted : frechetLo, frechetLo, minP);
       jointProbability *= adjusted;
     }
   }

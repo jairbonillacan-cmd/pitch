@@ -159,7 +159,7 @@ export async function settleAndNotify(
         ? "Pick ganado en tu récord"
         : pick.status === "lost"
           ? "Pick calificado como perdido"
-          : "Pick calificado como nulo (push)";
+          : "Pick calificado como reembolso";
     const inbox = await createPlatformNotification(tx, {
       userId: pick.userId,
       kind: "pick_settled",

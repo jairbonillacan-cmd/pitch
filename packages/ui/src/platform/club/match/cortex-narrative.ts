@@ -1,4 +1,4 @@
-import { parseStrictFiniteNumber, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts";
+import { parseStrictFiniteNumber, sportHasDraw, sportScoringUnit } from "@pitchlab/contracts/client";
 import { formatOddsValue } from "../../access-guard";
 import type {
   OddsFormat,

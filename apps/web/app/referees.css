@@ -67,24 +67,6 @@
     white-space: nowrap;
   }
 
-  .pl-rf-tier-pill.is-strict {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-rf-tier-pill.is-average {
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    border-color: var(--pl-pill-warning-border);
-  }
-
-  .pl-rf-tier-pill.is-lenient {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
   .pl-rf-tier-pill.is-lg {
     padding: 5px 12px;
     font-size: 0.78rem;
@@ -244,24 +226,6 @@
     color: var(--pl-text);
   }
 
-  .pl-rf-status-pill.is-live {
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-    border-color: var(--pl-pill-danger-border);
-  }
-
-  .pl-rf-side-pill.is-home {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border-color: var(--pl-pill-brand-border);
-  }
-
-  .pl-rf-side-pill.is-away {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
-  }
-
   .pl-rf-comp-cell {
     display: inline-flex;
     align-items: center;
@@ -374,51 +338,6 @@
     font-size: 0.72rem;
     color: var(--pl-text-muted);
     white-space: nowrap;
-  }
-
-  .pl-rf-tier-pill,
-  .pl-rf-side-pill,
-  .pl-rf-status-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 8px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font-size: 0.7rem;
-    font-weight: 750;
-    line-height: 1.25;
-    white-space: nowrap;
-  }
-
-  .pl-rf-toggle-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-block-size: 38px;
-    padding: 0 12px;
-    border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-rf-toggle-chip.is-active {
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
-    border-color: var(--pl-pill-brand-border);
   }
 
   @media (max-width: 768px), (pointer: coarse) {

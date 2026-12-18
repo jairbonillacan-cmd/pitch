@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
-import { join, relative, resolve } from "node:path";
+import { join, posix, relative, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 
@@ -55,14 +55,58 @@ const API_WRAPPER_EXEMPTIONS = new Set([
 ]);
 
 const RATCHET_RULES = [
+  "no-import-cycle",
+  "no-layer-violation",
   "no-monolithic-use-platform",
   "no-prod-comments",
   "no-slop-wrapper-bloat",
+  "no-sofascore-symbol-in-public",
+  "no-unpinned-intl-datetime",
   "no-unsafe-number-cast",
   "no-unsafe-type-assertion",
   "no-view-use-effect",
+  "no-window-in-usestate-init",
   "require-api-wrapper",
 ];
+
+const LAYER_BARREL_EXEMPTIONS = new Set([
+  "packages/ui/src/index.ts",
+  "packages/ui/src/platform/index.ts",
+]);
+
+const CLUB_ENTRY_FEATURE = new Map([
+  ["CoreMatchViews", "match"],
+  ["PicksFinderView", "picks"],
+  ["AccountReferralsClubView", "account"],
+  ["BitacoraClubView", "record"],
+  ["HistorialClubView", "record"],
+  ["DailyParlaysResultsSection", "record"],
+  ["CommunityClubView", "community"],
+  ["SocialPostCard", "community"],
+  ["community-ui", "community"],
+  ["comment-tree", "community"],
+  ["followed-topics", "community"],
+  ["BlockUserDialog", "community"],
+  ["AnalystProfileClubView", "profile"],
+  ["EditProfileDialog", "profile"],
+  ["AvatarPresetPicker", "profile"],
+  ["FounderAdminClubView", "admin"],
+  ["AdminDataHealthSection", "admin"],
+  ["AdminPaymentsCouponsSection", "admin"],
+  ["AdminSecurityAbuseSection", "admin"],
+  ["StandingsBracketsSection", "league"],
+  ["CompareHubView", "compare"],
+  ["OddsCompareView", "compare"],
+  ["ParlayAndQuantViews", "parlays"],
+  ["PersonalParlayQuickBar", "parlays"],
+  ["AlertsClubView", "alerts"],
+  ["PropsLabClubView", "props"],
+  ["NotificationsClubView", "notifications"],
+  ["RefereesClubView", "referees"],
+  ["SocialAndTipsterViews", "tipster"],
+  ["ClubResponsiblePlayView", "club-responsible-play"],
+  ["ClubTechView", "club-tech"],
+]);
 
 const REGEX_PREFIX_KEYWORDS = new Set([
   "return",
@@ -114,11 +158,102 @@ const CSS_JANK_BACKDROP_RE =
 const CSS_JANK_TRANSITION_ALL_RE = /(?<![\w-])transition-all(?![\w-])/g;
 const CSS_JANK_BOX_SHADOW_RE =
   /(?<![\w-])transition(?:-property|Property)?\s*:\s*[^;{}]*\bbox-shadow\b/gi;
+const CSS_JANK_CUBIC_BEZIER_RE =
+  /\bcubic-bezier\(\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*,\s*([+-]?(?:\d+\.?\d*|\.\d+))\s*\)/gi;
+const CSS_JANK_EASE_IN_RE =
+  /(?<![\w-])(?:transition|animation)(?:-timing-function)?\s*:\s*[^;{}]*(?<![\w-])ease-in(?!-out)(?![\w-])/gi;
 const FORBIDDEN_UI_COPY_QUICK_RE = /confianza|datos\s+(?:completos|parciales)/i;
 const FORBIDDEN_UI_COPY_RE = /\bConfianza\s+\d+|\bDatos\s+(?:completos|parciales)\b/gi;
-const FORBIDDEN_MATH_JARGON_QUICK_RE = /fr[eé]chet|armador\s+inteligente\s+geodesic|beta\s*\(\s*\d+\s*,\s*\d+\s*\)/i;
+const FORBIDDEN_MATH_JARGON_QUICK_RE =
+  /fr[eé]chet|armador\s+inteligente\s+geodesic|beta\s*\(\s*(?:\d+|[a-z])\s*,\s*(?:\d+|[a-z])\s*\)|spacetime|\bece\b|\bbrier\b|log[- ]loss|\belo\b|monte[- ]carlo|\bpoisson\b|dixon[- ]coles|pick\s+seguro/i;
 const FORBIDDEN_MATH_JARGON_RE =
-  /\bFr[eé]chet[- ]Hoeffding\b|\bArmador\s+Inteligente\s+Geodesic\b|\bBeta\(\s*\d+\s*,\s*\d+\s*\)/gi;
+  /\bFr[eé]chet[- ]Hoeffding\b|\bArmador\s+Inteligente\s+Geodesic\b|\bBeta\s*\(\s*(?:\d+|[a-z])\s*,\s*(?:\d+|[a-z])\s*\)|\bSpacetime\b|\bECE\b|\bBrier\b|\blog[- ]loss\b|\bElo\b|\bMonte[- ]Carlo\b|\bPoisson\b|\bDixon[- ]Coles\b|\bpick\s+seguro\b/gi;
+const VOICE_NON_VISIBLE_JSX_ATTRS = new Set([
+  "className",
+  "class",
+  "id",
+  "href",
+  "src",
+  "key",
+  "name",
+  "role",
+  "type",
+  "htmlFor",
+  "rel",
+  "target",
+  "method",
+  "action",
+  "value",
+  "defaultValue",
+  "aria-controls",
+  "aria-labelledby",
+  "aria-describedby",
+  "aria-owns",
+  "aria-pressed",
+  "aria-selected",
+  "aria-expanded",
+  "aria-current",
+  "aria-hidden",
+]);
+const VOICE_INTERNAL_PROP_KEYS = new Set([
+  "id",
+  "key",
+  "slug",
+  "code",
+  "codename",
+  "bucket",
+  "engineName",
+  "engineVersion",
+  "suiteName",
+  "origin",
+  "originType",
+  "weeklyPickOrigin",
+  "source",
+  "modelId",
+  "pSource",
+  "schema_version",
+  "marketGroup",
+  "selectionKey",
+]);
+const VOICE_INTERNAL_VAR_ASSIGN_RE =
+  /\b(?:[A-Za-z0-9_$]*[Ee]ngineName|engineVersion|suiteName|originType|weeklyPickOrigin)\s*=\s*$/;
+const VOICE_INTERNAL_ENUM_LITERALS = new Set([
+  "spacetime",
+  "spacetime suite",
+  "spacetime-v5.1",
+  "pitchlab spacetime suite",
+  "pitchlab spacetime suite v3.0",
+  "pitchlab spacetime v5.1",
+  "pitchlab spacetime v6.0",
+  "spacetime props v6.0",
+]);
+const VOICE_INTERNAL_CALL_RE =
+  /(?:^|\.)(?:require|import|RegExp|includes|startsWith|endsWith|indexOf|match|test|has|get|set|delete|join|resolve|logSecurityEvent|useState|setOrigin|onOriginChange|setTipsterWeeklyPickOrigin)$/;
+const VOICE_JSX_TAG_PREFIX_PUNCTS = new Set([
+  "(",
+  "[",
+  "{",
+  ",",
+  ";",
+  ":",
+  "=",
+  "!",
+  "?",
+  "&",
+  "|",
+  "=>",
+  ">",
+  "",
+]);
+const VOICE_JSX_TAG_PREFIX_KEYWORDS = new Set([
+  "return",
+  "yield",
+  "await",
+  "else",
+  "case",
+  "throw",
+  "default",
+]);
 const MILKY_DIALOG_BACKDROP_RE = /::backdrop\s*\{[^}]*var\(--pl-bg\)/gi;
 const MASKED_RING_BORDER_QUICK_RE = /mask-composite/i;
 const MASKED_RING_DECL_RE = /(?:-webkit-)?mask-composite\s*:\s*(?:exclude|xor)\b/i;
@@ -159,6 +294,22 @@ const API_WRAPPER_RE =
   /\b(?:withPublicRead|withSessionRead|withMemberMutation|withActivePaseMutation|withAdminMutation|withCronSecret)\s*\(/;
 const API_HANDLER_EXPORT_RE =
   /\bexport\s+(?:async\s+)?(?:function|const)\s+(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b/;
+const SOFASCORE_PUBLIC_SYMBOL_RE =
+  /\bSofascore(?:Card|KpiStrip|KpiItem|Table|TableColumn|Tabs|TabItem|FilterBar|EmptyState|ValueCell|SignalPair)\b/g;
+const USE_STATE_CALL_RE = /(?<![.\w$])(?:React\s*\.\s*)?useState\b/g;
+const USE_STATE_BROWSER_GLOBAL_RE =
+  /(?<![.\w$])(?:typeof\s+window\b|(?:window\s*\.\s*)?(?:localStorage|sessionStorage)\b)/;
+const INTL_DATETIME_CALL_RE =
+  /(?<![.\w$])(?:new\s+)?Intl\s*\.\s*DateTimeFormat\s*\(|\.\s*toLocale(?:Date|Time)String\s*\(/g;
+const INTL_RESOLVED_OPTIONS_RE = /^\s*\.\s*resolvedOptions\s*\(/;
+const INTL_TIMEZONE_PROP_RE = /\btimeZone\s*(?::|,|\})/;
+const INTL_HOUR12_FALSE_RE = /\bhour12\s*:\s*false\b/;
+const IMPORT_OR_EXPORT_RE = /(?<![.\w$])(?:import|export)\b/g;
+const TYPE_ONLY_SPECIFIER_RE =
+  /^type\s+(?:[A-Za-z_$][\w$]*\s+as\s+[A-Za-z_$][\w$]*|(?!as\b)[A-Za-z_$][\w$]*)$/;
+const NON_CODE_IMPORT_EXT_RE = /\.(?:css|json|svg|png|webp|jpg|jpeg|gif|ico|woff2?|md|txt|mjs|cjs)$/;
+const UI_ROOT_FILE_RE = /^packages\/ui\/src\/[^/]+\.tsx?$/;
+const UI_PLATFORM_ROOT_FILE_RE = /^packages\/ui\/src\/platform\/[^/]+\.tsx?$/;
 
 function toPosix(filePath) {
   return filePath.replace(/\\/g, "/");
@@ -212,7 +363,11 @@ function isApiRouteTarget(rel) {
 
 function isForbiddenMathJargonTarget(rel) {
   return (
-    (rel.startsWith("packages/ui/src/") || rel.startsWith("apps/web/app/")) &&
+    isProdScriptExt(rel) &&
+    (rel.startsWith("packages/ui/src/") ||
+      rel.startsWith("apps/web/app/") ||
+      rel.startsWith("apps/web/src/server/") ||
+      rel.startsWith("packages/emails/src/")) &&
     !isTestPath(rel) &&
     !isStoryPath(rel) &&
     !rel.startsWith("apps/web/app/motores/")
@@ -229,6 +384,40 @@ function isRawServerConsoleTarget(rel) {
     rel.startsWith("apps/web/src/server/") &&
     rel !== "apps/web/src/server/safe-logger.ts" &&
     !isTestPath(rel)
+  );
+}
+
+function isImportGraphTarget(rel) {
+  return (
+    (rel.endsWith(".ts") || rel.endsWith(".tsx")) &&
+    !rel.endsWith(".d.ts") &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !isGeneratedPath(rel) &&
+    (rel.startsWith("packages/contracts/src/") ||
+      rel.startsWith("packages/ui/src/") ||
+      rel.startsWith("apps/web/src/") ||
+      rel.startsWith("apps/web/app/"))
+  );
+}
+
+function isPublicSofascoreTarget(rel) {
+  return (
+    rel.startsWith("packages/ui/src/platform/public/") &&
+    rel.endsWith(".tsx") &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !isGeneratedPath(rel)
+  );
+}
+
+function isBrowserHydrationTarget(rel) {
+  return (
+    isProdScriptExt(rel) &&
+    !rel.endsWith(".d.ts") &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !isGeneratedPath(rel)
   );
 }
 
@@ -868,6 +1057,983 @@ function collectMatchLines(text, regex, getLineStarts) {
   return matches;
 }
 
+function isVoiceWsCode(c) {
+  return c === 32 || c === 9 || c === 10 || c === 13;
+}
+
+function isVoiceTagPartCode(c) {
+  return isIdentPartCode(c) || c === 46 || c === 45;
+}
+
+function isVoiceAttrPartCode(c) {
+  return isIdentPartCode(c) || c === 45 || c === 58;
+}
+
+function prevNonWsIndex(text, idx) {
+  let i = idx - 1;
+  while (i >= 0 && isVoiceWsCode(text.charCodeAt(i))) {
+    i -= 1;
+  }
+  return i;
+}
+
+function readWordBeforeIndex(text, idx) {
+  let end = idx;
+  while (end >= 0 && isVoiceWsCode(text.charCodeAt(end))) {
+    end -= 1;
+  }
+  if (end < 0) return "";
+  let start = end;
+  while (start >= 0) {
+    const c = text.charCodeAt(start);
+    if (isIdentPartCode(c) || c === 46 || c === 45) {
+      start -= 1;
+    } else {
+      break;
+    }
+  }
+  return text.slice(start + 1, end + 1);
+}
+
+function isNonVisibleJsxAttrName(attrName) {
+  return (
+    VOICE_NON_VISIBLE_JSX_ATTRS.has(attrName) ||
+    attrName.startsWith("data-") ||
+    (attrName.length > 2 &&
+      attrName.startsWith("on") &&
+      attrName.charCodeAt(2) >= 65 &&
+      attrName.charCodeAt(2) <= 90)
+  );
+}
+
+function shouldSkipVoiceStringContext(src, strStart, strEnd, rawVal, directJsxAttrName) {
+  if (directJsxAttrName) {
+    return isNonVisibleJsxAttrName(directJsxAttrName);
+  }
+
+  const prevIdx = prevNonWsIndex(src, strStart);
+  const nextIdx = skipWs(src, strEnd + 1);
+  const prevCh = prevIdx >= 0 ? src.charCodeAt(prevIdx) : 0;
+  const nextCh = nextIdx < src.length ? src.charCodeAt(nextIdx) : 0;
+
+  if (nextCh === 58 && src.charCodeAt(nextIdx + 1) !== 58) {
+    if (prevCh === 123 || prevCh === 44 || prevCh === 0 || prevCh === 10) {
+      return true;
+    }
+  }
+
+  const before = src.slice(Math.max(0, strStart - 120), strStart);
+  const after = src.slice(strEnd + 1, Math.min(src.length, strEnd + 30));
+
+  if (/\bfrom\s*$/.test(before) || /(?:^|[;\n])\s*import\s*$/.test(before)) {
+    return true;
+  }
+  if (/(?:===|!==|==|!=)\s*$/.test(before) || /^\s*(?:===|!==|==|!=)/.test(after)) {
+    return true;
+  }
+  if (/\bcase\s+$/.test(before) && /^\s*:/.test(after)) {
+    return true;
+  }
+  if (/(?:^|[;\n])\s*(?:export\s+)?type\s+[A-Za-z0-9_$]+[^=\n]*=[^;\n]*$/.test(before)) {
+    return true;
+  }
+  if (/\|\s*$/.test(before) && /^\s*(?:\||;|[),>\n])/.test(after)) {
+    return true;
+  }
+  if (/^\s*\|/.test(after) && /(?:[:<(|&]\s*$)/.test(before)) {
+    return true;
+  }
+
+  if (prevCh === 58) {
+    const propKey = readWordBeforeIndex(src, prevIdx - 1);
+    if (VOICE_INTERNAL_PROP_KEYS.has(propKey)) {
+      return true;
+    }
+  }
+  if (
+    /\b(?:engineName|engineVersion|suiteName|origin|originType|weeklyPickOrigin)\s*:\s*[^,;}\n]+$/.test(
+      before,
+    )
+  ) {
+    return true;
+  }
+  if (VOICE_INTERNAL_VAR_ASSIGN_RE.test(before)) {
+    return true;
+  }
+
+  const callMatch = before.match(/([A-Za-z_$][A-Za-z0-9_$.]*)\s*(?:<[^>()]*>)?\s*\([^()]*$/);
+  if (callMatch && VOICE_INTERNAL_CALL_RE.test(callMatch[1])) {
+    return true;
+  }
+  const previewVal = rawVal || src.slice(strStart + 1, Math.min(src.length, strStart + 120));
+  if (
+    /\bnew\s+(?:Error|TypeError|RangeError)\s*\([^()]*$/.test(before) &&
+    previewVal.includes("@pitchlab/spacetime")
+  ) {
+    return true;
+  }
+
+  const lowered = rawVal.trim().toLowerCase();
+  if (lowered === "spacetime" && /\?\?\s*$/.test(before) && /\bengineName\b/.test(before)) {
+    return true;
+  }
+  if (VOICE_INTERNAL_ENUM_LITERALS.has(lowered) && /\?\s*$|:\s*$/.test(before)) {
+    const lineCtx = src.slice(Math.max(0, strStart - 160), Math.min(src.length, strEnd + 60));
+    if (
+      /\b(?:origin|originType|engineName|engineVersion|weeklyPickOrigin|isSpacetimeOrigin|Spacetime Suite)\b/.test(
+        lineCtx,
+      )
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function collectForbiddenMathJargonHits(rel, src, getLineStarts) {
+  const isTsx = rel.endsWith(".tsx") || rel.endsWith(".jsx");
+  const len = src.length;
+  const hits = [];
+
+  const checkSpan = (text, offset) => {
+    if (!FORBIDDEN_MATH_JARGON_QUICK_RE.test(text)) return;
+    FORBIDDEN_MATH_JARGON_RE.lastIndex = 0;
+    let m;
+    while ((m = FORBIDDEN_MATH_JARGON_RE.exec(text)) !== null) {
+      hits.push({
+        line: lineAtOffset(getLineStarts(), offset + m.index),
+        value: m[0],
+      });
+    }
+  };
+
+  let i = 0;
+  let prevTokenType = "start";
+  let prevTokenValue = "";
+  const stack = [
+    {
+      mode: 0,
+      braceDepth: 0,
+      fromJsx: false,
+      fromJsxAttr: null,
+      fromTemplate: false,
+      skipTemplate: false,
+      attrName: null,
+    },
+  ];
+
+  while (i < len) {
+    const top = stack[stack.length - 1];
+    const c = src.charCodeAt(i);
+
+    if (top.mode === 1) {
+      if (c === 123) {
+        stack.push({
+          mode: 0,
+          braceDepth: 0,
+          fromJsx: true,
+          fromJsxAttr: null,
+          fromTemplate: false,
+          skipTemplate: false,
+          attrName: null,
+        });
+        prevTokenType = "punct";
+        prevTokenValue = "{";
+        i += 1;
+        continue;
+      }
+      if (c === 60) {
+        const c1 = src.charCodeAt(i + 1);
+        if (c1 === 47) {
+          const closeEnd = src.indexOf(">", i + 2);
+          stack.pop();
+          prevTokenType = "jsx-close";
+          prevTokenValue = ">";
+          i = closeEnd === -1 ? len : closeEnd + 1;
+          continue;
+        }
+        if (c1 === 62) {
+          stack.push({
+            mode: 1,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: false,
+            skipTemplate: false,
+            attrName: null,
+          });
+          i += 2;
+          continue;
+        }
+        if (isIdentStartCode(c1)) {
+          stack.push({
+            mode: 2,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: false,
+            skipTemplate: false,
+            attrName: null,
+          });
+          i += 1;
+          while (i < len && isVoiceTagPartCode(src.charCodeAt(i))) {
+            i += 1;
+          }
+          if (src.charCodeAt(i) === 60) {
+            let depth = 1;
+            i += 1;
+            while (i < len && depth > 0) {
+              const gc = src.charCodeAt(i);
+              if (gc === 60) depth += 1;
+              else if (gc === 62 && src.charCodeAt(i - 1) !== 61) depth -= 1;
+              i += 1;
+            }
+          }
+          continue;
+        }
+      }
+      const start = i;
+      while (i < len) {
+        const cc = src.charCodeAt(i);
+        if (cc === 60 || cc === 123) break;
+        i += 1;
+      }
+      if (i > start) {
+        checkSpan(src.slice(start, i), start);
+      }
+      continue;
+    }
+
+    if (top.mode === 2) {
+      if (isVoiceWsCode(c)) {
+        i += 1;
+        continue;
+      }
+      if (c === 47 && src.charCodeAt(i + 1) === 62) {
+        stack.pop();
+        prevTokenType = "jsx-close";
+        prevTokenValue = "/>";
+        i += 2;
+        continue;
+      }
+      if (c === 62) {
+        top.mode = 1;
+        top.attrName = null;
+        i += 1;
+        continue;
+      }
+      if (c === 123) {
+        const attrName = top.attrName;
+        top.attrName = null;
+        stack.push({
+          mode: 0,
+          braceDepth: 0,
+          fromJsx: false,
+          fromJsxAttr: attrName,
+          fromTemplate: false,
+          skipTemplate: false,
+          attrName: null,
+        });
+        prevTokenType = "punct";
+        prevTokenValue = "{";
+        i += 1;
+        continue;
+      }
+      if (c === 34 || c === 39) {
+        const start = i;
+        i += 1;
+        while (i < len && src.charCodeAt(i) !== c) {
+          if (src.charCodeAt(i) === 92) i += 2;
+          else i += 1;
+        }
+        const val = src.slice(start + 1, i);
+        const attrName = top.attrName;
+        top.attrName = null;
+        if (
+          FORBIDDEN_MATH_JARGON_QUICK_RE.test(val) &&
+          !shouldSkipVoiceStringContext(src, start, i, val, attrName)
+        ) {
+          checkSpan(val, start + 1);
+        }
+        i = Math.min(len, i + 1);
+        continue;
+      }
+      if (isIdentStartCode(c) || c === 45) {
+        const aStart = i;
+        while (i < len && isVoiceAttrPartCode(src.charCodeAt(i))) {
+          i += 1;
+        }
+        const attr = src.slice(aStart, i);
+        const nx = skipWs(src, i);
+        if (src.charCodeAt(nx) === 61) {
+          top.attrName = attr;
+          i = nx + 1;
+        } else {
+          top.attrName = null;
+        }
+        continue;
+      }
+      i += 1;
+      continue;
+    }
+
+    if (top.mode === 3) {
+      const start = i;
+      while (i < len) {
+        const cc = src.charCodeAt(i);
+        if (cc === 92) {
+          i += 2;
+          continue;
+        }
+        if (cc === 96) {
+          if (!top.skipTemplate && i > start) {
+            checkSpan(src.slice(start, i), start);
+          }
+          stack.pop();
+          prevTokenType = "string";
+          prevTokenValue = "`";
+          i += 1;
+          break;
+        }
+        if (cc === 36 && src.charCodeAt(i + 1) === 123) {
+          if (!top.skipTemplate && i > start) {
+            checkSpan(src.slice(start, i), start);
+          }
+          stack.push({
+            mode: 0,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: true,
+            skipTemplate: false,
+            attrName: null,
+          });
+          prevTokenType = "punct";
+          prevTokenValue = "{";
+          i += 2;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+
+    if (isVoiceWsCode(c)) {
+      i += 1;
+      continue;
+    }
+
+    if (
+      c === 47 &&
+      (prevTokenType === "start" ||
+        (prevTokenType === "punct" && REGEX_PREFIX_PUNCTS.has(prevTokenValue)) ||
+        (prevTokenType === "word" && REGEX_PREFIX_KEYWORDS.has(prevTokenValue)))
+    ) {
+      const endIdx = findSameLineRegexEnd(src, i);
+      if (endIdx !== -1) {
+        i = endIdx + 1;
+        prevTokenType = "regex";
+        prevTokenValue = "/";
+        continue;
+      }
+    }
+
+    if (c === 34 || c === 39) {
+      const start = i;
+      i += 1;
+      while (i < len) {
+        const sc = src.charCodeAt(i);
+        if (sc === c || sc === 10) break;
+        if (sc === 92) i += 2;
+        else i += 1;
+      }
+      const val = src.slice(start + 1, i);
+      if (FORBIDDEN_MATH_JARGON_QUICK_RE.test(val)) {
+        const directAttr =
+          top.fromJsxAttr !== null &&
+          top.braceDepth === 0 &&
+          prevTokenValue === "{" &&
+          src.charCodeAt(skipWs(src, i + 1)) === 125;
+        const attrName =
+          directAttr || (top.fromJsxAttr !== null && isNonVisibleJsxAttrName(top.fromJsxAttr))
+            ? top.fromJsxAttr
+            : null;
+        if (!shouldSkipVoiceStringContext(src, start, i, val, attrName)) {
+          checkSpan(val, start + 1);
+        }
+      }
+      prevTokenType = "string";
+      prevTokenValue = c === 34 ? '"' : "'";
+      i = Math.min(len, i + 1);
+      continue;
+    }
+
+    if (c === 96) {
+      const directAttr =
+        top.fromJsxAttr !== null && top.braceDepth === 0 && prevTokenValue === "{";
+      const attrName =
+        directAttr || (top.fromJsxAttr !== null && isNonVisibleJsxAttrName(top.fromJsxAttr))
+          ? top.fromJsxAttr
+          : null;
+      const skipTemplate = shouldSkipVoiceStringContext(src, i, i, "", attrName);
+      stack.push({
+        mode: 3,
+        braceDepth: 0,
+        fromJsx: false,
+        fromJsxAttr: null,
+        fromTemplate: false,
+        skipTemplate,
+        attrName: null,
+      });
+      i += 1;
+      continue;
+    }
+
+    if (isTsx && c === 60) {
+      const canStartJsx =
+        prevTokenType === "start" ||
+        (prevTokenType === "punct" && VOICE_JSX_TAG_PREFIX_PUNCTS.has(prevTokenValue)) ||
+        (prevTokenType === "word" && VOICE_JSX_TAG_PREFIX_KEYWORDS.has(prevTokenValue));
+      if (canStartJsx) {
+        const c1 = src.charCodeAt(i + 1);
+        if (c1 === 62) {
+          stack.push({
+            mode: 1,
+            braceDepth: 0,
+            fromJsx: false,
+            fromJsxAttr: null,
+            fromTemplate: false,
+            skipTemplate: false,
+            attrName: null,
+          });
+          i += 2;
+          continue;
+        }
+        if (isIdentStartCode(c1)) {
+          const look = src.slice(i + 1, i + 40);
+          if (!/^[A-Za-z_$][A-Za-z0-9_$]*\s*(?:,|extends\b)/.test(look)) {
+            stack.push({
+              mode: 2,
+              braceDepth: 0,
+              fromJsx: false,
+              fromJsxAttr: null,
+              fromTemplate: false,
+              skipTemplate: false,
+              attrName: null,
+            });
+            i += 1;
+            while (i < len && isVoiceTagPartCode(src.charCodeAt(i))) {
+              i += 1;
+            }
+            if (src.charCodeAt(i) === 60) {
+              let depth = 1;
+              i += 1;
+              while (i < len && depth > 0) {
+                const gc = src.charCodeAt(i);
+                if (gc === 60) depth += 1;
+                else if (gc === 62 && src.charCodeAt(i - 1) !== 61) depth -= 1;
+                i += 1;
+              }
+            }
+            continue;
+          }
+        }
+      }
+    }
+
+    if (c === 123) {
+      top.braceDepth += 1;
+      prevTokenType = "punct";
+      prevTokenValue = "{";
+      i += 1;
+      continue;
+    }
+    if (c === 125) {
+      if (top.braceDepth === 0 && (top.fromJsx || top.fromJsxAttr !== null || top.fromTemplate)) {
+        stack.pop();
+        prevTokenType = "punct";
+        prevTokenValue = "}";
+        i += 1;
+        continue;
+      }
+      top.braceDepth = Math.max(0, top.braceDepth - 1);
+      prevTokenType = "punct";
+      prevTokenValue = "}";
+      i += 1;
+      continue;
+    }
+    if (c === 61 && src.charCodeAt(i + 1) === 62) {
+      prevTokenType = "punct";
+      prevTokenValue = "=>";
+      i += 2;
+      continue;
+    }
+    if (isIdentStartCode(c)) {
+      const start = i;
+      i += 1;
+      while (i < len && isIdentPartCode(src.charCodeAt(i))) {
+        i += 1;
+      }
+      prevTokenType = "word";
+      prevTokenValue = i - start <= 7 ? src.slice(start, i) : "";
+      continue;
+    }
+    if (isDigitCode(c)) {
+      i += 1;
+      while (i < len && (isIdentPartCode(src.charCodeAt(i)) || src.charCodeAt(i) === 46)) {
+        i += 1;
+      }
+      prevTokenType = "number";
+      prevTokenValue = "0";
+      continue;
+    }
+
+    prevTokenType = "punct";
+    prevTokenValue = src[i];
+    i += 1;
+  }
+
+  return hits;
+}
+
+function skipWs(text, idx) {
+  let i = idx;
+  const len = text.length;
+  while (i < len) {
+    const c = text.charCodeAt(i);
+    if (c !== 32 && c !== 9 && c !== 10 && c !== 13) break;
+    i += 1;
+  }
+  return i;
+}
+
+function readWord(text, idx) {
+  const i = skipWs(text, idx);
+  if (i >= text.length || !isIdentStartCode(text.charCodeAt(i))) return null;
+  let end = i + 1;
+  while (end < text.length && isIdentPartCode(text.charCodeAt(end))) {
+    end += 1;
+  }
+  return { word: text.slice(i, end), end };
+}
+
+function findBalancedDelimEnd(text, openIdx, openCode, closeCode) {
+  let depth = 0;
+  for (let i = openIdx; i < text.length; i += 1) {
+    const c = text.charCodeAt(i);
+    if (c === openCode) {
+      depth += 1;
+    } else if (c === closeCode) {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function skipBalancedAngles(text, start) {
+  let i = skipWs(text, start);
+  if (i >= text.length || text.charCodeAt(i) !== 60) return i;
+  let depth = 0;
+  while (i < text.length) {
+    const c = text.charCodeAt(i);
+    if (c === 60) {
+      depth += 1;
+    } else if (c === 62 && text.charCodeAt(i - 1) !== 61) {
+      depth -= 1;
+      if (depth === 0) {
+        return skipWs(text, i + 1);
+      }
+    } else if (c === 59) {
+      return start;
+    }
+    i += 1;
+  }
+  return start;
+}
+
+function splitTopLevelArgs(text) {
+  const parts = [];
+  let start = 0;
+  let parenDepth = 0;
+  let bracketDepth = 0;
+  let braceDepth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text.charCodeAt(i);
+    if (c === 40) parenDepth += 1;
+    else if (c === 41 && parenDepth > 0) parenDepth -= 1;
+    else if (c === 91) bracketDepth += 1;
+    else if (c === 93 && bracketDepth > 0) bracketDepth -= 1;
+    else if (c === 123) braceDepth += 1;
+    else if (c === 125 && braceDepth > 0) braceDepth -= 1;
+    else if (c === 44 && parenDepth === 0 && bracketDepth === 0 && braceDepth === 0) {
+      parts.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const tail = text.slice(start).trim();
+  if (tail.length > 0 || parts.length > 0) {
+    parts.push(tail);
+  }
+  return parts;
+}
+
+function readMaskedQuotedAt(codeOnly, codeWithoutComments, idx) {
+  const i = skipWs(codeWithoutComments, idx);
+  if (i >= codeWithoutComments.length) return null;
+  const quote = codeWithoutComments.charCodeAt(i);
+  if ((quote !== 34 && quote !== 39) || codeOnly.charCodeAt(i) !== 32) return null;
+  const endIdx = findSameLineStringEnd(codeWithoutComments, i, quote);
+  if (endIdx === -1) return null;
+  return { value: codeWithoutComments.slice(i + 1, endIdx), end: endIdx + 1 };
+}
+
+function readFromSpecifier(codeOnly, codeWithoutComments, idx) {
+  const fromWord = readWord(codeOnly, idx);
+  if (!fromWord || fromWord.word !== "from") return null;
+  return readMaskedQuotedAt(codeOnly, codeWithoutComments, fromWord.end);
+}
+
+function isAllTypeNamedClause(inner) {
+  const parts = inner
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+  return parts.length > 0 && parts.every((part) => TYPE_ONLY_SPECIFIER_RE.test(part));
+}
+
+function extractValueImports(codeOnly, codeWithoutComments) {
+  const results = [];
+  IMPORT_OR_EXPORT_RE.lastIndex = 0;
+  let m;
+  while ((m = IMPORT_OR_EXPORT_RE.exec(codeOnly)) !== null) {
+    const kw = m[0];
+    const start = m.index;
+    const afterKwRaw = start + kw.length;
+    if (kw === "import") {
+      const directQuote = readMaskedQuotedAt(codeOnly, codeWithoutComments, afterKwRaw);
+      if (directQuote) {
+        results.push({ spec: directQuote.value, offset: start, dynamic: false });
+        IMPORT_OR_EXPORT_RE.lastIndex = directQuote.end;
+        continue;
+      }
+      const i = skipWs(codeOnly, afterKwRaw);
+      const firstCode = codeOnly.charCodeAt(i);
+      if (firstCode === 40) {
+        const quoted = readMaskedQuotedAt(codeOnly, codeWithoutComments, i + 1);
+        if (quoted) {
+          const afterArg = codeOnly.charCodeAt(skipWs(codeOnly, quoted.end));
+          if (afterArg === 41 || afterArg === 44) {
+            results.push({ spec: quoted.value, offset: start, dynamic: true });
+            IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+          }
+        }
+        continue;
+      }
+      if (firstCode === 123) {
+        const closeBrace = findBalancedDelimEnd(codeOnly, i, 123, 125);
+        if (closeBrace === -1) continue;
+        const quoted = readFromSpecifier(codeOnly, codeWithoutComments, closeBrace + 1);
+        if (!quoted) continue;
+        IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+        if (!isAllTypeNamedClause(codeOnly.slice(i + 1, closeBrace))) {
+          results.push({ spec: quoted.value, offset: start, dynamic: false });
+        }
+        continue;
+      }
+      if (firstCode === 42) {
+        const asWord = readWord(codeOnly, i + 1);
+        if (!asWord || asWord.word !== "as") continue;
+        const nsWord = readWord(codeOnly, asWord.end);
+        if (!nsWord) continue;
+        const quoted = readFromSpecifier(codeOnly, codeWithoutComments, nsWord.end);
+        if (quoted) {
+          results.push({ spec: quoted.value, offset: start, dynamic: false });
+          IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+        }
+        continue;
+      }
+      const firstWord = readWord(codeOnly, i);
+      if (!firstWord) continue;
+      const afterFirst = skipWs(codeOnly, firstWord.end);
+      if (firstWord.word === "type") {
+        if (codeOnly.charCodeAt(afterFirst) !== 44) {
+          const quoted = readFromSpecifier(codeOnly, codeWithoutComments, afterFirst);
+          if (quoted) {
+            results.push({ spec: quoted.value, offset: start, dynamic: false });
+            IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+          }
+          continue;
+        }
+      }
+      let quoted = null;
+      if (codeOnly.charCodeAt(afterFirst) === 44) {
+        const afterComma = skipWs(codeOnly, afterFirst + 1);
+        const commaCode = codeOnly.charCodeAt(afterComma);
+        if (commaCode === 123) {
+          const closeBrace = findBalancedDelimEnd(codeOnly, afterComma, 123, 125);
+          if (closeBrace !== -1) {
+            quoted = readFromSpecifier(codeOnly, codeWithoutComments, closeBrace + 1);
+          }
+        } else if (commaCode === 42) {
+          const asWord = readWord(codeOnly, afterComma + 1);
+          const nsWord = asWord && asWord.word === "as" ? readWord(codeOnly, asWord.end) : null;
+          if (nsWord) {
+            quoted = readFromSpecifier(codeOnly, codeWithoutComments, nsWord.end);
+          }
+        }
+      } else {
+        quoted = readFromSpecifier(codeOnly, codeWithoutComments, afterFirst);
+      }
+      if (quoted) {
+        results.push({ spec: quoted.value, offset: start, dynamic: false });
+        IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+      }
+      continue;
+    }
+
+    const i = skipWs(codeOnly, afterKwRaw);
+    const firstCode = codeOnly.charCodeAt(i);
+    if (firstCode === 42) {
+      const afterStar = skipWs(codeOnly, i + 1);
+      const nextWord = readWord(codeOnly, afterStar);
+      let quoted = null;
+      if (nextWord && nextWord.word === "as") {
+        const nsWord = readWord(codeOnly, nextWord.end);
+        if (nsWord) {
+          quoted = readFromSpecifier(codeOnly, codeWithoutComments, nsWord.end);
+        }
+      } else {
+        quoted = readFromSpecifier(codeOnly, codeWithoutComments, afterStar);
+      }
+      if (quoted) {
+        results.push({ spec: quoted.value, offset: start, dynamic: false });
+        IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+      }
+      continue;
+    }
+    if (firstCode === 123) {
+      const closeBrace = findBalancedDelimEnd(codeOnly, i, 123, 125);
+      if (closeBrace === -1) continue;
+      const quoted = readFromSpecifier(codeOnly, codeWithoutComments, closeBrace + 1);
+      if (!quoted) continue;
+      IMPORT_OR_EXPORT_RE.lastIndex = quoted.end;
+      if (!isAllTypeNamedClause(codeOnly.slice(i + 1, closeBrace))) {
+        results.push({ spec: quoted.value, offset: start, dynamic: false });
+      }
+    }
+  }
+  return results;
+}
+
+function classifyLayer(rel) {
+  if (LAYER_BARREL_EXEMPTIONS.has(rel)) return null;
+  if (rel.startsWith("packages/contracts/src/")) {
+    return { rank: 0, layer: "contracts", area: "contracts", feature: "contracts" };
+  }
+  if (
+    rel.startsWith("packages/ui/src/components/ui/") ||
+    rel.startsWith("packages/ui/src/platform/atomic/") ||
+    rel.startsWith("packages/ui/src/platform/hooks/") ||
+    rel === "packages/ui/src/platform/lazy-css-registry.ts" ||
+    UI_ROOT_FILE_RE.test(rel)
+  ) {
+    return { rank: 1, layer: "primitives", area: "primitives", feature: "primitives" };
+  }
+  if (
+    rel.startsWith("packages/ui/src/platform/components/") ||
+    rel.startsWith("packages/ui/src/platform/picks-catalog/") ||
+    UI_PLATFORM_ROOT_FILE_RE.test(rel)
+  ) {
+    return { rank: 2, layer: "shared", area: "shared", feature: "shared" };
+  }
+  if (rel.startsWith("packages/ui/src/platform/public/")) {
+    return { rank: 3, layer: "features", area: "public", feature: "public" };
+  }
+  if (rel.startsWith("packages/ui/src/platform/live/")) {
+    return { rank: 3, layer: "features", area: "live", feature: "live" };
+  }
+  if (rel.startsWith("packages/ui/src/platform/club/")) {
+    const rest = rel.slice("packages/ui/src/platform/club/".length);
+    const slash = rest.indexOf("/");
+    const feature =
+      slash !== -1
+        ? rest.slice(0, slash)
+        : (CLUB_ENTRY_FEATURE.get(rest.replace(/\.tsx?$/, "")) ?? rest.replace(/\.tsx?$/, "").toLowerCase());
+    return { rank: 3, layer: "features", area: "club", feature };
+  }
+  if (rel.startsWith("apps/web/src/") || rel.startsWith("apps/web/app/")) {
+    return { rank: 4, layer: "routes", area: "routes", feature: "routes" };
+  }
+  return null;
+}
+
+function resolveRelativeTsImport(fromRel, spec, knownFiles, rootDir) {
+  if (!spec.startsWith(".")) return null;
+  const clean = spec.split(/[?#]/)[0];
+  if (NON_CODE_IMPORT_EXT_RE.test(clean)) return null;
+  const base = posix.normalize(posix.join(posix.dirname(fromRel), clean));
+  const candidates =
+    base.endsWith(".ts") || base.endsWith(".tsx")
+      ? [base]
+      : base.endsWith(".js")
+        ? [`${base.slice(0, -3)}.ts`, `${base.slice(0, -3)}.tsx`]
+        : [`${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`];
+  for (const candidate of candidates) {
+    if (knownFiles !== null) {
+      if (knownFiles.has(candidate)) return candidate;
+    } else if (rootDir && existsSync(join(rootDir, candidate))) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function resolveExternalLayer(spec) {
+  if (spec === "@pitchlab/contracts" || spec.startsWith("@pitchlab/contracts/")) {
+    return { rank: 0, layer: "contracts", area: "contracts", feature: "contracts" };
+  }
+  if (spec === "@pitchlab/ui" || spec === "@pitchlab/ui/platform") {
+    return { rank: 3, layer: "features", area: "barrel", feature: "barrel" };
+  }
+  if (spec.startsWith("@pitchlab/ui/")) {
+    return { rank: 1, layer: "primitives", area: "primitives", feature: "primitives" };
+  }
+  if (spec === "@pitchlab/web" || spec.startsWith("@pitchlab/web/")) {
+    return { rank: 4, layer: "routes", area: "routes", feature: "routes" };
+  }
+  return null;
+}
+
+function describeLayerViolation(src, tgt) {
+  if (!src || !tgt) return null;
+  if (src.rank < tgt.rank) {
+    return `${src.layer} -> ${tgt.layer}`;
+  }
+  if (src.layer === "features" && tgt.layer === "features") {
+    if ((src.area === "public" && tgt.area === "club") || (src.area === "club" && tgt.area === "public")) {
+      return `${src.area} -> ${tgt.area}`;
+    }
+    if (src.area === "club" && tgt.area === "club" && src.feature !== tgt.feature) {
+      return `club/${src.feature} -> club/${tgt.feature}`;
+    }
+  }
+  return null;
+}
+
+function findImportCycles(adjacency) {
+  let nextIndex = 0;
+  const indices = new Map();
+  const lowlinks = new Map();
+  const onStack = new Set();
+  const tarjanStack = [];
+  const cycles = [];
+
+  for (const startNode of adjacency.keys()) {
+    if (indices.has(startNode)) continue;
+    const callStack = [{ node: startNode, neighbors: adjacency.get(startNode) ?? [], edgeIdx: 0 }];
+    indices.set(startNode, nextIndex);
+    lowlinks.set(startNode, nextIndex);
+    nextIndex += 1;
+    tarjanStack.push(startNode);
+    onStack.add(startNode);
+
+    while (callStack.length > 0) {
+      const frame = callStack[callStack.length - 1];
+      if (frame.edgeIdx < frame.neighbors.length) {
+        const next = frame.neighbors[frame.edgeIdx];
+        frame.edgeIdx += 1;
+        if (!indices.has(next)) {
+          indices.set(next, nextIndex);
+          lowlinks.set(next, nextIndex);
+          nextIndex += 1;
+          tarjanStack.push(next);
+          onStack.add(next);
+          callStack.push({ node: next, neighbors: adjacency.get(next) ?? [], edgeIdx: 0 });
+        } else if (onStack.has(next)) {
+          const nextIdx = indices.get(next);
+          if (nextIdx < lowlinks.get(frame.node)) {
+            lowlinks.set(frame.node, nextIdx);
+          }
+        }
+      } else {
+        callStack.pop();
+        const nodeLow = lowlinks.get(frame.node);
+        if (callStack.length > 0) {
+          const parent = callStack[callStack.length - 1].node;
+          if (nodeLow < lowlinks.get(parent)) {
+            lowlinks.set(parent, nodeLow);
+          }
+        }
+        if (nodeLow === indices.get(frame.node)) {
+          const component = [];
+          while (tarjanStack.length > 0) {
+            const member = tarjanStack.pop();
+            onStack.delete(member);
+            component.push(member);
+            if (member === frame.node) break;
+          }
+          if (component.length > 1 || frame.neighbors.includes(frame.node)) {
+            component.sort();
+            cycles.push(component);
+          }
+        }
+      }
+    }
+  }
+
+  cycles.sort((a, b) => {
+    const ka = a.join(" <-> ");
+    const kb = b.join(" <-> ");
+    return ka < kb ? -1 : ka > kb ? 1 : 0;
+  });
+  return cycles;
+}
+
+function collectUseStateBrowserHits(codeOnly, getLineStarts) {
+  const lines = [];
+  USE_STATE_CALL_RE.lastIndex = 0;
+  let m;
+  while ((m = USE_STATE_CALL_RE.exec(codeOnly)) !== null) {
+    const afterAngles = skipBalancedAngles(codeOnly, m.index + m[0].length);
+    if (codeOnly.charCodeAt(afterAngles) !== 40) continue;
+    const closeIdx = findBalancedDelimEnd(codeOnly, afterAngles, 40, 41);
+    if (closeIdx === -1) continue;
+    const initExpr = codeOnly.slice(afterAngles + 1, closeIdx);
+    if (USE_STATE_BROWSER_GLOBAL_RE.test(initExpr)) {
+      lines.push(lineAtOffset(getLineStarts(), m.index));
+    }
+  }
+  return lines;
+}
+
+function collectUnpinnedIntlHits(codeOnly, getLineStarts) {
+  const lines = [];
+  INTL_DATETIME_CALL_RE.lastIndex = 0;
+  let m;
+  while ((m = INTL_DATETIME_CALL_RE.exec(codeOnly)) !== null) {
+    const openIdx = m.index + m[0].length - 1;
+    const closeIdx = findBalancedDelimEnd(codeOnly, openIdx, 40, 41);
+    if (closeIdx === -1) continue;
+    if (INTL_RESOLVED_OPTIONS_RE.test(codeOnly.slice(closeIdx + 1, closeIdx + 32))) {
+      continue;
+    }
+    const args = splitTopLevelArgs(codeOnly.slice(openIdx + 1, closeIdx));
+    const rawOptions = (args[1] ?? "").replace(/\s+as\s+[\s\S]*$/, "").trim();
+    if (rawOptions.length === 0 || rawOptions === "undefined") {
+      lines.push(lineAtOffset(getLineStarts(), m.index));
+      continue;
+    }
+    if (rawOptions.startsWith("{") && rawOptions.endsWith("}")) {
+      if (!INTL_TIMEZONE_PROP_RE.test(rawOptions) || INTL_HOUR12_FALSE_RE.test(rawOptions)) {
+        lines.push(lineAtOffset(getLineStarts(), m.index));
+      }
+    }
+  }
+  return lines;
+}
+
 function stripBalancedParens(text) {
   let out = "";
   let depth = 0;
@@ -1209,7 +2375,7 @@ async function readFilesInBatches(filePaths) {
   return contents;
 }
 
-function evaluateFile(rel, content) {
+function evaluateFile(rel, content, ctx = null) {
   const isCss = rel.endsWith(".css");
   const scanned = scanSource(content, isCss);
   let cachedLineStarts = null;
@@ -1343,6 +2509,65 @@ function evaluateFile(rel, content) {
   }
 
   if (
+    (rel.startsWith("apps/web/") || rel.startsWith("packages/ui/src/")) &&
+    (rel.endsWith(".css") || rel.endsWith(".ts") || rel.endsWith(".tsx")) &&
+    !isTestPath(rel) &&
+    !isStoryPath(rel) &&
+    !STORYBOOK_CSS_ALLOWLIST.has(rel)
+  ) {
+    const noCmt = scanned.codeWithoutComments;
+    const isProdAppCss = rel.startsWith("apps/web/app/") && isCss;
+    if (/cubic-bezier/i.test(noCmt)) {
+      const re = new RegExp(CSS_JANK_CUBIC_BEZIER_RE.source, CSS_JANK_CUBIC_BEZIER_RE.flags);
+      let match;
+      while ((match = re.exec(noCmt)) !== null) {
+        const y1 = Number.parseFloat(match[2]);
+        const y2 = Number.parseFloat(match[4]);
+        const line = lineAtOffset(getLineStarts(), match.index);
+        const isBouncy =
+          Number.isFinite(y1) && Number.isFinite(y2) && (y1 < 0 || y1 > 1 || y2 < 0 || y2 > 1);
+        if (isBouncy) {
+          immediateErrors.push(
+            formatDiagnostic(
+              "no-css-jank",
+              rel,
+              line,
+              `Curva cubic-bezier con rebote (${match[0]}) prohibida en interfaz`,
+              "Introduce rebote artificial en una interfaz de datos y viola ADR-065",
+              "var(--ease-out), var(--ease-in-out) o var(--ease-drawer) definidos en @pitchlab/tokens",
+            ),
+          );
+        } else if (isProdAppCss) {
+          immediateErrors.push(
+            formatDiagnostic(
+              "no-css-jank",
+              rel,
+              line,
+              `Curva cubic-bezier literal (${match[0]}) fuera de @pitchlab/tokens`,
+              "Fragmenta las curvas de movimiento fuera de los 3 tokens canónicos de ADR-065",
+              "var(--ease-out), var(--ease-in-out) o var(--ease-drawer) definidos en @pitchlab/tokens",
+            ),
+          );
+        }
+      }
+    }
+    if (isProdAppCss && /(?<![\w-])ease-in(?!-out)(?![\w-])/i.test(noCmt)) {
+      for (const hit of collectMatchLines(noCmt, CSS_JANK_EASE_IN_RE, getLineStarts)) {
+        immediateErrors.push(
+          formatDiagnostic(
+            "no-css-jank",
+            rel,
+            hit.line,
+            "Curva ease-in prohibida en interfaz de producción",
+            "Arranca lento, se siente pesada y viola ADR-065",
+            "var(--ease-out), var(--ease-in-out) o var(--ease-drawer) definidos en @pitchlab/tokens",
+          ),
+        );
+      }
+    }
+  }
+
+  if (
     (rel.startsWith("packages/ui/src/") || rel.startsWith("apps/web/")) &&
     !isTestPath(rel) &&
     !isStoryPath(rel) &&
@@ -1356,7 +2581,7 @@ function evaluateFile(rel, content) {
           hit.line,
           `Copy editorial prohibido (${hit.value}) en interfaz`,
           "Oculta la calibración probabilística real y viola el diseño plano editorial de ADR-054",
-          "probabilidad calibrada Spacetime, momio justo (fairOdds) y evidencia verificable en MatchPicksEvidenceBoard",
+          "probabilidad calibrada del modelo, momio justo (fairOdds) y evidencia verificable en MatchPicksEvidenceBoard",
         ),
       );
     }
@@ -1366,9 +2591,9 @@ function evaluateFile(rel, content) {
     isForbiddenMathJargonTarget(rel) &&
     FORBIDDEN_MATH_JARGON_QUICK_RE.test(scanned.codeWithoutComments)
   ) {
-    for (const hit of collectMatchLines(
+    for (const hit of collectForbiddenMathJargonHits(
+      rel,
       scanned.codeWithoutComments,
-      FORBIDDEN_MATH_JARGON_RE,
       getLineStarts,
     )) {
       immediateErrors.push(
@@ -1377,8 +2602,8 @@ function evaluateFile(rel, content) {
           rel,
           hit.line,
           `Jerga matemática o interna prohibida (${hit.value}) en interfaz`,
-          "Expone terminología académica o nombres internos erradicados del copy visible (Ola 7 / ADR-061)",
-          "lenguaje editorial claro orientado al usuario (Armador de Parlays, límite de correlación o el nombre público del motor vía publicEngineLabel)",
+          "Expone terminología académica o nombres internos erradicados del copy visible (Ola 7 / ADR-061 / ADR-064)",
+          "lenguaje editorial claro orientado al usuario (Armador de Parlays, límite de correlación o usa publicEngineLabel para nombres de motor)",
         ),
       );
     }
@@ -1537,7 +2762,92 @@ function evaluateFile(rel, content) {
     };
   }
 
-  return { immediateErrors, ratchetMeasurements };
+  if (isPublicSofascoreTarget(rel) && scanned.codeWithoutComments.includes("Sofascore")) {
+    const hits = collectMatchLines(scanned.codeWithoutComments, SOFASCORE_PUBLIC_SYMBOL_RE, getLineStarts);
+    if (hits.length > 0) {
+      ratchetMeasurements["no-sofascore-symbol-in-public"] = {
+        count: hits.length,
+        lines: hits.map((h) => h.line),
+      };
+    }
+  }
+
+  if (isBrowserHydrationTarget(rel) && scanned.codeOnly.includes("useState")) {
+    const lines = collectUseStateBrowserHits(scanned.codeOnly, getLineStarts);
+    if (lines.length > 0) {
+      ratchetMeasurements["no-window-in-usestate-init"] = {
+        count: lines.length,
+        lines,
+      };
+    }
+  }
+
+  if (
+    isBrowserHydrationTarget(rel) &&
+    (scanned.codeOnly.includes("DateTimeFormat") ||
+      scanned.codeOnly.includes("toLocaleDateString") ||
+      scanned.codeOnly.includes("toLocaleTimeString"))
+  ) {
+    const lines = collectUnpinnedIntlHits(scanned.codeOnly, getLineStarts);
+    if (lines.length > 0) {
+      ratchetMeasurements["no-unpinned-intl-datetime"] = {
+        count: lines.length,
+        lines,
+      };
+    }
+  }
+
+  let importEdges = null;
+  if (
+    isImportGraphTarget(rel) &&
+    (scanned.codeOnly.includes("import") || scanned.codeOnly.includes("export"))
+  ) {
+    const knownFiles = ctx ? ctx.knownFiles : null;
+    const rootDir = ctx ? ctx.rootDir : null;
+    const valueImports = extractValueImports(scanned.codeOnly, scanned.codeWithoutComments);
+    const srcLayer = classifyLayer(rel);
+    const edgeSet = ctx && ctx.collectGraph ? new Set() : null;
+    const layerLines = [];
+    const sampleDetails = [];
+    for (const imp of valueImports) {
+      if (imp.spec.startsWith(".")) {
+        const resolved = resolveRelativeTsImport(rel, imp.spec, knownFiles, rootDir);
+        if (resolved && isImportGraphTarget(resolved)) {
+          if (edgeSet) edgeSet.add(resolved);
+          const reason = describeLayerViolation(srcLayer, classifyLayer(resolved));
+          if (reason) {
+            layerLines.push(lineAtOffset(getLineStarts(), imp.offset));
+            if (sampleDetails.length < 3) {
+              sampleDetails.push(`${imp.spec} (${reason})`);
+            }
+          }
+        }
+      } else if (srcLayer) {
+        const extLayer = resolveExternalLayer(imp.spec);
+        const reason = describeLayerViolation(srcLayer, extLayer);
+        if (reason) {
+          layerLines.push(lineAtOffset(getLineStarts(), imp.offset));
+          if (sampleDetails.length < 3) {
+            sampleDetails.push(`${imp.spec} (${reason})`);
+          }
+        }
+      }
+    }
+    if (edgeSet) {
+      importEdges = [...edgeSet].sort();
+    }
+    if (layerLines.length > 0) {
+      ratchetMeasurements["no-layer-violation"] = {
+        count: layerLines.length,
+        lines: layerLines,
+        sampleDetails,
+      };
+    }
+  } else if (ctx && ctx.collectGraph && isImportGraphTarget(rel)) {
+    importEdges = [];
+  }
+
+  return { immediateErrors, ratchetMeasurements, importEdges };
 }
 
 function buildRatchetDiagnostic(rule, rel, measurement, allowed) {
@@ -1603,6 +2913,62 @@ function buildRatchetDiagnostic(rule, rel, measurement, allowed) {
       `Supresión de compilador/linter o marcador pendiente detectado (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
       "Encubre deuda técnica o errores de tipo sin corregir la causa raíz y contamina el contexto (Unslop)",
       "narrowing/tipos reales sin @ts-ignore/@ts-nocheck, eslint-disable con regla y causa estructural (-- razón), o resolver TODO/FIXME antes de integrar",
+    );
+  }
+  if (rule === "no-layer-violation") {
+    const details =
+      measurement.sampleDetails && measurement.sampleDetails.length > 0
+        ? `; ej.: ${measurement.sampleDetails.join(", ")}`
+        : "";
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Import de valor fuera de capa o lateral prohibido (${count} encontrado(s), límite ${allowed}; líneas: ${preview}${details})`,
+      "Viola la arquitectura unidireccional contracts -> primitives -> shared -> features -> routes o cruza public <-> club / club/* lateral",
+      "módulos de la misma feature o capas inferiores, import type para tipos, o extraer el contrato compartido a shared/primitives/contracts",
+    );
+  }
+  if (rule === "no-import-cycle") {
+    const cycle = measurement.cycle ?? [rel];
+    const cycleLabel = `${cycle.join(" -> ")} -> ${cycle[0]}`;
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Ciclo de imports de valor detectado (${cycleLabel}; límite ${allowed})`,
+      "Los ciclos entre módulos rompen el orden de inicialización, el tree-shaking y acoplan capas",
+      "import type para referencias de tipo o extraer la dependencia compartida a un módulo hoja sin ciclos",
+    );
+  }
+  if (rule === "no-sofascore-symbol-in-public") {
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Símbolo Sofascore* prohibido en superficie pública (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
+      "Viola el blindaje FD-16 de superficies públicas (public-funnel-contracts.test.ts)",
+      "primitivas editoriales neutras Editorial* desde ../../components/ui/primitives",
+    );
+  }
+  if (rule === "no-window-in-usestate-init") {
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Acceso a window/localStorage/sessionStorage dentro de inicializador useState (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
+      "Produce divergencia SSR/cliente y riesgo de error de hidratación React 418",
+      "estado inicial determinista (p. ej. null o prop desde RSC) y sincronización post-montaje vía useSafeEffect",
+    );
+  }
+  if (rule === "no-unpinned-intl-datetime") {
+    return formatDiagnostic(
+      rule,
+      rel,
+      firstLine,
+      `Formateo Intl.DateTimeFormat o toLocale(Date|Time)String sin timeZone fijo o con hour12: false (${count} encontrado(s), límite ${allowed}; líneas: ${preview})`,
+      "Depende de la zona horaria o ICU del host y provoca divergencia SSR/cliente o formato 24:00",
+      'timeZone explícito (p. ej. "America/Mexico_City") y hourCycle: "h23" en lugar de hour12: false',
     );
   }
   return formatDiagnostic(
@@ -1736,14 +3102,24 @@ export async function runLint(options) {
   }
 
   const fileContents = await readFilesInBatches(lintableTargets.map((item) => item.full));
+  const evalCtx = {
+    rootDir,
+    knownFiles: targetedMode ? null : new Set(lintableTargets.map((item) => item.rel)),
+    collectGraph: !targetedMode,
+  };
+  const importGraph = targetedMode ? null : new Map();
 
   for (let idx = 0; idx < lintableTargets.length; idx += 1) {
     const { rel } = lintableTargets[idx];
     const content = fileContents[idx];
-    const { immediateErrors, ratchetMeasurements } = evaluateFile(rel, content);
+    const { immediateErrors, ratchetMeasurements, importEdges } = evaluateFile(rel, content, evalCtx);
     errors.push(...immediateErrors);
+    if (importGraph && importEdges !== null) {
+      importGraph.set(rel, importEdges);
+    }
 
     for (const rule of RATCHET_RULES) {
+      if (rule === "no-import-cycle") continue;
       const measurement = ratchetMeasurements[rule];
       const count = measurement ? measurement.count : 0;
       if (count > 0) {
@@ -1763,6 +3139,23 @@ export async function runLint(options) {
 
       if (count > allowed) {
         errors.push(buildRatchetDiagnostic(rule, rel, measurement, allowed));
+      }
+    }
+  }
+
+  if (importGraph) {
+    for (const cycle of findImportCycles(importGraph)) {
+      const cycleKey = cycle.join(" <-> ");
+      observedCounts.rules["no-import-cycle"][cycleKey] = 1;
+      if (initBaseline) {
+        baseline.rules["no-import-cycle"][cycleKey] = 1;
+        continue;
+      }
+      const allowed = baseline.rules["no-import-cycle"][cycleKey] ?? 0;
+      if (1 > allowed) {
+        errors.push(
+          buildRatchetDiagnostic("no-import-cycle", cycle[0], { count: 1, lines: [1], cycle }, allowed),
+        );
       }
     }
   }

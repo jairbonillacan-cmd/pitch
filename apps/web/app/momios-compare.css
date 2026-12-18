@@ -94,44 +94,16 @@
   }
 
   .pl-mc-chip-btn {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     gap: 5px;
     flex: 0 0 auto;
     min-block-size: 34px;
     padding: 0 11px;
-    border-radius: 8px;
-    border: 0;
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.75rem;
     font-weight: 650;
     line-height: 1;
     white-space: nowrap;
-    cursor: pointer;
-    touch-action: manipulation;
     user-select: none;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-mc-chip-btn:hover {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-mc-chip-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-  }
-
-  .pl-mc-chip-btn.is-active {
-    background: var(--pl-surface-active);
-    color: var(--pl-brand);
-    font-weight: 750;
   }
 
   .pl-mc-odds-layout {
@@ -297,12 +269,6 @@
     color: var(--pl-brand);
   }
 
-  .pl-mc-match-link:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
   .pl-mc-match-title {
     min-inline-size: 0;
     overflow: hidden;
@@ -366,31 +332,17 @@
   .pl-mc-input {
     display: block;
     box-sizing: border-box;
-    inline-size: 100%;
-    min-inline-size: 0;
     max-inline-size: 100%;
     min-block-size: 38px;
     padding: 6px 10px;
-    border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.25;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-mc-input::placeholder {
     color: var(--pl-text-muted);
     font-weight: 500;
-  }
-
-  .pl-mc-input:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-mc-input[aria-invalid="true"] {
@@ -868,12 +820,6 @@
 
   .pl-mc-h2h-link:hover {
     text-decoration: underline;
-  }
-
-  .pl-mc-h2h-link:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-    border-radius: 4px;
   }
 
   @container (width < 520px) {

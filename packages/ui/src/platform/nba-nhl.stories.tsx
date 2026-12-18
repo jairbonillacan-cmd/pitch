@@ -3,7 +3,7 @@ import {
   asLeagueId,
   asMarketKey,
   type MatchAnalysis,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import {
   MatchStudioClubView,
 } from "./club/CoreMatchViews";

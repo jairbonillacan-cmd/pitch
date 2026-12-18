@@ -30,7 +30,7 @@ async function readAppliedRows(databaseUrl) {
   const requireFromDb = createRequire(path.join(REPO_ROOT, "packages/db/package.json"));
   const mod = requireFromDb("postgres");
   const postgres = typeof mod === "function" ? mod : mod.default;
-  const sql = postgres(databaseUrl, { max: 1, onnotice: () => {} });
+  const sql = postgres(databaseUrl, { max: 1, prepare: false, onnotice: () => {} });
   try {
     return await sql.begin("read only", (tx) =>
       tx.unsafe('SELECT hash, created_at FROM "drizzle"."__drizzle_migrations" ORDER BY created_at DESC'),

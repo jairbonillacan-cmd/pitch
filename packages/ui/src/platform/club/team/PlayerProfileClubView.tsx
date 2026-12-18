@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useId, useMemo, useState } from "react";
-import { canonicalTeamHref, parseStrictFiniteNumber } from "@pitchlab/contracts";
+import React, { Suspense, lazy, useCallback, useId, useMemo, useState } from "react";
+import { canonicalTeamHref, parseStrictFiniteNumber } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -21,9 +21,10 @@ import {
   usePackIconBase,
 } from "../../../pack-icon-theme";
 import { decimalToAmericanInt, formatOddsValue } from "../../access-guard";
-import { PropBetLabChart, type PropBetLabPoint } from "../../atomic";
+import type { PropBetLabPoint } from "../../atomic";
 import { ContextualBackButton } from "../../components/ContextualBackButton";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
 import { PlayerMetaIcon } from "../../components/PackSportIcons";
 import {
   PlayerPropStreakCard,
@@ -43,6 +44,12 @@ import {
 import type { MatchPick, MatchPlayerPickItem } from "../../types";
 import { MatchPlayerPicksBoard } from "../match/MatchPlayerPicksBoard";
 import { PersonAvatar } from "./PersonAvatar";
+
+const LazyPropBetLabChart = lazy(() =>
+  import("../../atomic/PropBetLabChart").then((mod) => ({
+    default: mod.PropBetLabChart,
+  })),
+);
 import {
   MIN_SAMPLE_GUARD_LABEL,
   deriveStructuredNbaPlayerPicks,
@@ -1521,39 +1528,59 @@ export function PlayerProfileClubView({
                     />
                   ) : null}
 
-                  <PropBetLabChart
-                    playerName={profile.player.name}
-                    statLabel={activeLabSeries.label}
-                    unitLabel={activeLabSeries.unit}
-                    sport={profile.sport}
-                    line={activeLabLine}
-                    points={activeLabSeries.points}
-                    maxMinutes={profile.sport === "basketball" ? 48 : 90}
-                    rivalDefenseRank={nextRivalDefense?.defenseRank ?? null}
-                    rivalLeagueSize={nextRivalDefense?.leagueSize ?? null}
-                    rivalEbLabel={nextRivalDefense?.ebLabel ?? null}
-                    calibratedProb={
-                      isVisitorRestricted ? null : (labEvaluation?.prob ?? null)
-                    }
-                    fairDecimal={
-                      isVisitorRestricted ? null : (labEvaluation?.fairDecimal ?? null)
-                    }
-                    onLineChange={
-                      activeLabSeries.step === 0.5
-                        ? (nextLine) => {
-                            const snapped = Math.round(nextLine * 2) / 2;
-                            const clamped = Math.min(
-                              activeLabSeries.maxLine,
-                              Math.max(activeLabSeries.minLine, snapped),
-                            );
-                            setLabLinesByKey((prev) => ({
-                              ...prev,
-                              [activeLabSeries.key]: clamped,
-                            }));
-                          }
-                        : undefined
-                    }
-                  />
+                  <PanelErrorBoundary
+                    variant="inline"
+                    title="No pudimos cargar la gráfica Bet Lab"
+                    resetKeys={[profile.player.id, activeLabSeries.key]}
+                  >
+                    <Suspense
+                      fallback={
+                        <div
+                          className="pl-skel-card rounded-xl p-4"
+                          style={{ minBlockSize: "260px" }}
+                          role="status"
+                          aria-busy="true"
+                          aria-label="Cargando gráfica Bet Lab"
+                        >
+                          <div className="pl-skel-bar h-4 w-36 rounded-md" />
+                        </div>
+                      }
+                    >
+                      <LazyPropBetLabChart
+                        playerName={profile.player.name}
+                        statLabel={activeLabSeries.label}
+                        unitLabel={activeLabSeries.unit}
+                        sport={profile.sport}
+                        line={activeLabLine}
+                        points={activeLabSeries.points}
+                        maxMinutes={profile.sport === "basketball" ? 48 : 90}
+                        rivalDefenseRank={nextRivalDefense?.defenseRank ?? null}
+                        rivalLeagueSize={nextRivalDefense?.leagueSize ?? null}
+                        rivalEbLabel={nextRivalDefense?.ebLabel ?? null}
+                        calibratedProb={
+                          isVisitorRestricted ? null : (labEvaluation?.prob ?? null)
+                        }
+                        fairDecimal={
+                          isVisitorRestricted ? null : (labEvaluation?.fairDecimal ?? null)
+                        }
+                        onLineChange={
+                          activeLabSeries.step === 0.5
+                            ? (nextLine) => {
+                                const snapped = Math.round(nextLine * 2) / 2;
+                                const clamped = Math.min(
+                                  activeLabSeries.maxLine,
+                                  Math.max(activeLabSeries.minLine, snapped),
+                                );
+                                setLabLinesByKey((prev) => ({
+                                  ...prev,
+                                  [activeLabSeries.key]: clamped,
+                                }));
+                              }
+                            : undefined
+                        }
+                      />
+                    </Suspense>
+                  </PanelErrorBoundary>
 
                   {activeLabSeries.step !== 0.5 ? (
                     <div className="pl-pb-line-bar num">

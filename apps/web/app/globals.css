@@ -400,9 +400,6 @@ html[data-theme="light"] .only-light {
   background: currentColor;
   flex: none;
 }
-.fresh .dot {
-  animation: pulse 2.4s var(--ease-out) infinite;
-}
 .badge {
   flex: none;
   display: grid;
@@ -429,7 +426,7 @@ html[data-theme="light"] .only-light {
   overflow: hidden;
   white-space: nowrap;
   letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 1.15;
   border-radius: 6px;
   background: var(--surface-hover);
   color: var(--text-muted);
@@ -484,7 +481,6 @@ html[data-theme="light"] .only-light {
   width: var(--w, 0%);
   background: color-mix(in srgb, var(--text-muted) 50%, transparent);
   clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-  transition: width 700ms var(--ease-out);
 }
 .pbar.lead > span {
   background: var(--pl-brand);
@@ -524,7 +520,6 @@ html[data-theme="light"] .only-light {
   min-width: 6px;
   background: color-mix(in srgb, var(--text-muted) 38%, transparent);
   clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
-  transition: flex-grow 600ms var(--ease-out);
 }
 .psplit > span:first-child {
   clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
@@ -599,37 +594,6 @@ html[data-theme="light"] .theme-btn .sun {
 :root[data-theme="light"] .theme-btn .moon,
 html[data-theme="light"] .theme-btn .moon {
   display: none;
-}
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-@keyframes rise {
-  from {
-    transform: translateY(16px);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 @keyframes shimmer {
   from {

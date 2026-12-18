@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { cache } from "react";
 import {
@@ -67,8 +70,24 @@ import { getViewerAccess, type ViewerAccess } from "./viewer-access";
 import { buildSpacetimeSignals, resolveLiveOutlooksFilePath } from "./spacetime";
 import { buildMatchDetailV5 } from "./spacetime-v5";
 import { resolveServerFrozenMainPick } from "./frozen-picks";
-import { applyOutlook, outlookDetailFor } from "./outlook";
-import { BoundedStampCache, mxDayId } from "./perf-cache";
+import {
+  applyOutlook,
+  clearPureModelPreKickoffCacheForTests,
+  outlookDetailFor,
+} from "./outlook";
+import {
+  BoundedStampCache,
+  getCachedFileMtimeGeneration,
+  getCachedFileMtimeMsWithTtl,
+  getEffectiveStampTtlMs,
+  mxDayId,
+} from "./perf-cache";
+import {
+  clearShellExtendDiskCache,
+  getShellExtendDiskPath,
+  readShellExtendDiskCache,
+  writeShellExtendDiskCache,
+} from "./shell-extend-disk-cache";
 import {
   buildDerivedFootballFallbackRows,
   buildDerivedUsSportRows,
@@ -89,6 +108,7 @@ import {
   type CachedTeamHistoryEntry,
 } from "./pick-lab-bars";
 import { eq, publicWeeklyPicks } from "@pitchlab/db";
+import { resolveSpacetimeDataDir } from "./snapshots-config";
 import {
   findLeagueForGameIdInSnapshots,
   getCachedFileMtimeMs,
@@ -98,9 +118,12 @@ import {
   loadLeagueSnapshotEnvelope,
   loadSelectedLeagueSnapshots,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
+  readShellCalendarIndexFast,
   resolveSnapshotsRoot,
+  type CachedShellCalendarIndexEntry,
   type ProductLeague,
+  type ShellCalendarGame,
+  type ShellCalendarLeagueEntry,
   type SnapshotEnvelope,
 } from "./snapshots";
 import {
@@ -214,7 +237,7 @@ interface ScreenerCachedEntry {
   readonly game: PlatformGame;
   readonly catalog: MatchPicksCatalog;
   readonly gameSearchToken: string;
-  readonly unlockedPickTokens: readonly string[];
+  unlockedPickTokens: readonly string[] | null;
 }
 
 interface ScreenerBaseIndex {
@@ -238,6 +261,7 @@ interface DatasetMemoBundle {
   isFullDataset: boolean;
   envelopesByLeague: Partial<Record<ProductLeague, SnapshotEnvelope>>;
   gamesById: Map<string, PlatformGame>;
+  leaguesById: Map<string, PlatformDataset["leagues"][number]>;
   redactedValue: PlatformDataset | null;
   redactedGamesById: Map<string, PlatformGame> | null;
   slimMemberShell: PlatformDataset | null;
@@ -288,7 +312,7 @@ function getOrBuildEnrichedGameMarkets(
   if (cached) return cached;
 
   const leagueGeneratedAt =
-    bundle.value.leagues.find((lg) => lg.league === game.league)?.generatedAt ??
+    bundle.leaguesById.get(game.league)?.generatedAt ??
     bundle.value.generatedAt;
   const v32 =
     game.status !== "FT" ? outlookDetailFor(game, undefined, leagueGeneratedAt) : null;
@@ -346,24 +370,129 @@ function toProductLeagueKey(raw: string): ProductLeague | null {
 }
 
 const UTF8_ENCODER = new TextEncoder();
+const UTF8_DECODER = new TextDecoder();
 
 function encodeUtf8Bytes(text: string): Uint8Array<ArrayBuffer> {
   return UTF8_ENCODER.encode(text);
 }
 
+const MAX_PLATFORM_STAMP_ENTRIES = 64;
+const MAX_SIDECAR_PATH_ROOTS = 16;
+
+interface PlatformStampCacheEntry {
+  readonly snapStamp: string;
+  readonly mtimeGen: number;
+  readonly expiresAtMs: number;
+  readonly stamp: string;
+}
+
+interface LeagueSidecarPaths {
+  readonly dir: string;
+  readonly lines: string;
+  readonly squads: string;
+  readonly sr: string;
+}
+
+const platformDataStampCache = new Map<string, PlatformStampCacheEntry>();
+const leagueSidecarPathsByRoot = new Map<string, Map<ProductLeague, LeagueSidecarPaths>>();
+
+function getLeagueSidecarPaths(root: string, leagueKey: ProductLeague): LeagueSidecarPaths {
+  let byLeague = leagueSidecarPathsByRoot.get(root);
+  if (!byLeague) {
+    if (leagueSidecarPathsByRoot.size >= MAX_SIDECAR_PATH_ROOTS) {
+      leagueSidecarPathsByRoot.clear();
+    }
+    byLeague = new Map<ProductLeague, LeagueSidecarPaths>();
+    leagueSidecarPathsByRoot.set(root, byLeague);
+  }
+  const existing = byLeague.get(leagueKey);
+  if (existing) return existing;
+  const dir = path.join(root, leagueKey);
+  const created: LeagueSidecarPaths = {
+    dir,
+    lines: path.join(dir, "market-lines.json"),
+    squads: path.join(dir, "squads.json"),
+    sr: path.join(dir, "season-results.json"),
+  };
+  byLeague.set(leagueKey, created);
+  return created;
+}
+
 export function getPlatformDataFilesStamp(
   leagues: readonly ProductLeague[] = PRODUCT_LEAGUES,
 ): string {
+  const ttlMs = getEffectiveStampTtlMs();
+  const nowMs = Date.now();
+  const root = resolveSnapshotsRoot();
   const snapStamp = getSnapshotsRootStamp(leagues);
-  const quotesMtime = getCachedQuotesMtimeMs();
-  return `${snapStamp}|q:${quotesMtime}`;
+  const mtimeGen = getCachedFileMtimeGeneration();
+  const cacheKey = `${root}|${leagues === PRODUCT_LEAGUES ? "__ALL__" : leagues.join(",")}`;
+  if (ttlMs > 0) {
+    const cached = platformDataStampCache.get(cacheKey);
+    if (
+      cached &&
+      cached.snapStamp === snapStamp &&
+      cached.mtimeGen === mtimeGen &&
+      nowMs < cached.expiresAtMs
+    ) {
+      return cached.stamp;
+    }
+  }
+  const quotesMtime = getCachedQuotesMtimeMs(nowMs, ttlMs);
+  const outlooksMtime = getCachedLiveOutlooksMtimeMs(nowMs, ttlMs);
+  let liveCausalMtime = 0;
+  try {
+    liveCausalMtime = getCachedFileMtimeMsWithTtl(
+      path.join(resolveSpacetimeDataDir(), "live_causal_state_v6_1.json"),
+      nowMs,
+      ttlMs,
+    );
+  } catch (err) {
+    void err;
+  }
+  const includeNbaProps = leagues === PRODUCT_LEAGUES || leagues.includes("nba");
+  const nbaPropsMtime = includeNbaProps ? getCachedNbaPlayerPropsMtimeMs(nowMs, ttlMs) : 0;
+  const sidecarParts: string[] = [];
+  for (const leagueKey of leagues) {
+    const sidecars = getLeagueSidecarPaths(root, leagueKey);
+    if (getCachedFileMtimeMsWithTtl(sidecars.dir, nowMs, ttlMs) <= 0) {
+      continue;
+    }
+    const linesM = getCachedFileMtimeMsWithTtl(sidecars.lines, nowMs, ttlMs);
+    const squadsM = getCachedFileMtimeMsWithTtl(sidecars.squads, nowMs, ttlMs);
+    const srM = getCachedFileMtimeMsWithTtl(sidecars.sr, nowMs, ttlMs);
+    sidecarParts.push(`${leagueKey}:${linesM}:${squadsM}:${srM}`);
+  }
+  const stamp = `${snapStamp}|q:${quotesMtime}|o:${outlooksMtime}|lcs:${liveCausalMtime}|np:${nbaPropsMtime}|sc:${sidecarParts.join(",")}`;
+  if (ttlMs > 0) {
+    if (platformDataStampCache.size >= MAX_PLATFORM_STAMP_ENTRIES) {
+      platformDataStampCache.clear();
+    }
+    platformDataStampCache.set(cacheKey, {
+      snapStamp,
+      mtimeGen,
+      expiresAtMs: nowMs + ttlMs,
+      stamp,
+    });
+  }
+  return stamp;
 }
 
 export function invalidatePlatformDataStampCache(): void {
+  platformDataStampCache.clear();
   invalidateSnapshotsStampCache();
 }
 
-function eligibleCalendarGames(data: NonNullable<SnapshotEnvelope["data"]>, nowMs: number) {
+function eligibleCalendarGames<
+  TGame extends { readonly status: "NS" | "FT" | "LIVE"; readonly kickoffUtc: string },
+>(
+  data: {
+    readonly league: NonNullable<SnapshotEnvelope["data"]>["league"];
+    readonly generatedAt: string;
+    readonly games: readonly TGame[];
+  },
+  nowMs: number,
+): TGame[] {
   const threshold = getLeagueCapability(data.league)?.minFreshnessHours;
   const age = (nowMs - Date.parse(data.generatedAt)) / 3_600_000;
   const stale = !isTier1League(data.league) && (threshold == null || !Number.isFinite(age) || age > threshold);
@@ -399,14 +528,33 @@ function buildSingleLeagueInput(envData: NonNullable<SnapshotEnvelope["data"]>, 
   };
 }
 
-function getCachedQuotesMtimeMs(): number {
-  return getCachedFileMtimeMs(
+function getCachedQuotesMtimeMs(
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): number {
+  return getCachedFileMtimeMsWithTtl(
     path.resolve(resolveSnapshotsRoot(), "..", "odds_timeseries", "quotes_latest.json"),
+    nowMs,
+    ttlMs,
   );
 }
 
-function getCachedLiveOutlooksMtimeMs(): number {
-  return getCachedFileMtimeMs(resolveLiveOutlooksFilePath());
+function getCachedLiveOutlooksMtimeMs(
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): number {
+  return getCachedFileMtimeMsWithTtl(resolveLiveOutlooksFilePath(), nowMs, ttlMs);
+}
+
+function getCachedNbaPlayerPropsMtimeMs(
+  nowMs: number = Date.now(),
+  ttlMs: number = getEffectiveStampTtlMs(),
+): number {
+  return getCachedFileMtimeMsWithTtl(
+    path.join(resolveSnapshotsRoot(), "nba", "player-props.json"),
+    nowMs,
+    ttlMs,
+  );
 }
 
 interface PerLeagueBuiltEntry {
@@ -595,6 +743,12 @@ function createDatasetMemoBundle(params: {
   readonly at: number;
 }): DatasetMemoBundle {
   const gamesById = new Map<string, PlatformGame>();
+  const leaguesById = new Map<string, PlatformDataset["leagues"][number]>();
+  for (const lg of params.value.leagues) {
+    if (!leaguesById.has(lg.league)) {
+      leaguesById.set(lg.league, lg);
+    }
+  }
   const openPromoPickIds = new Set<string>();
   const openPromoGameIds = new Set<string>();
   if (params.value.dailyPromoPickId) openPromoPickIds.add(params.value.dailyPromoPickId);
@@ -619,6 +773,7 @@ function createDatasetMemoBundle(params: {
     isFullDataset: params.isFullDataset,
     envelopesByLeague: params.envelopesByLeague,
     gamesById,
+    leaguesById,
     redactedValue: null,
     redactedGamesById: null,
     slimMemberShell: null,
@@ -674,6 +829,10 @@ const finishedGamesCache = new BoundedStampCache<{
   readonly at: number;
   readonly games: PlatformGame[];
 }>(64);
+const finishedProjectedGamesCache = new BoundedStampCache<{
+  readonly at: number;
+  readonly games: PlatformGame[];
+}>(64);
 let stage1BaseSelectiveMemo: {
   readonly key: string;
   readonly at: number;
@@ -700,7 +859,7 @@ function diskStampWithoutSealVersions(fullStamp: string): string {
   const parts = fullStamp.split("|");
   for (let i = 2; i < parts.length; i += 1) {
     const seg = parts[i]!;
-    if (seg.startsWith("q:")) continue;
+    if (seg.startsWith("q:")) break;
     const lastColon = seg.lastIndexOf(":");
     if (lastColon > 0) {
       parts[i] = seg.slice(0, lastColon);
@@ -715,6 +874,410 @@ const sharedMemberCompactCatalogCache = new BoundedStampCache<MatchPicksCatalog>
 const sharedVisitorCompactCatalogCache = new BoundedStampCache<MatchPicksCatalog>(
   COMPACT_CATALOG_CACHE_MAX,
 );
+
+type CompactCatalogAccessMode = "m" | "v";
+
+interface CompactCatalogDiskRecord {
+  readonly stamp: string;
+  readonly catalog: unknown;
+}
+
+interface CompactCatalogDiskShard {
+  readonly root: string;
+  readonly entries: Map<string, CompactCatalogDiskRecord>;
+  dirty: boolean;
+}
+
+const compactCatalogDiskShards: Record<CompactCatalogAccessMode, CompactCatalogDiskShard | null> = {
+  m: null,
+  v: null,
+};
+interface DerivedCompactCatalogShard {
+  readonly filePath: string;
+  readonly size: number;
+  readonly mtimeMs: number;
+  readonly entries: ReadonlyMap<string, CompactCatalogDiskRecord>;
+}
+const derivedCompactCatalogShards: Record<
+  CompactCatalogAccessMode,
+  DerivedCompactCatalogShard | null
+> = {
+  m: null,
+  v: null,
+};
+const derivedFileSigCache = new Map<
+  string,
+  {
+    readonly mtimeMs: number;
+    readonly mtimeGen: number;
+    readonly expiresAtMs: number;
+    readonly sig: string;
+  }
+>();
+const DERIVED_FILE_SIG_CACHE_MAX = 512;
+const FORBIDDEN_ENTRY_KEYS: ReadonlySet<string> = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
+]);
+const SHELL_BUILT_AT_HEADER_RE = /"builtAt"\s*:\s*"([^"]+)"/;
+const SNAPSHOT_UPDATED_AT_HEADER_RE = /"updatedAt"\s*:\s*"([^"]+)"/;
+const QUOTES_UPDATED_AT_HEADER_RE = /"updated_at_utc"\s*:\s*"([^"]+)"/;
+const OUTLOOKS_UPDATED_AT_HEADER_RE =
+  /"(?:updatedAt|generatedAt|generated_at|generated_at_utc)"\s*:\s*"([^"]+)"/;
+let derivedCatalogCaptureMap: Map<string, CompactCatalogDiskRecord> | null = null;
+let derivedCatalogCaptureMode: CompactCatalogAccessMode | null = null;
+const touchedCompactCatalogRoots = new Set<string>();
+let compactCatalogTmpSeq = 0;
+
+function isPlainRecordValue(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isValidCatalogSport(value: unknown): value is PlatformSport {
+  return (
+    value === "football" ||
+    value === "basketball" ||
+    value === "american-football" ||
+    value === "ice-hockey" ||
+    value === "baseball"
+  );
+}
+
+function isValidCompactCatalogPick(
+  value: unknown,
+  expectedGameId: string,
+  mustBeRedacted: boolean,
+  gameHasOpenPromo: boolean,
+  openPromoPickIds: ReadonlySet<string>,
+): boolean {
+  if (!isPlainRecordValue(value)) return false;
+  if (
+    typeof value.id !== "string" ||
+    value.gameId !== expectedGameId ||
+    typeof value.family !== "string" ||
+    typeof value.familyLabel !== "string" ||
+    typeof value.category !== "string" ||
+    typeof value.label !== "string" ||
+    typeof value.selectionKey !== "string" ||
+    !isPlainRecordValue(value.pricing) ||
+    typeof value.pricing.p !== "number" ||
+    !Number.isFinite(value.pricing.p) ||
+    typeof value.pricing.fairOdds !== "number" ||
+    !Number.isFinite(value.pricing.fairOdds) ||
+    !isPlainRecordValue(value.evidence)
+  ) {
+    return false;
+  }
+  if (mustBeRedacted && value.isRedacted !== true) {
+    const isAllowedOpen =
+      openPromoPickIds.has(value.id) ||
+      (gameHasOpenPromo &&
+        (value.isDailyOpenPromo === true || value.isTipsterWeeklyOpen === true));
+    if (!isAllowedOpen) return false;
+  }
+  return true;
+}
+
+function isValidCompactCatalog(
+  value: unknown,
+  expectedGameId: string,
+  expectedGameStatus: PlatformGame["status"],
+  fullAccess: boolean,
+  gameHasOpenPromo: boolean,
+  openPromoPickIds: ReadonlySet<string>,
+): value is MatchPicksCatalog {
+  if (FORBIDDEN_ENTRY_KEYS.has(expectedGameId) || !isPlainRecordValue(value)) return false;
+  const status = value.gameStatus;
+  if (
+    value.gameId !== expectedGameId ||
+    typeof value.league !== "string" ||
+    !isValidCatalogSport(value.sport) ||
+    (status !== "NS" && status !== "FT" && status !== "LIVE") ||
+    status !== expectedGameStatus ||
+    typeof value.generatedAtUtc !== "string" ||
+    value.engineVersion !== "spacetime-v5.1" ||
+    typeof value.isRedactedForVisitor !== "boolean" ||
+    typeof value.totalPicks !== "number" ||
+    !Number.isInteger(value.totalPicks) ||
+    value.totalPicks < 0 ||
+    !Array.isArray(value.availableFamilies) ||
+    !isPlainRecordValue(value.familyCounts) ||
+    !Array.isArray(value.picks) ||
+    value.picks.length !== value.totalPicks
+  ) {
+    return false;
+  }
+  const mustBeRedacted = !fullAccess && status !== "FT";
+  if (mustBeRedacted && value.isRedactedForVisitor !== true) return false;
+  if (!mustBeRedacted && value.isRedactedForVisitor !== false) return false;
+  for (let i = 0; i < value.availableFamilies.length; i += 1) {
+    if (typeof value.availableFamilies[i] !== "string") return false;
+  }
+  for (const count of Object.values(value.familyCounts)) {
+    if (typeof count !== "number" || !Number.isInteger(count) || count < 0) return false;
+  }
+  for (let i = 0; i < value.picks.length; i += 1) {
+    if (
+      !isValidCompactCatalogPick(
+        value.picks[i],
+        expectedGameId,
+        mustBeRedacted,
+        gameHasOpenPromo,
+        openPromoPickIds,
+      )
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function compactCatalogDiskPath(root: string, mode: CompactCatalogAccessMode): string {
+  const workerId =
+    process.env.VITEST_WORKER_ID ?? (process.env.VITEST === "true" ? String(process.pid) : "");
+  const seed = workerId ? `${root}\0w:${workerId}` : root;
+  const hash = createHash("sha256").update(seed).digest("hex").slice(0, 16);
+  return path.join(os.tmpdir(), `pitchlab-compact-cat-v1-${mode}-${hash}.json`);
+}
+
+function derivedCompactCatalogPath(root: string, mode: CompactCatalogAccessMode): string {
+  return path.resolve(root, "..", "derived", `compact-cat-v1-${mode}.json`);
+}
+
+export function getCompactCatalogDiskPathForTests(fullAccess: boolean): string {
+  return compactCatalogDiskPath(resolveSnapshotsRoot(), fullAccess ? "m" : "v");
+}
+
+export function getDerivedCompactCatalogPathForTests(fullAccess: boolean): string {
+  return derivedCompactCatalogPath(resolveSnapshotsRoot(), fullAccess ? "m" : "v");
+}
+
+function getOrLoadDerivedCompactCatalogShard(
+  root: string,
+  mode: CompactCatalogAccessMode,
+): ReadonlyMap<string, CompactCatalogDiskRecord> | null {
+  if (process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS === "1") return null;
+  const filePath = derivedCompactCatalogPath(root, mode);
+  const nowMs = Date.now();
+  const ttlMs = getEffectiveStampTtlMs();
+  const mtimeMs = getCachedFileMtimeMsWithTtl(filePath, nowMs, ttlMs);
+  if (mtimeMs <= 0) {
+    derivedCompactCatalogShards[mode] = null;
+    return null;
+  }
+  const cached = derivedCompactCatalogShards[mode];
+  if (ttlMs > 0 && cached && cached.filePath === filePath && cached.mtimeMs === mtimeMs) {
+    return cached.entries;
+  }
+  let exactSize = 0;
+  let exactMtime = 0;
+  try {
+    const st = fs.statSync(filePath);
+    exactSize = st.size;
+    exactMtime = st.mtimeMs;
+  } catch (err) {
+    void err;
+    derivedCompactCatalogShards[mode] = null;
+    return null;
+  }
+  if (
+    cached &&
+    cached.filePath === filePath &&
+    cached.mtimeMs === exactMtime &&
+    cached.size === exactSize
+  ) {
+    return cached.entries;
+  }
+  const entries = new Map<string, CompactCatalogDiskRecord>();
+  const expectedAccessMode = mode === "m" ? "member" : "visitor";
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    if (
+      isPlainRecordValue(raw) &&
+      raw.schemaVersion === 1 &&
+      raw.accessMode === expectedAccessMode &&
+      isPlainRecordValue(raw.entries)
+    ) {
+      for (const [gameId, rec] of Object.entries(raw.entries)) {
+        if (entries.size >= COMPACT_CATALOG_CACHE_MAX) break;
+        if (FORBIDDEN_ENTRY_KEYS.has(gameId)) continue;
+        if (isPlainRecordValue(rec) && typeof rec.stamp === "string" && rec.catalog !== undefined) {
+          entries.set(gameId, { stamp: rec.stamp, catalog: rec.catalog });
+        }
+      }
+    }
+  } catch (err) {
+    void err;
+  }
+  derivedCompactCatalogShards[mode] = {
+    filePath,
+    size: exactSize,
+    mtimeMs: exactMtime,
+    entries,
+  };
+  return entries;
+}
+
+function readDerivedCompactCatalogFromDisk(
+  root: string,
+  mode: CompactCatalogAccessMode,
+  gameId: string,
+  expectedGameStatus: PlatformGame["status"],
+  contentStamp: string,
+  fullAccess: boolean,
+  gameHasOpenPromo: boolean,
+  openPromoPickIds: ReadonlySet<string>,
+): MatchPicksCatalog | null {
+  if (FORBIDDEN_ENTRY_KEYS.has(gameId)) return null;
+  const entries = getOrLoadDerivedCompactCatalogShard(root, mode);
+  if (!entries) return null;
+  const rec = entries.get(gameId);
+  if (!rec || rec.stamp !== contentStamp) return null;
+  if (
+    !isValidCompactCatalog(
+      rec.catalog,
+      gameId,
+      expectedGameStatus,
+      fullAccess,
+      gameHasOpenPromo,
+      openPromoPickIds,
+    )
+  ) {
+    return null;
+  }
+  return rec.catalog;
+}
+
+function getOrLoadCompactCatalogDiskShard(
+  root: string,
+  mode: CompactCatalogAccessMode,
+): CompactCatalogDiskShard {
+  const cached = compactCatalogDiskShards[mode];
+  if (cached && cached.root === root) return cached;
+  const entries = new Map<string, CompactCatalogDiskRecord>();
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1") {
+    return { root, entries, dirty: false };
+  }
+  const expectedAccessMode = mode === "m" ? "member" : "visitor";
+  try {
+    const raw: unknown = JSON.parse(fs.readFileSync(compactCatalogDiskPath(root, mode), "utf8"));
+    if (
+      isPlainRecordValue(raw) &&
+      raw.schemaVersion === 1 &&
+      raw.accessMode === expectedAccessMode &&
+      raw.root === root &&
+      isPlainRecordValue(raw.entries)
+    ) {
+      for (const [gameId, rec] of Object.entries(raw.entries)) {
+        if (entries.size >= COMPACT_CATALOG_CACHE_MAX) break;
+        if (FORBIDDEN_ENTRY_KEYS.has(gameId)) continue;
+        if (isPlainRecordValue(rec) && typeof rec.stamp === "string" && rec.catalog !== undefined) {
+          entries.set(gameId, { stamp: rec.stamp, catalog: rec.catalog });
+        }
+      }
+      touchedCompactCatalogRoots.add(root);
+    }
+  } catch (err) {
+    void err;
+  }
+  const shard: CompactCatalogDiskShard = { root, entries, dirty: false };
+  compactCatalogDiskShards[mode] = shard;
+  return shard;
+}
+
+function readCompactCatalogFromDisk(
+  root: string,
+  mode: CompactCatalogAccessMode,
+  gameId: string,
+  expectedGameStatus: PlatformGame["status"],
+  stamp: string,
+  fullAccess: boolean,
+  gameHasOpenPromo: boolean,
+  openPromoPickIds: ReadonlySet<string>,
+): MatchPicksCatalog | null {
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1" || FORBIDDEN_ENTRY_KEYS.has(gameId)) {
+    return null;
+  }
+  const shard = getOrLoadCompactCatalogDiskShard(root, mode);
+  const rec = shard.entries.get(gameId);
+  if (!rec || rec.stamp !== stamp) return null;
+  if (
+    !isValidCompactCatalog(
+      rec.catalog,
+      gameId,
+      expectedGameStatus,
+      fullAccess,
+      gameHasOpenPromo,
+      openPromoPickIds,
+    )
+  ) {
+    shard.entries.delete(gameId);
+    return null;
+  }
+  shard.entries.delete(gameId);
+  shard.entries.set(gameId, rec);
+  return rec.catalog;
+}
+
+function flushCompactCatalogDiskCache(mode: CompactCatalogAccessMode): void {
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1") return;
+  const shard = compactCatalogDiskShards[mode];
+  if (!shard || !shard.dirty) return;
+  const target = compactCatalogDiskPath(shard.root, mode);
+  compactCatalogTmpSeq += 1;
+  const tmp = `${target}.tmp-${process.pid}-${Date.now()}-${compactCatalogTmpSeq}`;
+  const entriesObj: Record<string, CompactCatalogDiskRecord> = Object.create(null);
+  for (const [gameId, rec] of shard.entries.entries()) {
+    if (FORBIDDEN_ENTRY_KEYS.has(gameId)) continue;
+    entriesObj[gameId] = rec;
+  }
+  try {
+    fs.writeFileSync(
+      tmp,
+      JSON.stringify({
+        schemaVersion: 1,
+        accessMode: mode === "m" ? "member" : "visitor",
+        root: shard.root,
+        entries: entriesObj,
+      }),
+      "utf8",
+    );
+    fs.renameSync(tmp, target);
+    touchedCompactCatalogRoots.add(shard.root);
+    shard.dirty = false;
+  } catch (err) {
+    void err;
+    try {
+      fs.rmSync(tmp, { force: true });
+    } catch (cleanupErr) {
+      void cleanupErr;
+    }
+  }
+}
+
+function writeCompactCatalogToDisk(
+  root: string,
+  mode: CompactCatalogAccessMode,
+  gameId: string,
+  stamp: string,
+  catalog: MatchPicksCatalog,
+  deferFlush: boolean,
+): void {
+  if (process.env.PITCHLAB_DISABLE_DISK_CACHE === "1" || FORBIDDEN_ENTRY_KEYS.has(gameId)) return;
+  const shard = getOrLoadCompactCatalogDiskShard(root, mode);
+  shard.entries.delete(gameId);
+  while (shard.entries.size >= COMPACT_CATALOG_CACHE_MAX) {
+    const oldest = shard.entries.keys().next().value;
+    if (oldest === undefined) break;
+    shard.entries.delete(oldest);
+  }
+  shard.entries.set(gameId, { stamp, catalog });
+  shard.dirty = true;
+  if (!deferFlush) {
+    flushCompactCatalogDiskCache(mode);
+  }
+}
 const publicPreviewSelectiveCache = new BoundedStampCache<{
   readonly at: number;
   readonly dataset: PlatformDataset;
@@ -820,6 +1383,7 @@ export function hasWarmScreenerCatalogsCache(
 function scheduleBackgroundFullDatasetWarmup(): void {
   if (
     backgroundFullDatasetWarmupScheduled ||
+    derivedCatalogCaptureMap !== null ||
     process.env.VITEST === "true" ||
     process.env.NODE_ENV === "test"
   ) {
@@ -896,14 +1460,20 @@ function scheduleBackgroundFullDatasetWarmup(): void {
   scheduleStep(runNextChunk, WARMUP_INITIAL_DELAY_MS);
 }
 
-export function clearPlatformDataCachesForTests(): void {
+export function clearPlatformDataCachesForTests(options?: {
+  readonly preserveCompactCatalogDiskCache?: boolean;
+  readonly preserveShellExtendDiskCache?: boolean;
+}): void {
   datasetMemo = null;
+  platformDataStampCache.clear();
+  preBundleExtendCache.clear();
   screenerSelectiveBundleMemo = null;
   screenerApiFastBundleCache.clear();
   screenerSelectedLeaguesCache.clear();
   screenerApiWireCache.clear();
   singleLeagueBundleCache.clear();
   finishedGamesCache.clear();
+  finishedProjectedGamesCache.clear();
   perLeagueBuiltCache.clear();
   stage1BaseSelectiveMemo = null;
   stage1MemberSelectiveMemo = null;
@@ -914,6 +1484,30 @@ export function clearPlatformDataCachesForTests(): void {
   propsSelectiveMemo = null;
   sharedMemberCompactCatalogCache.clear();
   sharedVisitorCompactCatalogCache.clear();
+  const activeRoots = new Set<string>(touchedCompactCatalogRoots);
+  if (compactCatalogDiskShards.m) activeRoots.add(compactCatalogDiskShards.m.root);
+  if (compactCatalogDiskShards.v) activeRoots.add(compactCatalogDiskShards.v.root);
+  compactCatalogDiskShards.m = null;
+  compactCatalogDiskShards.v = null;
+  derivedCompactCatalogShards.m = null;
+  derivedCompactCatalogShards.v = null;
+  derivedFileSigCache.clear();
+  if (!options?.preserveCompactCatalogDiskCache) {
+    activeRoots.add(resolveSnapshotsRoot());
+    for (const root of activeRoots) {
+      for (const mode of ["m", "v"] as const) {
+        try {
+          fs.rmSync(compactCatalogDiskPath(root, mode), { force: true });
+        } catch (err) {
+          void err;
+        }
+      }
+    }
+    touchedCompactCatalogRoots.clear();
+  }
+  if (!options?.preserveShellExtendDiskCache) {
+    clearShellExtendDiskCache(resolveSnapshotsRoot());
+  }
   publicPreviewSelectiveCache.clear();
   previewStaticCache.clear();
   gameDetailStaticCache.clear();
@@ -926,6 +1520,7 @@ export function clearPlatformDataCachesForTests(): void {
   runRegisteredPropsExplorerCacheClearers();
   clearSnapshotSidecarsCachesForTests();
   clearPlatformHistoryCandidateCaches();
+  clearPureModelPreKickoffCacheForTests();
 }
 
 function isDatasetMemoFresh(memo: DatasetMemoBundle | null, now: number, stamp: string, mxDay: string): memo is DatasetMemoBundle {
@@ -1156,9 +1751,9 @@ function getInitialVisitorShell(bundle: DatasetMemoBundle): PlatformDataset {
 }
 
 function buildStage1LeagueSummariesFromShellIndex(
-  leaguesMap: Readonly<Record<string, SnapshotEnvelope>>,
+  leaguesMap: Readonly<Record<string, ShellCalendarLeagueEntry>>,
   nowMs: number = Date.now(),
-  eligibleByLeague?: ReadonlyMap<ProductLeague, ReturnType<typeof eligibleCalendarGames>>,
+  eligibleByLeague?: ReadonlyMap<ProductLeague, readonly ShellCalendarGame[]>,
 ): PlatformDataset["leagues"] {
   const mxDay = mxDayId(nowMs);
   const startDate = new Date(`${mxDay}T00:00:00Z`);
@@ -1197,7 +1792,6 @@ function buildStage1LeagueSummariesFromShellIndex(
         }
       }
     }
-    const leader = data.standings?.[0];
     summaries.push({
       league: data.league,
       label: data.leagueLabel,
@@ -1210,8 +1804,8 @@ function buildStage1LeagueSummariesFromShellIndex(
       upcomingCount,
       finishedCount,
       activeInWindow,
-      leaderName: leader?.name,
-      leaderPoints: leader?.points,
+      leaderName: data.leaderName,
+      leaderPoints: data.leaderPoints,
       standings: [],
     });
   }
@@ -1236,13 +1830,13 @@ function getOrBuildSelectiveStage1Base(
   ) {
     return stage1BaseSelectiveMemo;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) return null;
 
   const todayStr = mxDay;
   const tomorrowStr = mxDayId(nowMs + 86_400_000);
   const upcomingDaysSet = new Set<string>();
-  const eligibleByLeague = new Map<ProductLeague, ReturnType<typeof eligibleCalendarGames>>();
+  const eligibleByLeague = new Map<ProductLeague, readonly ShellCalendarGame[]>();
   for (const lg of PRODUCT_LEAGUES) {
     const data = shellIndex.leagues[lg]?.data;
     if (!data) continue;
@@ -1699,7 +2293,7 @@ function getOrBuildSelectiveParlayBundle(
   ) {
     return parlaySelectiveBundleMemo;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) return null;
 
   const parlayHorizonMs = nowMs + 2 * 86_400_000;
@@ -1805,74 +2399,161 @@ export function loadExtendedShellPayload(
     : getExtendedShellBaseBundlePayload(bundle, fullAccess);
 }
 
+function getExtendedShellJsonForBundle(
+  bundle: DatasetMemoBundle,
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+): string {
+  if (scope === "parlays") {
+    if (fullAccess) {
+      return (bundle.slimMemberShellJson ??= JSON.stringify(
+        getExtendedShellBundlePayload(bundle, true),
+      ));
+    }
+    return (bundle.slimVisitorShellJson ??= JSON.stringify(
+      getExtendedShellBundlePayload(bundle, false),
+    ));
+  }
+  if (fullAccess) {
+    return (bundle.extendBaseMemberJson ??= JSON.stringify(
+      getExtendedShellBaseBundlePayload(bundle, true),
+    ));
+  }
+  return (bundle.extendBaseVisitorJson ??= JSON.stringify(
+    getExtendedShellBaseBundlePayload(bundle, false),
+  ));
+}
+
+interface PreBundleExtendEntry {
+  readonly key: string;
+  readonly bytes: Uint8Array<ArrayBuffer>;
+  json: string | null;
+}
+
+const preBundleExtendCache = new Map<string, PreBundleExtendEntry>();
+
+export function getShellExtendDiskPathForTests(
+  fullAccess: boolean,
+  scope: ShellExtendScope = "base",
+): string {
+  return getShellExtendDiskPath(resolveSnapshotsRoot(), fullAccess, scope);
+}
+
+function readPreBundleExtendEntry(
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+  stamp: string,
+  mxDay: string,
+): PreBundleExtendEntry | null {
+  const root = resolveSnapshotsRoot();
+  const diskStamp = diskStampWithoutSealVersions(stamp);
+  const slotKey = `${fullAccess ? "m" : "v"}:${scope}`;
+  const entryKey = `${root}|${diskStamp}|${mxDay}`;
+  const existing = preBundleExtendCache.get(slotKey);
+  if (existing && existing.key === entryKey) {
+    return existing;
+  }
+  const diskBytes = readShellExtendDiskCache({
+    root,
+    fullAccess,
+    scope,
+    stamp: diskStamp,
+    mxDay,
+  });
+  if (!diskBytes) {
+    return null;
+  }
+  const entry: PreBundleExtendEntry = { key: entryKey, bytes: diskBytes, json: null };
+  preBundleExtendCache.set(slotKey, entry);
+  return entry;
+}
+
+function persistExtendedShellToDisk(
+  bundle: DatasetMemoBundle,
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+  payloadBytes: Uint8Array<ArrayBuffer>,
+): void {
+  writeShellExtendDiskCache({
+    root: resolveSnapshotsRoot(),
+    fullAccess,
+    scope,
+    stamp: diskStampWithoutSealVersions(bundle.stamp),
+    mxDay: bundle.mxDay,
+    payloadBytes,
+  });
+}
+
+function getExtendedShellBytesForBundle(
+  bundle: DatasetMemoBundle,
+  fullAccess: boolean,
+  scope: ShellExtendScope,
+): Uint8Array<ArrayBuffer> {
+  if (scope === "parlays") {
+    if (fullAccess) {
+      if (bundle.slimMemberShellBytes) return bundle.slimMemberShellBytes;
+      const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, true, scope));
+      bundle.slimMemberShellBytes = bytes;
+      persistExtendedShellToDisk(bundle, true, scope, bytes);
+      return bytes;
+    }
+    if (bundle.slimVisitorShellBytes) return bundle.slimVisitorShellBytes;
+    const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, false, scope));
+    bundle.slimVisitorShellBytes = bytes;
+    persistExtendedShellToDisk(bundle, false, scope, bytes);
+    return bytes;
+  }
+  if (fullAccess) {
+    if (bundle.extendBaseMemberBytes) return bundle.extendBaseMemberBytes;
+    const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, true, scope));
+    bundle.extendBaseMemberBytes = bytes;
+    persistExtendedShellToDisk(bundle, true, scope, bytes);
+    return bytes;
+  }
+  if (bundle.extendBaseVisitorBytes) return bundle.extendBaseVisitorBytes;
+  const bytes = encodeUtf8Bytes(getExtendedShellJsonForBundle(bundle, false, scope));
+  bundle.extendBaseVisitorBytes = bytes;
+  persistExtendedShellToDisk(bundle, false, scope, bytes);
+  return bytes;
+}
+
 export function loadExtendedShellSerializedJson(
   fullAccess: boolean,
   scope: ShellExtendScope = "base",
 ): string {
+  const now = Date.now();
+  const stamp = getPlatformDataFilesStamp();
+  const mxDay = mxDayId(now);
+  if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
+    const json = getExtendedShellJsonForBundle(datasetMemo, fullAccess, scope);
+    getExtendedShellBytesForBundle(datasetMemo, fullAccess, scope);
+    return json;
+  }
+  const pre = readPreBundleExtendEntry(fullAccess, scope, stamp, mxDay);
+  if (pre) {
+    return (pre.json ??= UTF8_DECODER.decode(pre.bytes));
+  }
   const bundle = getDatasetMemoBundle();
-  if (scope === "parlays") {
-    if (fullAccess) {
-      if (!bundle.slimMemberShellJson) {
-        bundle.slimMemberShellJson = JSON.stringify(getExtendedShellBundlePayload(bundle, true));
-      }
-      return bundle.slimMemberShellJson;
-    }
-    if (!bundle.slimVisitorShellJson) {
-      bundle.slimVisitorShellJson = JSON.stringify(getExtendedShellBundlePayload(bundle, false));
-    }
-    return bundle.slimVisitorShellJson;
-  }
-  if (fullAccess) {
-    if (!bundle.extendBaseMemberJson) {
-      bundle.extendBaseMemberJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, true));
-    }
-    return bundle.extendBaseMemberJson;
-  }
-  if (!bundle.extendBaseVisitorJson) {
-    bundle.extendBaseVisitorJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, false));
-  }
-  return bundle.extendBaseVisitorJson;
+  const json = getExtendedShellJsonForBundle(bundle, fullAccess, scope);
+  getExtendedShellBytesForBundle(bundle, fullAccess, scope);
+  return json;
 }
 
 export function loadExtendedShellSerializedBuffer(
   fullAccess: boolean,
   scope: ShellExtendScope = "base",
 ): Uint8Array<ArrayBuffer> {
-  const bundle = getDatasetMemoBundle();
-  if (scope === "parlays") {
-    if (fullAccess) {
-      if (!bundle.slimMemberShellBytes) {
-        if (!bundle.slimMemberShellJson) {
-          bundle.slimMemberShellJson = JSON.stringify(getExtendedShellBundlePayload(bundle, true));
-        }
-        bundle.slimMemberShellBytes = encodeUtf8Bytes(bundle.slimMemberShellJson);
-      }
-      return bundle.slimMemberShellBytes;
-    }
-    if (!bundle.slimVisitorShellBytes) {
-      if (!bundle.slimVisitorShellJson) {
-        bundle.slimVisitorShellJson = JSON.stringify(getExtendedShellBundlePayload(bundle, false));
-      }
-      bundle.slimVisitorShellBytes = encodeUtf8Bytes(bundle.slimVisitorShellJson);
-    }
-    return bundle.slimVisitorShellBytes;
+  const now = Date.now();
+  const stamp = getPlatformDataFilesStamp();
+  const mxDay = mxDayId(now);
+  if (isDatasetMemoFresh(datasetMemo, now, stamp, mxDay)) {
+    return getExtendedShellBytesForBundle(datasetMemo, fullAccess, scope);
   }
-  if (fullAccess) {
-    if (!bundle.extendBaseMemberBytes) {
-      if (!bundle.extendBaseMemberJson) {
-        bundle.extendBaseMemberJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, true));
-      }
-      bundle.extendBaseMemberBytes = encodeUtf8Bytes(bundle.extendBaseMemberJson);
-    }
-    return bundle.extendBaseMemberBytes;
+  const pre = readPreBundleExtendEntry(fullAccess, scope, stamp, mxDay);
+  if (pre) {
+    return pre.bytes;
   }
-  if (!bundle.extendBaseVisitorBytes) {
-    if (!bundle.extendBaseVisitorJson) {
-      bundle.extendBaseVisitorJson = JSON.stringify(getExtendedShellBaseBundlePayload(bundle, false));
-    }
-    bundle.extendBaseVisitorBytes = encodeUtf8Bytes(bundle.extendBaseVisitorJson);
-  }
-  return bundle.extendBaseVisitorBytes;
+  return getExtendedShellBytesForBundle(getDatasetMemoBundle(), fullAccess, scope);
 }
 
 export const buildServerRawPlatformDataset = cache(function buildServerRawPlatformDatasetCached(): PlatformDataset {
@@ -1892,7 +2573,7 @@ export function loadSelectivePublicPreviewDataset(
     }
   }
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   const validProductSet = new Set<string>(PRODUCT_LEAGUES);
   const candidateOrder: ProductLeague[] = [];
   const seen = new Set<ProductLeague>();
@@ -1918,7 +2599,7 @@ export function loadSelectivePublicPreviewDataset(
       const data = shellIndex.leagues[lg]?.data;
       if (!data || data.games.length === 0) continue;
       const hasUsable = data.games.some(
-        (g) => g.status === "FT" || Boolean(g.x12 || g.projection || (g.picks?.length ?? 0) > 0),
+        (g) => g.status === "FT" || Boolean(g.hasSignalOrPicks),
       );
       if (!hasUsable) continue;
       selectedLeagues.push(lg);
@@ -1989,7 +2670,7 @@ function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle 
     return cached;
   }
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     return getDatasetMemoBundle();
   }
@@ -1998,11 +2679,7 @@ function getOrBuildSingleLeagueBundle(league: ProductLeague): DatasetMemoBundle 
   for (const lg of PRODUCT_LEAGUES) {
     const data = shellIndex.leagues[lg]?.data;
     if (!data) continue;
-    if (
-      data.games.some(
-        (g) => g.status !== "FT" && (g.x12 || g.projection || (g.picks?.length ?? 0) > 0),
-      )
-    ) {
+    if (data.games.some((g) => g.status !== "FT" && Boolean(g.hasSignalOrPicks))) {
       promoCandidates.push(lg);
       if (promoCandidates.length >= 2) break;
     }
@@ -2118,7 +2795,7 @@ export function loadLeagueStandings(league: ProductLeague): StandingRow[] {
   const bundle = getOrBuildSingleLeagueBundle(league);
   const existing = bundle.standingsByLeague.get(league);
   if (existing) return existing;
-  const rows = bundle.value.leagues.find((l) => l.league === league)?.standings ?? [];
+  const rows = bundle.leaguesById.get(league)?.standings ?? [];
   bundle.standingsByLeague.set(league, rows);
   return rows;
 }
@@ -2273,18 +2950,30 @@ export function loadFinishedPlatformGames(league?: ProductLeague): PlatformGame[
 }
 
 export async function loadFinishedGames(league?: string): Promise<PlatformGame[]> {
-  if (league) {
-    const leagueKey = toProductLeagueKey(league);
-    if (!leagueKey) return [];
-    const nowMs = Date.now();
-    return loadFinishedPlatformGames(leagueKey).map((g) =>
-      projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
-    );
-  }
+  const rawLeagueKey = league ? toProductLeagueKey(league) : undefined;
+  if (league && !rawLeagueKey) return [];
+  const leagueKey = rawLeagueKey ?? undefined;
   const nowMs = Date.now();
-  return loadFinishedPlatformGames().map((g) =>
-    projectShellGame(g, { keepParlayCandidates: false, isVisitorRedacted: true, nowMs }),
+  const mxDay = mxDayId(nowMs);
+  const cacheKey = leagueKey ?? "__all__";
+  const snapStamp = leagueKey ? getSnapshotsRootStamp([leagueKey]) : getSnapshotsRootStamp();
+  const cacheStamp = `${snapStamp}|${mxDay}`;
+  const cached = finishedProjectedGamesCache.get(cacheKey, cacheStamp);
+  if (cached && nowMs >= cached.at && nowMs - cached.at < DATASET_WINDOW_MS) {
+    return cached.games;
+  }
+  const rawGames = loadFinishedPlatformGames(leagueKey);
+  const projected = rawGames.map((g) =>
+    projectShellGame(g, {
+      keepParlayCandidates: false,
+      isVisitorRedacted: true,
+      nowMs,
+      preserveAllFinishedPicks: true,
+    }),
   );
+  const resolvedStamp = `${leagueKey ? getSnapshotsRootStamp([leagueKey]) : getSnapshotsRootStamp()}|${mxDay}`;
+  finishedProjectedGamesCache.set(cacheKey, resolvedStamp, { at: nowMs, games: projected });
+  return projected;
 }
 
 export async function loadGameSummary(gameId: string): Promise<PlatformGame | null> {
@@ -2325,7 +3014,7 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
   if (cachedSelective) {
     return cachedSelective;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     const bundle = getDatasetMemoBundle();
     return ensureBundlePlayerProps(bundle);
@@ -2374,6 +3063,226 @@ export function loadShellPlayerProps(options?: { fullAccess?: boolean }): Player
 
 
 
+function computeCompactCatalogPromoKey(bundle: DatasetMemoBundle, game: PlatformGame): string {
+  if (!bundle.openPromoGameIds.has(game.id)) return "";
+  const matched = new Set<string>();
+  for (const id of bundle.openPromoPickIds) {
+    if (id.startsWith(`${game.id}__`) || id.startsWith(`${game.id}:`)) {
+      matched.add(id);
+    }
+  }
+  for (const pk of game.picks) {
+    if (pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) {
+      matched.add(pk.id);
+    }
+  }
+  return Array.from(matched).sort().join(",");
+}
+
+function readJsonHeaderField(filePath: string, pattern: RegExp): string {
+  let fd = -1;
+  try {
+    fd = fs.openSync(filePath, "r");
+    const buf = Buffer.allocUnsafe(512);
+    const bytesRead = fs.readSync(fd, buf, 0, 512, 0);
+    if (bytesRead <= 0) return "";
+    const match = pattern.exec(buf.toString("utf8", 0, bytesRead));
+    return match?.[1] ?? "";
+  } catch (err) {
+    void err;
+    return "";
+  } finally {
+    if (fd >= 0) {
+      try {
+        fs.closeSync(fd);
+      } catch (closeErr) {
+        void closeErr;
+      }
+    }
+  }
+}
+
+function getCachedFileContentSig(
+  filePath: string,
+  nowMs: number,
+  ttlMs: number,
+  mtimeGen: number,
+  headerRe?: RegExp,
+): string {
+  const mtimeMs = getCachedFileMtimeMsWithTtl(filePath, nowMs, ttlMs);
+  if (mtimeMs <= 0) return "0";
+  const cacheKey = headerRe ? `${filePath}\0h` : filePath;
+  if (ttlMs > 0) {
+    const cached = derivedFileSigCache.get(cacheKey);
+    if (
+      cached &&
+      cached.mtimeMs === mtimeMs &&
+      cached.mtimeGen === mtimeGen &&
+      nowMs < cached.expiresAtMs
+    ) {
+      return cached.sig;
+    }
+  }
+  let size = 0;
+  try {
+    size = fs.statSync(filePath).size;
+  } catch (err) {
+    void err;
+    return "0";
+  }
+  const header = headerRe ? readJsonHeaderField(filePath, headerRe) : "";
+  const sig = header ? `${size}:${header}` : String(size);
+  if (ttlMs > 0) {
+    if (derivedFileSigCache.size >= DERIVED_FILE_SIG_CACHE_MAX) {
+      derivedFileSigCache.clear();
+    }
+    derivedFileSigCache.set(cacheKey, {
+      mtimeMs,
+      mtimeGen,
+      expiresAtMs: nowMs + ttlMs,
+      sig,
+    });
+  }
+  return sig;
+}
+
+function buildCompactCatalogContentStamp(bundle: DatasetMemoBundle, game: PlatformGame): string {
+  const nowMs = Date.now();
+  const ttlMs = getEffectiveStampTtlMs();
+  const mtimeGen = getCachedFileMtimeGeneration();
+  const leagueKey = toProductLeagueKey(game.league);
+  const root = resolveSnapshotsRoot();
+  const dir = path.join(root, game.league);
+  const shellSig = getCachedFileContentSig(
+    path.join(root, "shell-index.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    SHELL_BUILT_AT_HEADER_RE,
+  );
+  const latestSig = getCachedFileContentSig(
+    path.join(dir, "latest.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    SNAPSHOT_UPDATED_AT_HEADER_RE,
+  );
+  const injSig = getCachedFileContentSig(path.join(dir, "injuries.json"), nowMs, ttlMs, mtimeGen);
+  const pulseSig = getCachedFileContentSig(
+    path.join(dir, "market-pulse.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const rescueSig = getCachedFileContentSig(
+    path.join(dir, "causality-rescue.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const sidecars = leagueKey ? getLeagueSidecarPaths(root, leagueKey) : null;
+  const linesSig = getCachedFileContentSig(
+    sidecars ? sidecars.lines : path.join(dir, "market-lines.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const squadsSig = getCachedFileContentSig(
+    sidecars ? sidecars.squads : path.join(dir, "squads.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const srSig = getCachedFileContentSig(
+    sidecars ? sidecars.sr : path.join(dir, "season-results.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+  );
+  const nbaPropsSig =
+    leagueKey === "nba"
+      ? getCachedFileContentSig(path.join(root, "nba", "player-props.json"), nowMs, ttlMs, mtimeGen)
+      : "0";
+  const quotesSig = getCachedFileContentSig(
+    path.resolve(root, "..", "odds_timeseries", "quotes_latest.json"),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    QUOTES_UPDATED_AT_HEADER_RE,
+  );
+  const outlooksSig = getCachedFileContentSig(
+    resolveLiveOutlooksFilePath(),
+    nowMs,
+    ttlMs,
+    mtimeGen,
+    OUTLOOKS_UPDATED_AT_HEADER_RE,
+  );
+  const x12Sig = game.x12 ? `${game.x12[0]},${game.x12[1]},${game.x12[2]}` : "none";
+  const promoKey = computeCompactCatalogPromoKey(bundle, game);
+  return `v1|${game.league}|si:${shellSig}|lg:${latestSig}:${injSig}:${pulseSig}:${rescueSig}:${linesSig}:${squadsSig}:${srSig}|np:${nbaPropsSig}|q:${quotesSig}|o:${outlooksSig}|x:${x12Sig}|${game.status}|${promoKey}|${bundle.mxDay}`;
+}
+
+export function getCompactCatalogContentStampForTests(gameId: string): string | null {
+  const bundle = getOrBuildScreenerBundle();
+  const game = bundle.value.games.find((g) => g.id === gameId);
+  if (game) return buildCompactCatalogContentStamp(bundle, game);
+  const fastBundle = getOrBuildScreenerApiFastBundle("all");
+  const fastGame = fastBundle.value.games.find((g) => g.id === gameId);
+  return fastGame ? buildCompactCatalogContentStamp(fastBundle, fastGame) : null;
+}
+
+export interface DerivedCompactCatalogBuildPayload {
+  readonly schemaVersion: 1;
+  readonly accessMode: "member" | "visitor";
+  readonly generatedAtUtc: string;
+  readonly entries: Record<string, CompactCatalogDiskRecord>;
+  readonly count: number;
+}
+
+export async function buildDerivedCompactCatalogPayload(
+  fullAccess: boolean,
+): Promise<DerivedCompactCatalogBuildPayload> {
+  const mode: CompactCatalogAccessMode = fullAccess ? "m" : "v";
+  const prevDisableDisk = process.env.PITCHLAB_DISABLE_DISK_CACHE;
+  const prevDisableDerived = process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS;
+  const capture = new Map<string, CompactCatalogDiskRecord>();
+  process.env.PITCHLAB_DISABLE_DISK_CACHE = "1";
+  process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS = "1";
+  derivedCatalogCaptureMap = capture;
+  derivedCatalogCaptureMode = mode;
+  try {
+    clearPlatformDataCachesForTests({
+      preserveCompactCatalogDiskCache: true,
+      preserveShellExtendDiskCache: true,
+    });
+    await loadServerPicksCatalogsForScreener({ fullAccess });
+    loadScreenerApiPage({ fullAccess, page: 1, pageSize: 24, tab: "all" });
+    loadScreenerApiPage({ fullAccess, page: 1, pageSize: 24, tab: "settled" });
+    loadScreenerApiPage({ fullAccess, page: 1, pageSize: 24, tab: "upcoming" });
+  } finally {
+    derivedCatalogCaptureMap = null;
+    derivedCatalogCaptureMode = null;
+    if (prevDisableDisk === undefined) delete process.env.PITCHLAB_DISABLE_DISK_CACHE;
+    else process.env.PITCHLAB_DISABLE_DISK_CACHE = prevDisableDisk;
+    if (prevDisableDerived === undefined) delete process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS;
+    else process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS = prevDisableDerived;
+  }
+  const entries: Record<string, CompactCatalogDiskRecord> = Object.create(null);
+  const sortedIds = Array.from(capture.keys())
+    .filter((id) => !FORBIDDEN_ENTRY_KEYS.has(id))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  for (const id of sortedIds) {
+    entries[id] = capture.get(id)!;
+  }
+  return {
+    schemaVersion: 1,
+    accessMode: fullAccess ? "member" : "visitor",
+    generatedAtUtc: new Date().toISOString(),
+    entries,
+    count: sortedIds.length,
+  };
+}
+
 function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame): string {
   const leagueKey = toProductLeagueKey(game.league);
   const root = resolveSnapshotsRoot();
@@ -2382,24 +3291,11 @@ function buildCompactCatalogStamp(bundle: DatasetMemoBundle, game: PlatformGame)
   const linesM = getCachedFileMtimeMs(path.join(dir, "market-lines.json"));
   const squadsM = getCachedFileMtimeMs(path.join(dir, "squads.json"));
   const srM = getCachedFileMtimeMs(path.join(dir, "season-results.json"));
+  const nbaPropsM = leagueKey === "nba" ? getCachedNbaPlayerPropsMtimeMs() : 0;
   const quotesM = getCachedQuotesMtimeMs();
   const outlooksM = getCachedLiveOutlooksMtimeMs();
-  let promoKey = "";
-  if (bundle.openPromoGameIds.has(game.id)) {
-    const matched = new Set<string>();
-    for (const id of bundle.openPromoPickIds) {
-      if (id.startsWith(`${game.id}__`) || id.startsWith(`${game.id}:`)) {
-        matched.add(id);
-      }
-    }
-    for (const pk of game.picks) {
-      if (pk.isDailyOpenPromo || pk.isTipsterWeeklyOpen) {
-        matched.add(pk.id);
-      }
-    }
-    promoKey = Array.from(matched).sort().join(",");
-  }
-  return `${leagueStamp}|${linesM}|${squadsM}|${srM}|${quotesM}|${outlooksM}|${game.status}|${promoKey}|${bundle.mxDay}`;
+  const promoKey = computeCompactCatalogPromoKey(bundle, game);
+  return `${leagueStamp}|${linesM}|${squadsM}|${srM}|${nbaPropsM}|${quotesM}|${outlooksM}|${game.status}|${promoKey}|${bundle.mxDay}`;
 }
 
 function getOrBuildEnrichedCatalogForGame(
@@ -2407,20 +3303,65 @@ function getOrBuildEnrichedCatalogForGame(
   game: PlatformGame,
   fullAccess: boolean,
   compact: boolean,
+  deferDiskFlush = false,
 ): MatchPicksCatalog {
   let sharedCompactCache: BoundedStampCache<MatchPicksCatalog> | null = null;
   let sharedCompactKey = "";
   let sharedCompactStamp = "";
+  let compactMode: CompactCatalogAccessMode = fullAccess ? "m" : "v";
+  let snapshotsRoot = "";
   let fullCacheMap: Map<string, MatchPicksCatalog> | null = null;
 
   if (compact) {
+    compactMode = fullAccess ? "m" : "v";
     sharedCompactCache = fullAccess
       ? sharedMemberCompactCatalogCache
       : sharedVisitorCompactCatalogCache;
-    sharedCompactKey = `${game.id}|${fullAccess ? "m" : "v"}`;
+    sharedCompactKey = `${game.id}|${compactMode}`;
     sharedCompactStamp = buildCompactCatalogStamp(bundle, game);
     const existingShared = sharedCompactCache.get(sharedCompactKey, sharedCompactStamp);
     if (existingShared) return existingShared;
+    snapshotsRoot = resolveSnapshotsRoot();
+    const gameHasOpenPromo = bundle.openPromoGameIds.has(game.id);
+    const existingDisk = readCompactCatalogFromDisk(
+      snapshotsRoot,
+      compactMode,
+      game.id,
+      game.status,
+      sharedCompactStamp,
+      fullAccess,
+      gameHasOpenPromo,
+      bundle.openPromoPickIds,
+    );
+    if (existingDisk) {
+      sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, existingDisk);
+      return existingDisk;
+    }
+    if (process.env.PITCHLAB_DISABLE_DERIVED_CATALOGS !== "1") {
+      const contentStamp = buildCompactCatalogContentStamp(bundle, game);
+      const existingDerived = readDerivedCompactCatalogFromDisk(
+        snapshotsRoot,
+        compactMode,
+        game.id,
+        game.status,
+        contentStamp,
+        fullAccess,
+        gameHasOpenPromo,
+        bundle.openPromoPickIds,
+      );
+      if (existingDerived) {
+        sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, existingDerived);
+        writeCompactCatalogToDisk(
+          snapshotsRoot,
+          compactMode,
+          game.id,
+          sharedCompactStamp,
+          existingDerived,
+          deferDiskFlush,
+        );
+        return existingDerived;
+      }
+    }
   } else {
     fullCacheMap = fullAccess
       ? bundle.memberFullCatalogByGameId
@@ -2462,6 +3403,20 @@ function getOrBuildEnrichedCatalogForGame(
 
   if (sharedCompactCache) {
     sharedCompactCache.set(sharedCompactKey, sharedCompactStamp, catalog);
+    if (derivedCatalogCaptureMap && derivedCatalogCaptureMode === compactMode) {
+      derivedCatalogCaptureMap.set(game.id, {
+        stamp: buildCompactCatalogContentStamp(bundle, game),
+        catalog,
+      });
+    }
+    writeCompactCatalogToDisk(
+      snapshotsRoot || resolveSnapshotsRoot(),
+      compactMode,
+      game.id,
+      sharedCompactStamp,
+      catalog,
+      deferDiskFlush,
+    );
   } else if (fullCacheMap) {
     fullCacheMap.set(game.id, catalog);
   }
@@ -2537,7 +3492,7 @@ function buildScreenerCatalogsRecord(
     if (accumulatedBytes >= SCREENER_INITIAL_MAX_BYTES - 2000) {
       break;
     }
-    const catalog = getOrBuildEnrichedCatalogForGame(bundle, game, fullAccess, true);
+    const catalog = getOrBuildEnrichedCatalogForGame(bundle, game, fullAccess, true, true);
     const entryBytes =
       Buffer.byteLength(JSON.stringify(game.id), "utf8") +
       Buffer.byteLength(JSON.stringify(catalog), "utf8") +
@@ -2550,10 +3505,116 @@ function buildScreenerCatalogsRecord(
     includedCount += 1;
   }
 
+  flushCompactCatalogDiskCache(fullAccess ? "m" : "v");
   return catalogs;
 }
 
 const MAX_SCREENER_MEMO_BUCKETS = 32;
+
+function selectScreenerLeaguesFromShellIndex(
+  shellIndex: CachedShellCalendarIndexEntry,
+  nowMs: number,
+  options: {
+    readonly normSport: string;
+    readonly includeCoreLeagues: boolean;
+    readonly includeNflWhenUpcoming: boolean;
+    readonly liveLimit: number;
+    readonly upcomingLimit: number;
+    readonly finishedLimit: number;
+  },
+): ProductLeague[] {
+  const selectedSet = new Set<ProductLeague>();
+  let promoCandidatesAdded = 0;
+  const liveCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+  const upcomingCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+  const finishedCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
+
+  for (const lg of PRODUCT_LEAGUES) {
+    const data = shellIndex.leagues[lg]?.data;
+    if (!data || data.games.length === 0) continue;
+    if (options.normSport && data.sport.toLowerCase() !== options.normSport) continue;
+
+    let hasUpcoming = false;
+    let hasLive = false;
+    let hasFinished = false;
+    for (const g of eligibleCalendarGames(data, nowMs)) {
+      if (g.status === "FT") {
+        if (g.hasForecast !== false) {
+          hasFinished = true;
+          finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+        }
+        continue;
+      }
+      hasUpcoming = true;
+      if (g.hasForecast === false) continue;
+      if (g.status === "LIVE") {
+        hasLive = true;
+        liveCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+      } else {
+        upcomingCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
+      }
+    }
+
+    if (
+      options.includeCoreLeagues &&
+      CORE_SHELL_LEAGUES.has(lg) &&
+      (hasUpcoming || hasLive || hasFinished)
+    ) {
+      selectedSet.add(lg);
+    }
+    if (hasUpcoming && promoCandidatesAdded < 3) {
+      selectedSet.add(lg);
+      promoCandidatesAdded += 1;
+    }
+    if (options.includeNflWhenUpcoming && lg === "nfl" && hasUpcoming) {
+      selectedSet.add(lg);
+    }
+  }
+
+  liveCandidates.sort((a, b) =>
+    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
+  );
+  for (const item of liveCandidates.slice(0, options.liveLimit)) {
+    selectedSet.add(item.league);
+  }
+  upcomingCandidates.sort((a, b) =>
+    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
+  );
+  for (const item of upcomingCandidates.slice(0, options.upcomingLimit)) {
+    selectedSet.add(item.league);
+  }
+  finishedCandidates.sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc));
+  for (const item of finishedCandidates.slice(0, options.finishedLimit)) {
+    selectedSet.add(item.league);
+  }
+
+  return PRODUCT_LEAGUES.filter((lg) => selectedSet.has(lg));
+}
+
+function buildScreenerSelectiveBundle(
+  selectedLeagues: readonly ProductLeague[],
+  nowMs: number,
+  mxDay: string,
+  resolveStamp: () => string,
+): DatasetMemoBundle {
+  const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
+  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, nowMs, true);
+  const value: PlatformDataset = {
+    ...rawSelected,
+    serverNowUtc: new Date(nowMs).toISOString(),
+    leagues: [],
+    teams: [],
+    playerProps: [],
+  };
+  return createDatasetMemoBundle({
+    value,
+    stamp: resolveStamp(),
+    mxDay,
+    isFullDataset: false,
+    envelopesByLeague: selectedEnvelopes,
+    at: nowMs,
+  });
+}
 
 function getOrBuildScreenerBundle(): DatasetMemoBundle {
   const now = Date.now();
@@ -2565,85 +3626,26 @@ function getOrBuildScreenerBundle(): DatasetMemoBundle {
   if (isDatasetMemoFresh(screenerSelectiveBundleMemo, now, stamp, mxDay)) {
     return screenerSelectiveBundleMemo;
   }
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     return getDatasetMemoBundle();
   }
 
-  const selectedSet = new Set<ProductLeague>();
-  let promoCandidatesAdded = 0;
-  const liveCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-  const upcomingCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-  const finishedCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-
-  for (const lg of PRODUCT_LEAGUES) {
-    const data = shellIndex.leagues[lg]?.data;
-    if (!data || data.games.length === 0) continue;
-    let hasUpcoming = false;
-    for (const g of eligibleCalendarGames(data, now)) {
-      if (g.status === "FT") {
-        if (g.hasForecast !== false) {
-          finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-        }
-        continue;
-      }
-      hasUpcoming = true;
-      if (g.hasForecast === false) continue;
-      if (g.status === "LIVE") {
-        liveCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-      } else {
-        upcomingCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-      }
-    }
-    if (hasUpcoming && promoCandidatesAdded < 3) {
-      selectedSet.add(lg);
-      promoCandidatesAdded += 1;
-    }
-    if (lg === "nfl" && hasUpcoming) {
-      selectedSet.add(lg);
-    }
-  }
-
-  liveCandidates.sort((a, b) =>
-    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
-  );
-  for (const item of liveCandidates.slice(0, 10)) {
-    selectedSet.add(item.league);
-  }
-  upcomingCandidates.sort((a, b) =>
-    compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
-  );
-  for (const item of upcomingCandidates.slice(0, 12)) {
-    selectedSet.add(item.league);
-  }
-  finishedCandidates.sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc));
-  for (const item of finishedCandidates.slice(0, 4)) {
-    selectedSet.add(item.league);
-  }
-
-  const selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedSet.has(lg));
+  const selectedLeagues = selectScreenerLeaguesFromShellIndex(shellIndex, now, {
+    normSport: "",
+    includeCoreLeagues: false,
+    includeNflWhenUpcoming: true,
+    liveLimit: 10,
+    upcomingLimit: 12,
+    finishedLimit: 4,
+  });
   if (selectedLeagues.length === 0) {
     return getDatasetMemoBundle();
   }
 
-  const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, now, true);
-  const value: PlatformDataset = {
-    ...rawSelected,
-    serverNowUtc: new Date(now).toISOString(),
-    leagues: [],
-    teams: [],
-    playerProps: [],
-  };
-  const resolvedStamp = getPlatformDataFilesStamp();
-  screenerSelectiveBundleMemo = createDatasetMemoBundle({
-    value,
-    stamp: resolvedStamp,
-    mxDay,
-    isFullDataset: false,
-    envelopesByLeague: selectedEnvelopes,
-    at: now,
-  });
+  screenerSelectiveBundleMemo = buildScreenerSelectiveBundle(selectedLeagues, now, mxDay, () =>
+    getPlatformDataFilesStamp(),
+  );
   return screenerSelectiveBundleMemo;
 }
 
@@ -2679,8 +3681,9 @@ function buildScreenerEntryFromGame(
   bundle: DatasetMemoBundle,
   game: PlatformGame,
   fullAccess: boolean,
+  deferDiskFlush = false,
 ): ScreenerCachedEntry | null {
-  const catalog = getOrBuildEnrichedCatalogForGame(bundle, game, fullAccess, true);
+  const catalog = getOrBuildEnrichedCatalogForGame(bundle, game, fullAccess, true, deferDiskFlush);
   if (catalog.picks.length === 0) return null;
   return {
     game,
@@ -2688,12 +3691,21 @@ function buildScreenerEntryFromGame(
     gameSearchToken: normalizeSearchToken(
       `${game.home.name} ${game.home.shortName} ${game.away.name} ${game.away.shortName} ${game.leagueLabel}`,
     ),
-    unlockedPickTokens: catalog.picks.map((pk) =>
-      pk.isRedacted
-        ? ""
-        : normalizeSearchToken(`${pk.label} ${pk.familyLabel} ${pk.playerMeta?.playerName ?? ""}`),
-    ),
+    unlockedPickTokens: null,
   };
+}
+
+function getUnlockedPickTokens(entry: ScreenerCachedEntry): readonly string[] {
+  if (entry.unlockedPickTokens !== null) {
+    return entry.unlockedPickTokens;
+  }
+  const tokens = entry.catalog.picks.map((pk) =>
+    pk.isRedacted
+      ? ""
+      : normalizeSearchToken(`${pk.label} ${pk.familyLabel} ${pk.playerMeta?.playerName ?? ""}`),
+  );
+  entry.unlockedPickTokens = tokens;
+  return tokens;
 }
 
 function getOrBuildScreenerApiFastBundle(
@@ -2710,7 +3722,7 @@ function getOrBuildScreenerApiFastBundle(
     }
   }
 
-  const shellIndex = readShellIndexEntryFast();
+  const shellIndex = readShellCalendarIndexFast();
   if (!shellIndex) {
     return getDatasetMemoBundle();
   }
@@ -2724,68 +3736,14 @@ function getOrBuildScreenerApiFastBundle(
   let selectedLeagues = screenerSelectedLeaguesCache.get(scopeKey, selectionStamp);
 
   if (!selectedLeagues) {
-    const selectedSet = new Set<ProductLeague>();
-    let promoCandidatesAdded = 0;
-    const liveCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-    const upcomingCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-    const finishedCandidates: Array<{ readonly league: ProductLeague; readonly kickoffUtc: string }> = [];
-
-    for (const lg of PRODUCT_LEAGUES) {
-      const data = shellIndex.leagues[lg]?.data;
-      if (!data || data.games.length === 0) continue;
-      if (normSport && data.sport.toLowerCase() !== normSport) continue;
-
-      let hasUpcoming = false;
-      let hasLive = false;
-      let hasFinished = false;
-      for (const g of eligibleCalendarGames(data, now)) {
-        if (g.status === "FT") {
-          if (g.hasForecast !== false) {
-            hasFinished = true;
-            finishedCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-          }
-          continue;
-        }
-        hasUpcoming = true;
-        if (g.hasForecast === false) continue;
-        if (g.status === "LIVE") {
-          hasLive = true;
-          liveCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-        } else {
-          upcomingCandidates.push({ league: lg, kickoffUtc: g.kickoffUtc || "" });
-        }
-      }
-
-      if (CORE_SHELL_LEAGUES.has(lg) && (hasUpcoming || hasLive || hasFinished)) {
-        selectedSet.add(lg);
-      }
-      if (hasUpcoming && promoCandidatesAdded < 3) {
-        selectedSet.add(lg);
-        promoCandidatesAdded += 1;
-      }
-      if (!normSport && lg === "nfl" && hasUpcoming) {
-        selectedSet.add(lg);
-      }
-    }
-
-    liveCandidates.sort((a, b) =>
-      compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
-    );
-    for (const item of liveCandidates.slice(0, 12)) {
-      selectedSet.add(item.league);
-    }
-    upcomingCandidates.sort((a, b) =>
-      compareLeagueKickoffPriority(a.league, a.kickoffUtc, b.league, b.kickoffUtc),
-    );
-    for (const item of upcomingCandidates.slice(0, 18)) {
-      selectedSet.add(item.league);
-    }
-    finishedCandidates.sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc));
-    for (const item of finishedCandidates.slice(0, 16)) {
-      selectedSet.add(item.league);
-    }
-
-    selectedLeagues = PRODUCT_LEAGUES.filter((lg) => selectedSet.has(lg));
+    selectedLeagues = selectScreenerLeaguesFromShellIndex(shellIndex, now, {
+      normSport,
+      includeCoreLeagues: true,
+      includeNflWhenUpcoming: !normSport,
+      liveLimit: 12,
+      upcomingLimit: 18,
+      finishedLimit: 16,
+    });
     screenerSelectedLeaguesCache.set(scopeKey, selectionStamp, selectedLeagues);
   }
 
@@ -2799,25 +3757,14 @@ function getOrBuildScreenerApiFastBundle(
     return cached;
   }
 
-  const selectedEnvelopes = loadSelectedLeagueSnapshots(selectedLeagues);
-  const rawSelected = buildPlatformDatasetFromCachedLeagues(selectedEnvelopes, selectedLeagues, now, true);
-  const value: PlatformDataset = {
-    ...rawSelected,
-    serverNowUtc: new Date(now).toISOString(),
-    leagues: [],
-    teams: [],
-    playerProps: [],
-  };
-  const resolvedStamp = `${getPlatformDataFilesStamp(selectedLeagues)}|${mxDay}`;
-  const built = createDatasetMemoBundle({
-    value,
-    stamp: resolvedStamp,
+  const leaguesForStamp = selectedLeagues;
+  const built = buildScreenerSelectiveBundle(
+    leaguesForStamp,
+    now,
     mxDay,
-    isFullDataset: false,
-    envelopesByLeague: selectedEnvelopes,
-    at: now,
-  });
-  screenerApiFastBundleCache.set(scopeKey, resolvedStamp, built);
+    () => `${getPlatformDataFilesStamp(leaguesForStamp)}|${mxDay}`,
+  );
+  screenerApiFastBundleCache.set(scopeKey, built.stamp, built);
   scheduleBackgroundFullDatasetWarmup();
   return built;
 }
@@ -2876,7 +3823,7 @@ function getOrBuildScreenerBaseIndex(
   const entries: ScreenerCachedEntry[] = [];
   const potdPool: CatalogPickItem[] = [];
   for (const game of baseGames) {
-    const entry = buildScreenerEntryFromGame(bundle, game, fullAccess);
+    const entry = buildScreenerEntryFromGame(bundle, game, fullAccess, true);
     if (!entry) continue;
     entries.push(entry);
     if (game.status !== "FT") {
@@ -2887,6 +3834,7 @@ function getOrBuildScreenerBaseIndex(
       }
     }
   }
+  flushCompactCatalogDiskCache(fullAccess ? "m" : "v");
 
   const built: ScreenerBaseIndex = {
     entries,
@@ -3201,6 +4149,7 @@ function loadScreenerApiPageWithBundle(
       filteredPicks = rawCatalog.picks;
     } else {
       const subset: CatalogPickItem[] = [];
+      let pickTokens: readonly string[] | null = null;
       for (let i = 0; i < rawCatalog.picks.length; i += 1) {
         const pk = rawCatalog.picks[i]!;
         if (pk.isRedacted) {
@@ -3241,8 +4190,11 @@ function loadScreenerApiPageWithBundle(
           if (hasMinOdds && effectiveDec < minOddsVal - 0.001) continue;
           if (hasMaxOdds && effectiveDec > maxOddsVal + 0.001) continue;
         }
-        if (!gameMatchesQ && !(entry.unlockedPickTokens[i] ?? "").includes(qNorm)) {
-          continue;
+        if (!gameMatchesQ) {
+          pickTokens ??= getUnlockedPickTokens(entry);
+          if (!(pickTokens[i] ?? "").includes(qNorm)) {
+            continue;
+          }
         }
         subset.push(pk);
       }
@@ -3800,16 +4752,16 @@ function loadSafeLeagueSnapshotData(league: string, bundle?: DatasetMemoBundle) 
 async function loadGameDetailInternal(
   bundle: DatasetMemoBundle,
   gameId: string,
-  hasSession: boolean,
+  fullAccess: boolean,
   preResolvedFrozenPromise?: Promise<PlatformGameDetail["frozenMainPick"] | null>,
 ): Promise<PlatformGameDetail | null> {
   const rawGame = bundle.gamesById.get(gameId);
   if (!rawGame) return null;
   ensureGameFormsForGames(bundle, [rawGame]);
-  const game = hasSession ? rawGame : getRedactedMemo(bundle).gamesById.get(gameId);
+  const game = fullAccess ? rawGame : getRedactedMemo(bundle).gamesById.get(gameId);
   if (!game) return null;
 
-  const allowFull = hasSession || rawGame.status === "FT";
+  const allowFull = fullAccess || rawGame.status === "FT";
   const frozenPromise =
     allowFull && game.status !== "FT"
       ? (preResolvedFrozenPromise ?? resolveServerFrozenMainPick(game))
@@ -3858,7 +4810,7 @@ async function loadGameDetailInternal(
       ? { maxPicksPerFamily: 3, maxTotalPicks: 32, compact: true }
       : { compact: true };
 
-  if (!hasSession && game.status !== "FT") {
+  if (!fullAccess && game.status !== "FT") {
     const picksCatalog = buildServerMatchPicksCatalog(rawGame, {
       fullAccess: false,
       markets: rawGame.markets,
@@ -3877,7 +4829,7 @@ async function loadGameDetailInternal(
       playerPicks: [],
       injuries,
     };
-    gameDetailStaticCache.set(`${gameId}:${hasSession}`, bundle.stamp, visitorDetail);
+    gameDetailStaticCache.set(`${gameId}:${fullAccess}`, bundle.stamp, visitorDetail);
     return visitorDetail;
   }
 
@@ -3887,7 +4839,7 @@ async function loadGameDetailInternal(
   const nbaPlayers = extractNbaCandidatesForGame(rawGame);
 
   const picksCatalog = buildServerMatchPicksCatalog(rawGame, {
-    fullAccess: hasSession,
+    fullAccess,
     markets: enriched.markets,
     v5: enriched.v5,
     homeHistory,
@@ -3919,7 +4871,7 @@ async function loadGameDetailInternal(
     playerPicks,
     injuries,
   };
-  gameDetailStaticCache.set(`${gameId}:${hasSession}`, bundle.stamp, staticFullDetail);
+  gameDetailStaticCache.set(`${gameId}:${fullAccess}`, bundle.stamp, staticFullDetail);
   return {
     ...staticFullDetail,
     frozenMainPick,
@@ -4162,7 +5114,10 @@ export async function loadGamePreviewSerializedJson(
       ? await resolveServerFrozenMainPick(rawGame)
       : null;
 
-  const wireKey = `${rawGame.id}:${fullAccess}:${frozen?.pickId ?? "none"}:${frozen?.freezeAtUtc ?? "none"}`;
+  const hasFrozen = frozen !== null;
+  const frozenPickId = frozen?.pickId ?? "";
+  const frozenAt = frozen?.freezeAtUtc ?? "";
+  const wireKey = `${rawGame.id.length}:${rawGame.id}|${fullAccess ? "1" : "0"}|${hasFrozen ? "1" : "0"}|${frozenPickId.length}:${frozenPickId}|${frozenAt.length}:${frozenAt}`;
   const cached = previewWireCache.get(wireKey, bundle.stamp);
   if (cached) {
     return cached;

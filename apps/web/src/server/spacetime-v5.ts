@@ -1,6 +1,11 @@
 import {
   COMPETITION_BY_ID,
+  clamp,
+  normalizeZero,
   parseStrictFiniteNumber,
+  round1,
+  round2,
+  round4,
   type LiveInPlayWinProb,
 } from "@pitchlab/contracts";
 import { probabilityToFairOdds } from "@pitchlab/spacetime";
@@ -42,6 +47,7 @@ import type {
   SgpCopulaAuditView,
 } from "@pitchlab/ui/types";
 import { readSpacetimeDataJson } from "./snapshots-config";
+import { extractNhlGoalieConfirmationV61 } from "./market-anchor-v61";
 import {
   evaluateNflMatchServerV6,
   evaluatePlayerLinkedSgpV6,
@@ -286,10 +292,6 @@ export interface NflMarketContextV5 {
   readonly isTurf: boolean;
 }
 
-function normalizeZero(value: number): number {
-  return value === 0 ? 0 : value;
-}
-
 function formatSignedLine(line: number): string {
   const clean = normalizeZero(round1(line));
   return clean > 0 ? `+${clean}` : `${clean}`;
@@ -399,19 +401,7 @@ export function extractNflMarketContextV5(
 }
 
 function clampProb(p: number): number {
-  return Math.max(0.001, Math.min(0.999, p));
-}
-
-function round4(v: number): number {
-  return Math.round(v * 10_000) / 10_000;
-}
-
-function round2(v: number): number {
-  return Math.round(v * 100) / 100;
-}
-
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
+  return clamp(p, 0.001, 0.999);
 }
 
 function toBandView(band: EpistemicProbabilityBandV5): EpistemicBandView {
@@ -1220,6 +1210,7 @@ function buildMatchDetailV5Uncached(
     neutralSite: game.neutralSite,
     totalLine: game.goalLine?.line ?? null,
     livePHomeAnchor: livePHome,
+    nhlGoalies: msSport === "nhl" ? extractNhlGoalieConfirmationV61(game.preGame) : null,
   });
 
   const epAnchored = msEval.earlyPayoutAnchored;
@@ -1260,7 +1251,7 @@ function buildMatchDetailV5Uncached(
           sub: `Empate F5 ${Math.round(msOut.f5.p_tie * 100)} % · Total F5 ${f5TotalRuns.toFixed(1)}`,
         },
         {
-          label: "Probabilidad de Extra Innings",
+          label: "Probabilidad de entradas extra",
           value: `${(msOut.full_game.p_extra_innings * 100).toFixed(1)} %`,
           sub: `Total proyectado ${msOut.full_game.expected_total_runs.toFixed(1)} carreras`,
         },

@@ -12,7 +12,7 @@ import {
   type LiveMatchDetail,
   type LiveSide,
   type StandingRow,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { TeamBadge } from "../../../sports-badges";
 import { PersonAvatar } from "../team/PersonAvatar";
 import {

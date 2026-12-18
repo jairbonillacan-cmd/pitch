@@ -8,6 +8,11 @@ import type {
   OddsSnapshotRow,
   TeamMasterFeatureRecord,
 } from "@pitchlab/spacetime";
+import type {
+  LiveCausalStateV61,
+  MultiSportModelArtifactV60,
+  Soccer57ModelArtifactV60,
+} from "@pitchlab/spacetime/v6";
 import type { CanonicalLeague } from "../mappings.js";
 import {
   LIVE_OUTLOOKS_FILENAME,
@@ -19,7 +24,10 @@ import {
   type LiveOutlooksSnapshotPayload,
   type ValidationIssue,
 } from "../validation/snapshot-validator.js";
-import { buildLiveOutlooksSnapshot } from "./live-outlooks-builder.js";
+import {
+  buildLiveOutlooksSnapshot,
+  type LiveOutlooksV6Context,
+} from "./live-outlooks-builder.js";
 
 export const QUOTES_LATEST_SCHEMA_VERSION = "quotes_latest_v1.0.0";
 export const DEFAULT_MAX_QUOTE_AGE_HOURS = 72;
@@ -318,6 +326,24 @@ export function mergeAndValidateOddsTicks(params: {
   };
 }
 
+function loadOptionalLiveOutlooksV6Context(spacetimeDataDir: string): LiveOutlooksV6Context | null {
+  const soccerPath = resolve(spacetimeDataDir, "model_soccer_57_v6_0_candidate.json");
+  const multiPath = resolve(spacetimeDataDir, "model_multisport_v6_0_candidate.json");
+  const liveStatePath = resolve(spacetimeDataDir, "live_causal_state_v6_1.json");
+  if (!existsSync(soccerPath) || !existsSync(multiPath) || !existsSync(liveStatePath)) {
+    return null;
+  }
+  try {
+    const soccer57Artifact = JSON.parse(readFileSync(soccerPath, "utf8")) as Soccer57ModelArtifactV60;
+    const multisportArtifact = JSON.parse(readFileSync(multiPath, "utf8")) as MultiSportModelArtifactV60;
+    const liveState = JSON.parse(readFileSync(liveStatePath, "utf8")) as LiveCausalStateV61;
+    return { soccer57Artifact, multisportArtifact, liveState };
+  } catch (err) {
+    void err;
+    return null;
+  }
+}
+
 function liveOutlooksSignature(snapshot: LiveOutlooksSnapshotPayload | null): string {
   if (!snapshot) return "";
   return snapshot.outlooks
@@ -327,7 +353,11 @@ function liveOutlooksSignature(snapshot: LiveOutlooksSnapshotPayload | null): st
         .map((m) => `${m.marketKey}:${m.market?.book}:${m.market?.tsCaptured}`)
         .sort()
         .join(",");
-      return `${o.matchId}|${o.kickoffUtc ?? ""}|${mktParts}`;
+      const primary = o.marketsByKey["1x2"] ?? o.marketsByKey.moneyline;
+      const probSig = primary
+        ? primary.selections.map((s) => `${s.selection}=${s.p.toFixed(4)}`).join(",")
+        : "";
+      return `${o.matchId}|${o.kickoffUtc ?? ""}|${probSig}|${mktParts}`;
     })
     .sort()
     .join("\n");
@@ -387,6 +417,7 @@ export function regenerateLiveMatchdaySnapshot(params: {
   const nflModel = JSON.parse(readFileSync(nflModelPath, "utf8")) as NFLModelArtifact &
     NFLLiveArtifactConfig;
   const teamMasterRecords = baseFixture.team_master_records as TeamMasterFeatureRecord[];
+  const v6Context = loadOptionalLiveOutlooksV6Context(spacetimeDataDir);
 
   const built = buildLiveOutlooksSnapshot({
     snapshotsRoot,
@@ -402,6 +433,7 @@ export function regenerateLiveMatchdaySnapshot(params: {
     startedAtMs: startedAt,
     extractRowMatchMeta,
     teamSimilarityScore,
+    v6Context,
   });
 
   const validation = validateLiveOutlooksCandidate(built.payload, previousLiveOutlooks, {
@@ -431,8 +463,14 @@ export function regenerateLiveMatchdaySnapshot(params: {
   const prevFreshCount = previousLiveOutlooks?.outlooks_meta.n_with_any_fresh_quotes_lt_72h ?? -1;
   const outlooksChanged =
     liveOutlooksSignature(previousLiveOutlooks) !== liveOutlooksSignature(built.payload);
+  const wouldWipeLedgerWithoutIncoming =
+    params.incomingTicks.length === 0 &&
+    merged.validTicks.length === 0 &&
+    (existingLedger?.ticks.length ?? 0) > 0;
   const shouldWriteQuotes =
-    !params.dryRun && (merged.changed || (!existingLedger && merged.validTicks.length > 0));
+    !params.dryRun &&
+    !wouldWipeLedgerWithoutIncoming &&
+    (merged.changed || (!existingLedger && merged.validTicks.length > 0));
   const shouldWriteSnapshot =
     !params.dryRun &&
     (Boolean(params.forceSnapshotWrite) ||

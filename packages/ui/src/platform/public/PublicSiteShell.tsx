@@ -25,6 +25,14 @@ export const PUBLIC_MPA_SPECULATION_RULES = {
           { not: { href_matches: "/baja/*" } },
           { not: { href_matches: "/canjear" } },
           { not: { href_matches: "/canjear/*" } },
+          { not: { href_matches: "/checkout" } },
+          { not: { href_matches: "/checkout/*" } },
+          { not: { href_matches: "/pricing/referral" } },
+          { not: { href_matches: "/pricing/referral/*" } },
+          { not: { href_matches: "/i" } },
+          { not: { href_matches: "/i/*" } },
+          { not: { href_matches: "/precio" } },
+          { not: { href_matches: "/precio/*" } },
           { not: { selector_matches: "[rel~=nofollow]" } },
         ],
       },
@@ -45,7 +53,9 @@ export function shouldEmitPublicSpeculationRules(
   if (activePath === "/" || activePath === "/motores" || activePath === "/resultados") {
     return true;
   }
-  return Boolean(className && className.split(/\s+/).includes("pl-lp--legal"));
+  if (!className) return false;
+  const tokens = className.split(/\s+/);
+  return tokens.includes("pl-lp--legal") || tokens.includes("pl-lp--blog");
 }
 
 function buildFooterLinks(activePath?: PublicNavPath) {

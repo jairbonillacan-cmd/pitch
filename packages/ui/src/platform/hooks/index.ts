@@ -8,6 +8,16 @@ export {
   type UseAbortableJsonOptions,
   type UseAbortableJsonResult,
 } from "./useAbortableJson";
+export {
+  requestJson,
+  useJsonMutation,
+  type JsonMutationFailure,
+  type JsonMutationRequest,
+  type JsonMutationResult,
+  type RequestJsonInit,
+  type UseJsonMutationOptions,
+  type UseJsonMutationResult,
+} from "./useJsonMutation";
 export { useUrlSearchTab } from "./useUrlSearchTab";
 export {
   usePwaInstallAndPush,

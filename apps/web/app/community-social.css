@@ -290,18 +290,12 @@
 
 .pl-com-seg button {
   min-block-size: 32px;
-  padding: 0 12px;
-  border: 0;
   border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--pl-text-muted);
-  font: inherit;
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
   white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 6px;
   transition: background-color 140ms ease, color 140ms ease;
@@ -442,9 +436,11 @@
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.pl-com-picker-pick:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-picker-pick:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-com-picker-pick span:last-child {
@@ -456,6 +452,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-block-size: 84px;
 }
 
 .pl-com-filter-bar {
@@ -549,8 +546,10 @@
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-com-reset-btn:hover {
-  background: var(--pl-pill-brand-bg, color-mix(in srgb, var(--pl-brand) 12%, transparent));
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-reset-btn:hover {
+    background: var(--pl-pill-brand-bg, color-mix(in srgb, var(--pl-brand) 12%, transparent));
+  }
 }
 
 .pl-com-feed {
@@ -608,9 +607,11 @@
   text-decoration: none;
 }
 
-.pl-com-post-name a:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-post-name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 }
 
 .pl-com-example {
@@ -661,9 +662,11 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pl-com-pick--link:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-pick--link:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-com-pick-top {
@@ -745,9 +748,11 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pl-com-match-chip:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-match-chip:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-com-copies-note {
@@ -765,8 +770,6 @@
 }
 
 .pl-com-act {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 6px;
   min-block-size: 38px;
@@ -775,17 +778,18 @@
   border-radius: var(--radius-pill, 999px);
   background: transparent;
   color: var(--pl-text-muted);
-  font: inherit;
   font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
   white-space: nowrap;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.pl-com-act:hover {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-act:hover,
+  .pl-com-comment-act:hover {
+    color: var(--pl-text);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-com-act.is-on {
@@ -799,10 +803,12 @@
   font-weight: 650;
 }
 
-.pl-com-act--parlay:hover {
-  border-color: var(--pl-brand);
-  background: color-mix(in srgb, var(--pl-brand) 18%, transparent);
-  color: var(--pl-pill-brand-fg, var(--pl-brand));
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-act--parlay:hover {
+    border-color: var(--pl-brand);
+    background: color-mix(in srgb, var(--pl-brand) 18%, transparent);
+    color: var(--pl-pill-brand-fg, var(--pl-brand));
+  }
 }
 
 .pl-com-act--end {
@@ -851,8 +857,10 @@
   border-radius: var(--radius-control, 8px);
 }
 
-.pl-com-preview-btn:hover .pl-com-more-comments {
-  color: var(--pl-text);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-preview-btn:hover .pl-com-more-comments {
+    color: var(--pl-text);
+  }
 }
 
 .pl-com-more-comments {
@@ -955,9 +963,11 @@
   text-decoration: none;
 }
 
-.pl-com-comment-author:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-comment-author:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
 }
 
 .pl-com-comment-record {
@@ -985,27 +995,17 @@
 }
 
 .pl-com-comment-act {
-  border: 0;
   background: transparent;
   min-block-size: 28px;
   min-inline-size: 28px;
   padding: 4px 8px;
   border-radius: var(--radius-control, 8px);
   color: var(--pl-text-muted);
-  font: inherit;
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   gap: 4px;
   transition: background-color 140ms ease, color 140ms ease;
-}
-
-.pl-com-comment-act:hover {
-  color: var(--pl-text);
-  background: var(--pl-surface-hover);
 }
 
 .pl-com-comment-act.is-on {
@@ -1048,9 +1048,14 @@
   border-inline-start: 0;
 }
 
-.pl-com-thread-children[data-depth="1"]:hover,
-.pl-com-thread-children[data-depth="2"]:hover,
-.pl-com-thread-children[data-depth="3"]:hover,
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-thread-children[data-depth="1"]:hover,
+  .pl-com-thread-children[data-depth="2"]:hover,
+  .pl-com-thread-children[data-depth="3"]:hover {
+    border-inline-start-color: var(--pl-brand);
+  }
+}
+
 .pl-com-thread-children[data-depth="1"]:focus-within,
 .pl-com-thread-children[data-depth="2"]:focus-within,
 .pl-com-thread-children[data-depth="3"]:focus-within {
@@ -1154,10 +1159,12 @@
   transition: background-color 140ms ease, color 140ms ease;
 }
 
-.pl-com-text-btn:hover,
-.pl-com-inline-link:hover {
-  background: var(--pl-pill-brand-bg, color-mix(in srgb, var(--pl-brand) 10%, transparent));
-  color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-text-btn:hover,
+  .pl-com-inline-link:hover {
+    background: var(--pl-pill-brand-bg, color-mix(in srgb, var(--pl-brand) 10%, transparent));
+    color: var(--pl-brand);
+  }
 }
 
 .pl-com-top {
@@ -1257,9 +1264,11 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.pl-com-invite:hover {
-  border-color: var(--pl-brand);
-  background: var(--pl-surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-invite:hover {
+    border-color: var(--pl-brand);
+    background: var(--pl-surface-hover);
+  }
 }
 
 .pl-com-invite-icon {
@@ -1757,7 +1766,13 @@
   block-size: 32px;
 }
 
-.pl-com-more-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-more-btn:hover {
+    background: var(--pl-surface-hover);
+    color: var(--pl-text);
+  }
+}
+
 .pl-com-more-btn:focus-visible {
   background: var(--pl-surface-hover);
   color: var(--pl-text);
@@ -1846,7 +1861,14 @@
   }
 }
 
-.pl-com-menu-item:hover,
+@media (hover: hover) and (pointer: fine) {
+  .pl-com-menu-item:hover {
+    background: var(--pl-pill-danger-bg, color-mix(in srgb, var(--pl-danger) 12%, transparent));
+    color: var(--pl-danger);
+    outline: none;
+  }
+}
+
 .pl-com-menu-item:focus-visible {
   background: var(--pl-pill-danger-bg, color-mix(in srgb, var(--pl-danger) 12%, transparent));
   color: var(--pl-danger);
@@ -2010,9 +2032,11 @@
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.pl-profile-editor-file-btn:hover {
-  background: var(--pl-surface-hover);
-  border-color: var(--pl-brand);
+@media (hover: hover) and (pointer: fine) {
+  .pl-profile-editor-file-btn:hover {
+    background: var(--pl-surface-hover);
+    border-color: var(--pl-brand);
+  }
 }
 
 .pl-visually-hidden:focus-visible + .pl-profile-editor-file-btn {
@@ -2068,11 +2092,13 @@
   font-weight: 700;
   outline: 2px solid transparent;
   outline-offset: 2px;
-  transition: transform 140ms ease;
+  transition: outline-color 140ms ease;
 }
 
-.pl-profile-editor-preset:hover .pl-profile-editor-preset-swatch {
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .pl-profile-editor-preset:hover .pl-profile-editor-preset-swatch {
+    outline-color: var(--pl-border-strong);
+  }
 }
 
 .pl-profile-editor-preset input:checked + .pl-profile-editor-preset-swatch {
@@ -2187,6 +2213,10 @@
     display: none;
   }
 
+  .pl-com-filter-panel {
+    min-block-size: 108px;
+  }
+
   .pl-com-filter-controls {
     inline-size: 100%;
   }
@@ -2224,6 +2254,14 @@
 }
 
 @media (max-width: 640px) {
+  .pl-com-filter-panel {
+    min-block-size: 220px;
+  }
+
+  .pl-com-select-wrap {
+    flex: 1 0 100%;
+  }
+
   .pl-com-tabs {
     margin-block-start: 12px;
     gap: 16px;

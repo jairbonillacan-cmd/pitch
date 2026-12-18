@@ -1,8 +1,11 @@
 import {
+  clamp as clampRange,
   isKnockoutCupCompetition,
   isPermittedMarketQuoteBook,
   isSafePublicLabel,
   parseStrictFiniteNumber,
+  round1,
+  round2,
   type PlatformSport,
   type SquadPlayerStats,
 } from "@pitchlab/contracts";
@@ -81,17 +84,7 @@ export function normKey(raw: string): string {
     .trim();
 }
 
-export function round1(value: number): number {
-  return Math.round(value * 10) / 10;
-}
-
-export function round2(value: number): number {
-  return Math.round(value * 100) / 100;
-}
-
-export function clampRange(val: number, lo: number, hi: number): number {
-  return Math.min(hi, Math.max(lo, val));
-}
+export { clampRange, round1, round2 };
 
 export function teamSlugFromId(teamId: string): string {
   const clean = teamId.trim().toLowerCase();
@@ -119,7 +112,7 @@ export function parseNumericStat(raw: string): number | null {
 }
 
 export function clampProb(p: number): number {
-  return Math.round(Math.min(0.92, Math.max(0.08, p)) * 1000) / 1000;
+  return Math.round(clampRange(p, 0.08, 0.92) * 1000) / 1000;
 }
 
 export function evaluateContinuousOverProb(mean: number, sd: number, line: number): {

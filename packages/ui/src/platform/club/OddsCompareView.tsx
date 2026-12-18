@@ -271,7 +271,7 @@ export function edgeAgainstBook(p: number, bookDecimal: number): number {
 
 export interface MarketDirectionBadge {
   readonly kind: Exclude<OddsMovementKind, "stable">;
-  readonly label: "STEAM" | "Acortando" | "Derivando";
+  readonly label: "Caída fuerte" | "Acortando" | "Derivando";
   readonly arrow: "↓↓" | "↓" | "↑";
   readonly pillClass: string;
   readonly deltaPct: number | null;
@@ -287,7 +287,7 @@ export function describeMarketDirection(
   if (movement.kind === "steam") {
     return {
       kind: "steam",
-      label: "STEAM",
+      label: "Caída fuerte",
       arrow: "↓↓",
       pillClass: "pl-pill--warning",
       deltaPct: movement.deltaPct,

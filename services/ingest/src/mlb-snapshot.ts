@@ -95,7 +95,7 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
               awayGamesPlayed: playedReg.get(g.away.id) ?? 0,
               homeStarterName: item.homeStarterName,
               awayStarterName: item.awayStarterName,
-              inputsAsOf: updatedAt,
+              inputsAsOf: g.startTime,
               publishedAt: g.startTime,
               source: "mlb_statsapi",
             }),
@@ -143,6 +143,9 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
       analyses[g.id] = precomputed;
       return;
     }
+    if (g.status === "final") {
+      return;
+    }
     const pred = tracker.predict({
       date: g.startTime.slice(0, 10),
       season: nextSeasonId ?? seasonStr,
@@ -159,7 +162,7 @@ export function buildMlbLeagueSnapshot(params: BuildMlbSnapshotParams): {
         homeStarterName: item.homeStarterName,
         awayStarterName: item.awayStarterName,
         inputsAsOf: updatedAt,
-        publishedAt: g.status === "final" ? g.startTime : updatedAt,
+        publishedAt: updatedAt,
         source: "mlb_statsapi",
       }),
     );

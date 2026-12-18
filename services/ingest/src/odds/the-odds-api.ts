@@ -18,11 +18,12 @@ export const THE_ODDS_API_BASE_URL = "https://api.the-odds-api.com/v4";
 export const DEFAULT_THE_ODDS_API_REGIONS = "eu";
 export const DEFAULT_THE_ODDS_API_MARKETS = "h2h";
 export const THE_ODDS_API_BUDGET_FILENAME = "the_odds_api_budget.json";
-export type UsOddsLeague = "nba" | "nhl" | "mlb";
+export type UsOddsLeague = "nba" | "nhl" | "mlb" | "nfl";
 export const US_LEAGUE_TO_THE_ODDS_SPORT_KEY: Readonly<Record<UsOddsLeague, string>> = {
   nba: "basketball_nba",
   nhl: "icehockey_nhl",
   mlb: "baseball_mlb",
+  nfl: "americanfootball_nfl",
 };
 export const DEFAULT_THE_ODDS_API_US_REGIONS = "us";
 export const DEFAULT_THE_ODDS_API_US_MARKETS = "h2h,spreads,totals";

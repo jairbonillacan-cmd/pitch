@@ -16,6 +16,7 @@ import {
   canonicalTeamHref,
   isNationalCompetition,
   isSafePublicLabel,
+  pluralEs,
 } from "@pitchlab/contracts/client";
 import { LeagueBadge, TeamBadge } from "../../sports-badges";
 import { SofascoreTabs, type SofascoreTabItem } from "../../components/ui/primitives";
@@ -285,7 +286,7 @@ export function CommandPaletteModal({
       return undefined;
     }
     if (!rendered || typeof window === "undefined") return undefined;
-    const timer = window.setTimeout(() => setRendered(false), 120);
+    const timer = window.setTimeout(() => setRendered(false), 15_000);
     return () => window.clearTimeout(timer);
   }, [cmdkOpen, rendered]);
 
@@ -302,6 +303,7 @@ export function CommandPaletteModal({
     >
       {rendered || cmdkOpen ? (
         <CommandPaletteModalBody
+          open={cmdkOpen}
           initialQuery={initialQuery}
           deferSecondaryOnMount={deferSecondaryOnMount}
           onClose={handleClose}
@@ -312,10 +314,12 @@ export function CommandPaletteModal({
 }
 
 function CommandPaletteModalBody({
+  open,
   initialQuery,
   deferSecondaryOnMount,
   onClose,
 }: {
+  readonly open: boolean;
   readonly initialQuery: string;
   readonly deferSecondaryOnMount: boolean;
   readonly onClose: () => void;
@@ -323,12 +327,21 @@ function CommandPaletteModalBody({
   const { dataset, rawDataset } = usePlatformDataset();
   const { viewerRole, viewerIdentity, allowRoleSimulation } = usePlatformAccountMeta();
   const { navigateTo, prefetchRoute, requestFullShell } = usePlatformActions();
+  const [prevOpen, setPrevOpen] = useState<boolean>(open);
   const [query, setQuery] = useState<string>(initialQuery);
   const [activeScope, setActiveScope] = useState<CommandScope>("all");
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const [showSecondary, setShowSecondary] = useState<boolean>(
     () => !deferSecondaryOnMount || initialQuery.length > 0,
   );
+  if (open && !prevOpen) {
+    setPrevOpen(true);
+    if (query !== initialQuery) setQuery(initialQuery);
+    if (activeScope !== "all") setActiveScope("all");
+    if (activeHref !== null) setActiveHref(null);
+  } else if (!open && prevOpen) {
+    setPrevOpen(false);
+  }
   const prevInitialQueryRef = useRef<string>(initialQuery);
   const deferredQuery = useDeferredValue(query);
   const deferredScope = useDeferredValue(activeScope);
@@ -344,19 +357,32 @@ function CommandPaletteModalBody({
       setActiveScope("all");
       setActiveHref(null);
     }
-    if (typeof window === "undefined") return undefined;
-    const frame = window.requestAnimationFrame(() => {
+    if (!open || typeof window === "undefined") return undefined;
+    let cancelled = false;
+    let frame2: number | null = null;
+    const frame1 = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      if (resultsRef.current && resultsRef.current.scrollTop !== 0) {
+        resultsRef.current.scrollTop = 0;
+      }
       if (inputRef.current && document.activeElement !== inputRef.current) {
         inputRef.current.focus();
       }
-      startTransition(() => {
-        setShowSecondary((prev) => (prev ? prev : true));
+      frame2 = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        startTransition(() => {
+          setShowSecondary((prev) => (prev ? prev : true));
+        });
       });
     });
     return () => {
-      window.cancelAnimationFrame(frame);
+      cancelled = true;
+      window.cancelAnimationFrame(frame1);
+      if (frame2 !== null) {
+        window.cancelAnimationFrame(frame2);
+      }
     };
-  }, [initialQuery]);
+  }, [initialQuery, open]);
 
   const q = query.trim().toLowerCase();
   const deferredQ = deferredQuery.trim().toLowerCase();
@@ -881,7 +907,7 @@ function CommandPaletteModalBody({
                             className="block truncate text-[11px]"
                             style={{ color: "var(--pl-text-muted)" }}
                           >
-                            {playerItem.teamName} · {playerItem.leagueLabel}
+                            {[playerItem.teamName, playerItem.leagueLabel].filter(Boolean).join(" · ")}
                           </span>
                         </span>
                       </span>
@@ -942,7 +968,7 @@ function CommandPaletteModalBody({
                             {[
                               refItem.leagueLabel,
                               refItem.country,
-                              `${refItem.matches} partidos`,
+                              pluralEs(refItem.matches, "partido", "partidos"),
                             ]
                               .filter(Boolean)
                               .join(" · ")}
@@ -1131,7 +1157,9 @@ function CommandPaletteModalBody({
                             className="text-xs"
                             style={{ color: "var(--pl-text-muted)" }}
                           >
-                            @{creator.handle} · {creator.specialty}
+                            {[creator.handle ? `@${creator.handle}` : "", creator.specialty]
+                              .filter(Boolean)
+                              .join(" · ")}
                           </span>
                         </span>
                       </span>

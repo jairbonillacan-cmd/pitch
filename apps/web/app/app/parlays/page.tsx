@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import "../../picks-evidence.css";
+import "../../editorial-primitives.css";
 import "../../parlays-builder.css";
 import { PlatformGamesSupplement } from "@pitchlab/ui/games-supplement";
 import { ParlayBuilderClubView } from "@pitchlab/ui/parlays";

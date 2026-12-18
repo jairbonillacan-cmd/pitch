@@ -193,8 +193,24 @@ describe("readBlogDirectory", () => {
 
   it("señala el archivo con error", async () => {
     await writeFile(path.join(dir, "roto.md"), source(BASE_FRONT.replace("category: momios", "category: x")));
-    await expect(readBlogDirectory(dir)).rejects.toThrow(/content\/blog\/roto\.md: La categoría/);
-    await rm(path.join(dir, "roto.md"));
+    try {
+      let caught: unknown;
+      try {
+        await readBlogDirectory(dir);
+      } catch (err) {
+        caught = err;
+      }
+      expect(caught).toBeInstanceOf(Error);
+      if (caught instanceof Error) {
+        expect(caught.message).toMatch(/content\/blog\/roto\.md: La categoría/);
+        expect(caught.cause).toBeInstanceOf(Error);
+        if (caught.cause instanceof Error) {
+          expect(caught.cause.message).toMatch(/La categoría/);
+        }
+      }
+    } finally {
+      await rm(path.join(dir, "roto.md"), { force: true });
+    }
   });
 });
 

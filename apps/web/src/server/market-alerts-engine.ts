@@ -988,7 +988,7 @@ export function buildMarketAlertNameEs(rule: MarketAlertRule): string {
   else if (rule.teamQuery) parts.push(rule.teamQuery);
   parts.push(rule.league);
   if (rule.minEvPct !== null) parts.push(`+${rule.minEvPct}% EV`);
-  else if (rule.minDeltaNoVigPp !== null) parts.push(`${rule.minDeltaNoVigPp} pp`);
+  else if (rule.minDeltaNoVigPp !== null) parts.push(`${rule.minDeltaNoVigPp} pts`);
   return parts.join(" · ").slice(0, 120);
 }
 
@@ -1424,7 +1424,7 @@ export function evaluateMarketAlertTrigger(
     detailParts.push(`EV +${evPct.toFixed(1)} %`);
   }
   if (typeof event.deltaNoVigPp === "number" && Number.isFinite(event.deltaNoVigPp)) {
-    detailParts.push(`Δ ${Math.abs(event.deltaNoVigPp).toFixed(1)} pp`);
+    detailParts.push(`Δ ${Math.abs(event.deltaNoVigPp).toFixed(1)} pts`);
   }
   if (event.scheduleChangeKind) {
     detailParts.push(event.scheduleChangeKind);

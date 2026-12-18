@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import type { Meta } from "@storybook/react-vite";
-import { asLeagueId } from "@pitchlab/contracts";
+import { asLeagueId } from "@pitchlab/contracts/client";
 import {
   CommunityConsensusTab,
   CommunityTopicsPicker,

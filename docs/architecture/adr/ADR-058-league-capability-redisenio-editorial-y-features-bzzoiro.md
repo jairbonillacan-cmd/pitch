@@ -93,3 +93,9 @@ Verificación visual en servidor loopback (`http://127.0.0.1:6420`, commit `8bc5
 
 - **Verificaciones funcionales en `8bc5eeb0`:** `pnpm --filter @pitchlab/ui typecheck` y `test` (`47/47` archivos, `315/315` pruebas), `pnpm --filter @pitchlab/web typecheck` y suites clave (`7/7` archivos, `64/64` pruebas), `pnpm run eval:cortex` (`24/24`) y `pnpm run eval:alerts` (`16/16`). Todas las auditorías `pstack` de Tanda A y Tanda B cerraron en `0 CRÍTICO / 0 ALTO`.
 - *Nota de cierre:* las cifras finales de la batería secuencial de Ola 5 (`pnpm test` 11/11, `pnpm build`, `pnpm build-storybook`, `pnpm e2e` con `ui-fuzzing.spec.ts`) se estamparán en `docs/execution/PROJECT_STATE.md` al concluir Ola 5.
+
+---
+
+## Enmienda (2026-12-16)
+
+- Complementada por **`ADR-069`**: la hoja combinada `alerts-referees.css` (`189L`) fue retirada en `W2-1` (`ab2982ac`); sus estilos viven ahora en `alerts.css`, `referees.css` y `standings-brackets.css`. En `sofascore-kit.css` (`@layer components`) se consolidaron las primitivas `.pl-sf-pill`, `.pl-sf-control` y `.pl-sf-chip` con `:where()` de especificidad `(0,0,0)` (`W2-1`–`W2-3`), sin modificar ninguna de las `15` hojas de `ZONA PROTEGIDA`.

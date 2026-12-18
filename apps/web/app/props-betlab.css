@@ -150,7 +150,6 @@
   display: block;
   width: 100%;
   border-radius: 6px 6px 2px 2px;
-  transition: height 180ms ease-out;
 }
 
 .pl-prop-bar-fill.is-hit {
@@ -196,15 +195,9 @@
   }
 
   .pl-pb-eyebrow {
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
     align-self: flex-start;
     padding: 3px 10px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-brand-border);
-    background: var(--pl-pill-brand-bg);
-    color: var(--pl-pill-brand-fg);
     font-size: 0.72rem;
     font-weight: 750;
     line-height: 1.25;
@@ -361,14 +354,10 @@
     transition: color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  a.pl-pb-player-name:hover {
-    color: var(--pl-brand);
-  }
-
-  a.pl-pb-player-name:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
-    border-radius: 4px;
+  @media (hover: hover) and (pointer: fine) {
+    a.pl-pb-player-name:hover {
+      color: var(--pl-brand);
+    }
   }
 
   .pl-pb-player-sub {
@@ -411,14 +400,8 @@
   }
 
   .pl-pb-code {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     padding: 1px 6px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
     font-size: 0.65rem;
     font-weight: 800;
     line-height: 1.25;
@@ -465,37 +448,12 @@
   }
 
   .pl-pb-status-pill {
-    display: inline-flex;
-    align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
     font-size: 0.6875rem;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
-  }
-
-  .pl-pb-status-pill.is-confirmed,
-  .pl-pb-status-pill.is-guard {
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
-    border-color: var(--pl-pill-success-border);
-  }
-
-  .pl-pb-status-pill.is-probable {
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-    border-color: var(--pl-pill-info-border);
-  }
-
-  .pl-pb-status-pill.is-doubtful {
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-    border-color: var(--pl-pill-warning-border);
   }
 
   .pl-pb-status-pill.is-unknown {
@@ -707,31 +665,18 @@
   }
 
   .pl-pb-input {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 6px 10px;
-    border-radius: var(--radius-control, 8px);
     border: 1px solid var(--pl-border-strong);
     background: var(--pl-surface);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
     box-sizing: border-box;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-pb-input::placeholder {
     color: var(--pl-text-muted);
     font-weight: 500;
-  }
-
-  .pl-pb-input:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-pb-comparator-result {
@@ -914,47 +859,20 @@
   }
 
   .pl-pb-win-btn {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     min-inline-size: 44px;
-    min-block-size: 44px;
     padding: 0 10px;
     border: 1px solid transparent;
     border-radius: 7px;
     background: transparent;
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.75rem;
     font-weight: 750;
     line-height: 1;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-pb-win-btn:hover:not(:disabled) {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-pb-win-btn.is-on {
-    background: var(--pl-surface);
-    color: var(--pl-text);
-    border-color: var(--pl-border-strong);
   }
 
   .pl-pb-win-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-  }
-
-  .pl-pb-win-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-pb-streak-foot {
@@ -1062,14 +980,11 @@
       border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-pb-teammate-link:hover {
-    background: var(--pl-surface-hover);
-    border-color: var(--pl-border-strong);
-  }
-
-  .pl-pb-teammate-link:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-teammate-link:hover {
+      background: var(--pl-surface-hover);
+      border-color: var(--pl-border-strong);
+    }
   }
 
   .pl-pb-teammate-person {
@@ -1097,8 +1012,10 @@
     text-decoration: none;
   }
 
-  .pl-pb-inline-link:hover {
-    text-decoration: underline;
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-inline-link:hover {
+      text-decoration: underline;
+    }
   }
 
   .pl-pb-inline-link:focus-visible {

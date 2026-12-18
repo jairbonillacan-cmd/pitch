@@ -874,7 +874,7 @@ export function TabPanel<K extends string>({
       role="tabpanel"
       aria-labelledby={`${idPrefix}-tab-${tabKey}`}
       tabIndex={0}
-      className={["pl-tabpanel pl-auth-fade", className].filter(Boolean).join(" ")}
+      className={["pl-tabpanel", className].filter(Boolean).join(" ")}
     >
       {children}
     </div>

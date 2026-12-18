@@ -369,7 +369,7 @@ export function BetBuilderDrawer({
                 {pick.label}
               </h2>
               <p className="pl-bb-subtitle">
-                {pick.leagueLabel} · {pick.matchLabel} · {pick.kickoffLocal}
+                {[pick.leagueLabel, pick.matchLabel, pick.kickoffLocal].filter(Boolean).join(" · ")}
               </p>
             </div>
             <Button

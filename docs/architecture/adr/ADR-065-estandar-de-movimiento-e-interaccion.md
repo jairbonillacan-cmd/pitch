@@ -61,3 +61,9 @@ Lo que ya estaba bien: no hay `ease-in` ni `transition: all`, y 38 hojas de prod
 - Las curvas existentes migran a los tokens cuando se edita cada hoja. Al cambiar el valor de `--ease-out`, se revisan sus usos en el mismo commit.
 - Prueba de que la migración terminó: `grep -ho "cubic-bezier([^)]*)"` sobre el CSS de producción solo encuentra las 3 definiciones de tokens.
 - Las hojas con arrastre (`useSheetSwipeDismiss`) se prueban en un iPhone real, no solo en el emulador.
+
+---
+
+## Enmienda (2026-12-18)
+
+- **Migración completa de curvas, retiro de rebotes y sustracción de movimiento (`A2a` `45f7cb94`, `A2b-1` `b0b7fea6`, `A2b-2` `ac7e8ba5`, `A2c` `38642ef9`, rama `polish/anti-slop-a-2026-12-18`):** `@pitchlab/tokens` define los `3` tokens canónicos (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`), se retiraron los `2` rebotes (`live.css` + `LiveMatchControls.tsx` `onAnimationEnd`, `launch-screen.css`), se migraron las `48` curvas restantes y `use-sheet-swipe-dismiss.ts` (`0` `cubic-bezier` crudos y `0` `ease-in` en las `62` hojas productivas, bloqueado por `no-css-jank` en `scripts/lint-codebase.mjs`), y se eliminaron `14` `@keyframes` / `@property --pl-ultra-angle` y bucles decorativos infinitos (`.pl-ultra-tag`, `.pl-referral-ultra-word`, `.pl-lp-ultra-word`, `.fresh .dot`, `spawnRipple`, `pl-tab-fade`, `account-v2.css` `0.01ms !important`; `−327 L` netas; verificado `animationName === "none"` en Chromium).

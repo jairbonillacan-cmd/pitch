@@ -1170,7 +1170,7 @@ function buildUsOverviewPerformance(
       label: translateStatLabel(key),
       value: val,
     });
-    if (seasonMetrics.length >= 6) break;
+    if (seasonMetrics.length >= 8) break;
   }
   if (league === "mlb" && !byLabel.has("ERA") && byLabel.has("H") && byLabel.has("AB")) {
     const hits = parseStrictFiniteNumber(byLabel.get("H"));
@@ -1183,14 +1183,22 @@ function buildUsOverviewPerformance(
         value: avgStr,
         detail: `${hits} H en ${ab} AB`,
       });
-      if (seasonMetrics.length > 6) seasonMetrics.pop();
+      if (seasonMetrics.length > 8) seasonMetrics.pop();
     }
   }
   const glStatBlock = overview.gameLog?.statistics?.[0];
   const glLabels = glStatBlock?.labels ?? [];
   const glEventsMap = overview.gameLog?.events ?? {};
+  const priorityGlLabels: readonly string[] =
+    league === "nba"
+      ? ["MIN", "PTS", "REB", "AST", "3PT", "3PM", "FG", "STL", "BLK", "TO", "PF"]
+      : league === "nhl"
+        ? ["G", "A", "PTS", "S", "SOG", "+/-", "TOI", "PPG", "PIM", "SV", "GA"]
+        : league === "mlb"
+          ? ["AB", "H", "HR", "RBI", "R", "BB", "SO", "TB", "2B", "3B", "IP", "ER"]
+          : ["CMP", "ATT", "YDS", "TD", "INT", "REC", "CAR", "TAR", "LNG", "AVG"];
   const recentGames: PlayerRecentGameLog[] = [];
-  for (const row of (glStatBlock?.events ?? []).slice(0, 5)) {
+  for (const row of (glStatBlock?.events ?? []).slice(0, 10)) {
     const evId = row.eventId;
     const meta = evId ? glEventsMap[evId] : undefined;
     if (!meta?.gameDate) continue;
@@ -1199,12 +1207,32 @@ function buildUsOverviewPerformance(
     const result: "W" | "D" | "L" | null =
       resRaw === "W" ? "W" : resRaw === "L" ? "L" : resRaw === "T" || resRaw === "D" ? "D" : null;
     const isHome = meta.atVs === "vs" ? true : meta.atVs === "@" ? false : null;
-    const statsList: Array<{ label: string; value: string }> = [];
+    const byGlKey = new Map<string, { label: string; value: string }>();
+    const orderedFallback: Array<{ key: string; label: string; value: string }> = [];
     glLabels.forEach((lbl, idx) => {
       const v = row.stats?.[idx]?.trim();
-      if (!v || statsList.length >= 5) return;
-      statsList.push({ label: translateStatLabel(lbl), value: v });
+      if (!v || v === "--") return;
+      const key = lbl.trim().toUpperCase();
+      const entry = { label: translateStatLabel(lbl), value: v };
+      if (!byGlKey.has(key)) {
+        byGlKey.set(key, entry);
+        orderedFallback.push({ key, ...entry });
+      }
     });
+    const statsList: Array<{ label: string; value: string }> = [];
+    const addedKeys = new Set<string>();
+    for (const pKey of priorityGlLabels) {
+      const hit = byGlKey.get(pKey);
+      if (!hit || addedKeys.has(pKey)) continue;
+      addedKeys.add(pKey);
+      statsList.push(hit);
+    }
+    for (const item of orderedFallback) {
+      if (statsList.length >= 12) break;
+      if (addedKeys.has(item.key)) continue;
+      addedKeys.add(item.key);
+      statsList.push({ label: item.label, value: item.value });
+    }
     recentGames.push({
       dateIso: meta.gameDate.slice(0, 10),
       opponent,
@@ -1324,6 +1352,23 @@ async function ingestUsProSquads(
         matchedTargets.push({ espnId: eid, target: found });
       }
     }
+    const prevSquadsPath = path.join(SNAPSHOTS_ROOT, cfg.league, "squads.json");
+    const prevPlayerByTeamKey = new Map<string, SquadPlayerEntry>();
+    if (fs.existsSync(prevSquadsPath)) {
+      try {
+        const prevParsed = LeagueSquadsFileSchema.parse(
+          JSON.parse(fs.readFileSync(prevSquadsPath, "utf8")),
+        );
+        for (const t of prevParsed.teams) {
+          for (const pl of t.players) {
+            prevPlayerByTeamKey.set(`${t.teamSlug}::${pl.id}`, pl);
+            prevPlayerByTeamKey.set(`${t.teamSlug}::${pl.slug}`, pl);
+          }
+        }
+      } catch (err) {
+        void err;
+      }
+    }
     const teamSquads: TeamSquadEntry[] = [];
     const observedAt = new Date().toISOString();
     await runPool(matchedTargets, 8, async ({ espnId, target }) => {
@@ -1409,7 +1454,10 @@ async function ingestUsProSquads(
             : "injured"
           : "available";
 
-        const baseEntry = {
+        const prevPlayer =
+          prevPlayerByTeamKey.get(`${target.slug}::${pid}`) ??
+          prevPlayerByTeamKey.get(`${target.slug}::${slug}`);
+        const baseEntry: Omit<SquadPlayerEntry, "candidatePicks"> = {
           id: pid,
           slug,
           name: rawName,
@@ -1435,7 +1483,13 @@ async function ingestUsProSquads(
               ? translateInjuryDetailEs(inj0?.details?.type ?? null)
               : null,
           expectedReturn: null,
-          stats: emptyStats(),
+          stats: prevPlayer?.stats ? { ...prevPlayer.stats } : emptyStats(),
+          ...(prevPlayer?.seasonMetrics && prevPlayer.seasonMetrics.length > 0
+            ? { seasonMetrics: prevPlayer.seasonMetrics }
+            : {}),
+          ...(prevPlayer?.recentGames && prevPlayer.recentGames.length > 0
+            ? { recentGames: prevPlayer.recentGames }
+            : {}),
         };
         players.push({
           ...baseEntry,
@@ -1447,7 +1501,7 @@ async function ingestUsProSquads(
       if (withStats) {
         const keyPlayers = players
           .filter((p) => /^\d+$/.test(p.id) && p.photoKey)
-          .slice(0, 5);
+          .slice(0, 10);
         await runPool(keyPlayers, 3, async (p) => {
           const ov = await fetchJsonSafe<EspnAthleteOverviewPayload>(
             `https://site.web.api.espn.com/apis/common/v3/sports/${cfg.sportPath}/athletes/${encodeURIComponent(p.id)}/overview`,

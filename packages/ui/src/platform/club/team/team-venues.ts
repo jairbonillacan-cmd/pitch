@@ -1,4 +1,4 @@
-import { findNationalTeamDef, isNationalCompetition } from "@pitchlab/contracts";
+import { findNationalTeamDef, isNationalCompetition } from "@pitchlab/contracts/client";
 import { resolveCircularCountryFlag } from "../../country-flags";
 
 export interface TeamVenueGeo {

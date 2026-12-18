@@ -22,6 +22,25 @@ const SPACETIME_RUNTIME_DATA_FILES = [
   "../../packages/spacetime/data/sgp_copula_v5_0_candidate.json",
 ];
 
+const STATIC_ASSET_CACHE_CONTROL = "public, max-age=604800, stale-while-revalidate=2592000";
+const EARLY_HINTS_LINK_HEADER =
+  "</fonts/InterVariable-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin";
+const EARLY_HINTS_SOURCES = [
+  "/",
+  "/resultados",
+  "/motores",
+  "/verificacion",
+  "/precio",
+  "/login",
+  "/signup",
+  "/blog",
+  "/blog/categoria/:categoria",
+  "/blog/:slug",
+  "/legal/:path*",
+  "/app",
+  "/app/:path*",
+];
+
 function extractHttpsOrigins(rawValues) {
   const origins = new Set();
   for (const raw of rawValues) {
@@ -241,19 +260,19 @@ export default function config(phase) {
         {
           source: "/brand/:path*",
           headers: [
-            { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+            { key: "Cache-Control", value: STATIC_ASSET_CACHE_CONTROL },
           ],
         },
         {
           source: "/icons/:path*",
           headers: [
-            { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+            { key: "Cache-Control", value: STATIC_ASSET_CACHE_CONTROL },
           ],
         },
         {
           source: "/icons-dark/:path*",
           headers: [
-            { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+            { key: "Cache-Control", value: STATIC_ASSET_CACHE_CONTROL },
           ],
         },
         {
@@ -319,6 +338,12 @@ export default function config(phase) {
                 ],
               },
             ]
+          : []),
+        ...(!isDev && process.env.PITCHLAB_EARLY_HINTS === "1"
+          ? EARLY_HINTS_SOURCES.map((source) => ({
+              source,
+              headers: [{ key: "Link", value: EARLY_HINTS_LINK_HEADER }],
+            }))
           : []),
       ];
     },

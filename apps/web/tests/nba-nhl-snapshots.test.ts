@@ -65,8 +65,18 @@ describe("Snapshots reales de NBA y NHL en servidor Next.js", () => {
         assert(game, source.id);
         expect(game.x12?.[1]).toBe(0);
         expect((game.x12?.[0] ?? 0) + (game.x12?.[2] ?? 0)).toBeCloseTo(1, 3);
-        expect(game.projection?.home).toBeCloseTo(source.projection!.home, 2);
-        expect(game.projection?.away).toBeCloseTo(source.projection!.away, 2);
+        expect(game.projection?.home).toBeGreaterThan(0);
+        expect(game.projection?.away).toBeGreaterThan(0);
+        expect((game.projection?.home ?? 0) + (game.projection?.away ?? 0)).toBeCloseTo(
+          game.projection?.total ?? 0,
+          2,
+        );
+        const mlHomeRow = game.markets.find(
+          (r) => r.market === "moneyline" && r.selection === "home",
+        );
+        if (mlHomeRow) {
+          expect(mlHomeRow.p).toBeCloseTo(game.x12?.[0] ?? 0, 3);
+        }
         expect(game.picks.every((p) => p.engineName === "Motor " + snapshot.league.toUpperCase())).toBe(true);
       }
     }

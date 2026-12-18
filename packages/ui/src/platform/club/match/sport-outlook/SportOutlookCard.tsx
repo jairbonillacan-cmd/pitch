@@ -38,7 +38,8 @@ const TONE_ICON: Record<ConfirmationTone, MaestroIconName> = {
 const timeFmt = new Intl.DateTimeFormat("es-MX", {
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
+  timeZone: "America/Mexico_City",
 });
 
 function updatedAt(iso: string): string | null {

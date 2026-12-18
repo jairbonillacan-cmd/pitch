@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { sportScoringUnit, type CountProjection } from "@pitchlab/contracts";
+import { sportScoringUnit, type CountProjection } from "@pitchlab/contracts/client";
 import { TeamBadge } from "../../../sports-badges";
 import { formatOddsValue } from "../../access-guard";
 import { AtomicStatComparisonBar } from "../../atomic/AtomicStatComparisonBar";

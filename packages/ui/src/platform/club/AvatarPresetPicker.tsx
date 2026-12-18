@@ -1,5 +1,5 @@
 import React from "react";
-import { AVATAR_PRESETS, type AvatarPresetId } from "@pitchlab/contracts";
+import { AVATAR_PRESETS, type AvatarPresetId } from "@pitchlab/contracts/client";
 
 export interface AvatarPresetPickerProps {
   readonly name: string;

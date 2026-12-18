@@ -1,4 +1,4 @@
-import { sportHasDraw } from "@pitchlab/contracts";
+import { sportHasDraw } from "@pitchlab/contracts/client";
 import type { PlatformGame, SocialPost } from "./types";
 
 export const CONSENSUS_MIN_PICKS = 10;

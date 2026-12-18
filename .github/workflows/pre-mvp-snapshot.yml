@@ -181,7 +181,7 @@ jobs:
           fi
           pnpm --filter @pitchlab/ingest exec tsx src/cli.ts "$MODE_ARG" $MATCHDAY_ARG
 
-      - name: Refrescar plantillas de fútbol preservando retratos y DT (2×/semana)
+      - name: Refrescar plantillas de fútbol y US preservando retratos y DT (2×/semana)
         if: >-
           inputs.mode != 'injuries' && inputs.mode != 'odds' &&
           (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 11 * * *')
@@ -190,6 +190,7 @@ jobs:
           DOW="$(date -u +%u)"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$DOW" = "1" ] || [ "$DOW" = "4" ]; then
             pnpm --filter @pitchlab/ingest squads:snapshot
+            pnpm --filter @pitchlab/ingest exec tsx src/enrich-people-cli.ts --leagues=nba,nhl,mlb,nfl --with-stats
           else
             echo "Refresco de plantillas programado lunes y jueves (hoy día UTC $DOW); omitido."
           fi
@@ -242,6 +243,10 @@ jobs:
           BZZOIRO_UNLIMITED: ${{ vars.BZZOIRO_UNLIMITED }}
         run: pnpm --filter @pitchlab/ingest national:snapshot
 
+      - name: Refrescar estado causal Spacetime v6.1 (live_causal_state_v6_1.json)
+        continue-on-error: true
+        run: pnpm --filter @pitchlab/ingest spacetime:refresh-state
+
       - name: Regenerar panorama vivo Spacetime (live-outlooks.json)
         continue-on-error: true
         run: pnpm --filter @pitchlab/ingest snapshot:live-outlooks
@@ -249,6 +254,9 @@ jobs:
       # Índice precompilado único para arranque en frío instantáneo en Vercel (< 50 ms).
       - name: Precompilar shell-index.json (57 competencias)
         run: pnpm --filter @pitchlab/ingest snapshot:shell-index
+
+      - name: Precompilar catálogos compactos derivados (member/visitor)
+        run: pnpm --filter @pitchlab/web snapshots:derived-catalogs
 
       - name: Respaldo de Salud de datos ante caída abrupta
         if: failure()
@@ -271,7 +279,7 @@ jobs:
           git config user.email "bot@pitchlab.app"
 
           DATA_CHANGED="false"
-          if ! git diff --quiet -- data/snapshots packages/spacetime/data || [ -n "$(git ls-files --others --exclude-standard data/snapshots packages/spacetime/data)" ]; then
+          if ! git diff --quiet -- data/snapshots data/derived packages/spacetime/data || [ -n "$(git ls-files --others --exclude-standard data/snapshots data/derived packages/spacetime/data)" ]; then
             DATA_CHANGED="true"
           fi
 
@@ -281,7 +289,7 @@ jobs:
           fi
 
           if [ "$DATA_CHANGED" = "true" ] || [ "$ALERT_CHANGED" = "true" ]; then
-            git add data/snapshots packages/spacetime/data data/health
+            git add data/snapshots data/derived packages/spacetime/data data/health
             if ! git diff --staged --quiet; then
               git commit -m "datos(snapshots): actualizar calendario, bajas y salud en un solo corte"
               STRAY_DIRTY="$(git status --short --untracked-files=no)"

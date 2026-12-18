@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
+import { pluralEs } from "@pitchlab/contracts/client";
 import {
   Button,
   SofascoreCard,
@@ -677,29 +678,31 @@ export function InviteTab({
               >
                 <span
                   className="pl-acct-progress-fill"
-                  style={{ width: `${Math.min(100, Math.round((paidCount / threshold) * 100))}%` }}
+                  style={{
+                    transform: `scaleX(${Math.min(100, Math.round((paidCount / threshold) * 100)) / 100})`,
+                  }}
                 />
               </div>
 
               <p className="pl-acct-progress-copy num" data-referral-friends="">
                 {isAmbassador
-                  ? `Eres embajador · desbloqueaste +${bonusDays} días extra`
+                  ? `Eres embajador · desbloqueaste +${pluralEs(bonusDays, "día extra", "días extra")}`
                   : `${paidCount} de ${threshold} · ${
                       remainingForAmbassador === 1
                         ? "te falta 1 amigo"
                         : `te faltan ${remainingForAmbassador} amigos`
-                    } para el bono de +${bonusDays} días`}
+                    } para el bono de +${pluralEs(bonusDays, "día", "días")}`}
               </p>
             </div>
 
             <dl className="pl-acct-earned-row num">
               <div>
                 <dt>Días ganados</dt>
-                <dd data-referral-days="">+{earnedDays} días</dd>
+                <dd data-referral-days="">+{pluralEs(earnedDays, "día", "días")}</dd>
               </div>
               <div>
                 <dt>Meta embajador ({threshold}/5)</dt>
-                <dd className="pl-acct-earned-bonus">+{bonusDays} días extra</dd>
+                <dd className="pl-acct-earned-bonus">+{pluralEs(bonusDays, "día extra", "días extra")}</dd>
               </div>
             </dl>
           </div>

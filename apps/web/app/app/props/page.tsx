@@ -1,6 +1,7 @@
 import "../../atomic-core.css";
 import "../../atomic-table.css";
 import "../../atomic-betlab.css";
+import "../../editorial-primitives.css";
 import "../../props-betlab.css";
 import React, { Suspense } from "react";
 import { PropsLabClubView } from "@pitchlab/ui/props";

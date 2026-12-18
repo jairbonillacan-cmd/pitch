@@ -1,8 +1,9 @@
 import {
+  MAX_PARLAY_LEGS,
   isTier1League,
   parseStrictFiniteNumber,
   type LeagueId,
-} from "@pitchlab/contracts";
+} from "@pitchlab/contracts/client";
 import { decimalToAmericanInt, isPickUnlocked, pickReferenceDecimal } from "./access-guard";
 import type {
   MatchPick,
@@ -25,7 +26,7 @@ const OPPOSING_GROUPS: Readonly<Record<PickConflictGroup, readonly PickConflictG
   independent: [],
 };
 
-export const MAX_PARLAY_LEGS = 6;
+export { MAX_PARLAY_LEGS };
 
 export interface ParlayCompatibilityResult {
   allowed: boolean;

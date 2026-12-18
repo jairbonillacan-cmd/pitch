@@ -1,4 +1,4 @@
-import { isSafePublicLabel } from "@pitchlab/contracts";
+import { isSafePublicLabel, pluralEs } from "@pitchlab/contracts/client";
 import type {
   ConfirmationKind,
   ConfirmationStatus,
@@ -426,7 +426,7 @@ export function restNotes(input: SportOutlookInput): string[] {
     if (info.backToBack) {
       notes.push(`${team} juega su segundo partido en dos noches`);
     } else if (typeof info.restDays === "number" && info.restDays >= 3) {
-      notes.push(`${team} llega con ${info.restDays} días de descanso`);
+      notes.push(`${team} llega con ${pluralEs(info.restDays, "día", "días")} de descanso`);
     }
   }
   return notes;

@@ -30,7 +30,7 @@ import {
   getCachedFileMtimeMs,
   loadLeagueSnapshotEnvelope,
   PRODUCT_LEAGUES,
-  readShellIndexEntryFast,
+  readShellCalendarIndexFast,
   type ProductLeague,
 } from "../../src/server/snapshots";
 import { getViewerAccess } from "../../src/server/viewer-access";
@@ -81,11 +81,11 @@ export default async function ClubAppLayout({
   }
 
   let shellIndexLoaded = false;
-  let shellIndex: ReturnType<typeof readShellIndexEntryFast> = null;
+  let shellIndex: ReturnType<typeof readShellCalendarIndexFast> = null;
   const getShellIndex = () => {
     if (!shellIndexLoaded) {
       shellIndexLoaded = true;
-      shellIndex = readShellIndexEntryFast();
+      shellIndex = readShellCalendarIndexFast();
     }
     return shellIndex;
   };

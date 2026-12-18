@@ -1,4 +1,4 @@
-import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts";
+import { asLeagueId, asMarketKey, type MatchAnalysis } from "@pitchlab/contracts/client";
 import { buildPlatformDataset } from "./match-picks-engine";
 export function makeStoryMatch(opts: {
   id: string;

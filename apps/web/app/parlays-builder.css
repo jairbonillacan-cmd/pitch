@@ -177,46 +177,17 @@
   }
 
   .pl-pb-league-chip {
-    display: inline-flex;
     flex: 0 0 auto;
     flex-shrink: 0;
-    align-items: center;
     gap: 6px;
     min-inline-size: 44px;
-    min-block-size: 44px;
     max-inline-size: 100%;
     padding: 0 11px;
     border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-border);
     background: var(--pl-surface);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.78rem;
-    font-weight: 700;
     line-height: 1;
-    cursor: pointer;
     user-select: none;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-pb-league-chip:hover {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-pb-league-chip[aria-pressed="true"] {
-    background: var(--pl-surface-active);
-    border-color: var(--pl-brand);
-    color: var(--pl-text);
-  }
-
-  .pl-pb-league-chip:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-pb-league-chip-name {
@@ -284,50 +255,19 @@
   }
 
   .pl-pb-chip {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     gap: 5px;
     min-inline-size: 44px;
-    min-block-size: 44px;
-    padding: 0 12px;
     border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text-secondary);
-    font: inherit;
     font-size: 0.8125rem;
-    font-weight: 700;
     line-height: 1;
     white-space: nowrap;
-    cursor: pointer;
     user-select: none;
-    touch-action: manipulation;
-    transition:
-      background-color var(--time-fast, 120ms) var(--ease-out, ease),
-      border-color var(--time-fast, 120ms) var(--ease-out, ease),
-      color var(--time-fast, 120ms) var(--ease-out, ease);
-  }
-
-  .pl-pb-chip:hover:not(:disabled) {
-    background: var(--pl-surface-hover);
-    color: var(--pl-text);
-  }
-
-  .pl-pb-chip[aria-pressed="true"] {
-    background: var(--pl-surface-active);
-    border-color: var(--pl-brand);
-    color: var(--pl-text);
   }
 
   .pl-pb-chip:disabled {
     opacity: 0.42;
     cursor: not-allowed;
-  }
-
-  .pl-pb-chip:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 2px;
   }
 
   .pl-pb-chip.is-grow {
@@ -341,31 +281,15 @@
 
   .pl-pb-select,
   .pl-pb-input {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 44px;
     padding: 6px 12px;
-    border-radius: var(--radius-control, 8px);
-    border: 1px solid var(--pl-border);
-    background: var(--pl-surface-elevated);
-    color: var(--pl-text);
-    font: inherit;
     font-size: 16px;
     font-weight: 600;
     line-height: 1.3;
-    transition: border-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
   .pl-pb-select option {
     background: var(--pl-surface);
     color: var(--pl-text);
-  }
-
-  .pl-pb-select:focus-visible,
-  .pl-pb-input:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: 1px;
-    border-color: var(--pl-brand);
   }
 
   .pl-pb-odds-field {
@@ -466,18 +390,15 @@
     transition: background-color var(--time-fast, 120ms) var(--ease-out, ease);
   }
 
-  .pl-pb-stepper-btn:hover:not(:disabled) {
-    background: var(--pl-surface-hover);
+  @media (hover: hover) and (pointer: fine) {
+    .pl-pb-stepper-btn:hover:not(:disabled) {
+      background: var(--pl-surface-hover);
+    }
   }
 
   .pl-pb-stepper-btn:disabled {
     opacity: 0.38;
     cursor: not-allowed;
-  }
-
-  .pl-pb-stepper-btn:focus-visible {
-    outline: 2px solid var(--pl-brand);
-    outline-offset: -2px;
   }
 
   .pl-pb-stepper-val {
@@ -573,16 +494,10 @@
   }
 
   .pl-pb-preview-pill {
-    display: inline-flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 5px;
     max-inline-size: 100%;
     padding: 3px 8px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
     font-size: 0.72rem;
     font-weight: 750;
   }
@@ -643,14 +558,8 @@
   }
 
   .pl-pb-in-slip-badge {
-    display: inline-flex;
-    align-items: center;
     gap: 4px;
     padding: 2px 7px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-success-border);
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
     font-size: 0.65rem;
     font-weight: 800;
     white-space: nowrap;
@@ -753,30 +662,6 @@
     color: var(--pl-text-secondary);
     font-size: 0.78rem;
     line-height: 1.4;
-  }
-
-  .pl-pb-alert.is-danger {
-    border-color: var(--pl-pill-danger-border);
-    background: var(--pl-pill-danger-bg);
-    color: var(--pl-pill-danger-fg);
-  }
-
-  .pl-pb-alert.is-warning {
-    border-color: var(--pl-pill-warning-border);
-    background: var(--pl-pill-warning-bg);
-    color: var(--pl-pill-warning-fg);
-  }
-
-  .pl-pb-alert.is-info {
-    border-color: var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
-  }
-
-  .pl-pb-alert.is-success {
-    border-color: var(--pl-pill-success-border);
-    background: var(--pl-pill-success-bg);
-    color: var(--pl-pill-success-fg);
   }
 
   .pl-pb-alert-body {
@@ -994,13 +879,7 @@
   }
 
   .pl-pb-sgp-tag {
-    display: inline-flex;
-    align-items: center;
     padding: 1px 6px;
-    border-radius: var(--radius-pill, 999px);
-    border: 1px solid var(--pl-pill-info-border);
-    background: var(--pl-pill-info-bg);
-    color: var(--pl-pill-info-fg);
     font-size: 0.625rem;
     font-weight: 800;
     letter-spacing: 0.03em;

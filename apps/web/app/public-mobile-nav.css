@@ -45,7 +45,7 @@
     dialog.pl-lp-mobile-menu.pl-lp-mobile-dialog {
       transition-property: opacity, transform, display, overlay;
       transition-duration: 200ms;
-      transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+      transition-timing-function: var(--ease-out);
       transition-behavior: allow-discrete;
     }
 

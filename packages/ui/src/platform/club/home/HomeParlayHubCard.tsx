@@ -1,10 +1,11 @@
 "use client";
 
 import React, { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
-import type { LeagueId } from "@pitchlab/contracts/client";
+import { pluralEs, type LeagueId } from "@pitchlab/contracts/client";
 import { LeagueBadge } from "../../../league-badge";
 import { formatOddsValue } from "../../access-guard";
 import { MaestroIcon } from "../../components/MaestroPrimitives";
+import { PanelErrorBoundary } from "../../components/PanelErrorBoundary";
 import { useSafeEffect } from "../../hooks/useSafeEffect";
 import { handleRovingTablistKeyDown } from "../../navigation-helpers";
 import {
@@ -257,7 +258,7 @@ export function HomeParlayHubCard({
         }
       >
         <MaestroIcon name="layers" size={14} />
-        <span>Armar {effectiveAutoCount} selecciones</span>
+        <span>Armar {pluralEs(effectiveAutoCount, "selección", "selecciones")}</span>
       </button>
     </div>
   );
@@ -352,6 +353,10 @@ export function HomeParlayHubCard({
               <ul className="m-0 p-0 list-none flex flex-col gap-2">
                 {legs.map(({ pick }) => {
                   const gm = allGames.find((g) => g.id === pick.gameId);
+                  const legSchedule = gm
+                    ? `${shortDateLabel(gm.dayId)} · ${formatGameKickoffTime(gm, userTimezone)}`
+                    : pick.kickoffLocal;
+                  const legMeta = [pick.matchLabel, legSchedule].filter(Boolean).join(" · ");
                   return (
                     <li key={pick.id} className="pl-home-leg">
                       <LeagueBadge
@@ -361,12 +366,15 @@ export function HomeParlayHubCard({
                         size={20}
                       />
                       <span className="min-w-0 flex-1 flex flex-col">
-                        <strong className="text-sm truncate">{pick.label}</strong>
-                        <span className="text-xs truncate num" style={{ color: "var(--pl-text-muted)" }}>
-                          {pick.matchLabel} ·{" "}
-                          {gm
-                            ? `${shortDateLabel(gm.dayId)} · ${formatGameKickoffTime(gm, userTimezone)}`
-                            : pick.kickoffLocal}
+                        <strong className="text-sm truncate" title={pick.label}>
+                          {pick.label}
+                        </strong>
+                        <span
+                          className="text-xs truncate num"
+                          style={{ color: "var(--pl-text-muted)" }}
+                          title={legMeta}
+                        >
+                          {legMeta}
                         </span>
                       </span>
                       <span className="num text-[13px] font-bold" style={{ color: "var(--pl-success)" }}>
@@ -478,16 +486,23 @@ export function HomeParlayHubCard({
                 </button>
               </div>
               {confirmClearOpen ? (
-                <Suspense fallback={null}>
-                  <LazyConfirmActionDialog
-                    open={confirmClearOpen}
-                    title={`¿Vaciar parlay de ${legs.length} selecciones?`}
-                    description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
-                    confirmLabel="Vaciar boleto"
-                    onConfirm={clearParlay}
-                    onCancel={() => setConfirmClearOpen(false)}
-                  />
-                </Suspense>
+                <PanelErrorBoundary
+                  variant="inline"
+                  title="No pudimos abrir la confirmación"
+                  resetKeys={[confirmClearOpen]}
+                  onClose={() => setConfirmClearOpen(false)}
+                >
+                  <Suspense fallback={null}>
+                    <LazyConfirmActionDialog
+                      open={confirmClearOpen}
+                      title={`¿Vaciar parlay de ${pluralEs(legs.length, "selección", "selecciones")}?`}
+                      description="Se quitarán todas las selecciones del boleto actual. Podrás deshacerlo durante unos segundos desde el aviso inferior."
+                      confirmLabel="Vaciar boleto"
+                      onConfirm={clearParlay}
+                      onCancel={() => setConfirmClearOpen(false)}
+                    />
+                  </Suspense>
+                </PanelErrorBoundary>
               ) : null}
               <details
                 className="pl-parlay-auto-details"
@@ -514,31 +529,36 @@ export function HomeParlayHubCard({
       >
         <div className="pl-parlay-hub-panel-body">
           {activeTab === "daily" || dailyTabVisited ? (
-            <Suspense
-              fallback={
-                <div
-                  className="pl-skel-card rounded-2xl p-4 space-y-2.5"
-                  style={{ minBlockSize: "260px" }}
-                  role="status"
-                  aria-busy="true"
-                  aria-label="Cargando parlay del día"
-                >
-                  <div className="pl-skel-bar h-5 w-40 rounded-md" />
-                  <div className="pl-skel-bar h-16 w-full rounded-xl" />
-                  <div className="pl-skel-bar h-16 w-full rounded-xl" />
-                </div>
-              }
+            <PanelErrorBoundary
+              title="No pudimos cargar el parlay del día"
+              resetKeys={[activeTab, selectedDay, activeLeague]}
             >
-              <LazyOfficialDailyParlayCard
-                games={allGames}
-                selectedDay={selectedDay}
-                today={today}
-                isPastDay={isPastDay}
-                activeLeague={activeLeague}
-                embedded
-                onLoadedToParlay={() => selectTab("custom")}
-              />
-            </Suspense>
+              <Suspense
+                fallback={
+                  <div
+                    className="pl-skel-card rounded-2xl p-4 space-y-2.5"
+                    style={{ minBlockSize: "260px" }}
+                    role="status"
+                    aria-busy="true"
+                    aria-label="Cargando parlay del día"
+                  >
+                    <div className="pl-skel-bar h-5 w-40 rounded-md" />
+                    <div className="pl-skel-bar h-16 w-full rounded-xl" />
+                    <div className="pl-skel-bar h-16 w-full rounded-xl" />
+                  </div>
+                }
+              >
+                <LazyOfficialDailyParlayCard
+                  games={allGames}
+                  selectedDay={selectedDay}
+                  today={today}
+                  isPastDay={isPastDay}
+                  activeLeague={activeLeague}
+                  embedded
+                  onLoadedToParlay={() => selectTab("custom")}
+                />
+              </Suspense>
+            </PanelErrorBoundary>
           ) : null}
         </div>
       </div>

@@ -195,7 +195,8 @@ export function formatFreshnessEs(
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    hour12: false,
+    hourCycle: "h23",
+    timeZone: "America/Mexico_City",
   });
   return {
     label: `Actualizado ${formattedCut}`,
@@ -262,7 +263,7 @@ const analysisDateFormat = new Intl.DateTimeFormat("es-MX", {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
   timeZone: "America/Mexico_City",
 });
 

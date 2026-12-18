@@ -11,7 +11,7 @@ import React, {
   useState,
   type SetStateAction,
 } from "react";
-import { type LeagueId } from "@pitchlab/contracts/client";
+import { computePersonInitials, type LeagueId } from "@pitchlab/contracts/client";
 import { getCachedTeamColors, loadTeamColors } from "@pitchlab/sports-assets/client";
 import { AuthRuntimeProvider, type AuthRuntimeContextValue } from "./auth-runtime-context";
 import {
@@ -225,6 +225,7 @@ const PRIVATE_LOCAL_STORAGE_KEYS = [
 
 const PRIVATE_SESSION_STORAGE_KEYS = [
   "pl-spei-preview-v1",
+  "pl_preview_spei_v1",
   "pl-route-scroll-v1",
   "pitchlab.signup.trial",
 ] as const;
@@ -252,7 +253,7 @@ export function clearClientSessionArtifacts(): void {
       if (k) existingKeys.push(k);
     }
     for (const k of existingKeys) {
-      if (k.startsWith("pl-") || k.startsWith("pitchlab.")) {
+      if (k.startsWith("pl-") || k.startsWith("pl_") || k.startsWith("pitchlab.")) {
         ss.removeItem(k);
       }
     }
@@ -827,10 +828,7 @@ export function PlatformProvider({
   const updateViewerIdentity = useCallback(
     (profile: Pick<ViewerIdentity, "displayName" | "handle"> & { avatarUrl?: string | null }) => {
       if (!viewerIdentity) return;
-      const words = profile.displayName.trim().split(/\s+/);
-      const first = words[0] ?? "";
-      const last = words.length > 1 ? (words.at(-1)?.[0] ?? "") : (first[1] ?? "");
-      const initials = ((first[0] ?? "") + last).toUpperCase() || "PL";
+      const initials = computePersonInitials(profile.displayName, profile.handle);
       const nextAvatarUrl = profile.avatarUrl !== undefined ? profile.avatarUrl : viewerIdentity.avatarUrl;
       setViewerIdentity({ ...viewerIdentity, ...profile, avatarUrl: nextAvatarUrl, initials });
 
