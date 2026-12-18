@@ -61,7 +61,6 @@ export function FollowControl({
   const followAlerts = useFollowAlerts();
   const following = watchlistGameIds.includes(gameId);
   const [closingAlerts, setClosingAlerts] = React.useState(false);
-  const [pulseSeq, setPulseSeq] = React.useState(0);
   const prevFollowingRef = React.useRef(following);
 
   useSafeEffect(() => {
@@ -87,16 +86,13 @@ export function FollowControl({
     <div className="pl-live-follow">
       <button
         type="button"
-        className={`pl-live-follow-btn${following ? " is-on" : ""}${pulseSeq > 0 ? " is-pulsing" : ""}`}
-        data-pulse-seq={pulseSeq > 0 ? pulseSeq : undefined}
+        className={`pl-live-follow-btn${following ? " is-on" : ""}`}
         aria-pressed={following}
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          setPulseSeq((n) => n + 1);
           toggleWatchlistGame(gameId);
         }}
-        onAnimationEnd={() => setPulseSeq(0)}
       >
         <span key={following ? "on" : "off"} className="pl-live-follow-ico">
           <MaestroIcon name={following ? "check" : "bell"} size={14} />

@@ -10,6 +10,16 @@ describe("@pitchlab/tokens", () => {
     expect(BRAND_TOKENS["--surface-default"]).toBe("#151E34");
   });
 
+  it("expone las 3 curvas canónicas de ADR-065 en BRAND_TOKENS y dist/tokens.css", () => {
+    expect(BRAND_TOKENS["--ease-out"]).toBe("cubic-bezier(0.23, 1, 0.32, 1)");
+    expect(BRAND_TOKENS["--ease-in-out"]).toBe("cubic-bezier(0.77, 0, 0.175, 1)");
+    expect(BRAND_TOKENS["--ease-drawer"]).toBe("cubic-bezier(0.32, 0.72, 0, 1)");
+    const css = readFileSync(resolve(import.meta.dirname, "../dist/tokens.css"), "utf8");
+    expect(css).toContain("--ease-out: cubic-bezier(0.23, 1, 0.32, 1);");
+    expect(css).toContain("--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);");
+    expect(css).toContain("--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);");
+  });
+
   it("incluye los tokens derivados del tema claro y oscuro según DESIGN_SYSTEM.md §1.1-1.2", () => {
     expect(LIGHT_THEME_TOKENS["--brand-primary"]).toBe("#5940B2");
     expect(LIGHT_THEME_TOKENS["--on-primary"]).toBe("#FFFFFF");
