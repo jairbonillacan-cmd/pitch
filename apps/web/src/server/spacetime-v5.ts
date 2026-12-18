@@ -1251,7 +1251,7 @@ function buildMatchDetailV5Uncached(
           sub: `Empate F5 ${Math.round(msOut.f5.p_tie * 100)} % · Total F5 ${f5TotalRuns.toFixed(1)}`,
         },
         {
-          label: "Probabilidad de Extra Innings",
+          label: "Probabilidad de entradas extra",
           value: `${(msOut.full_game.p_extra_innings * 100).toFixed(1)} %`,
           sub: `Total proyectado ${msOut.full_game.expected_total_runs.toFixed(1)} carreras`,
         },

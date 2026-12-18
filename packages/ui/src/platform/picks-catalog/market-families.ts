@@ -759,7 +759,7 @@ function emitFootballCatalog(
       `handicap|away|${awayLine}`,
     ]);
     const comp = resolveSameBookCompanionDecimals([qAhH, qAhA]);
-    const pushNote = pPush > 0.005 ? [`Push si diferencia exacta (${(pPush * 100).toFixed(1)} %)`] : undefined;
+    const pushNote = pPush > 0.005 ? [`Reembolso si diferencia exacta (${(pPush * 100).toFixed(1)} %)`] : undefined;
 
     emit({
       family: "asian_handicap",

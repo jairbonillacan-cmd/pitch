@@ -13,6 +13,7 @@ import {
   type MarketCategoryIconName,
 } from "../../components/PackSportIcons";
 import { useSheetSwipeDismiss } from "../../components/use-sheet-swipe-dismiss";
+import { publicEngineLabel } from "../../engine-label";
 import { useAbortableJson, useMediaQuery, useSafeEffect } from "../../hooks";
 import type {
   CatalogPickItem,
@@ -1664,7 +1665,7 @@ export function PickEvidenceLabDrawer({
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="pl-pick-lab-swatch is-push" />
-                      Exacto (push)
+                      Exacto (reembolso)
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <span className="pl-pick-lab-swatch is-line" />
@@ -1739,7 +1740,7 @@ export function PickEvidenceLabDrawer({
                                     {outcome === "hit"
                                       ? "Cumplió"
                                       : outcome === "push"
-                                        ? "Push"
+                                        ? "Reembolso"
                                         : "No cumplió"}
                                   </td>
                                 </tr>
@@ -2089,7 +2090,7 @@ export function PickEvidenceLabDrawer({
                               </p>
                             )}
                             <p className="pl-pick-lab-subtitle m-0">
-                              Spacetime {(rel.pricing.p * 100).toFixed(1)} % · Justo {relFair}
+                              {publicEngineLabel(rel.engineName)} {(rel.pricing.p * 100).toFixed(1)} % · Justo {relFair}
                               {rel.pricing.marketBookLabel && relHouse
                                 ? ` · ${rel.pricing.marketBookLabel} ${relHouse}`
                                 : ""}

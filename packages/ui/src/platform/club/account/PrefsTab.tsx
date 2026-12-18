@@ -2208,7 +2208,7 @@ export function PrefsTab({
                     <div className="min-w-0 flex-1">
                       <p className="pl-acct-prefs-lead m-0">
                         Mostramos primero el mejor momio capturado entre tus casas frente al momio
-                        justo de Spacetime v5.1 ({boundedPreferredBooks.length}/
+                        justo de PitchLab ({boundedPreferredBooks.length}/
                         {MAX_PREFERRED_BOOKMAKERS_PREF} activas, sin enlaces de afiliado).
                       </p>
                     </div>
