@@ -246,13 +246,11 @@ export async function parseMarketAlertWithCopilot(
     process.env.OPENROUTER_MODEL ??
     DEFAULT_ALERTS_COPILOT_MODEL;
   const provider = options.provider ?? process.env.OPENROUTER_PROVIDER;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), COPILOT_TIMEOUT_MS);
 
   try {
     const response = await (options.fetchImpl ?? fetch)(OPENROUTER_CHAT_URL, {
       method: "POST",
-      signal: controller.signal,
+      signal: AbortSignal.timeout(COPILOT_TIMEOUT_MS),
       headers: {
         authorization: `Bearer ${apiKey}`,
         "content-type": "application/json",
@@ -289,8 +287,6 @@ export async function parseMarketAlertWithCopilot(
     }
   } catch (err) {
     void err;
-  } finally {
-    clearTimeout(timer);
   }
 
   return { ...deterministic, source: "deterministic_fallback", model };

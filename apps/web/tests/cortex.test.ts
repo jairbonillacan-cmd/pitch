@@ -88,8 +88,10 @@ describe("Cortex IA", () => {
 
   it("usa OpenRouter con el modelo del fundador y sin retención de datos", async () => {
     let sent: { model?: string; provider?: { data_collection?: string } } = {};
+    let receivedSignal: AbortSignal | null | undefined;
     const fetchImpl = (async (_url: string, init?: RequestInit) => {
       sent = JSON.parse(String(init?.body));
+      receivedSignal = init?.signal;
       return new Response(
         JSON.stringify({ choices: [{ message: { content: "Chelsea parte con 54 % y el mercado de Caliente coincide con 52 %, con Leeds en 22 %." } }] }),
         { status: 200 },
@@ -97,6 +99,7 @@ describe("Cortex IA", () => {
     }) as unknown as typeof fetch;
     const out = await cortexSummary({ ...game, id: "pl-2" } as PlatformGame, { apiKey: "k", fetchImpl });
     expect(out).toContain("54 %");
+    expect(receivedSignal).toBeInstanceOf(AbortSignal);
     expect(sent.model).toBe("deepseek/deepseek-v4.1-flash-1017");
     expect(sent.provider?.data_collection).toBe("deny");
   });

@@ -195,13 +195,11 @@ export async function cortexSummary(game: PlatformGame, options: CortexOptions =
   }
 
   const provider = options.provider ?? process.env.OPENROUTER_PROVIDER;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let result: string | null = null;
   try {
     const res = await (options.fetchImpl ?? fetch)("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
-      signal: controller.signal,
+      signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: {
         authorization: `Bearer ${apiKey}`,
         "content-type": "application/json",
@@ -253,8 +251,6 @@ export async function cortexSummary(game: PlatformGame, options: CortexOptions =
       gameId: game.id,
       error: err,
     });
-  } finally {
-    clearTimeout(timer);
   }
   setL1Cache(key, result);
   if (result && db) {

@@ -324,7 +324,8 @@ export async function readBlogDirectory(dir: string = blogContentDir()): Promise
         try {
           return parseBlogPost(slug, source);
         } catch (err) {
-          throw new Error(`content/blog/${file}: ${(err as Error).message}`);
+          const detail = err instanceof Error ? err.message : String(err);
+          throw new Error(`content/blog/${file}: ${detail}`, { cause: err });
         }
       }),
   );
