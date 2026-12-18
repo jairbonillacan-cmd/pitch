@@ -56,6 +56,7 @@ import { UltraTag, VerifiedBadge } from "./MaestroPrimitives";
 import { NetworkAndSwBanners } from "./NetworkAndSwBanners";
 import { NotificationBell } from "./NotificationInbox";
 import { PanelErrorBoundary } from "./PanelErrorBoundary";
+import { Avatar as UserAvatar } from "./UserAvatar";
 import { useSheetSwipeDismiss } from "./use-sheet-swipe-dismiss";
 
 const LazyRoleSimulatorBar = lazy(() =>
@@ -948,7 +949,7 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
   const roleLabel =
     viewerRole === "tipster" ? "Tipster verificado" : viewerRole === "admin" ? "Admin" : "Socio";
   const profileSubline = viewerIdentity
-    ? `${viewerIdentity.displayName} · ${roleLabel}`
+    ? [viewerIdentity.displayName.trim(), roleLabel].filter(Boolean).join(" · ")
     : viewerRole === "tipster"
       ? "Sofía Méndez · Tipster verificado"
       : roleLabel;
@@ -1020,21 +1021,28 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
     <>
       {viewerRole === "visitor" && hasAccountSession && viewerIdentity ? (
         <div className="pl-profile-menu-head pl-profile-menu-head--visitor">
-          <div className="flex items-center gap-3">
-            <span
-              className="pl-acct-avatar size-10 text-xs"
-              style={{ background: profileGrad }}
-              aria-hidden="true"
-            >
-              {viewerIdentity.initials}
-            </span>
-            <div className="min-w-0">
-              <strong className="pl-profile-menu-name">
+          <div className="flex items-start gap-3">
+            <UserAvatar
+              initials={viewerIdentity.initials}
+              gradVar={profileGrad}
+              avatarUrl={viewerIdentity.avatarUrl}
+              size={40}
+              loading="lazy"
+              fetchPriority="low"
+              className="pl-acct-avatar text-xs overflow-hidden"
+            />
+            <div className="min-w-0 flex-1">
+              <strong className="pl-profile-menu-name" title={viewerIdentity.displayName}>
                 {viewerIdentity.displayName}
               </strong>
               <span className="pl-profile-menu-sub">
-                {viewerIdentity.handle ? `@${viewerIdentity.handle} · ` : ""}
-                Prueba finalizada · SIN PASE
+                {[
+                  viewerIdentity.handle ? `@${viewerIdentity.handle}` : "",
+                  "Prueba finalizada",
+                  "SIN PASE",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </span>
             </div>
           </div>
@@ -1135,7 +1143,9 @@ const ProfileMenuBody = memo(function ProfileMenuBody({
           </span>
           <div className="min-w-0 flex-1">
             <div className="pl-profile-menu-name">
-              <span className="truncate">{profileHandle}</span>
+              <span className="truncate min-w-0" title={profileHandle}>
+                {profileHandle}
+              </span>
               {viewerRole === "tipster" ? <VerifiedBadge size={15} /> : null}
               <UltraTag />
             </div>

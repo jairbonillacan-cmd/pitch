@@ -2290,6 +2290,7 @@
 @media (pointer: coarse), (max-width: 767px) {
   .pl-astro-league-head {
     min-block-size: 60px;
+    padding: 6px 16px;
   }
 }
 
@@ -2910,14 +2911,6 @@
   -webkit-user-select: none;
 }
 
-@media (max-width: 767px), (pointer: coarse) {
-.pl-astro-fav-btn,
-  .pl-astro-collapse-btn {
-    width: 40px;
-    height: 40px;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
 .pl-home-status-pill,
 .pl-home-filter-btn {
@@ -2991,7 +2984,8 @@
       min-inline-size: 44px;
     }
 
-.pl-home-cal-day {
+.pl-home-cal-day,
+.pl-astro-league-link {
       min-block-size: 44px;
     }
 

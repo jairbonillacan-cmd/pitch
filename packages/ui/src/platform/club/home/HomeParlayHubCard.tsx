@@ -353,6 +353,10 @@ export function HomeParlayHubCard({
               <ul className="m-0 p-0 list-none flex flex-col gap-2">
                 {legs.map(({ pick }) => {
                   const gm = allGames.find((g) => g.id === pick.gameId);
+                  const legSchedule = gm
+                    ? `${shortDateLabel(gm.dayId)} · ${formatGameKickoffTime(gm, userTimezone)}`
+                    : pick.kickoffLocal;
+                  const legMeta = [pick.matchLabel, legSchedule].filter(Boolean).join(" · ");
                   return (
                     <li key={pick.id} className="pl-home-leg">
                       <LeagueBadge
@@ -362,12 +366,15 @@ export function HomeParlayHubCard({
                         size={20}
                       />
                       <span className="min-w-0 flex-1 flex flex-col">
-                        <strong className="text-sm truncate">{pick.label}</strong>
-                        <span className="text-xs truncate num" style={{ color: "var(--pl-text-muted)" }}>
-                          {pick.matchLabel} ·{" "}
-                          {gm
-                            ? `${shortDateLabel(gm.dayId)} · ${formatGameKickoffTime(gm, userTimezone)}`
-                            : pick.kickoffLocal}
+                        <strong className="text-sm truncate" title={pick.label}>
+                          {pick.label}
+                        </strong>
+                        <span
+                          className="text-xs truncate num"
+                          style={{ color: "var(--pl-text-muted)" }}
+                          title={legMeta}
+                        >
+                          {legMeta}
                         </span>
                       </span>
                       <span className="num text-[13px] font-bold" style={{ color: "var(--pl-success)" }}>

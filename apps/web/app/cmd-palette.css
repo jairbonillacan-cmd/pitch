@@ -361,6 +361,17 @@
   }
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  .pl-cmd-input {
+    font-size: max(1rem, 1em);
+  }
+
+  .pl-cmd-clear {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .pl-cmd-row:active:not(:disabled),
   .pl-cmd-league-tile:active:not(:disabled),

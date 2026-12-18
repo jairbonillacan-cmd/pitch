@@ -1210,4 +1210,9 @@ body {
     min-height: 44px;
     min-width: 44px;
   }
+
+  .pl-btn-primary,
+  .pl-btn-glass {
+    min-block-size: 44px;
+  }
 }
