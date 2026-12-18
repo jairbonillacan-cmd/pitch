@@ -52,3 +52,9 @@ La regla de lint que debía impedirlo (`no-forbidden-math-jargon`) solo detecta 
 
 - Cambiar un motor por dentro ya no cambia lo que ve el usuario.
 - Las pruebas que fijan texto visible se actualizan en el mismo commit que el texto. No se hizo con `team-profile.spec.ts` (que esperaba «Tachyon v3.0») y el CI de `main` quedó en rojo. La limpieza se había validado con `vitest related`, que no corre Playwright. Desde entonces, antes de cada commit de texto se busca el texto viejo en `apps/web/e2e/`.
+
+---
+
+## Enmienda (2026-12-18)
+
+- **Regla de lint completada (`A1a` `a2f66bd0` + `A1b` `681ee344`, rama `polish/anti-slop-a-2026-12-18`):** se corrigieron las `2` fugas visibles de `Spacetime` (`PrefsTab.tsx`, `PickEvidenceLabDrawer.tsx`) y `7` residuos de vocabulario de §4 (`STEAM → Caída fuerte`, `Extra Innings → entradas extra`, `pp → pts`, `Web Push/push → notificaciones`, `push → reembolso`). `no-forbidden-math-jargon` en `scripts/lint-codebase.mjs` quedó ampliada a los **`12` términos** con extractor ligero sin dependencias sobre `packages/ui/src/**`, `apps/web/{app,src/server}/**` (excl. `/motores`) y `packages/emails/src/**`, con mensaje guía hacia `publicEngineLabel()` y cobertura automatizada en `scripts/tests/lint-codebase.test.mjs` (`0` violaciones en `1,072` archivos).

@@ -44,3 +44,9 @@ Con solo primitivas de shadcn/ui ([ADR-019](ADR-019-shadcn-ui-mira-base-ui-con-t
 - Las tres librerías comparten un solo interruptor de tema (`html[data-theme="dark" | "light"]`) y cero colores literales fuera de `@pitchlab/tokens`.
 - `apps/web` configura `optimizePackageImports` en `next.config.mjs` para `@pitchlab/ui`, HeroUI, Base UI y Astryx a fin de evitar que los barrels disparen el First Load JS.
 - Antes de crear cualquier clase global nueva es obligatorio verificar que no colisione con `@heroui/styles/dist`, `@astryxdesign/theme-neutral` ni los alias de shadcn.
+
+---
+
+## Enmienda (2026-12-18)
+
+- Enmendada por **`ADR-051`**, **`ADR-055`** y la alineación documental de **Opción A · Anti-Slop** (`docs/design/UI_LIBRARIES.md`): `@base-ui/react` quedó retirado al `100 %` del monorepo, mientras `@heroui/*` (`heroui-components.css`, `heroui-storybook.css`) y `@astryxdesign/*` (`astryx-pitchlab.css`, `<AstryxScope>`) quedan aislados exclusivamente a **Storybook** (`devDependencies` de `@pitchlab/ui`, **`0` bytes** en bundles de producción de `apps/web`). En producción se usan únicamente primitivas HTML/React nativas en `packages/ui/src/components/ui/*` (`@pitchlab/ui/primitives` con prefijo `.pl-sf-*`, `switch.tsx`), `@pitchlab/ui/atomic`, `@pitchlab/ui/picks-components` y controles nativos en `apps/web/app/native-controls.css`.
