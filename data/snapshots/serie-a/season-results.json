@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-18T21:17:55.832Z",
+  "updatedAt": "2026-12-19T02:42:18.340Z",
   "matches": [
     {
       "id": "serie-a-2026-27-md1-udinese-como",
@@ -1663,6 +1663,17 @@
       "awayTeam": "serie-a.lazio",
       "homeScore": 2,
       "awayScore": 6,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a-2026-27-md16-lecce-internazionale-milano",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T19:45:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "serie-a.lecce",
+      "awayTeam": "serie-a.internazionale-milano",
+      "homeScore": 1,
+      "awayScore": 5,
       "neutralSite": false
     }
   ]

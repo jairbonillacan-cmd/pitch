@@ -5,7 +5,7 @@
   "season": "nhl-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "16 dic – 20 dic",
-  "updatedAt": "2026-12-18T21:17:41.868Z",
+  "updatedAt": "2026-12-19T02:36:58.094Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -9849,6 +9849,32 @@
       ]
     },
     {
+      "teamId": "nhl.philadelphia-flyers",
+      "name": "Philadelphia Flyers",
+      "shortName": "Flyers",
+      "code": "PHI",
+      "logoUrl": "/brand/official/nhl/philadelphia-flyers.png",
+      "played": 37,
+      "won": 14,
+      "drawn": 0,
+      "lost": 17,
+      "goalsFor": 101,
+      "goalsAgainst": 118,
+      "points": 34,
+      "conference": "Este",
+      "division": "Metropolitana",
+      "otLosses": 6,
+      "winPct": 0.378,
+      "seed": 12,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
       "teamId": "nhl.calgary-flames",
       "name": "Calgary Flames",
       "shortName": "Flames",
@@ -9872,32 +9898,6 @@
         "L",
         "L",
         "L"
-      ]
-    },
-    {
-      "teamId": "nhl.philadelphia-flyers",
-      "name": "Philadelphia Flyers",
-      "shortName": "Flyers",
-      "code": "PHI",
-      "logoUrl": "/brand/official/nhl/philadelphia-flyers.png",
-      "played": 36,
-      "won": 13,
-      "drawn": 0,
-      "lost": 17,
-      "goalsFor": 96,
-      "goalsAgainst": 116,
-      "points": 32,
-      "conference": "Este",
-      "division": "Metropolitana",
-      "otLosses": 6,
-      "winPct": 0.361,
-      "seed": 12,
-      "form": [
-        "L",
-        "L",
-        "W",
-        "W",
-        "W"
       ]
     },
     {
@@ -10010,24 +10010,24 @@
       "shortName": "Red Wings",
       "code": "DET",
       "logoUrl": "/brand/official/nhl/detroit-red-wings.png",
-      "played": 34,
+      "played": 35,
       "won": 12,
       "drawn": 0,
-      "lost": 17,
-      "goalsFor": 89,
-      "goalsAgainst": 106,
+      "lost": 18,
+      "goalsFor": 91,
+      "goalsAgainst": 111,
       "points": 29,
       "conference": "Este",
       "division": "Atlántico",
       "otLosses": 5,
-      "winPct": 0.353,
+      "winPct": 0.343,
       "seed": 16,
       "form": [
         "L",
         "L",
-        "L",
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {

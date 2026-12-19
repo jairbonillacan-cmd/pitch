@@ -1,8 +1,8 @@
 {
   "schema_version": "pitchlab_live_causal_state_v6_1_1.0.0",
-  "generated_at_utc": "2026-12-18T21:18:27.740Z",
-  "as_of_date": "2026-12-18",
-  "total_results_ingested": 20836,
+  "generated_at_utc": "2026-12-19T02:42:59.968Z",
+  "as_of_date": "2026-12-19",
+  "total_results_ingested": 20841,
   "soccer": {
     "leagues": {
       "amistosos": {
@@ -28,10 +28,10 @@
       },
       "bundesliga": {
         "league": "bundesliga",
-        "games_ingested": 117,
-        "ewm_goals": 3.8690497076064143,
-        "shrunk_env_goals": 3.7797925999244395,
-        "last_match_date": "2026-12-13"
+        "games_ingested": 118,
+        "ewm_goals": 3.710180482459869,
+        "shrunk_env_goals": 3.6405589323154075,
+        "last_match_date": "2026-12-18"
       },
       "bundesliga-2": {
         "league": "bundesliga-2",
@@ -336,9 +336,9 @@
       },
       "serie-a": {
         "league": "serie-a",
-        "games_ingested": 161,
-        "ewm_goals": 3.286302271144956,
-        "shrunk_env_goals": 3.243328054544282,
+        "games_ingested": 162,
+        "ewm_goals": 3.5169665780976347,
+        "shrunk_env_goals": 3.4534999193922293,
         "last_match_date": "2026-12-18"
       },
       "serie-b": {
@@ -412,11 +412,11 @@
         "league": "bundesliga",
         "team_key": "bayern-munchen",
         "team_name": "bundesliga.bayern-munchen",
-        "elo": 1674.9208144170934,
-        "att_ewm": 1.9067851972827254,
-        "def_ewm": 1.1945104058994542,
-        "games": 13,
-        "last_game_date": "2026-12-13"
+        "elo": 1679.6132608897478,
+        "att_ewm": 1.9170388255816257,
+        "def_ewm": 1.0631142612505142,
+        "games": 14,
+        "last_game_date": "2026-12-18"
       },
       "ligue-1::olympique-lyonnais": {
         "league": "ligue-1",
@@ -672,11 +672,11 @@
         "league": "bundesliga",
         "team_key": "werder-bremen",
         "team_name": "bundesliga.werder-bremen",
-        "elo": 1481.5949636700946,
-        "att_ewm": 1.7622668317287882,
-        "def_ewm": 1.7533935080909175,
-        "games": 13,
-        "last_game_date": "2026-12-13"
+        "elo": 1476.9025171974401,
+        "att_ewm": 1.5684174802386215,
+        "def_ewm": 1.7805202222009167,
+        "games": 14,
+        "last_game_date": "2026-12-18"
       },
       "ligue-1::clermont-foot": {
         "league": "ligue-1",
@@ -1042,11 +1042,11 @@
         "league": "serie-a",
         "team_key": "lecce",
         "team_name": "serie-a.lecce",
-        "elo": 1413.8426929486618,
-        "att_ewm": 0.9188214868157307,
-        "def_ewm": 1.6899515060470864,
-        "games": 15,
-        "last_game_date": "2026-12-12"
+        "elo": 1405.044879085365,
+        "att_ewm": 0.9277511232660004,
+        "def_ewm": 2.0540568403819073,
+        "games": 16,
+        "last_game_date": "2026-12-18"
       },
       "serie-a::inter": {
         "league": "serie-a",
@@ -12382,11 +12382,11 @@
         "league": "serie-a",
         "team_key": "internazionale-milano",
         "team_name": "serie-a.internazionale-milano",
-        "elo": 1580.233136356632,
-        "att_ewm": 2.6906393642161865,
-        "def_ewm": 1.7897541474655418,
-        "games": 15,
-        "last_game_date": "2026-12-13"
+        "elo": 1589.0309502199289,
+        "att_ewm": 2.9446690341524064,
+        "def_ewm": 1.7028811912443325,
+        "games": 16,
+        "last_game_date": "2026-12-18"
       },
       "serie-b::sudtirol": {
         "league": "serie-b",
@@ -21254,11 +21254,11 @@
         "club_key": "bayern-munchen",
         "team_name": "bundesliga.bayern-munchen",
         "primary_league": "bundesliga",
-        "elo": 1675.1345888359194,
-        "att_rel_ewm": 1.3580407293542562,
-        "def_rel_ewm": 0.9955960075795677,
-        "games": 22,
-        "last_game_date": "2026-12-13"
+        "elo": 1679.8448404482394,
+        "att_rel_ewm": 1.3250647525994723,
+        "def_rel_ewm": 0.9080804467458152,
+        "games": 23,
+        "last_game_date": "2026-12-18"
       },
       "olympique-lyonnais": {
         "club_key": "olympique-lyonnais",
@@ -21514,11 +21514,11 @@
         "club_key": "werder-bremen",
         "team_name": "bundesliga.werder-bremen",
         "primary_league": "bundesliga",
-        "elo": 1482.6272983875783,
-        "att_rel_ewm": 1.1122564672986512,
-        "def_rel_ewm": 1.0986224143297223,
-        "games": 48,
-        "last_game_date": "2026-12-13"
+        "elo": 1477.9170467752583,
+        "att_rel_ewm": 1.0119082558957997,
+        "def_rel_ewm": 1.094182452227637,
+        "games": 49,
+        "last_game_date": "2026-12-18"
       },
       "clermont-foot": {
         "club_key": "clermont-foot",
@@ -21884,11 +21884,11 @@
         "club_key": "lecce",
         "team_name": "serie-a.lecce",
         "primary_league": "serie-a",
-        "elo": 1393.166318116509,
-        "att_rel_ewm": 0.634179762703322,
-        "def_rel_ewm": 1.1660848221920825,
-        "games": 49,
-        "last_game_date": "2026-12-12"
+        "elo": 1385.0627333077234,
+        "att_rel_ewm": 0.6322515483337553,
+        "def_rel_ewm": 1.376973289389947,
+        "games": 50,
+        "last_game_date": "2026-12-18"
       },
       "inter": {
         "club_key": "inter",
@@ -31004,11 +31004,11 @@
         "club_key": "internazionale-milano",
         "team_name": "serie-a.internazionale-milano",
         "primary_league": "serie-a",
-        "elo": 1580.7904248890043,
-        "att_rel_ewm": 1.8242754596063464,
-        "def_rel_ewm": 1.276108112666937,
-        "games": 15,
-        "last_game_date": "2026-12-13"
+        "elo": 1588.89400969779,
+        "att_rel_ewm": 1.9627629566886418,
+        "def_rel_ewm": 1.2035677798013726,
+        "games": 16,
+        "last_game_date": "2026-12-18"
       },
       "ssv-jeddeloh": {
         "club_key": "ssv-jeddeloh",
@@ -37381,16 +37381,16 @@
         "last_match_date": "2026-10-29"
       },
       "nhl": {
-        "games_ingested": 559,
-        "shrunk_team_scoring_env": 3.1669520547945207,
-        "mean_observed_game_total": 6.338103756708408,
-        "last_match_date": "2026-12-18"
+        "games_ingested": 560,
+        "shrunk_team_scoring_env": 3.1675213675213674,
+        "mean_observed_game_total": 6.339285714285714,
+        "last_match_date": "2026-12-19"
       },
       "nba": {
-        "games_ingested": 399,
-        "shrunk_team_scoring_env": 112.70883054892602,
-        "mean_observed_game_total": 225.30827067669173,
-        "last_match_date": "2026-12-18"
+        "games_ingested": 401,
+        "shrunk_team_scoring_env": 112.69952494061758,
+        "mean_observed_game_total": 225.28927680798006,
+        "last_match_date": "2026-12-19"
       },
       "nfl": {
         "games_ingested": 235,
@@ -38206,19 +38206,19 @@
         "team_name": "Detroit Red Wings",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1462.755395283211,
-        "games_played": 34,
-        "cum_for": 89,
-        "cum_against": 106,
-        "last_game_date": "2026-12-18",
-        "prev_game_date": "2026-12-16",
+        "elo": 1458.2588774507303,
+        "games_played": 35,
+        "cum_for": 91,
+        "cum_against": 111,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-18",
         "structural_priors": {
           "xgf_5v5": 2.3424,
           "xga_5v5": 2.7576,
           "sv_pct": 0.90419
         },
-        "ewm_for": 2.681538876195308,
-        "ewm_against": 3.1510821999630187
+        "ewm_for": 2.599754211051871,
+        "ewm_against": 3.3729523359674567
       },
       "nhl::EDM": {
         "sport": "nhl",
@@ -38426,19 +38426,19 @@
         "team_name": "Philadelphia Flyers",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1480.7467952006648,
-        "games_played": 36,
-        "cum_for": 96,
-        "cum_against": 116,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1485.2433130331456,
+        "games_played": 37,
+        "cum_for": 101,
+        "cum_against": 118,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "xgf_5v5": 2.6474,
           "xga_5v5": 2.4526,
           "sv_pct": 0.90136
         },
-        "ewm_for": 3.1062864346762264,
-        "ewm_against": 2.8295103751494066
+        "ewm_for": 3.3335320625150793,
+        "ewm_against": 2.7299691301314777
       },
       "nhl::PIT": {
         "sport": "nhl",
@@ -38709,20 +38709,20 @@
         "team_name": "Charlotte Hornets",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1425.4034520218383,
-        "games_played": 25,
-        "cum_for": 2574,
-        "cum_against": 2713,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1438.977833071777,
+        "games_played": 26,
+        "cum_for": 2695,
+        "cum_against": 2822,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 107.3,
           "drtg": 116.6,
           "net_rtg": -9.3,
           "pace": 97.6
         },
-        "ewm_for": 105.8266780101532,
-        "ewm_against": 104.06074436905718
+        "ewm_for": 107.95094308873175,
+        "ewm_against": 104.75224015738918
       },
       "nba::CHI": {
         "sport": "nba",
@@ -39045,20 +39045,20 @@
         "team_name": "New York Knicks",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1523.3863956123362,
-        "games_played": 27,
-        "cum_for": 2957,
-        "cum_against": 2876,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1516.2778879174941,
+        "games_played": 28,
+        "cum_for": 3062,
+        "cum_against": 2984,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 118.5,
           "drtg": 114.3,
           "net_rtg": 4.2,
           "pace": 96.7
         },
-        "ewm_for": 109.69223673934604,
-        "ewm_against": 109.26687975156064
+        "ewm_for": 109.0353235958376,
+        "ewm_against": 109.08951658634216
       },
       "nba::OKC": {
         "sport": "nba",
@@ -39066,20 +39066,20 @@
         "team_name": "Oklahoma City Thunder",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1521.2788539252417,
-        "games_played": 26,
-        "cum_for": 2943,
-        "cum_against": 2869,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-13",
+        "elo": 1507.704472875303,
+        "games_played": 27,
+        "cum_for": 3052,
+        "cum_against": 2990,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 120.3,
           "drtg": 107.5,
           "net_rtg": 12.8,
           "pace": 100
         },
-        "ewm_for": 114.36933958069808,
-        "ewm_against": 110.80993822807329
+        "ewm_for": 113.61763203940035,
+        "ewm_against": 112.23654687614302
       },
       "nba::ORL": {
         "sport": "nba",
@@ -39255,20 +39255,20 @@
         "team_name": "Washington Wizards",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1406.4515703317174,
-        "games_played": 27,
-        "cum_for": 2945,
-        "cum_against": 3130,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1413.5600780265595,
+        "games_played": 28,
+        "cum_for": 3053,
+        "cum_against": 3235,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 106.8,
           "drtg": 119.1,
           "net_rtg": -12.3,
           "pace": 100.9
         },
-        "ewm_for": 107.7892631453536,
-        "ewm_against": 115.98544328609317
+        "ewm_for": 107.8187663050041,
+        "ewm_against": 114.44748122604013
       },
       "nfl::ARI": {
         "sport": "nfl",
@@ -40140,55 +40140,55 @@
     "nba_weighted_injuries": {
       "BKN": {
         "team_code": "BKN",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
-        "missing_impact_pts": 0,
-        "questionable_impact_pts": 0.46,
-        "starters_out_count": 0,
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
+        "missing_impact_pts": 0.92,
+        "questionable_impact_pts": 0,
+        "starters_out_count": 1,
         "verified_by_minutes": true
       },
       "GSW": {
         "team_code": "GSW",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
         "missing_impact_pts": 1.05,
-        "questionable_impact_pts": 0.57,
+        "questionable_impact_pts": 0,
         "starters_out_count": 1,
         "verified_by_minutes": true
       },
       "IND": {
         "team_code": "IND",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
         "missing_impact_pts": 1.87,
         "questionable_impact_pts": 0,
         "starters_out_count": 1,
         "verified_by_minutes": true
       },
-      "LAL": {
-        "team_code": "LAL",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
-        "missing_impact_pts": 0,
-        "questionable_impact_pts": 1.12,
-        "starters_out_count": 0,
-        "verified_by_minutes": true
-      },
       "MIL": {
         "team_code": "MIL",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
-        "missing_impact_pts": 0,
-        "questionable_impact_pts": 0.77,
-        "starters_out_count": 0,
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
+        "missing_impact_pts": 1.54,
+        "questionable_impact_pts": 0,
+        "starters_out_count": 1,
         "verified_by_minutes": true
       },
       "ORL": {
         "team_code": "ORL",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
         "missing_impact_pts": 1.98,
         "questionable_impact_pts": 0,
         "starters_out_count": 1,
         "verified_by_minutes": true
       },
+      "PHX": {
+        "team_code": "PHX",
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
+        "missing_impact_pts": 0,
+        "questionable_impact_pts": 0.73,
+        "starters_out_count": 0,
+        "verified_by_minutes": true
+      },
       "TOR": {
         "team_code": "TOR",
-        "observed_at_utc": "2026-12-18T21:17:41.868Z",
+        "observed_at_utc": "2026-12-19T02:36:58.094Z",
         "missing_impact_pts": 1.95,
         "questionable_impact_pts": 0,
         "starters_out_count": 1,
