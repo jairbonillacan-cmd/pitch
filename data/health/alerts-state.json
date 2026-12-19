@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-19T02:42:18.340Z",
+  "updatedAtUtc": "2026-12-19T03:50:31Z",
   "openIncidents": {
     "stale::calendario::nhl": {
       "incidentKey": "stale::calendario::nhl",
@@ -9,11 +9,11 @@
       "targetLabel": "NHL · Calendario y resultados",
       "league": "nhl",
       "dataType": "calendario",
-      "message": "Partidos ya jugados siguen sin marcador final tras 0.1 h (umbral jornada: 12 h).",
+      "message": "Partidos ya jugados siguen sin marcador final tras 1.2 h (umbral jornada: 12 h).",
       "failingSinceUtc": "2026-12-18T07:04:01Z",
-      "lastSeenAtUtc": "2026-12-19T02:42:18.340Z",
+      "lastSeenAtUtc": "2026-12-19T03:50:31Z",
       "emailedAtUtc": null,
-      "occurrences": 9
+      "occurrences": 10
     }
   }
 }
