@@ -1,8 +1,8 @@
 {
   "schema_version": "pitchlab_live_causal_state_v6_1_1.0.0",
-  "generated_at_utc": "2026-12-19T02:42:59.968Z",
+  "generated_at_utc": "2026-12-19T10:17:07.297Z",
   "as_of_date": "2026-12-19",
-  "total_results_ingested": 20841,
+  "total_results_ingested": 20857,
   "soccer": {
     "leagues": {
       "amistosos": {
@@ -37381,15 +37381,15 @@
         "last_match_date": "2026-10-29"
       },
       "nhl": {
-        "games_ingested": 560,
-        "shrunk_team_scoring_env": 3.1675213675213674,
-        "mean_observed_game_total": 6.339285714285714,
+        "games_ingested": 566,
+        "shrunk_team_scoring_env": 3.1683587140439933,
+        "mean_observed_game_total": 6.340989399293286,
         "last_match_date": "2026-12-19"
       },
       "nba": {
-        "games_ingested": 401,
-        "shrunk_team_scoring_env": 112.69952494061758,
-        "mean_observed_game_total": 225.28927680798006,
+        "games_ingested": 411,
+        "shrunk_team_scoring_env": 112.77030162412993,
+        "mean_observed_game_total": 225.4403892944039,
         "last_match_date": "2026-12-19"
       },
       "nfl": {
@@ -38006,19 +38006,19 @@
         "team_name": "Anaheim Ducks",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1483.3677144671467,
-        "games_played": 36,
-        "cum_for": 133,
-        "cum_against": 134,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-14",
+        "elo": 1481.3895744779306,
+        "games_played": 37,
+        "cum_for": 135,
+        "cum_against": 137,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "xgf_5v5": 2.3853,
           "xga_5v5": 2.7147,
           "sv_pct": 0.90234
         },
-        "ewm_for": 3.6793062222552946,
-        "ewm_against": 3.5243824840208946
+        "ewm_for": 3.4777894755846592,
+        "ewm_against": 3.4614565859383872
       },
       "nhl::ARI": {
         "sport": "nhl",
@@ -38066,19 +38066,19 @@
         "team_name": "Buffalo Sabres",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1488.800774423312,
-        "games_played": 34,
-        "cum_for": 108,
-        "cum_against": 113,
-        "last_game_date": "2026-12-16",
-        "prev_game_date": "2026-12-14",
+        "elo": 1491.2603637645561,
+        "games_played": 35,
+        "cum_for": 112,
+        "cum_against": 116,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-16",
         "structural_priors": {
           "xgf_5v5": 2.4536,
           "xga_5v5": 2.6464,
           "sv_pct": 0.905
         },
-        "ewm_for": 3.428451032880832,
-        "ewm_against": 3.1284826258493674
+        "ewm_for": 3.4970369089351325,
+        "ewm_against": 3.113064710747443
       },
       "nhl::CAR": {
         "sport": "nhl",
@@ -38086,19 +38086,19 @@
         "team_name": "Carolina Hurricanes",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1592.9963480265096,
-        "games_played": 34,
-        "cum_for": 138,
-        "cum_against": 70,
-        "last_game_date": "2026-12-18",
-        "prev_game_date": "2026-12-16",
+        "elo": 1595.3970164497327,
+        "games_played": 35,
+        "cum_for": 142,
+        "cum_against": 73,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-18",
         "structural_priors": {
           "xgf_5v5": 2.8545,
           "xga_5v5": 2.2455,
           "sv_pct": 0.90409
         },
-        "ewm_for": 3.953387416600757,
-        "ewm_against": 1.6686915808760996
+        "ewm_for": 3.958980926608666,
+        "ewm_against": 1.8284485911709676
       },
       "nhl::CBJ": {
         "sport": "nhl",
@@ -38166,19 +38166,19 @@
         "team_name": "Colorado Avalanche",
         "elevation_m": 1598,
         "is_dome": true,
-        "elo": 1546.3074828346694,
-        "games_played": 34,
-        "cum_for": 131,
-        "cum_against": 94,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1543.9068144114462,
+        "games_played": 35,
+        "cum_for": 134,
+        "cum_against": 98,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "xgf_5v5": 2.6602,
           "xga_5v5": 2.4398,
           "sv_pct": 0.90374
         },
-        "ewm_for": 3.434552043974109,
-        "ewm_against": 2.5839140664832763
+        "ewm_for": 3.382405798697216,
+        "ewm_against": 2.753844378505283
       },
       "nhl::DAL": {
         "sport": "nhl",
@@ -38286,19 +38286,19 @@
         "team_name": "Minnesota Wild",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1548.1075720404456,
-        "games_played": 36,
-        "cum_for": 126,
-        "cum_against": 92,
-        "last_game_date": "2026-12-16",
-        "prev_game_date": "2026-12-12",
+        "elo": 1550.0857120296616,
+        "games_played": 37,
+        "cum_for": 129,
+        "cum_against": 94,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-16",
         "structural_priors": {
           "xgf_5v5": 2.5979,
           "xga_5v5": 2.5021,
           "sv_pct": 0.903
         },
-        "ewm_for": 3.3616744783161217,
-        "ewm_against": 2.9771852085473327
+        "ewm_for": 3.318273540918187,
+        "ewm_against": 2.8599229835216526
       },
       "nhl::MTL": {
         "sport": "nhl",
@@ -38306,19 +38306,19 @@
         "team_name": "Montreal Canadiens",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1490.0195561479773,
-        "games_played": 35,
-        "cum_for": 101,
-        "cum_against": 104,
-        "last_game_date": "2026-12-15",
-        "prev_game_date": "2026-12-12",
+        "elo": 1487.5599668067332,
+        "games_played": 36,
+        "cum_for": 104,
+        "cum_against": 108,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-15",
         "structural_priors": {
           "xgf_5v5": 2.372,
           "xga_5v5": 2.728,
           "sv_pct": 0.90388
         },
-        "ewm_for": 2.7450148405907395,
-        "ewm_against": 2.7594022875409907
+        "ewm_for": 2.7756130597198507,
+        "ewm_against": 2.908274013036072
       },
       "nhl::NJD": {
         "sport": "nhl",
@@ -38346,19 +38346,19 @@
         "team_name": "Nashville Predators",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1514.3535919290416,
-        "games_played": 34,
-        "cum_for": 110,
-        "cum_against": 105,
-        "last_game_date": "2026-12-16",
-        "prev_game_date": "2026-12-13",
+        "elo": 1520.2039499132075,
+        "games_played": 35,
+        "cum_for": 115,
+        "cum_against": 106,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-16",
         "structural_priors": {
           "xgf_5v5": 2.6999,
           "xga_5v5": 2.4001,
           "sv_pct": 0.90391
         },
-        "ewm_for": 3.3955557928450117,
-        "ewm_against": 3.4862180337564586
+        "ewm_for": 3.5880890977036106,
+        "ewm_against": 3.187871869705684
       },
       "nhl::NYI": {
         "sport": "nhl",
@@ -38366,19 +38366,19 @@
         "team_name": "New York Islanders",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1489.9183121840983,
-        "games_played": 34,
-        "cum_for": 98,
-        "cum_against": 99,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-16",
+        "elo": 1492.870021293373,
+        "games_played": 35,
+        "cum_for": 101,
+        "cum_against": 101,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "xgf_5v5": 2.5485,
           "xga_5v5": 2.5515,
           "sv_pct": 0.90542
         },
-        "ewm_for": 2.547417077120358,
-        "ewm_against": 3.024507877587739
+        "ewm_for": 2.601727027865915,
+        "ewm_against": 2.901566932277211
       },
       "nhl::NYR": {
         "sport": "nhl",
@@ -38386,19 +38386,19 @@
         "team_name": "New York Rangers",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1493.8793797859153,
-        "games_played": 35,
-        "cum_for": 99,
-        "cum_against": 108,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-16",
+        "elo": 1488.0290218017494,
+        "games_played": 36,
+        "cum_for": 100,
+        "cum_against": 113,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "xgf_5v5": 2.5128,
           "xga_5v5": 2.5872,
           "sv_pct": 0.9065
         },
-        "ewm_for": 2.6412332223808006,
-        "ewm_against": 3.509264423547967
+        "ewm_for": 2.4442852356951046,
+        "ewm_against": 3.688152692722211
       },
       "nhl::OTT": {
         "sport": "nhl",
@@ -38446,19 +38446,19 @@
         "team_name": "Pittsburgh Penguins",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1480.69581851737,
-        "games_played": 35,
-        "cum_for": 107,
-        "cum_against": 119,
-        "last_game_date": "2026-12-18",
-        "prev_game_date": "2026-12-16",
+        "elo": 1483.2097692833215,
+        "games_played": 36,
+        "cum_for": 112,
+        "cum_against": 123,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-18",
         "structural_priors": {
           "xgf_5v5": 2.6265,
           "xga_5v5": 2.4735,
           "sv_pct": 0.90545
         },
-        "ewm_for": 3.0761254687412336,
-        "ewm_against": 2.935053280907332
+        "ewm_for": 3.3069904124922855,
+        "ewm_against": 3.062846887198452
       },
       "nhl::SEA": {
         "sport": "nhl",
@@ -38466,19 +38466,19 @@
         "team_name": "Seattle Kraken",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1489.192938213976,
-        "games_played": 33,
-        "cum_for": 112,
-        "cum_against": 118,
-        "last_game_date": "2026-12-18",
-        "prev_game_date": "2026-12-16",
+        "elo": 1486.6789874480246,
+        "games_played": 34,
+        "cum_for": 116,
+        "cum_against": 123,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-18",
         "structural_priors": {
           "xgf_5v5": 2.5995,
           "xga_5v5": 2.5005,
           "sv_pct": 0.90598
         },
-        "ewm_for": 3.674195645929604,
-        "ewm_against": 3.6896448018213786
+        "ewm_for": 3.7132921684180515,
+        "ewm_against": 3.846887425602813
       },
       "nhl::SJS": {
         "sport": "nhl",
@@ -38586,19 +38586,19 @@
         "team_name": "Vegas Golden Knights",
         "elevation_m": 165,
         "is_dome": true,
-        "elo": 1517.2067340615008,
-        "games_played": 35,
-        "cum_for": 122,
-        "cum_against": 107,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-13",
+        "elo": 1514.2550249522262,
+        "games_played": 36,
+        "cum_for": 124,
+        "cum_against": 110,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "xgf_5v5": 2.6285,
           "xga_5v5": 2.4715,
           "sv_pct": 0.90538
         },
-        "ewm_for": 3.5076368352049343,
-        "ewm_against": 3.3490808953168956
+        "ewm_for": 3.3267204149803424,
+        "ewm_against": 3.307191187878868
       },
       "nhl::WPG": {
         "sport": "nhl",
@@ -38667,20 +38667,20 @@
         "team_name": "Brooklyn Nets",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1444.9547358615184,
-        "games_played": 26,
-        "cum_for": 2891,
-        "cum_against": 3033,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1439.1719627367936,
+        "games_played": 27,
+        "cum_for": 2988,
+        "cum_against": 3134,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 108.5,
           "drtg": 115.8,
           "net_rtg": -7.3,
           "pace": 96.4
         },
-        "ewm_for": 112.25447278805083,
-        "ewm_against": 114.41302368315716
+        "ewm_for": 110.11884659772372,
+        "ewm_against": 112.53520036751516
       },
       "nba::BOS": {
         "sport": "nba",
@@ -38688,20 +38688,20 @@
         "team_name": "Boston Celtics",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1634.0573010915796,
-        "games_played": 28,
-        "cum_for": 3133,
-        "cum_against": 2871,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1637.8764332075057,
+        "games_played": 29,
+        "cum_for": 3277,
+        "cum_against": 3000,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 120.6,
           "drtg": 111.1,
           "net_rtg": 9.5,
           "pace": 95.7
         },
-        "ewm_for": 113.16551586820634,
-        "ewm_against": 102.6556651368918
+        "ewm_for": 117.48234364665745,
+        "ewm_against": 106.34387201772695
       },
       "nba::CHA": {
         "sport": "nba",
@@ -38730,20 +38730,20 @@
         "team_name": "Chicago Bulls",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1474.9351097896601,
-        "games_played": 26,
-        "cum_for": 2993,
-        "cum_against": 3093,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1486.921357273372,
+        "games_played": 27,
+        "cum_for": 3104,
+        "cum_against": 3200,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 114.1,
           "drtg": 115.6,
           "net_rtg": -1.5,
           "pace": 102.8
         },
-        "ewm_for": 115.03725313852729,
-        "ewm_against": 112.71342636671162
+        "ewm_for": 114.47203769913348,
+        "ewm_against": 111.91354667537199
       },
       "nba::CLE": {
         "sport": "nba",
@@ -38751,20 +38751,20 @@
         "team_name": "Cleveland Cavaliers",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1461.3025691812807,
-        "games_played": 27,
-        "cum_for": 3115,
-        "cum_against": 3177,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-16",
+        "elo": 1455.4482705600867,
+        "games_played": 28,
+        "cum_for": 3224,
+        "cum_against": 3295,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 121.7,
           "drtg": 112.2,
           "net_rtg": 9.5,
           "pace": 99.8
         },
-        "ewm_for": 112.83143212222284,
-        "ewm_against": 118.54917871105383
+        "ewm_for": 112.29503162511165,
+        "ewm_against": 118.47229369150628
       },
       "nba::DAL": {
         "sport": "nba",
@@ -38814,20 +38814,20 @@
         "team_name": "Detroit Pistons",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1532.1182613987312,
-        "games_played": 26,
-        "cum_for": 2876,
-        "cum_against": 2777,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1537.9725600199251,
+        "games_played": 27,
+        "cum_for": 2994,
+        "cum_against": 2886,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 115,
           "drtg": 113.1,
           "net_rtg": 1.9,
           "pace": 99.8
         },
-        "ewm_for": 107.84870555883805,
-        "ewm_against": 108.03234551712218
+        "ewm_for": 109.26988678060073,
+        "ewm_against": 108.16781714472508
       },
       "nba::GSW": {
         "sport": "nba",
@@ -38835,20 +38835,20 @@
         "team_name": "Golden State Warriors",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1496.0559500836077,
-        "games_played": 26,
-        "cum_for": 2942,
-        "cum_against": 2954,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1490.4231507788047,
+        "games_played": 27,
+        "cum_for": 3054,
+        "cum_against": 3069,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 115,
           "drtg": 111.7,
           "net_rtg": 3.3,
           "pace": 98.7
         },
-        "ewm_for": 114.21551728179357,
-        "ewm_against": 117.15166045281951
+        "ewm_for": 113.90534486234247,
+        "ewm_against": 116.85042798942479
       },
       "nba::HOU": {
         "sport": "nba",
@@ -38856,20 +38856,20 @@
         "team_name": "Houston Rockets",
         "elevation_m": 15,
         "is_dome": true,
-        "elo": 1600.6385635168112,
-        "games_played": 27,
-        "cum_for": 3186,
-        "cum_against": 2962,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1624.0049449513115,
+        "games_played": 28,
+        "cum_for": 3317,
+        "cum_against": 3066,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 115.3,
           "drtg": 110.8,
           "net_rtg": 4.5,
           "pace": 98.6
         },
-        "ewm_for": 117.65651333926284,
-        "ewm_against": 110.85488342929972
+        "ewm_for": 119.52460147176605,
+        "ewm_against": 109.89519974919776
       },
       "nba::IND": {
         "sport": "nba",
@@ -38898,20 +38898,20 @@
         "team_name": "Los Angeles Clippers",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1388.820769616633,
-        "games_played": 25,
-        "cum_for": 2710,
-        "cum_against": 2875,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-14",
+        "elo": 1384.6348526643862,
+        "games_played": 26,
+        "cum_for": 2816,
+        "cum_against": 2992,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 115.1,
           "drtg": 110.3,
           "net_rtg": 4.8,
           "pace": 97.5
         },
-        "ewm_for": 105.39430632382438,
-        "ewm_against": 112.60496081161213
+        "ewm_for": 105.47910343848896,
+        "ewm_against": 113.22026629798643
       },
       "nba::LAL": {
         "sport": "nba",
@@ -38919,20 +38919,20 @@
         "team_name": "Los Angeles Lakers",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1593.5058437172038,
-        "games_played": 26,
-        "cum_for": 3050,
-        "cum_against": 2910,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1610.4826916149084,
+        "games_played": 27,
+        "cum_for": 3181,
+        "cum_against": 3026,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 115.9,
           "drtg": 114.7,
           "net_rtg": 1.2,
           "pace": 97.6
         },
-        "ewm_for": 115.18557469070525,
-        "ewm_against": 111.05866371061558
+        "ewm_for": 117.39959423400651,
+        "ewm_against": 111.7504507911294
       },
       "nba::MEM": {
         "sport": "nba",
@@ -38940,20 +38940,20 @@
         "team_name": "Memphis Grizzlies",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1589.118454794643,
-        "games_played": 28,
-        "cum_for": 3253,
-        "cum_against": 3050,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1565.7520733601427,
+        "games_played": 29,
+        "cum_for": 3357,
+        "cum_against": 3181,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 117.7,
           "drtg": 113,
           "net_rtg": 4.7,
           "pace": 103.3
         },
-        "ewm_for": 113.50304378372427,
-        "ewm_against": 107.26334345741905
+        "ewm_for": 112.17261765400286,
+        "ewm_against": 110.5864753733804
       },
       "nba::MIA": {
         "sport": "nba",
@@ -38961,20 +38961,20 @@
         "team_name": "Miami Heat",
         "elevation_m": 3,
         "is_dome": true,
-        "elo": 1553.6273714953131,
-        "games_played": 26,
-        "cum_for": 3081,
-        "cum_against": 3025,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1557.81328844756,
+        "games_played": 27,
+        "cum_for": 3198,
+        "cum_against": 3131,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 113.5,
           "drtg": 112.9,
           "net_rtg": 0.6,
           "pace": 96.2
         },
-        "ewm_for": 117.14477792429986,
-        "ewm_against": 113.10844647160927
+        "ewm_for": 117.12450901489788,
+        "ewm_against": 112.11326396558397
       },
       "nba::MIL": {
         "sport": "nba",
@@ -38982,20 +38982,20 @@
         "team_name": "Milwaukee Bucks",
         "elevation_m": 183,
         "is_dome": true,
-        "elo": 1364.2454346555292,
-        "games_played": 28,
-        "cum_for": 3081,
-        "cum_against": 3379,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1358.3820789005363,
+        "games_played": 29,
+        "cum_for": 3194,
+        "cum_against": 3498,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 115.9,
           "drtg": 113.4,
           "net_rtg": 2.5,
           "pace": 99.3
         },
-        "ewm_for": 110.96631816227446,
-        "ewm_against": 122.0680566226525
+        "ewm_for": 111.25103361955604,
+        "ewm_against": 121.63852869548116
       },
       "nba::MIN": {
         "sport": "nba",
@@ -39003,20 +39003,20 @@
         "team_name": "Minnesota Timberwolves",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1609.268454904426,
-        "games_played": 28,
-        "cum_for": 3249,
-        "cum_against": 3016,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1592.2916070067215,
+        "games_played": 29,
+        "cum_for": 3365,
+        "cum_against": 3147,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 116.6,
           "drtg": 111.5,
           "net_rtg": 5.1,
           "pace": 97.3
         },
-        "ewm_for": 116.4820626201817,
-        "ewm_against": 111.36302224356375
+        "ewm_for": 116.41457385335625,
+        "ewm_against": 114.11219912946483
       },
       "nba::NOP": {
         "sport": "nba",
@@ -39024,20 +39024,20 @@
         "team_name": "New Orleans Pelicans",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1408.9066026523717,
-        "games_played": 28,
-        "cum_for": 3199,
-        "cum_against": 3354,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1392.4350454460725,
+        "games_played": 29,
+        "cum_for": 3311,
+        "cum_against": 3477,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 110.4,
           "drtg": 119.9,
           "net_rtg": -9.5,
           "pace": 99.1
         },
-        "ewm_for": 113.31907869552953,
-        "ewm_against": 116.3121762547029
+        "ewm_for": 113.1344076781554,
+        "ewm_against": 117.24847157904449
       },
       "nba::NYK": {
         "sport": "nba",
@@ -39087,20 +39087,20 @@
         "team_name": "Orlando Magic",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1520.7079757206589,
-        "games_played": 25,
-        "cum_for": 2736,
-        "cum_against": 2740,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1526.4907488453837,
+        "games_played": 26,
+        "cum_for": 2837,
+        "cum_against": 2837,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 109.4,
           "drtg": 109.6,
           "net_rtg": -0.2,
           "pace": 96.1
         },
-        "ewm_for": 112.5872138604519,
-        "ewm_against": 108.26771494394465
+        "ewm_for": 110.96500391998863,
+        "ewm_against": 106.6902348517924
       },
       "nba::PHI": {
         "sport": "nba",
@@ -39129,20 +39129,20 @@
         "team_name": "Phoenix Suns",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1486.3915135343673,
-        "games_played": 26,
-        "cum_for": 2936,
-        "cum_against": 2975,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1492.2548692893602,
+        "games_played": 27,
+        "cum_for": 3055,
+        "cum_against": 3088,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 116.2,
           "drtg": 119.3,
           "net_rtg": -3.1,
           "pace": 97.1
         },
-        "ewm_for": 113.26278892374323,
-        "ewm_against": 113.62806062328855
+        "ewm_for": 114.06599847441917,
+        "ewm_against": 113.54013213602816
       },
       "nba::POR": {
         "sport": "nba",
@@ -39171,20 +39171,20 @@
         "team_name": "Sacramento Kings",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1335.568235463414,
-        "games_played": 25,
-        "cum_for": 2653,
-        "cum_against": 2959,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-14",
+        "elo": 1352.0397926697133,
+        "games_played": 26,
+        "cum_for": 2776,
+        "cum_against": 3071,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 116.7,
           "drtg": 116.2,
           "net_rtg": 0.5,
           "pace": 98.2
         },
-        "ewm_for": 104.71237836856086,
-        "ewm_against": 115.8250010879621
+        "ewm_for": 107.27264539696235,
+        "ewm_against": 115.28950093564741
       },
       "nba::SAS": {
         "sport": "nba",
@@ -39192,20 +39192,20 @@
         "team_name": "San Antonio Spurs",
         "elevation_m": 175,
         "is_dome": true,
-        "elo": 1643.3435235310203,
-        "games_played": 29,
-        "cum_for": 3354,
-        "cum_against": 3075,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-16",
+        "elo": 1631.3572760473085,
+        "games_played": 30,
+        "cum_for": 3461,
+        "cum_against": 3186,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 114.4,
           "drtg": 117.2,
           "net_rtg": -2.8,
           "pace": 99.3
         },
-        "ewm_for": 112.05587816516848,
-        "ewm_against": 104.89044261602015
+        "ewm_for": 111.34805522204489,
+        "ewm_against": 105.74578064977733
       },
       "nba::TOR": {
         "sport": "nba",
@@ -39213,20 +39213,20 @@
         "team_name": "Toronto Raptors",
         "elevation_m": 76,
         "is_dome": true,
-        "elo": 1465.3456546444722,
-        "games_played": 26,
-        "cum_for": 2910,
-        "cum_against": 2904,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1470.9784539492753,
+        "games_played": 27,
+        "cum_for": 3025,
+        "cum_against": 3016,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 110.5,
           "drtg": 114.8,
           "net_rtg": -4.3,
           "pace": 99.7
         },
-        "ewm_for": 109.7659812898833,
-        "ewm_against": 111.37217839403552
+        "ewm_for": 110.49874390929963,
+        "ewm_against": 111.46007341887055
       },
       "nba::UTA": {
         "sport": "nba",
@@ -39234,20 +39234,20 @@
         "team_name": "Utah Jazz",
         "elevation_m": 1288,
         "is_dome": true,
-        "elo": 1413.9228586989484,
-        "games_played": 28,
-        "cum_for": 3081,
-        "cum_against": 3260,
-        "last_game_date": "2026-12-17",
-        "prev_game_date": "2026-12-15",
+        "elo": 1410.1037265830223,
+        "games_played": 29,
+        "cum_for": 3210,
+        "cum_against": 3404,
+        "last_game_date": "2026-12-19",
+        "prev_game_date": "2026-12-17",
         "structural_priors": {
           "ortg": 111.2,
           "drtg": 120.4,
           "net_rtg": -9.2,
           "pace": 100
         },
-        "ewm_for": 112.27168219848211,
-        "ewm_against": 119.04338285596894
+        "ewm_for": 114.61364669069462,
+        "ewm_against": 122.53730925613328
       },
       "nba::WAS": {
         "sport": "nba",
@@ -40140,23 +40140,23 @@
     "nba_weighted_injuries": {
       "BKN": {
         "team_code": "BKN",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
-        "missing_impact_pts": 0.92,
-        "questionable_impact_pts": 0,
-        "starters_out_count": 1,
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
+        "missing_impact_pts": 0,
+        "questionable_impact_pts": 0.46,
+        "starters_out_count": 0,
         "verified_by_minutes": true
       },
       "GSW": {
         "team_code": "GSW",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
-        "missing_impact_pts": 1.05,
-        "questionable_impact_pts": 0,
-        "starters_out_count": 1,
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
+        "missing_impact_pts": 0,
+        "questionable_impact_pts": 0.52,
+        "starters_out_count": 0,
         "verified_by_minutes": true
       },
       "IND": {
         "team_code": "IND",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
         "missing_impact_pts": 1.87,
         "questionable_impact_pts": 0,
         "starters_out_count": 1,
@@ -40164,15 +40164,15 @@
       },
       "MIL": {
         "team_code": "MIL",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
-        "missing_impact_pts": 1.54,
-        "questionable_impact_pts": 0,
-        "starters_out_count": 1,
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
+        "missing_impact_pts": 0,
+        "questionable_impact_pts": 0.77,
+        "starters_out_count": 0,
         "verified_by_minutes": true
       },
       "ORL": {
         "team_code": "ORL",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
         "missing_impact_pts": 1.98,
         "questionable_impact_pts": 0,
         "starters_out_count": 1,
@@ -40180,7 +40180,7 @@
       },
       "PHX": {
         "team_code": "PHX",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
         "missing_impact_pts": 0,
         "questionable_impact_pts": 0.73,
         "starters_out_count": 0,
@@ -40188,10 +40188,10 @@
       },
       "TOR": {
         "team_code": "TOR",
-        "observed_at_utc": "2026-12-19T02:36:58.094Z",
-        "missing_impact_pts": 1.95,
-        "questionable_impact_pts": 0,
-        "starters_out_count": 1,
+        "observed_at_utc": "2026-12-19T10:16:21.912Z",
+        "missing_impact_pts": 0,
+        "questionable_impact_pts": 0.97,
+        "starters_out_count": 0,
         "verified_by_minutes": true
       }
     }
