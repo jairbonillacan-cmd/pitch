@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "eredivisie",
   "season": "2026/27",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "matches": [
     {
       "id": "eredivisie-2026-08-07-cambuur-excelsior-dhnxi3",
@@ -1564,6 +1564,17 @@
       "awayTeam": "eredivisie.cambuur",
       "homeScore": 2,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "eredivisie-2026-12-18-telstar-willem-ii-tilb-aq02an",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T19:00:00.000Z",
+      "round": "Regular season · Matchday 17",
+      "homeTeam": "eredivisie.telstar",
+      "awayTeam": "eredivisie.willem-ii-tilburg",
+      "homeScore": 2,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

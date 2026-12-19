@@ -5,7 +5,7 @@
   "season": "serie-a-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Jornada 16",
-  "updatedAt": "2026-12-19T10:16:39.844Z",
+  "updatedAt": "2026-12-19T15:48:41.806Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -281,7 +281,7 @@
       "result": {
         "home": 2,
         "away": 6,
-        "observedAt": "2026-12-19T10:16:39.844Z",
+        "observedAt": "2026-12-19T15:48:41.806Z",
         "source": "bzzoiro"
       }
     },
@@ -314,36 +314,9 @@
       "result": {
         "home": 1,
         "away": 5,
-        "observedAt": "2026-12-19T10:16:39.844Z",
+        "observedAt": "2026-12-19T15:48:41.806Z",
         "source": "bzzoiro"
       }
-    },
-    {
-      "id": "serie-a-2026-27-md16-sassuolo-parma",
-      "league": "serie-a",
-      "season": "serie-a-2026-27",
-      "week": 16,
-      "round": "Jornada 16",
-      "startTime": "2026-12-19T14:00:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "serie-a.sassuolo",
-        "league": "serie-a",
-        "name": "Sassuolo",
-        "shortName": "Sassuolo",
-        "code": "SAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/61/?bg=transparent"
-      },
-      "away": {
-        "id": "serie-a.parma",
-        "league": "serie-a",
-        "name": "Parma",
-        "shortName": "Parma",
-        "code": "PAR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/74/?bg=transparent"
-      },
-      "venue": "Italia",
-      "neutralSite": false
     },
     {
       "id": "serie-a-2026-27-md16-milan-como",
@@ -1281,11 +1254,11 @@
         "referee": "Simone Sozza",
         "refereeStats": {
           "country": "Italy",
-          "matches": 88,
-          "avgYellow": 3.97,
+          "matches": 89,
+          "avgYellow": 3.98,
           "avgRed": 0.17,
           "avgFouls": 24.6,
-          "avgGoals": 2.97
+          "avgGoals": 3.02
         }
       }
     },
@@ -1914,758 +1887,16 @@
           "home": 6,
           "away": 5
         }
-      }
-    },
-    "serie-a-2026-27-md16-sassuolo-parma": {
-      "game": "serie-a-2026-27-md16-sassuolo-parma",
-      "cortex": {
-        "headline": "Sassuolo con leve ventaja en casa ante un Parma urgido",
-        "headlineOrigin": "ia",
-        "sections": [
-          {
-            "key": "lectura",
-            "title": "La lectura",
-            "text": "Sassuolo llega un punto arriba y con 48 % de probabilidad, el respaldo más alto del partido. Parma suma 11 puntos y 27 %, y su visita lo obliga a sostener un ritmo que aún no encuentra.",
-            "origin": "ia"
-          },
-          {
-            "key": "goles",
-            "title": "Goles",
-            "text": "El total esperado es 2.50, con 71 % de más de 1.5 y 46 % de más de 2.5. Sassuolo aporta 1.44 y Parma 1.06; el local concentra el peso ofensivo y ambos anotan aparece en 49 %.",
-            "origin": "ia",
-            "stats": [
-              {
-                "label": "Goles esperados",
-                "home": 1.44,
-                "away": 1.06
-              },
-              {
-                "label": "Ambos anotan",
-                "value": "49 %"
-              },
-              {
-                "label": "Más de 2.5 goles",
-                "value": "46 %"
-              }
-            ]
-          },
-          {
-            "key": "ritmo",
-            "title": "Ritmo del partido",
-            "text": "Sassuolo empuja con 5.6 tiros de esquina por 4.3 del Parma, 9.9 en total. Las faltas suman 21.4, con 11.1 del local y 10.3 del visitante: partido cortado, con 3.1 amarillas.",
-            "origin": "ia",
-            "stats": [
-              {
-                "label": "Tiros de esquina",
-                "home": 5.6,
-                "away": 4.3
-              },
-              {
-                "label": "Faltas",
-                "home": 11.1,
-                "away": 10.3
-              },
-              {
-                "label": "Amarillas",
-                "home": 1.4,
-                "away": 1.7
-              }
-            ]
-          },
-          {
-            "key": "tabla",
-            "title": "Tabla y descanso",
-            "text": "Sassuolo es 17 con 12 puntos y diferencia de -15 en 15 jugados. Parma es 18 con 11 puntos y la misma diferencia. El local descansa 7 días y el visitante 6.",
-            "origin": "ia",
-            "stats": [
-              {
-                "label": "Puntos",
-                "home": 12,
-                "away": 11
-              }
-            ]
-          },
-          {
-            "key": "cambia",
-            "title": "Qué podría cambiarlo",
-            "text": "Las alineaciones pueden ajustar el peso ofensivo del local. El criterio del árbitro define cuánto se corta el juego con 21.4 faltas. El primer gol ordena a un Parma que necesita sumar.",
-            "origin": "ia"
-          }
-        ],
-        "fingerprint": "9f590b5459392ca7",
-        "generatedAt": "2026-12-16T05:08:02.644Z",
-        "version": "2"
       },
-      "counts": {
-        "corners": {
-          "home": 5.61,
-          "away": 4.28,
-          "total": 9.89,
-          "line": 9.5,
-          "pOver": 0.51,
-          "sample": {
-            "home": 128,
-            "away": 90
-          }
-        },
-        "fouls": {
-          "home": 11.09,
-          "away": 10.35,
-          "total": 21.44,
-          "line": 21.5,
-          "pOver": 0.4795,
-          "sample": {
-            "home": 128,
-            "away": 90
-          }
-        },
-        "yellow": {
-          "home": 1.42,
-          "away": 1.71,
-          "total": 3.14,
-          "line": 2.5,
-          "pOver": 0.6067,
-          "sample": {
-            "home": 128,
-            "away": 90
-          }
-        }
-      },
-      "model": {
-        "id": "pitchlab-statistical-serie-a",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.4410841573126618,
-        "away": 1.0614699004197978,
-        "total": 2.5025540577324596,
-        "margin": 0.379614256892864
-      },
-      "x12": [
-        0.4751809168363957,
-        0.25524972462327356,
-        0.269569358540331
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Sassuolo gana",
-          "p": 0.4751809168363957,
-          "fairOdds": 2.104461615709831
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.25524972462327356,
-          "fairOdds": 3.917731944572764
-        },
-        {
-          "market": "h2h",
-          "selection": "Parma gana",
-          "p": 0.269569358540331,
-          "fairOdds": 3.7096204309526053
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sassuolo o empate",
-          "p": 0.7304306414596693,
-          "fairOdds": 1.3690553808115606
-        },
-        {
-          "market": "double_chance",
-          "selection": "Parma o empate",
-          "p": 0.5248190831636046,
-          "fairOdds": 1.9054185186483867
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7447502753767267,
-          "fairOdds": 1.342731964072329
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.7077275402858355,
-          "fairOdds": 1.4129731331299078
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5 goles",
-          "line": 2.5,
-          "p": 0.4561938649650712,
-          "fairOdds": 2.1920505223729077
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5 goles",
-          "line": 2.5,
-          "p": 0.5438061350349288,
-          "fairOdds": 1.8388906185028047
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5 goles",
-          "line": 3.5,
-          "p": 0.24352176683966986,
-          "fairOdds": 4.106409102470011
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5 goles",
-          "line": 3.5,
-          "p": 0.7564782331603301,
-          "fairOdds": 1.3219151010099945
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.49382427044230043,
-          "fairOdds": 2.0250118510868984
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5061757295576996,
-          "fairOdds": 1.9755984761928589
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sassuolo más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.4298813321140701,
-          "fairOdds": 2.326223367463297
-        },
-        {
-          "market": "team_totals",
-          "selection": "Sassuolo menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.5701186678859299,
-          "fairOdds": 1.754020796596826
-        },
-        {
-          "market": "team_totals",
-          "selection": "Parma más de 1.5 goles",
-          "line": 1.5,
-          "p": 0.2786424940579142,
-          "fairOdds": 3.588828055035123
-        },
-        {
-          "market": "team_totals",
-          "selection": "Parma menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.7213575059420858,
-          "fairOdds": 1.386275171135857
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–0",
-          "p": 0.12720906852500632,
-          "fairOdds": 7.861074777097541
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.12077493352360581,
-          "fairOdds": 8.27986379975566
-        },
-        {
-          "market": "correct_score",
-          "selection": "2–1",
-          "p": 0.09239030954288664,
-          "fairOdds": 10.823645953213418
-        },
-        {
-          "market": "corners_total",
-          "selection": "Más de 9.5",
-          "line": 9.5,
-          "p": 0.51,
-          "fairOdds": 1.9607843137254901
-        },
-        {
-          "market": "corners_total",
-          "selection": "Menos de 9.5",
-          "line": 9.5,
-          "p": 0.49,
-          "fairOdds": 2.0408163265306123
-        },
-        {
-          "market": "fouls_total",
-          "selection": "Más de 21.5",
-          "line": 21.5,
-          "p": 0.4795,
-          "fairOdds": 2.0855057351407718
-        },
-        {
-          "market": "fouls_total",
-          "selection": "Menos de 21.5",
-          "line": 21.5,
-          "p": 0.5205,
-          "fairOdds": 1.921229586935639
-        },
-        {
-          "market": "yellow_total",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6067,
-          "fairOdds": 1.6482610845557937
-        },
-        {
-          "market": "yellow_total",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3933,
-          "fairOdds": 2.5425883549453343
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Sassuolo gana",
-              "p": 0.4751809168363957,
-              "fairOdds": 2.104461615709831
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.25524972462327356,
-              "fairOdds": 3.917731944572764
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Parma gana",
-              "p": 0.269569358540331,
-              "fairOdds": 3.7096204309526053
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Sassuolo o empate",
-              "p": 0.7304306414596693,
-              "fairOdds": 1.3690553808115606
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Parma o empate",
-              "p": 0.5248190831636046,
-              "fairOdds": 1.9054185186483867
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7447502753767267,
-              "fairOdds": 1.342731964072329
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.7077275402858355,
-              "fairOdds": 1.4129731331299078
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5 goles",
-              "line": 2.5,
-              "p": 0.4561938649650712,
-              "fairOdds": 2.1920505223729077
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5 goles",
-              "line": 2.5,
-              "p": 0.5438061350349288,
-              "fairOdds": 1.8388906185028047
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5 goles",
-              "line": 3.5,
-              "p": 0.24352176683966986,
-              "fairOdds": 4.106409102470011
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5 goles",
-              "line": 3.5,
-              "p": 0.7564782331603301,
-              "fairOdds": 1.3219151010099945
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.49382427044230043,
-              "fairOdds": 2.0250118510868984
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5061757295576996,
-              "fairOdds": 1.9755984761928589
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Sassuolo más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.4298813321140701,
-              "fairOdds": 2.326223367463297
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Sassuolo menos de 1.5 goles",
-              "line": 1.5,
-              "p": 0.5701186678859299,
-              "fairOdds": 1.754020796596826
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Parma más de 1.5 goles",
-              "line": 1.5,
-              "p": 0.2786424940579142,
-              "fairOdds": 3.588828055035123
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Parma menos de 1.5 goles",
-              "line": 1.5,
-              "p": 0.7213575059420858,
-              "fairOdds": 1.386275171135857
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-0",
-              "label": "1–0",
-              "p": 0.12720906852500632,
-              "fairOdds": 7.861074777097541
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.12077493352360581,
-              "fairOdds": 8.27986379975566
-            },
-            {
-              "market": "correct_score",
-              "selection": "2-1",
-              "label": "2–1",
-              "p": 0.09239030954288664,
-              "fairOdds": 10.823645953213418
-            }
-          ]
-        },
-        {
-          "group": "Tiros de esquina 9.5",
-          "rows": [
-            {
-              "market": "corners_total",
-              "selection": "over",
-              "label": "Más de 9.5",
-              "line": 9.5,
-              "p": 0.51,
-              "fairOdds": 1.9607843137254901
-            },
-            {
-              "market": "corners_total",
-              "selection": "under",
-              "label": "Menos de 9.5",
-              "line": 9.5,
-              "p": 0.49,
-              "fairOdds": 2.0408163265306123
-            }
-          ]
-        },
-        {
-          "group": "Faltas 21.5",
-          "rows": [
-            {
-              "market": "fouls_total",
-              "selection": "over",
-              "label": "Más de 21.5",
-              "line": 21.5,
-              "p": 0.4795,
-              "fairOdds": 2.0855057351407718
-            },
-            {
-              "market": "fouls_total",
-              "selection": "under",
-              "label": "Menos de 21.5",
-              "line": 21.5,
-              "p": 0.5205,
-              "fairOdds": 1.921229586935639
-            }
-          ]
-        },
-        {
-          "group": "Tarjetas amarillas 2.5",
-          "rows": [
-            {
-              "market": "yellow_total",
-              "selection": "over",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6067,
-              "fairOdds": 1.6482610845557937
-            },
-            {
-              "market": "yellow_total",
-              "selection": "under",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3933,
-              "fairOdds": 2.5425883549453343
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.12720906852500632
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.22 goles/partido",
-          "detail": "6 % menos que la media · 15 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.29 concedidos/partido",
-          "detail": "en la media de la liga · 15 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.06 goles/partido",
-          "detail": "31 % menos que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.53 concedidos/partido",
-          "detail": "21 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.18",
-          "detail": "estimada de 563 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.0–3.2",
-          "detail": "local 32%–64% · 563 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "17.º · 12 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "18.º · 11 pts",
-          "detail": "de 20 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "P-P-E-P-G · 4 pts",
-          "detail": "2 goles a favor · 7 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "P-P-P-P-G · 3 pts",
-          "detail": "3 goles a favor · 11 en contra"
-        },
-        {
-          "key": "long_memory",
-          "label": "Memoria larga",
-          "value": "coincide con la temporada",
-          "detail": "historia 49% / 26% / 25% · temporada 46% / 25% / 28%"
-        },
-        {
-          "key": "corners_expected",
-          "label": "Tiros de esquina",
-          "value": "9.9 tiros de esquina esperados",
-          "detail": "Sassuolo 5.6 · Parma 4.3"
-        },
-        {
-          "key": "fouls_expected",
-          "label": "Faltas",
-          "value": "21.4 faltas esperados",
-          "detail": "Sassuolo 11.1 · Parma 10.3"
-        },
-        {
-          "key": "yellow_expected",
-          "label": "Tarjetas amarillas",
-          "value": "3.1 amarillas esperados",
-          "detail": "Sassuolo 1.4 · Parma 1.7"
-        }
-      ],
-      "steps": [
-        "Sincronizando Serie A · corte 14 dic 2026, 21:30",
-        "Fuerza ajustada por rival · SAS 0.94 / 1.21 · PAR 0.69 / 1.02",
-        "Ponderando 226.8 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.44 – 1.06 · total 2.50",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–0"
-      ],
-      "inputsAsOf": "2026-12-14T21:30:38.764Z",
-      "publishedAt": "2026-12-14T21:30:38.764Z",
-      "source": "bzzoiro",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "under_3.5",
-          "label": "Menos de 3.5 goles",
-          "line": 3.5,
-          "p": 0.7564782331603301,
-          "fairOdds": 1.3219151010099945
-        },
-        {
-          "profile": "intermedia",
-          "market": "team_totals",
-          "selection": "home_under",
-          "label": "Sassuolo menos de 1.5 goles",
-          "line": 1.5,
-          "p": 0.5701186678859299,
-          "fairOdds": 1.754020796596826
-        },
-        {
-          "profile": "arriesgada",
-          "market": "btts",
-          "selection": "no",
-          "label": "Ambos anotan: No",
-          "p": 0.5061757295576996,
-          "fairOdds": 1.9755984761928589
-        }
-      ],
-      "confidence": {
-        "score": 57,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente",
-          "Temporada e historia coinciden"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 0,
-        "p": 0.12720906852500632
-      },
-      "insights": {
-        "why": [
-          "Se esperan 2.5 goles: 1.4 de Sassuolo y 1.1 de Parma.",
-          "Parma anota 31 % menos que la media.",
-          "Sassuolo concede 21 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-05-24",
-            "homeTeamId": "serie-a.parma",
-            "awayTeamId": "serie-a.sassuolo",
-            "homeGoals": 1,
-            "awayGoals": 0
-          },
-          {
-            "date": "2026-01-03",
-            "homeTeamId": "serie-a.sassuolo",
-            "awayTeamId": "serie-a.parma",
-            "homeGoals": 1,
-            "awayGoals": 1
-          },
-          {
-            "date": "2021-05-16",
-            "homeTeamId": "serie-a.parma",
-            "awayTeamId": "serie-a.sassuolo",
-            "homeGoals": 1,
-            "awayGoals": 3
-          },
-          {
-            "date": "2021-01-17",
-            "homeTeamId": "serie-a.sassuolo",
-            "awayTeamId": "serie-a.parma",
-            "homeGoals": 1,
-            "awayGoals": 1
-          },
-          {
-            "date": "2020-02-16",
-            "homeTeamId": "serie-a.sassuolo",
-            "awayTeamId": "serie-a.parma",
-            "homeGoals": 0,
-            "awayGoals": 1
-          }
-        ],
-        "restDays": {
-          "home": 7,
-          "away": 6
-        }
-      },
-      "picksAt": "2026-12-14T21:30:38.764Z",
       "matchContext": {
-        "referee": "Rosario Abisso",
+        "referee": "Juan Luca Sacchi",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 4.07,
-          "avgRed": 0.37,
-          "avgFouls": 26.6,
-          "avgGoals": 2.54
+          "matches": 52,
+          "avgYellow": 3.88,
+          "avgRed": 0.15,
+          "avgFouls": 26.8,
+          "avgGoals": 2.73
         }
       }
     },
@@ -3406,11 +2637,11 @@
         "referee": "Livio Marinelli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 56,
+          "matches": 57,
           "avgYellow": 3.7,
-          "avgRed": 0.29,
-          "avgFouls": 26.7,
-          "avgGoals": 2.52
+          "avgRed": 0.3,
+          "avgFouls": 26.6,
+          "avgGoals": 2.53
         }
       }
     },
@@ -4913,11 +4144,11 @@
         "referee": "Daniele Chiffi",
         "refereeStats": {
           "country": "Italy",
-          "matches": 57,
-          "avgYellow": 3.37,
-          "avgRed": 0.19,
-          "avgFouls": 22.9,
-          "avgGoals": 2.65
+          "matches": 58,
+          "avgYellow": 3.41,
+          "avgRed": 0.22,
+          "avgFouls": 23.1,
+          "avgGoals": 2.62
         }
       }
     },
@@ -6399,9 +5630,9 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 42,
-          "avgYellow": 3.93,
-          "avgRed": 0.17,
+          "matches": 43,
+          "avgYellow": 3.98,
+          "avgRed": 0.16,
           "avgFouls": 26.2,
           "avgGoals": 2.93
         }

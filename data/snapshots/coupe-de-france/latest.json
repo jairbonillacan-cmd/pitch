@@ -5,7 +5,7 @@
   "season": "coupe-de-france-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round 8",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -136,11 +136,11 @@
       "name": "Stade de Reims",
       "shortName": "Stade de Reims",
       "code": "STA",
-      "forPerGame": 1.5,
-      "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.0875
+      "forPerGame": 1.6666666666666667,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.5222222222222221,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coupe-de-france.le-puy-en-velay": {
       "teamId": "coupe-de-france.le-puy-en-velay",
@@ -169,11 +169,11 @@
       "name": "FC Versailles 78",
       "shortName": "Versailles 78",
       "code": "VER",
-      "forPerGame": 2,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.5875,
-      "adjustedAgainst": 1.3375
+      "forPerGame": 2.3333333333333335,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.7444444444444445,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coupe-de-france.rodez-af": {
       "teamId": "coupe-de-france.rodez-af",
@@ -312,11 +312,11 @@
       "name": "Clermont Foot",
       "shortName": "Clermont Foot",
       "code": "CLE",
-      "forPerGame": 3.5,
-      "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.9625,
-      "adjustedAgainst": 1.0875
+      "forPerGame": 4.333333333333333,
+      "againstPerGame": 0.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 2.411111111111111,
+      "adjustedAgainst": 1.0777777777777777
     },
     "coupe-de-france.croix-iris": {
       "teamId": "coupe-de-france.croix-iris",
@@ -532,11 +532,11 @@
       "name": "US Oberlauterbach Eberbach",
       "shortName": "US Oberlauterbach Eber",
       "code": "OBE",
-      "forPerGame": 3,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.8375,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 2,
+      "againstPerGame": 3,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.6333333333333333,
+      "adjustedAgainst": 1.9666666666666666
     },
     "coupe-de-france.vitre": {
       "teamId": "coupe-de-france.vitre",
@@ -642,11 +642,11 @@
       "name": "FC Rouen",
       "shortName": "Rouen",
       "code": "ROU",
-      "forPerGame": 1,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.3375,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 1,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.411111111111111,
+      "adjustedAgainst": 1.2999999999999998
     },
     "coupe-de-france.stade-bethunois": {
       "teamId": "coupe-de-france.stade-bethunois",
@@ -796,11 +796,11 @@
       "name": "Aviron Bayonnais FC",
       "shortName": "Aviron Bayonnais",
       "code": "AVI",
-      "forPerGame": 1.5,
+      "forPerGame": 2,
       "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.0875
+      "gamesPlayed": 3,
+      "adjustedFor": 1.6333333333333333,
+      "adjustedAgainst": 0.9666666666666666
     },
     "coupe-de-france.lyon-la-duchere": {
       "teamId": "coupe-de-france.lyon-la-duchere",
@@ -895,11 +895,11 @@
       "name": "AS Saint-Ouen L'Aumône",
       "shortName": "Saint-Ouen L'Aumône",
       "code": "SAI",
-      "forPerGame": 1.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 1,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.2999999999999998,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coupe-de-france.boulogne-cote-d-opale": {
       "teamId": "coupe-de-france.boulogne-cote-d-opale",
@@ -1115,11 +1115,11 @@
       "name": "Stade Bordelais",
       "shortName": "Stade Bordelais",
       "code": "STA",
-      "forPerGame": 2.5,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.7125,
-      "adjustedAgainst": 1.3375
+      "forPerGame": 2,
+      "againstPerGame": 2.3333333333333335,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.6333333333333333,
+      "adjustedAgainst": 1.7444444444444445
     },
     "coupe-de-france.mazeres-ur": {
       "teamId": "coupe-de-france.mazeres-ur",
@@ -1412,11 +1412,11 @@
       "name": "CA Pontarlier",
       "shortName": "Pontarlier",
       "code": "PON",
-      "forPerGame": 5.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 2.4625,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 4,
+      "againstPerGame": 1,
+      "gamesPlayed": 3,
+      "adjustedFor": 2.3,
+      "adjustedAgainst": 1.2999999999999998
     },
     "coupe-de-france.pays-neslois": {
       "teamId": "coupe-de-france.pays-neslois",
@@ -1676,11 +1676,11 @@
       "name": "Les Ulis",
       "shortName": "Les Ulis",
       "code": "LES",
-      "forPerGame": 0.5,
+      "forPerGame": 0.6666666666666666,
       "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.2125,
-      "adjustedAgainst": 1.0875
+      "gamesPlayed": 3,
+      "adjustedFor": 1.1888888888888889,
+      "adjustedAgainst": 0.9666666666666666
     },
     "coupe-de-france.rives": {
       "teamId": "coupe-de-france.rives",
@@ -1852,11 +1852,11 @@
       "name": "Nîmes Olympique",
       "shortName": "Nîmes Olympique",
       "code": "NIM",
-      "forPerGame": 1.5,
-      "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.0875
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 0.3333333333333333,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.411111111111111,
+      "adjustedAgainst": 1.0777777777777777
     },
     "coupe-de-france.paris-atletico": {
       "teamId": "coupe-de-france.paris-atletico",
@@ -1874,11 +1874,11 @@
       "name": "Red Star FC",
       "shortName": "Red Star",
       "code": "RED",
-      "forPerGame": 1.5,
-      "againstPerGame": 0,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.0875
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 2,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.411111111111111,
+      "adjustedAgainst": 1.6333333333333333
     },
     "coupe-de-france.stade-castelbourgeois": {
       "teamId": "coupe-de-france.stade-castelbourgeois",
@@ -1896,11 +1896,11 @@
       "name": "Nantes",
       "shortName": "Nantes",
       "code": "NAN",
-      "forPerGame": 6,
-      "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 2.5875,
-      "adjustedAgainst": 1.3375
+      "forPerGame": 4,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 3,
+      "adjustedFor": 2.3,
+      "adjustedAgainst": 1.5222222222222221
     },
     "coupe-de-france.perros-louannec": {
       "teamId": "coupe-de-france.perros-louannec",
@@ -1962,11 +1962,11 @@
       "name": "AS Cannes",
       "shortName": "Cannes",
       "code": "CAN",
-      "forPerGame": 1.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.4625,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 1.3333333333333333,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.411111111111111,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coupe-de-france.gfa-rumilly-vallieres": {
       "teamId": "coupe-de-france.gfa-rumilly-vallieres",
@@ -1984,11 +1984,11 @@
       "name": "Saint-Étienne",
       "shortName": "Saint-Étienne",
       "code": "SAI",
-      "forPerGame": 3.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.9625,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 3,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.9666666666666666,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coupe-de-france.siroco-les-abymes": {
       "teamId": "coupe-de-france.siroco-les-abymes",
@@ -2017,55 +2017,55 @@
       "name": "OGC Nice",
       "shortName": "OGC Nice",
       "code": "OGC",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 3,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.6714285714285713,
+      "adjustedAgainst": 1.3857142857142857
     },
     "coupe-de-france.toulouse": {
       "teamId": "coupe-de-france.toulouse",
       "name": "Toulouse",
       "shortName": "Toulouse",
       "code": "TOU",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 1,
+      "againstPerGame": 3,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.3857142857142857,
+      "adjustedAgainst": 1.6714285714285713
     },
     "coupe-de-france.strasbourg": {
       "teamId": "coupe-de-france.strasbourg",
       "name": "RC Strasbourg",
       "shortName": "RC Strasbourg",
       "code": "STR",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 8,
+      "againstPerGame": 0,
+      "gamesPlayed": 1,
+      "adjustedFor": 2.3857142857142857,
+      "adjustedAgainst": 1.2428571428571427
     },
     "coupe-de-france.angers": {
       "teamId": "coupe-de-france.angers",
       "name": "Angers",
       "shortName": "Angers",
       "code": "ANG",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 0,
+      "againstPerGame": 3,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.2428571428571427,
+      "adjustedAgainst": 1.6714285714285713
     },
     "coupe-de-france.lorient": {
       "teamId": "coupe-de-france.lorient",
       "name": "Lorient",
       "shortName": "Lorient",
       "code": "LOR",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 5,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.957142857142857,
+      "adjustedAgainst": 1.3857142857142857
     },
     "coupe-de-france.le-havre": {
       "teamId": "coupe-de-france.le-havre",
@@ -2213,336 +2213,6 @@
   },
   "games": [
     {
-      "id": "coupe-de-france-2026-11-28-massay-orleans-pr8cn9",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-28T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.massay",
-        "league": "coupe-de-france",
-        "name": "SC Massay",
-        "shortName": "Massay",
-        "code": "MAS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9235/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.orleans",
-        "league": "coupe-de-france",
-        "name": "US Orléans",
-        "shortName": "US Orléans",
-        "code": "ORL",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1610/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 4,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-28-furiani-aglian-nancy-dtztxx",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-28T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.furiani-agliani",
-        "league": "coupe-de-france",
-        "name": "AS Furiani Agliani",
-        "shortName": "Furiani Agliani",
-        "code": "FUR",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1791/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.nancy",
-        "league": "coupe-de-france",
-        "name": "Nancy",
-        "shortName": "Nancy",
-        "code": "NAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1620/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-28-bressuire-la-baule-le-po-wvftgd",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-28T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.bressuire",
-        "league": "coupe-de-france",
-        "name": "FC Bressuire",
-        "shortName": "Bressuire",
-        "code": "BRE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5303/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.la-baule-le-pouliguen",
-        "league": "coupe-de-france",
-        "name": "La Baule Le Pouliguen",
-        "shortName": "La Baule Le Pouliguen",
-        "code": "LAB",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/6386/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-28-puissalicon-ma-riviera-akt82b",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-28T18:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.puissalicon-magalas",
-        "league": "coupe-de-france",
-        "name": "Puissalicon Magalas",
-        "shortName": "Puissalicon Magalas",
-        "code": "PUI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9251/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.riviera",
-        "league": "coupe-de-france",
-        "name": "Riviera FC",
-        "shortName": "Riviera",
-        "code": "RIV",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9272/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 4,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-28-etoile-matoury-fleury-ek1jq9",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-28T18:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.etoile-matoury",
-        "league": "coupe-de-france",
-        "name": "Étoile de Matoury",
-        "shortName": "Étoile de Matoury",
-        "code": "ETO",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1709/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.fleury",
-        "league": "coupe-de-france",
-        "name": "FC Fleury",
-        "shortName": "Fleury",
-        "code": "FLE",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1756/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 2,
-        "away": 6,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-28-vannes-concarneau-n4uimk",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-28T19:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.vannes",
-        "league": "coupe-de-france",
-        "name": "Vannes",
-        "shortName": "Vannes",
-        "code": "VAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5341/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.concarneau",
-        "league": "coupe-de-france",
-        "name": "US Concarneau",
-        "shortName": "US Concarneau",
-        "code": "CON",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1639/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 4,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-29-chambery-genets-anglet-fyuoxg",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-29T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.chambery",
-        "league": "coupe-de-france",
-        "name": "RC Chambéry",
-        "shortName": "RC Chambéry",
-        "code": "CHA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9211/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.genets-anglet",
-        "league": "coupe-de-france",
-        "name": "Genêts Anglet",
-        "shortName": "Genêts Anglet",
-        "code": "GEN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/6226/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 3,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-29-st-paul-en-jar-chassieu-decin-r2khpe",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-29T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.st-paul-en-jarez",
-        "league": "coupe-de-france",
-        "name": "FC St Paul en Jarez",
-        "shortName": "St Paul en Jarez",
-        "code": "STP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9247/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.chassieu-decines",
-        "league": "coupe-de-france",
-        "name": "Chassieu Décines FC",
-        "shortName": "Chassieu Décines",
-        "code": "CHA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/6374/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-29-les-ulis-esa-linas-mont-ku2ont",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-29T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.les-ulis",
-        "league": "coupe-de-france",
-        "name": "Les Ulis",
-        "shortName": "Les Ulis",
-        "code": "LES",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5337/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.esa-linas-montlhery",
-        "league": "coupe-de-france",
-        "name": "ESA Linas-Montlhéry",
-        "shortName": "ESA Linas-Montlhéry",
-        "code": "ESA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5361/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coupe-de-france-2026-11-29-rochefort-stade-bordelai-e5b5gh",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 8,
-      "round": "Round 8",
-      "phase": "Round 8",
-      "startTime": "2026-11-29T12:30:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coupe-de-france.rochefort",
-        "league": "coupe-de-france",
-        "name": "Rochefort FC",
-        "shortName": "Rochefort",
-        "code": "ROC",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9252/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.stade-bordelais",
-        "league": "coupe-de-france",
-        "name": "Stade Bordelais",
-        "shortName": "Stade Bordelais",
-        "code": "STA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/5796/?bg=transparent"
-      },
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 4,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
       "id": "coupe-de-france-2026-11-29-talange-oberlauterbach-q9z549",
       "league": "coupe-de-france",
       "season": "coupe-de-france-2026-27",
@@ -2571,7 +2241,7 @@
       "result": {
         "home": 0,
         "away": 4,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2604,7 +2274,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2637,7 +2307,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2670,7 +2340,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2703,7 +2373,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2736,7 +2406,73 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
+    },
+    {
+      "id": "coupe-de-france-2026-12-18-stade-reims-rouen-68dp09",
+      "league": "coupe-de-france",
+      "season": "coupe-de-france-2026-27",
+      "week": 32,
+      "round": "Round of 64",
+      "phase": "Round of 64",
+      "startTime": "2026-12-18T17:00:00.000Z",
+      "status": "final",
+      "home": {
+        "id": "coupe-de-france.stade-reims",
+        "league": "coupe-de-france",
+        "name": "Stade de Reims",
+        "shortName": "Stade de Reims",
+        "code": "STA",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1616/?bg=transparent"
+      },
+      "away": {
+        "id": "coupe-de-france.rouen",
+        "league": "coupe-de-france",
+        "name": "FC Rouen",
+        "shortName": "Rouen",
+        "code": "ROU",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/4837/?bg=transparent"
+      },
+      "neutralSite": false,
+      "result": {
+        "home": 2,
+        "away": 2,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
+    },
+    {
+      "id": "coupe-de-france-2026-12-18-nimes-olympiqu-cannes-1oabw5",
+      "league": "coupe-de-france",
+      "season": "coupe-de-france-2026-27",
+      "week": 32,
+      "round": "Round of 64",
+      "phase": "Round of 64",
+      "startTime": "2026-12-18T17:00:00.000Z",
+      "status": "final",
+      "home": {
+        "id": "coupe-de-france.nimes-olympique",
+        "league": "coupe-de-france",
+        "name": "Nîmes Olympique",
+        "shortName": "Nîmes Olympique",
+        "code": "NIM",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1308/?bg=transparent"
+      },
+      "away": {
+        "id": "coupe-de-france.cannes",
+        "league": "coupe-de-france",
+        "name": "AS Cannes",
+        "shortName": "Cannes",
+        "code": "CAN",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/1778/?bg=transparent"
+      },
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -2748,7 +2484,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T17:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.ogc-nice",
         "league": "coupe-de-france",
@@ -2765,7 +2501,14 @@
         "code": "TOU",
         "logoUrl": "https://sports.bzzoiro.com/img/team/104/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Jeremie Pignard",
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 1,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-18-oberlauterbach-strasbourg-wp19pu",
@@ -2775,7 +2518,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.oberlauterbach-eberbach",
         "league": "coupe-de-france",
@@ -2792,7 +2535,13 @@
         "code": "STR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/112/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 0,
+        "away": 8,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-18-clermont-foot-red-star-mauwgd",
@@ -2802,7 +2551,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.clermont-foot",
         "league": "coupe-de-france",
@@ -2819,7 +2568,13 @@
         "code": "RED",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1686/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 6,
+        "away": 1,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-18-aviron-bayonna-angers-ipvn8u",
@@ -2829,7 +2584,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.aviron-bayonnais",
         "league": "coupe-de-france",
@@ -2846,7 +2601,13 @@
         "code": "ANG",
         "logoUrl": "https://sports.bzzoiro.com/img/team/107/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 0,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-18-stade-bordelai-lorient-hz853x",
@@ -2856,7 +2617,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.stade-bordelais",
         "league": "coupe-de-france",
@@ -2873,7 +2634,13 @@
         "code": "LOR",
         "logoUrl": "https://sports.bzzoiro.com/img/team/110/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 5,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-18-versailles-nantes-ju9oz0",
@@ -2883,7 +2650,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T19:45:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.versailles",
         "league": "coupe-de-france",
@@ -2900,7 +2667,13 @@
         "code": "NAN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/113/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 3,
+        "away": 0,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-18-pontarlier-saint-etienne-rwzqyw",
@@ -2910,7 +2683,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-18T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.pontarlier",
         "league": "coupe-de-france",
@@ -2927,7 +2700,13 @@
         "code": "SAI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1300/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 2,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-19-les-ulis-saint-ouen-l-a-u1bac1",
@@ -2937,7 +2716,7 @@
       "round": "Round of 64",
       "phase": "Round of 64",
       "startTime": "2026-12-19T12:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coupe-de-france.les-ulis",
         "league": "coupe-de-france",
@@ -2954,7 +2733,13 @@
         "code": "SAI",
         "logoUrl": "https://sports.bzzoiro.com/img/team/9457/?bg=transparent"
       },
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coupe-de-france-2026-12-19-es-thaon-quevilly-rouen-kvglyq",
@@ -2963,7 +2748,7 @@
       "week": 32,
       "round": "Round of 64",
       "phase": "Round of 64",
-      "startTime": "2026-12-19T12:00:00.000Z",
+      "startTime": "2026-12-19T14:30:00.000Z",
       "status": "scheduled",
       "home": {
         "id": "coupe-de-france.es-thaon",
@@ -2980,33 +2765,6 @@
         "shortName": "Quevilly - Rouen Métro",
         "code": "QUE",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1762/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "coupe-de-france-2026-12-19-stade-reims-rouen-w1ypf0",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-12-19T14:30:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "coupe-de-france.stade-reims",
-        "league": "coupe-de-france",
-        "name": "Stade de Reims",
-        "shortName": "Stade de Reims",
-        "code": "STA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1616/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.rouen",
-        "league": "coupe-de-france",
-        "name": "FC Rouen",
-        "shortName": "Rouen",
-        "code": "ROU",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/4837/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -3088,33 +2846,6 @@
         "shortName": "US Orléans",
         "code": "ORL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1610/?bg=transparent"
-      },
-      "neutralSite": false
-    },
-    {
-      "id": "coupe-de-france-2026-12-19-nimes-olympiqu-cannes-cwj712",
-      "league": "coupe-de-france",
-      "season": "coupe-de-france-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-12-19T14:30:00.000Z",
-      "status": "scheduled",
-      "home": {
-        "id": "coupe-de-france.nimes-olympique",
-        "league": "coupe-de-france",
-        "name": "Nîmes Olympique",
-        "shortName": "Nîmes Olympique",
-        "code": "NIM",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1308/?bg=transparent"
-      },
-      "away": {
-        "id": "coupe-de-france.cannes",
-        "league": "coupe-de-france",
-        "name": "AS Cannes",
-        "shortName": "Cannes",
-        "code": "CAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1778/?bg=transparent"
       },
       "neutralSite": false
     },
@@ -3578,7 +3309,7 @@
       "neutralSite": false
     },
     {
-      "id": "coupe-de-france-2026-12-20-reipertswiller-lens-2oy4d7",
+      "id": "coupe-de-france-2026-12-20-lens-reipertswiller-qc31mg",
       "league": "coupe-de-france",
       "season": "coupe-de-france-2026-27",
       "week": 32,
@@ -3587,14 +3318,6 @@
       "startTime": "2026-12-20T20:00:00.000Z",
       "status": "scheduled",
       "home": {
-        "id": "coupe-de-france.reipertswiller",
-        "league": "coupe-de-france",
-        "name": "US Reipertswiller",
-        "shortName": "US Reipertswiller",
-        "code": "REI",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/9494/?bg=transparent"
-      },
-      "away": {
         "id": "coupe-de-france.lens",
         "league": "coupe-de-france",
         "name": "RC Lens",
@@ -3602,2843 +3325,18 @@
         "code": "LEN",
         "logoUrl": "https://sports.bzzoiro.com/img/team/99/?bg=transparent"
       },
+      "away": {
+        "id": "coupe-de-france.reipertswiller",
+        "league": "coupe-de-france",
+        "name": "US Reipertswiller",
+        "shortName": "US Reipertswiller",
+        "code": "REI",
+        "logoUrl": "https://sports.bzzoiro.com/img/team/9494/?bg=transparent"
+      },
       "neutralSite": false
     }
   ],
   "analyses": {
-    "coupe-de-france-2026-11-28-massay-orleans-pr8cn9": {
-      "game": "coupe-de-france-2026-11-28-massay-orleans-pr8cn9",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2585463317560752,
-        "away": 2.0693074477316244,
-        "total": 3.3278537794876994
-      },
-      "x12": [
-        0.22093473192322952,
-        0.22584148206576132,
-        0.5532237416373085
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Massay gana",
-          "p": 0.22093473192322952,
-          "fairOdds": 4.526223610452885
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22584148206576132,
-          "fairOdds": 4.427884509316214
-        },
-        {
-          "market": "h2h",
-          "selection": "US Orléans gana",
-          "p": 0.5532237416373085,
-          "fairOdds": 1.8075869214152354
-        },
-        {
-          "market": "double_chance",
-          "selection": "Massay o empate",
-          "p": 0.4467762139889908,
-          "fairOdds": 2.238257025976413
-        },
-        {
-          "market": "double_chance",
-          "selection": "US Orléans o empate",
-          "p": 0.7790652237030697,
-          "fairOdds": 1.2835895757826004
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.774158473560538,
-          "fairOdds": 1.291725188256047
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8447598526475527,
-          "fairOdds": 1.1837683773274865
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6461366670466537,
-          "fairOdds": 1.5476601948172612
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.35386333295334627,
-          "fairOdds": 2.825949757647937
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.42580702741470744,
-          "fairOdds": 2.348481672722764
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5741929725852926,
-          "fairOdds": 1.7415747801606134
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.62553014003906,
-          "fairOdds": 1.5986439916988762
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.37446985996093995,
-          "fairOdds": 2.6704418884454615
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Massay gana",
-              "p": 0.22093473192322952,
-              "fairOdds": 4.526223610452885
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22584148206576132,
-              "fairOdds": 4.427884509316214
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "US Orléans gana",
-              "p": 0.5532237416373085,
-              "fairOdds": 1.8075869214152354
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Massay o empate",
-              "p": 0.4467762139889908,
-              "fairOdds": 2.238257025976413
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "US Orléans o empate",
-              "p": 0.7790652237030697,
-              "fairOdds": 1.2835895757826004
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.774158473560538,
-              "fairOdds": 1.291725188256047
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8447598526475527,
-              "fairOdds": 1.1837683773274865
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6461366670466537,
-              "fairOdds": 1.5476601948172612
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.35386333295334627,
-              "fairOdds": 2.825949757647937
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.42580702741470744,
-              "fairOdds": 2.348481672722764
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5741929725852926,
-              "fairOdds": 1.7415747801606134
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.62553014003906,
-              "fairOdds": 1.5986439916988762
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.37446985996093995,
-              "fairOdds": 2.6704418884454615
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10089030884217094
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.00 goles/partido",
-          "detail": "2 partidos · ajustado a 1.34"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.21"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "3.00 goles/partido",
-          "detail": "ajustado a 1.84"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "3.00 recibidos/partido",
-          "detail": "ajustado a 1.84"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 17:00",
-        "Fuerza de ataque y defensa · MAS 1.00 / 3.00 · ORL 3.00 / 0.50",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.26 – 2.07",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T17:00:00.000Z",
-      "publishedAt": "2026-11-28T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 1
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-28-furiani-aglian-nancy-dtztxx": {
-      "game": "coupe-de-france-2026-11-28-furiani-aglian-nancy-dtztxx",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6753798418266874,
-        "away": 1.6507707821176316,
-        "total": 3.326150623944319
-      },
-      "x12": [
-        0.3826090448691733,
-        0.245113340904687,
-        0.37227760815281136
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Furiani Agliani gana",
-          "p": 0.3826090448691733,
-          "fairOdds": 2.613633978104028
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.245113340904687,
-          "fairOdds": 4.079745297865499
-        },
-        {
-          "market": "h2h",
-          "selection": "Nancy gana",
-          "p": 0.37227760815281136,
-          "fairOdds": 2.6861674677718548
-        },
-        {
-          "market": "double_chance",
-          "selection": "Furiani Agliani o empate",
-          "p": 0.6277223857738603,
-          "fairOdds": 1.5930609177928128
-        },
-        {
-          "market": "double_chance",
-          "selection": "Nancy o empate",
-          "p": 0.6173909490574984,
-          "fairOdds": 1.6197192419593907
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7548866530219847,
-          "fairOdds": 1.3247021867412416
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8445564255868193,
-          "fairOdds": 1.1840535098707876
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6457982659243764,
-          "fairOdds": 1.5484711755436968
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3542017340756236,
-          "fairOdds": 2.8232498708955944
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.4254317403326233,
-          "fairOdds": 2.3505533442759847
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5745682596673767,
-          "fairOdds": 1.7404372468797877
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6567921691841833,
-          "fairOdds": 1.5225516486320523
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.34320783081581674,
-          "fairOdds": 2.913686431987772
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Furiani Agliani gana",
-              "p": 0.3826090448691733,
-              "fairOdds": 2.613633978104028
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.245113340904687,
-              "fairOdds": 4.079745297865499
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Nancy gana",
-              "p": 0.37227760815281136,
-              "fairOdds": 2.6861674677718548
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Furiani Agliani o empate",
-              "p": 0.6277223857738603,
-              "fairOdds": 1.5930609177928128
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Nancy o empate",
-              "p": 0.6173909490574984,
-              "fairOdds": 1.6197192419593907
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7548866530219847,
-              "fairOdds": 1.3247021867412416
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8445564255868193,
-              "fairOdds": 1.1840535098707876
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6457982659243764,
-              "fairOdds": 1.5484711755436968
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3542017340756236,
-              "fairOdds": 2.8232498708955944
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.4254317403326233,
-              "fairOdds": 2.3505533442759847
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5745682596673767,
-              "fairOdds": 1.7404372468797877
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6567921691841833,
-              "fairOdds": 1.5225516486320523
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.34320783081581674,
-              "fairOdds": 2.913686431987772
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10732353098677998
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "2 partidos · ajustado a 1.59"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.50 recibidos/partido",
-          "detail": "ajustado a 1.46"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.50 goles/partido",
-          "detail": "ajustado a 1.71"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.50 recibidos/partido",
-          "detail": "ajustado a 1.46"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 17:00",
-        "Fuerza de ataque y defensa · FUR 2.00 / 1.50 · NAN 2.50 / 1.50",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.68 – 1.65",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T17:00:00.000Z",
-      "publishedAt": "2026-11-28T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-28-bressuire-la-baule-le-po-wvftgd": {
-      "game": "coupe-de-france-2026-11-28-bressuire-la-baule-le-po-wvftgd",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.3709866866745737,
-        "away": 1.0829334717101384,
-        "total": 2.453920158384712
-      },
-      "x12": [
-        0.42397775138215205,
-        0.2899447239770887,
-        0.28607752436252926
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Bressuire gana",
-          "p": 0.42397775138215205,
-          "fairOdds": 2.3586143299737694
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2899447239770887,
-          "fairOdds": 3.448933252805178
-        },
-        {
-          "market": "h2h",
-          "selection": "La Baule Le Pouliguen gana",
-          "p": 0.28607752436252926,
-          "fairOdds": 3.4955559764029513
-        },
-        {
-          "market": "double_chance",
-          "selection": "Bressuire o empate",
-          "p": 0.7139224753592408,
-          "fairOdds": 1.4007123105303654
-        },
-        {
-          "market": "double_chance",
-          "selection": "La Baule Le Pouliguen o empate",
-          "p": 0.576022248339618,
-          "fairOdds": 1.736044055385875
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7100552757446813,
-          "fairOdds": 1.4083410604212958
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7031149626143887,
-          "fairOdds": 1.4222425252930264
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.44431341023972937,
-          "fairOdds": 2.250663556295656
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5556865897602706,
-          "fairOdds": 1.7995755492883339
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.23262062810858497,
-          "fairOdds": 4.298844896649536
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.767379371891415,
-          "fairOdds": 1.3031364102676206
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.4934988134142368,
-          "fairOdds": 2.0263473240828493
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5065011865857632,
-          "fairOdds": 1.9743290370962938
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Bressuire gana",
-              "p": 0.42397775138215205,
-              "fairOdds": 2.3586143299737694
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2899447239770887,
-              "fairOdds": 3.448933252805178
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "La Baule Le Pouliguen gana",
-              "p": 0.28607752436252926,
-              "fairOdds": 3.4955559764029513
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Bressuire o empate",
-              "p": 0.7139224753592408,
-              "fairOdds": 1.4007123105303654
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "La Baule Le Pouliguen o empate",
-              "p": 0.576022248339618,
-              "fairOdds": 1.736044055385875
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7100552757446813,
-              "fairOdds": 1.4083410604212958
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7031149626143887,
-              "fairOdds": 1.4222425252930264
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.44431341023972937,
-              "fairOdds": 2.250663556295656
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5556865897602706,
-              "fairOdds": 1.7995755492883339
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.23262062810858497,
-              "fairOdds": 4.298844896649536
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.767379371891415,
-              "fairOdds": 1.3031364102676206
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.4934988134142368,
-              "fairOdds": 2.0263473240828493
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5065011865857632,
-              "fairOdds": 1.9743290370962938
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1378271533428787
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "2 partidos · ajustado a 1.59"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.21"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "ajustado a 1.34"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.21"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 17:00",
-        "Fuerza de ataque y defensa · BRE 2.00 / 0.50 · LAB 1.00 / 0.50",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.37 – 1.08",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T17:00:00.000Z",
-      "publishedAt": "2026-11-28T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-28-puissalicon-ma-riviera-akt82b": {
-      "game": "coupe-de-france-2026-11-28-puissalicon-ma-riviera-akt82b",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.6518784777125228,
-        "away": 2.3622805933755333,
-        "total": 4.014159071088056
-      },
-      "x12": [
-        0.2619409942209851,
-        0.20688575630671902,
-        0.5311730310044472
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Puissalicon Magalas gana",
-          "p": 0.2619409942209851,
-          "fairOdds": 3.8176536779743433
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.20688575630671902,
-          "fairOdds": 4.83358553943872
-        },
-        {
-          "market": "h2h",
-          "selection": "Riviera gana",
-          "p": 0.5311730310044472,
-          "fairOdds": 1.8826257012879624
-        },
-        {
-          "market": "double_chance",
-          "selection": "Puissalicon Magalas o empate",
-          "p": 0.4688267505277041,
-          "fairOdds": 2.1329840903370285
-        },
-        {
-          "market": "double_chance",
-          "selection": "Riviera o empate",
-          "p": 0.7380587873111663,
-          "fairOdds": 1.354905621601114
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7931140252254323,
-          "fairOdds": 1.2608527502911868
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.9094536447285804,
-          "fairOdds": 1.0995612649377446
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7639640187937654,
-          "fairOdds": 1.308962170206544
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.2360359812062346,
-          "fairOdds": 4.236642205521445
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5692911848952837,
-          "fairOdds": 1.7565703220645186
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.43070881510471626,
-          "fairOdds": 2.3217541989635726
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.7321635135784662,
-          "fairOdds": 1.3658151238819274
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.2678364864215338,
-          "fairOdds": 3.7336212603467045
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Puissalicon Magalas gana",
-              "p": 0.2619409942209851,
-              "fairOdds": 3.8176536779743433
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.20688575630671902,
-              "fairOdds": 4.83358553943872
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Riviera gana",
-              "p": 0.5311730310044472,
-              "fairOdds": 1.8826257012879624
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Puissalicon Magalas o empate",
-              "p": 0.4688267505277041,
-              "fairOdds": 2.1329840903370285
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Riviera o empate",
-              "p": 0.7380587873111663,
-              "fairOdds": 1.354905621601114
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7931140252254323,
-              "fairOdds": 1.2608527502911868
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.9094536447285804,
-              "fairOdds": 1.0995612649377446
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7639640187937654,
-              "fairOdds": 1.308962170206544
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.2360359812062346,
-              "fairOdds": 4.236642205521445
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5692911848952837,
-              "fairOdds": 1.7565703220645186
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.43070881510471626,
-              "fairOdds": 2.3217541989635726
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.7321635135784662,
-              "fairOdds": 1.3658151238819274
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.2678364864215338,
-              "fairOdds": 3.7336212603467045
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.08323077323948844
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.46"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.50 recibidos/partido",
-          "detail": "ajustado a 1.46"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "4.00 goles/partido",
-          "detail": "ajustado a 2.09"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "3.00 recibidos/partido",
-          "detail": "ajustado a 1.84"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 17:00",
-        "Fuerza de ataque y defensa · PUI 1.50 / 3.00 · RIV 4.00 / 1.50",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.65 – 2.36",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–2"
-      ],
-      "inputsAsOf": "2026-11-28T17:00:00.000Z",
-      "publishedAt": "2026-11-28T17:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 3
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-28-etoile-matoury-fleury-ek1jq9": {
-      "game": "coupe-de-france-2026-11-28-etoile-matoury-fleury-ek1jq9",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5890384162068303,
-        "away": 1.4704053649139552,
-        "total": 3.0594437811207857
-      },
-      "x12": [
-        0.39715124728603757,
-        0.257390707910319,
-        0.345458042446087
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Étoile de Matoury gana",
-          "p": 0.39715124728603757,
-          "fairOdds": 2.5179324170163735
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.257390707910319,
-          "fairOdds": 3.8851441379477603
-        },
-        {
-          "market": "h2h",
-          "selection": "Fleury gana",
-          "p": 0.345458042446087,
-          "fairOdds": 2.894707539356425
-        },
-        {
-          "market": "double_chance",
-          "selection": "Étoile de Matoury o empate",
-          "p": 0.6545419551963565,
-          "fairOdds": 1.5277859456694556
-        },
-        {
-          "market": "double_chance",
-          "selection": "Fleury o empate",
-          "p": 0.602848750356406,
-          "fairOdds": 1.658790864887415
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7426092897321246,
-          "fairOdds": 1.346603138186868
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.80955613821102,
-          "fairOdds": 1.2352447876064878
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.5899950336562183,
-          "fairOdds": 1.6949295213604896
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.4100049663437817,
-          "fairOdds": 2.4389948466173412
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.36608341502081876,
-          "fairOdds": 2.7316178744211372
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6339165849791812,
-          "fairOdds": 1.5774946163190249
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6129596843383193,
-          "fairOdds": 1.6314286657849038
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.38704031566168073,
-          "fairOdds": 2.58371017058109
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Étoile de Matoury gana",
-              "p": 0.39715124728603757,
-              "fairOdds": 2.5179324170163735
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.257390707910319,
-              "fairOdds": 3.8851441379477603
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Fleury gana",
-              "p": 0.345458042446087,
-              "fairOdds": 2.894707539356425
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Étoile de Matoury o empate",
-              "p": 0.6545419551963565,
-              "fairOdds": 1.5277859456694556
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Fleury o empate",
-              "p": 0.602848750356406,
-              "fairOdds": 1.658790864887415
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7426092897321246,
-              "fairOdds": 1.346603138186868
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.80955613821102,
-              "fairOdds": 1.2352447876064878
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.5899950336562183,
-              "fairOdds": 1.6949295213604896
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.4100049663437817,
-              "fairOdds": 2.4389948466173412
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.36608341502081876,
-              "fairOdds": 2.7316178744211372
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6339165849791812,
-              "fairOdds": 1.5774946163190249
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6129596843383193,
-              "fairOdds": 1.6314286657849038
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.38704031566168073,
-              "fairOdds": 2.58371017058109
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11838472754760788
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.45 goles/partido",
-          "detail": "0 partidos · ajustado a 1.45"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.00 goles/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "0 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 19 nov 2026, 10:13",
-        "Fuerza de ataque y defensa · ETO 1.45 / 1.45 · FLE 2.00 / 2.00",
-        "Ajuste por localía y tamaño de muestra (0 partidos)",
-        "Proyección de goles 1.59 – 1.47",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-19T16:13:44.585Z",
-      "publishedAt": "2026-11-19T16:13:44.585Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 2,
-          "away": 2
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-28-vannes-concarneau-n4uimk": {
-      "game": "coupe-de-france-2026-11-28-vannes-concarneau-n4uimk",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 2.1368073841989292,
-        "away": 1.5599145893830857,
-        "total": 3.696721973582015
-      },
-      "x12": [
-        0.5034905866074458,
-        0.22122344829756527,
-        0.2752858985251556
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Vannes gana",
-          "p": 0.5034905866074458,
-          "fairOdds": 1.9861344513669434
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.22122344829756527,
-          "fairOdds": 4.520316484059641
-        },
-        {
-          "market": "h2h",
-          "selection": "US Concarneau gana",
-          "p": 0.2752858985251556,
-          "fairOdds": 3.6325870862165504
-        },
-        {
-          "market": "double_chance",
-          "selection": "Vannes o empate",
-          "p": 0.7247140349050111,
-          "fairOdds": 1.379854607246665
-        },
-        {
-          "market": "double_chance",
-          "selection": "US Concarneau o empate",
-          "p": 0.49650934682272085,
-          "fairOdds": 2.014060775288992
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7787764851326014,
-          "fairOdds": 1.2840654784661751
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.883499202514237,
-          "fairOdds": 1.131862934515649
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.7140117203437368,
-          "fairOdds": 1.4005372342047604
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.28598827965626317,
-          "fairOdds": 3.496646789868194
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.5051623538148109,
-          "fairOdds": 1.9795616051915723
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.4948376461851891,
-          "fairOdds": 2.020864838617711
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6966196140153892,
-          "fairOdds": 1.4355036520374358
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3033803859846108,
-          "fairOdds": 3.2961919959147448
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Vannes gana",
-              "p": 0.5034905866074458,
-              "fairOdds": 1.9861344513669434
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.22122344829756527,
-              "fairOdds": 4.520316484059641
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "US Concarneau gana",
-              "p": 0.2752858985251556,
-              "fairOdds": 3.6325870862165504
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Vannes o empate",
-              "p": 0.7247140349050111,
-              "fairOdds": 1.379854607246665
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "US Concarneau o empate",
-              "p": 0.49650934682272085,
-              "fairOdds": 2.014060775288992
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7787764851326014,
-              "fairOdds": 1.2840654784661751
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.883499202514237,
-              "fairOdds": 1.131862934515649
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.7140117203437368,
-              "fairOdds": 1.4005372342047604
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.28598827965626317,
-              "fairOdds": 3.496646789868194
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.5051623538148109,
-              "fairOdds": 1.9795616051915723
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.4948376461851891,
-              "fairOdds": 2.020864838617711
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6966196140153892,
-              "fairOdds": 1.4355036520374358
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3033803859846108,
-              "fairOdds": 3.2961919959147448
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.08929435343200194
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "7.00 goles/partido",
-          "detail": "1 partidos · ajustado a 2.24"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "4.00 goles/partido",
-          "detail": "ajustado a 1.81"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.24"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 18:41",
-        "Fuerza de ataque y defensa · VAN 7.00 / 0.00 · CON 4.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 2.14 – 1.56",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T18:41:58.164Z",
-      "publishedAt": "2026-11-28T18:41:58.164Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 3
-        },
-        "stageName": "Round 8",
-        "venueCity": "Vannes",
-        "venueCountry": "France",
-        "venueCapacity": 11415
-      }
-    },
-    "coupe-de-france-2026-11-29-chambery-genets-anglet-fyuoxg": {
-      "game": "coupe-de-france-2026-11-29-chambery-genets-anglet-fyuoxg",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.8280138320378045,
-        "away": 1.6983673677423088,
-        "total": 3.526381199780113
-      },
-      "x12": [
-        0.4084644157763565,
-        0.23603906033242947,
-        0.3554965102053576
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "RC Chambéry gana",
-          "p": 0.4084644157763565,
-          "fairOdds": 2.448193677041191
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23603906033242947,
-          "fairOdds": 4.236586938583952
-        },
-        {
-          "market": "h2h",
-          "selection": "Genêts Anglet gana",
-          "p": 0.3554965102053576,
-          "fairOdds": 2.8129671355207844
-        },
-        {
-          "market": "double_chance",
-          "selection": "RC Chambéry o empate",
-          "p": 0.644503476108786,
-          "fairOdds": 1.5515820116867913
-        },
-        {
-          "market": "double_chance",
-          "selection": "Genêts Anglet o empate",
-          "p": 0.591535570537787,
-          "fairOdds": 1.6905154141294712
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7639609259817142,
-          "fairOdds": 1.3089674693963806
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.866873893615467,
-          "fairOdds": 1.1535703259320738
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6840046691210058,
-          "fairOdds": 1.46197832433669
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.31599533087899423,
-          "fairOdds": 3.1646037212585756
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.46904913736246,
-          "fairOdds": 2.131972794200547
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.53095086263754,
-          "fairOdds": 1.8834134575701067
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6856966412705681,
-          "fairOdds": 1.4583708593745488
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.31430335872943194,
-          "fairOdds": 3.181639560081348
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "RC Chambéry gana",
-              "p": 0.4084644157763565,
-              "fairOdds": 2.448193677041191
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23603906033242947,
-              "fairOdds": 4.236586938583952
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Genêts Anglet gana",
-              "p": 0.3554965102053576,
-              "fairOdds": 2.8129671355207844
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "RC Chambéry o empate",
-              "p": 0.644503476108786,
-              "fairOdds": 1.5515820116867913
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Genêts Anglet o empate",
-              "p": 0.591535570537787,
-              "fairOdds": 1.6905154141294712
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7639609259817142,
-              "fairOdds": 1.3089674693963806
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.866873893615467,
-              "fairOdds": 1.1535703259320738
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6840046691210058,
-              "fairOdds": 1.46197832433669
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.31599533087899423,
-              "fairOdds": 3.1646037212585756
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.46904913736246,
-              "fairOdds": 2.131972794200547
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.53095086263754,
-              "fairOdds": 1.8834134575701067
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6856966412705681,
-              "fairOdds": 1.4583708593745488
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.31430335872943194,
-              "fairOdds": 3.181639560081348
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.09861590705898596
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.53"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "3.00 recibidos/partido",
-          "detail": "ajustado a 1.67"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "3.00 goles/partido",
-          "detail": "ajustado a 1.67"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 18:41",
-        "Fuerza de ataque y defensa · CHA 2.00 / 2.00 · GEN 3.00 / 3.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.83 – 1.70",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T18:41:58.164Z",
-      "publishedAt": "2026-11-28T18:41:58.164Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-29-st-paul-en-jar-chassieu-decin-r2khpe": {
-      "game": "coupe-de-france-2026-11-29-st-paul-en-jar-chassieu-decin-r2khpe",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.7964904653906644,
-        "away": 1.432755453745276,
-        "total": 3.2292459191359404
-      },
-      "x12": [
-        0.4542764701057581,
-        0.24545592063501068,
-        0.3002676009196446
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "St Paul en Jarez gana",
-          "p": 0.4542764701057581,
-          "fairOdds": 2.2013026555550947
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.24545592063501068,
-          "fairOdds": 4.074051248847182
-        },
-        {
-          "market": "h2h",
-          "selection": "Chassieu Décines gana",
-          "p": 0.3002676009196446,
-          "fairOdds": 3.330362639649599
-        },
-        {
-          "market": "double_chance",
-          "selection": "St Paul en Jarez o empate",
-          "p": 0.6997323907407688,
-          "fairOdds": 1.4291177787859073
-        },
-        {
-          "market": "double_chance",
-          "selection": "Chassieu Décines o empate",
-          "p": 0.5457235215546553,
-          "fairOdds": 1.8324297203668323
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7545440710254028,
-          "fairOdds": 1.325303634870565
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8325754055851446,
-          "fairOdds": 1.2010924095183753
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6261664388584715,
-          "fairOdds": 1.5970194790749936
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.37383356114152855,
-          "fairOdds": 2.674987224117668
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.40398466770007957,
-          "fairOdds": 2.4753414670242027
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5960153322999204,
-          "fairOdds": 1.6778091867891591
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6350568848056583,
-          "fairOdds": 1.5746620876427828
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.36494311519434175,
-          "fairOdds": 2.740153076918505
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "St Paul en Jarez gana",
-              "p": 0.4542764701057581,
-              "fairOdds": 2.2013026555550947
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.24545592063501068,
-              "fairOdds": 4.074051248847182
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Chassieu Décines gana",
-              "p": 0.3002676009196446,
-              "fairOdds": 3.330362639649599
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "St Paul en Jarez o empate",
-              "p": 0.6997323907407688,
-              "fairOdds": 1.4291177787859073
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Chassieu Décines o empate",
-              "p": 0.5457235215546553,
-              "fairOdds": 1.8324297203668323
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7545440710254028,
-              "fairOdds": 1.325303634870565
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8325754055851446,
-              "fairOdds": 1.2010924095183753
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6261664388584715,
-              "fairOdds": 1.5970194790749936
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.37383356114152855,
-              "fairOdds": 2.674987224117668
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.40398466770007957,
-              "fairOdds": 2.4753414670242027
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5960153322999204,
-              "fairOdds": 1.6778091867891591
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6350568848056583,
-              "fairOdds": 1.5746620876427828
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.36494311519434175,
-              "fairOdds": 2.740153076918505
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.11004670891288461
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "3.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.67"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.00 goles/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 18:41",
-        "Fuerza de ataque y defensa · STP 3.00 / 1.00 · CHA 2.00 / 2.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.80 – 1.43",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T18:41:58.164Z",
-      "publishedAt": "2026-11-28T18:41:58.164Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-29-les-ulis-esa-linas-mont-ku2ont": {
-      "game": "coupe-de-france-2026-11-29-les-ulis-esa-linas-mont-ku2ont",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.1375565889593546,
-        "away": 1.4563317035771028,
-        "total": 2.5938882925364575
-      },
-      "x12": [
-        0.28551534593480343,
-        0.2800943170405599,
-        0.4343903364292413
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Les Ulis gana",
-          "p": 0.28551534593480343,
-          "fairOdds": 3.5024387103464028
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.2800943170405599,
-          "fairOdds": 3.570225953049922
-        },
-        {
-          "market": "h2h",
-          "selection": "ESA Linas-Montlhéry gana",
-          "p": 0.4343903364292413,
-          "fairOdds": 2.3020769942079315
-        },
-        {
-          "market": "double_chance",
-          "selection": "Les Ulis o empate",
-          "p": 0.5656096629753633,
-          "fairOdds": 1.768003740847613
-        },
-        {
-          "market": "double_chance",
-          "selection": "ESA Linas-Montlhéry o empate",
-          "p": 0.7144846534698013,
-          "fairOdds": 1.3996101877676879
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7199056823640447,
-          "fairOdds": 1.3890708526097117
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7314326574696356,
-          "fairOdds": 1.3671798624079259
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.4800350326631153,
-          "fairOdds": 2.083181292940742
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5199649673368847,
-          "fairOdds": 1.9232064904713113
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.2626692474107466,
-          "fairOdds": 3.8070691938910506
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7373307525892534,
-          "fairOdds": 1.3562434450053007
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5210377293021091,
-          "fairOdds": 1.9192468102826734
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4789622706978909,
-          "fairOdds": 2.0878471252921664
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Les Ulis gana",
-              "p": 0.28551534593480343,
-              "fairOdds": 3.5024387103464028
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.2800943170405599,
-              "fairOdds": 3.570225953049922
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "ESA Linas-Montlhéry gana",
-              "p": 0.4343903364292413,
-              "fairOdds": 2.3020769942079315
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Les Ulis o empate",
-              "p": 0.5656096629753633,
-              "fairOdds": 1.768003740847613
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "ESA Linas-Montlhéry o empate",
-              "p": 0.7144846534698013,
-              "fairOdds": 1.3996101877676879
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7199056823640447,
-              "fairOdds": 1.3890708526097117
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7314326574696356,
-              "fairOdds": 1.3671798624079259
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.4800350326631153,
-              "fairOdds": 2.083181292940742
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5199649673368847,
-              "fairOdds": 1.9232064904713113
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.2626692474107466,
-              "fairOdds": 3.8070691938910506
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7373307525892534,
-              "fairOdds": 1.3562434450053007
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5210377293021091,
-              "fairOdds": 1.9192468102826734
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4789622706978909,
-              "fairOdds": 2.0878471252921664
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.133704399448667
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.24"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.24"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "4.00 goles/partido",
-          "detail": "ajustado a 1.81"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.24"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 18:41",
-        "Fuerza de ataque y defensa · LES 0.00 / 0.00 · ESA 4.00 / 0.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.14 – 1.46",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T18:41:58.164Z",
-      "publishedAt": "2026-11-28T18:41:58.164Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "stageName": "Round 8"
-      }
-    },
-    "coupe-de-france-2026-11-29-rochefort-stade-bordelai-e5b5gh": {
-      "game": "coupe-de-france-2026-11-29-rochefort-stade-bordelai-e5b5gh",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5195619655486954,
-        "away": 1.4043147088697872,
-        "total": 2.9238766744184828
-      },
-      "x12": [
-        0.3933796271819969,
-        0.26448785299544475,
-        0.3421325184855927
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Rochefort gana",
-          "p": 0.3933796271819969,
-          "fairOdds": 2.542073688878022
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.26448785299544475,
-          "fairOdds": 3.7808919716899925
-        },
-        {
-          "market": "h2h",
-          "selection": "Stade Bordelais gana",
-          "p": 0.3421325184855927,
-          "fairOdds": 2.9228440617874516
-        },
-        {
-          "market": "double_chance",
-          "selection": "Rochefort o empate",
-          "p": 0.6578674801774417,
-          "fairOdds": 1.5200629764071596
-        },
-        {
-          "market": "double_chance",
-          "selection": "Stade Bordelais o empate",
-          "p": 0.6066203714810374,
-          "fairOdds": 1.6484774448944786
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7355121456675896,
-          "fairOdds": 1.3595968549130446
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7891896915082046,
-          "fairOdds": 1.2671224811476187
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.559540669538372,
-          "fairOdds": 1.7871801898242936
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.440459330461628,
-          "fairOdds": 2.2703571722545632
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.3357188633248349,
-          "fairOdds": 2.9786827886177485
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.6642811366751651,
-          "fairOdds": 1.5053867177459868
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5893820354774353,
-          "fairOdds": 1.6966923655722543
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4106179645225647,
-          "fairOdds": 2.4353537506882432
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Rochefort gana",
-              "p": 0.3933796271819969,
-              "fairOdds": 2.542073688878022
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.26448785299544475,
-              "fairOdds": 3.7808919716899925
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Stade Bordelais gana",
-              "p": 0.3421325184855927,
-              "fairOdds": 2.9228440617874516
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Rochefort o empate",
-              "p": 0.6578674801774417,
-              "fairOdds": 1.5200629764071596
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Stade Bordelais o empate",
-              "p": 0.6066203714810374,
-              "fairOdds": 1.6484774448944786
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7355121456675896,
-              "fairOdds": 1.3595968549130446
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7891896915082046,
-              "fairOdds": 1.2671224811476187
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.559540669538372,
-              "fairOdds": 1.7871801898242936
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.440459330461628,
-              "fairOdds": 2.2703571722545632
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.3357188633248349,
-              "fairOdds": 2.9786827886177485
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.6642811366751651,
-              "fairOdds": 1.5053867177459868
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5893820354774353,
-              "fairOdds": 1.6966923655722543
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4106179645225647,
-              "fairOdds": 2.4353537506882432
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.12381780747389855
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "2.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.53"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 28 nov 2026, 18:41",
-        "Fuerza de ataque y defensa · ROC 2.00 / 2.00 · STA 1.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.52 – 1.40",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-11-28T18:41:58.164Z",
-      "publishedAt": "2026-11-28T18:41:58.164Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round 8"
-      }
-    },
     "coupe-de-france-2026-11-29-talange-oberlauterbach-q9z549": {
       "game": "coupe-de-france-2026-11-29-talange-oberlauterbach-q9z549",
       "model": {
@@ -8149,6 +5047,592 @@
         "venueCapacity": 37473
       }
     },
+    "coupe-de-france-2026-12-18-stade-reims-rouen-68dp09": {
+      "game": "coupe-de-france-2026-12-18-stade-reims-rouen-68dp09",
+      "model": {
+        "id": "pitchlab-statistical-coupe-de-france",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.4082554421183024,
+        "away": 1.1212603040316418,
+        "total": 2.5295157461499445
+      },
+      "x12": [
+        0.425312427897554,
+        0.2849872338676339,
+        0.2897003378414564
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Stade de Reims gana",
+          "p": 0.425312427897554,
+          "fairOdds": 2.351212742461578
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.2849872338676339,
+          "fairOdds": 3.50892910685418
+        },
+        {
+          "market": "h2h",
+          "selection": "Rouen gana",
+          "p": 0.2897003378414564,
+          "fairOdds": 3.4518427125454982
+        },
+        {
+          "market": "double_chance",
+          "selection": "Stade de Reims o empate",
+          "p": 0.710299661765188,
+          "fairOdds": 1.4078565059637909
+        },
+        {
+          "market": "double_chance",
+          "selection": "Rouen o empate",
+          "p": 0.5746875717090902,
+          "fairOdds": 1.740075911205202
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.7150127657390104,
+          "fairOdds": 1.3985764281654993
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.7187060488758603,
+          "fairOdds": 1.3913894304411603
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.46373548269792686,
+          "fairOdds": 2.156401736141013
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.5362645173020731,
+          "fairOdds": 1.8647513824538735
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.24875146204731047,
+          "fairOdds": 4.020076874200676
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.7512485379526895,
+          "fairOdds": 1.3311173992101344
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.5092591859339107,
+          "fairOdds": 1.9636366463692523
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.49074081406608927,
+          "fairOdds": 2.0377355445828633
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Stade de Reims gana",
+              "p": 0.425312427897554,
+              "fairOdds": 2.351212742461578
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.2849872338676339,
+              "fairOdds": 3.50892910685418
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Rouen gana",
+              "p": 0.2897003378414564,
+              "fairOdds": 3.4518427125454982
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Stade de Reims o empate",
+              "p": 0.710299661765188,
+              "fairOdds": 1.4078565059637909
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Rouen o empate",
+              "p": 0.5746875717090902,
+              "fairOdds": 1.740075911205202
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.7150127657390104,
+              "fairOdds": 1.3985764281654993
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.7187060488758603,
+              "fairOdds": 1.3913894304411603
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.46373548269792686,
+              "fairOdds": 2.156401736141013
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.5362645173020731,
+              "fairOdds": 1.8647513824538735
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.24875146204731047,
+              "fairOdds": 4.020076874200676
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.7512485379526895,
+              "fairOdds": 1.3311173992101344
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.5092591859339107,
+              "fairOdds": 1.9636366463692523
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.49074081406608927,
+              "fairOdds": 2.0377355445828633
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.1359117205447007
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.67 goles/partido",
+          "detail": "3 partidos · ajustado a 1.52"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "1.00 recibidos/partido",
+          "detail": "ajustado a 1.30"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.33 goles/partido",
+          "detail": "ajustado a 1.41"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.67 recibidos/partido",
+          "detail": "ajustado a 1.19"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "3 y 3 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Coupe de France · corte 18 dic 2026, 10:00",
+        "Fuerza de ataque y defensa · STA 1.67 / 0.67 · ROU 1.33 / 1.00",
+        "Ajuste por localía y tamaño de muestra (3 partidos)",
+        "Proyección de goles 1.41 – 1.12",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-18T16:00:00.000Z",
+      "publishedAt": "2026-12-18T16:00:00.000Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 7,
+          "windSpeedKmh": 35
+        },
+        "travelDistanceKm": 287,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
+        "penaltyShootout": {
+          "home": 5,
+          "away": 3
+        },
+        "stageName": "Round of 64"
+      }
+    },
+    "coupe-de-france-2026-12-18-nimes-olympiqu-cannes-1oabw5": {
+      "game": "coupe-de-france-2026-12-18-nimes-olympiqu-cannes-1oabw5",
+      "model": {
+        "id": "pitchlab-statistical-coupe-de-france",
+        "version": "1.0.0",
+        "status": "reference",
+        "label": "Modelo PitchLab · en validación"
+      },
+      "projection": {
+        "home": 1.2037078804782,
+        "away": 1.0081747305589601,
+        "total": 2.21188261103716
+      },
+      "x12": [
+        0.3941106708420855,
+        0.30981294356920636,
+        0.2960763855335334
+      ],
+      "probabilities": [
+        {
+          "market": "h2h",
+          "selection": "Nîmes Olympique gana",
+          "p": 0.3941106708420855,
+          "fairOdds": 2.5373583462313447
+        },
+        {
+          "market": "h2h",
+          "selection": "Empate",
+          "p": 0.30981294356920636,
+          "fairOdds": 3.2277541037487962
+        },
+        {
+          "market": "h2h",
+          "selection": "Cannes gana",
+          "p": 0.2960763855335334,
+          "fairOdds": 3.377506781562425
+        },
+        {
+          "market": "double_chance",
+          "selection": "Nîmes Olympique o empate",
+          "p": 0.7039236144112919,
+          "fairOdds": 1.4206086847027057
+        },
+        {
+          "market": "double_chance",
+          "selection": "Cannes o empate",
+          "p": 0.6058893291027397,
+          "fairOdds": 1.6504664333351076
+        },
+        {
+          "market": "double_chance",
+          "selection": "Sin empate",
+          "p": 0.690187056375619,
+          "fairOdds": 1.4488825757633048
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 1.5",
+          "line": 1.5,
+          "p": 0.6483171003348407,
+          "fairOdds": 1.5424550725000516
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 2.5",
+          "line": 2.5,
+          "p": 0.3804707454113001,
+          "fairOdds": 2.6283229711103555
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 2.5",
+          "line": 2.5,
+          "p": 0.6195292545886999,
+          "fairOdds": 1.614128780187937
+        },
+        {
+          "market": "totals",
+          "selection": "Más de 3.5",
+          "line": 3.5,
+          "p": 0.1829891804496111,
+          "fairOdds": 5.464803971158095
+        },
+        {
+          "market": "totals",
+          "selection": "Menos de 3.5",
+          "line": 3.5,
+          "p": 0.8170108195503889,
+          "fairOdds": 1.22397399896162
+        },
+        {
+          "market": "btts",
+          "selection": "Sí",
+          "p": 0.4445304470291798,
+          "fairOdds": 2.249564696148604
+        },
+        {
+          "market": "btts",
+          "selection": "No",
+          "p": 0.5554695529708202,
+          "fairOdds": 1.800278691517286
+        }
+      ],
+      "marketGroups": [
+        {
+          "group": "Resultado",
+          "rows": [
+            {
+              "market": "h2h",
+              "selection": "home",
+              "label": "Nîmes Olympique gana",
+              "p": 0.3941106708420855,
+              "fairOdds": 2.5373583462313447
+            },
+            {
+              "market": "h2h",
+              "selection": "draw",
+              "label": "Empate",
+              "p": 0.30981294356920636,
+              "fairOdds": 3.2277541037487962
+            },
+            {
+              "market": "h2h",
+              "selection": "away",
+              "label": "Cannes gana",
+              "p": 0.2960763855335334,
+              "fairOdds": 3.377506781562425
+            }
+          ]
+        },
+        {
+          "group": "Doble oportunidad",
+          "rows": [
+            {
+              "market": "double_chance",
+              "selection": "1x",
+              "label": "Nîmes Olympique o empate",
+              "p": 0.7039236144112919,
+              "fairOdds": 1.4206086847027057
+            },
+            {
+              "market": "double_chance",
+              "selection": "x2",
+              "label": "Cannes o empate",
+              "p": 0.6058893291027397,
+              "fairOdds": 1.6504664333351076
+            },
+            {
+              "market": "double_chance",
+              "selection": "12",
+              "label": "Sin empate",
+              "p": 0.690187056375619,
+              "fairOdds": 1.4488825757633048
+            }
+          ]
+        },
+        {
+          "group": "Goles totales",
+          "rows": [
+            {
+              "market": "totals",
+              "selection": "over_1.5",
+              "label": "Más de 1.5",
+              "line": 1.5,
+              "p": 0.6483171003348407,
+              "fairOdds": 1.5424550725000516
+            },
+            {
+              "market": "totals",
+              "selection": "over_2.5",
+              "label": "Más de 2.5",
+              "line": 2.5,
+              "p": 0.3804707454113001,
+              "fairOdds": 2.6283229711103555
+            },
+            {
+              "market": "totals",
+              "selection": "under_2.5",
+              "label": "Menos de 2.5",
+              "line": 2.5,
+              "p": 0.6195292545886999,
+              "fairOdds": 1.614128780187937
+            },
+            {
+              "market": "totals",
+              "selection": "over_3.5",
+              "label": "Más de 3.5",
+              "line": 3.5,
+              "p": 0.1829891804496111,
+              "fairOdds": 5.464803971158095
+            },
+            {
+              "market": "totals",
+              "selection": "under_3.5",
+              "label": "Menos de 3.5",
+              "line": 3.5,
+              "p": 0.8170108195503889,
+              "fairOdds": 1.22397399896162
+            }
+          ]
+        },
+        {
+          "group": "Ambos anotan",
+          "rows": [
+            {
+              "market": "btts",
+              "selection": "yes",
+              "label": "Sí",
+              "p": 0.4445304470291798,
+              "fairOdds": 2.249564696148604
+            },
+            {
+              "market": "btts",
+              "selection": "no",
+              "label": "No",
+              "p": 0.5554695529708202,
+              "fairOdds": 1.800278691517286
+            }
+          ]
+        }
+      ],
+      "mostLikelyScore": {
+        "home": 1,
+        "away": 1,
+        "p": 0.14350672536801787
+      },
+      "factors": [
+        {
+          "key": "home_attack",
+          "label": "Ataque local",
+          "value": "1.33 goles/partido",
+          "detail": "3 partidos · ajustado a 1.41"
+        },
+        {
+          "key": "away_defense",
+          "label": "Defensa visitante",
+          "value": "0.67 recibidos/partido",
+          "detail": "ajustado a 1.19"
+        },
+        {
+          "key": "away_attack",
+          "label": "Ataque visitante",
+          "value": "1.33 goles/partido",
+          "detail": "ajustado a 1.41"
+        },
+        {
+          "key": "home_defense",
+          "label": "Defensa local",
+          "value": "0.33 recibidos/partido",
+          "detail": "ajustado a 1.08"
+        },
+        {
+          "key": "home_advantage",
+          "label": "Localía",
+          "value": "Incluida",
+          "detail": "Ajuste del modelo PitchLab"
+        },
+        {
+          "key": "sample_size",
+          "label": "Muestra",
+          "value": "3 y 3 partidos",
+          "detail": "Temporada actual"
+        }
+      ],
+      "steps": [
+        "Sincronizando Coupe de France · corte 18 dic 2026, 10:00",
+        "Fuerza de ataque y defensa · NIM 1.33 / 0.33 · CAN 1.33 / 0.67",
+        "Ajuste por localía y tamaño de muestra (3 partidos)",
+        "Proyección de goles 1.20 – 1.01",
+        "Evaluando 196 marcadores posibles",
+        "13 mercados listos · marcador más probable 1–1"
+      ],
+      "inputsAsOf": "2026-12-18T16:00:00.000Z",
+      "publishedAt": "2026-12-18T16:00:00.000Z",
+      "source": "pitchlab-football-v2",
+      "matchContext": {
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 11,
+          "windSpeedKmh": 17
+        },
+        "travelDistanceKm": 582,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
+        "penaltyShootout": {
+          "home": 8,
+          "away": 7
+        },
+        "stageName": "Round of 64"
+      }
+    },
     "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5": {
       "game": "coupe-de-france-2026-12-18-ogc-nice-toulouse-dwknh5",
       "model": {
@@ -8425,10 +5909,24 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "referee": "Jeremie Pignard",
+        "refereeStats": {
+          "country": "France",
+          "matches": 72,
+          "avgYellow": 4.15,
+          "avgRed": 0.26,
+          "avgFouls": 22.5,
+          "avgGoals": 2.99
+        },
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 6,
           "windSpeedKmh": 18
+        },
+        "travelDistanceKm": 464,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
         },
         "stageName": "Round of 64"
       }
@@ -8709,6 +6207,13 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 4
+        },
         "stageName": "Round of 64"
       }
     },
@@ -8989,9 +6494,14 @@
       "source": "pitchlab-football-v2",
       "matchContext": {
         "weather": {
-          "description": "unknown",
+          "description": "cloudy",
           "temperatureC": 2,
           "windSpeedKmh": 7
+        },
+        "travelDistanceKm": 410,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
         },
         "stageName": "Round of 64"
       }
@@ -9272,6 +6782,16 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 11,
+          "windSpeedKmh": 31
+        },
+        "travelDistanceKm": 448,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
         "stageName": "Round of 64"
       }
     },
@@ -9551,6 +7071,13 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 3
+        },
         "stageName": "Round of 64"
       }
     },
@@ -9830,6 +7357,15 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 7,
+          "windSpeedKmh": 33
+        },
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Round of 64"
       }
     },
@@ -10109,6 +7645,13 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Round of 64"
       }
     },
@@ -10388,6 +7931,13 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "cloudy"
+        },
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
         "stageName": "Round of 64"
       }
     },
@@ -10667,289 +8217,9 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
-        "stageName": "Round of 64"
-      }
-    },
-    "coupe-de-france-2026-12-19-stade-reims-rouen-w1ypf0": {
-      "game": "coupe-de-france-2026-12-19-stade-reims-rouen-w1ypf0",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2663348600216617,
-        "away": 0.9687598057734964,
-        "total": 2.2350946657951583
-      },
-      "x12": [
-        0.42139532618794595,
-        0.3054035586475998,
-        0.27320111506522277
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Stade de Reims gana",
-          "p": 0.42139532618794595,
-          "fairOdds": 2.373068560219368
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.3054035586475998,
-          "fairOdds": 3.274356082909576
-        },
-        {
-          "market": "h2h",
-          "selection": "Rouen gana",
-          "p": 0.27320111506522277,
-          "fairOdds": 3.6603071688095588
-        },
-        {
-          "market": "double_chance",
-          "selection": "Stade de Reims o empate",
-          "p": 0.7267988848355458,
-          "fairOdds": 1.3758964424199303
-        },
-        {
-          "market": "double_chance",
-          "selection": "Rouen o empate",
-          "p": 0.5786046737128225,
-          "fairOdds": 1.7282957525786036
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6945964412531687,
-          "fairOdds": 1.4396848883876112
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.6539030965195385,
-          "fairOdds": 1.5292785816776144
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.38668087593233746,
-          "fairOdds": 2.5861118618521566
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.6133191240676625,
-          "fairOdds": 1.6304725562245441
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.1875918893268742,
-          "fairOdds": 5.330720872785309
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.8124081106731258,
-          "fairOdds": 1.2309084398128962
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.44556573795800064,
-          "fairOdds": 2.244337736969939
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5544342620419993,
-          "fairOdds": 1.803640338381989
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Stade de Reims gana",
-              "p": 0.42139532618794595,
-              "fairOdds": 2.373068560219368
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.3054035586475998,
-              "fairOdds": 3.274356082909576
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Rouen gana",
-              "p": 0.27320111506522277,
-              "fairOdds": 3.6603071688095588
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Stade de Reims o empate",
-              "p": 0.7267988848355458,
-              "fairOdds": 1.3758964424199303
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Rouen o empate",
-              "p": 0.5786046737128225,
-              "fairOdds": 1.7282957525786036
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6945964412531687,
-              "fairOdds": 1.4396848883876112
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.6539030965195385,
-              "fairOdds": 1.5292785816776144
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.38668087593233746,
-              "fairOdds": 2.5861118618521566
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.6133191240676625,
-              "fairOdds": 1.6304725562245441
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.1875918893268742,
-              "fairOdds": 5.330720872785309
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.8124081106731258,
-              "fairOdds": 1.2309084398128962
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.44556573795800064,
-              "fairOdds": 2.244337736969939
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5544342620419993,
-              "fairOdds": 1.803640338381989
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.14174219355660087
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.46"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.21"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "ajustado a 1.34"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.09"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · STA 1.50 / 0.00 · ROU 1.00 / 0.50",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.27 – 0.97",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "weather": {
-          "description": "rain",
-          "temperatureC": 7,
-          "windSpeedKmh": 35
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
         },
         "stageName": "Round of 64"
       }
@@ -11230,6 +8500,16 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "description": "clear",
+          "temperatureC": 11,
+          "windSpeedKmh": 81
+        },
+        "travelDistanceKm": 331,
+        "halfTimeScore": {
+          "home": 2,
+          "away": 0
+        },
         "stageName": "Round of 64"
       }
     },
@@ -11514,6 +8794,10 @@
           "temperatureC": 10,
           "windSpeedKmh": 7
         },
+        "halfTimeScore": {
+          "home": 1,
+          "away": 1
+        },
         "stageName": "Round of 64"
       }
     },
@@ -11793,285 +9077,10 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
-        "stageName": "Round of 64"
-      }
-    },
-    "coupe-de-france-2026-12-19-nimes-olympiqu-cannes-cwj712": {
-      "game": "coupe-de-france-2026-12-19-nimes-olympiqu-cannes-cwj712",
-      "model": {
-        "id": "pitchlab-statistical-coupe-de-france",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2697596070905734,
-        "away": 1.056441007025989,
-        "total": 2.3262006141165625
-      },
-      "x12": [
-        0.40197765898516064,
-        0.3007036847207455,
-        0.29731865618520387
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Nîmes Olympique gana",
-          "p": 0.40197765898516064,
-          "fairOdds": 2.487700442170384
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
         },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.3007036847207455,
-          "fairOdds": 3.325532911007293
-        },
-        {
-          "market": "h2h",
-          "selection": "Cannes gana",
-          "p": 0.29731865618520387,
-          "fairOdds": 3.363394725479609
-        },
-        {
-          "market": "double_chance",
-          "selection": "Nîmes Olympique o empate",
-          "p": 0.7026813437059061,
-          "fairOdds": 1.4231201795198523
-        },
-        {
-          "market": "double_chance",
-          "selection": "Cannes o empate",
-          "p": 0.5980223409059493,
-          "fairOdds": 1.6721783311390863
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.6992963151703645,
-          "fairOdds": 1.430008965164327
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.675142910583682,
-          "fairOdds": 1.4811678895294462
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.41089701768365294,
-          "fairOdds": 2.433699824927651
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5891029823163471,
-          "fairOdds": 1.697496074570884
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.20600069823637723,
-          "fairOdds": 4.854352478225786
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.7939993017636228,
-          "fairOdds": 1.2594469513749076
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.46907593358244143,
-          "fairOdds": 2.1318510040853487
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.5309240664175585,
-          "fairOdds": 1.8835085151584088
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Nîmes Olympique gana",
-              "p": 0.40197765898516064,
-              "fairOdds": 2.487700442170384
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.3007036847207455,
-              "fairOdds": 3.325532911007293
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Cannes gana",
-              "p": 0.29731865618520387,
-              "fairOdds": 3.363394725479609
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Nîmes Olympique o empate",
-              "p": 0.7026813437059061,
-              "fairOdds": 1.4231201795198523
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Cannes o empate",
-              "p": 0.5980223409059493,
-              "fairOdds": 1.6721783311390863
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.6992963151703645,
-              "fairOdds": 1.430008965164327
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.675142910583682,
-              "fairOdds": 1.4811678895294462
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.41089701768365294,
-              "fairOdds": 2.433699824927651
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5891029823163471,
-              "fairOdds": 1.697496074570884
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.20600069823637723,
-              "fairOdds": 4.854352478225786
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.7939993017636228,
-              "fairOdds": 1.2594469513749076
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.46907593358244143,
-              "fairOdds": 2.1318510040853487
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.5309240664175585,
-              "fairOdds": 1.8835085151584088
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.14149282671359226
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.46"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.21"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.50 goles/partido",
-          "detail": "ajustado a 1.46"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "0.00 recibidos/partido",
-          "detail": "ajustado a 1.09"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coupe de France · corte 8 dic 2026, 00:20",
-        "Fuerza de ataque y defensa · NIM 1.50 / 0.00 · CAN 1.50 / 0.50",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.27 – 1.06",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-12-08T00:20:18.371Z",
-      "publishedAt": "2026-12-08T00:20:18.371Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
         "stageName": "Round of 64"
       }
     },
@@ -12351,6 +9360,10 @@
       "publishedAt": "2026-12-08T00:20:18.371Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
         "stageName": "Round of 64"
       }
     },
@@ -14304,6 +11317,11 @@
       "publishedAt": "2026-12-02T08:29:59.019Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "temperatureC": 8,
+          "windSpeedKmh": 30
+        },
+        "travelDistanceKm": 42,
         "stageName": "Round of 64"
       }
     },
@@ -14587,6 +11605,7 @@
           "temperatureC": 8,
           "windSpeedKmh": 77
         },
+        "travelDistanceKm": 362,
         "stageName": "Round of 64",
         "venueCity": "Issy-les-Moulineaux",
         "venueCountry": "France",
@@ -14873,6 +11892,7 @@
           "temperatureC": 8,
           "windSpeedKmh": 28
         },
+        "travelDistanceKm": 339,
         "stageName": "Round of 64",
         "venueCity": "Lyon",
         "venueCountry": "France",
@@ -16832,8 +13852,8 @@
         "stageName": "Round of 64"
       }
     },
-    "coupe-de-france-2026-12-20-reipertswiller-lens-2oy4d7": {
-      "game": "coupe-de-france-2026-12-20-reipertswiller-lens-2oy4d7",
+    "coupe-de-france-2026-12-20-lens-reipertswiller-qc31mg": {
+      "game": "coupe-de-france-2026-12-20-lens-reipertswiller-qc31mg",
       "model": {
         "id": "pitchlab-statistical-coupe-de-france",
         "version": "1.0.0",
@@ -16841,98 +13861,98 @@
         "label": "Modelo PitchLab · en validación"
       },
       "projection": {
-        "home": 1.9403910400424451,
-        "away": 1.2263153152613757,
-        "total": 3.1667063553038206
+        "home": 1.3187797349298656,
+        "away": 1.8043432022607981,
+        "total": 3.1231229371906637
       },
       "x12": [
-        0.5321234962465597,
-        0.23647584717499373,
-        0.23140063624146687
+        0.27255689967550456,
+        0.24701016625792904,
+        0.48043292559453576
       ],
       "probabilities": [
         {
           "market": "h2h",
-          "selection": "US Reipertswiller gana",
-          "p": 0.5321234962465597,
-          "fairOdds": 1.8792630038960907
+          "selection": "RC Lens gana",
+          "p": 0.27255689967550456,
+          "fairOdds": 3.6689586695128993
         },
         {
           "market": "h2h",
           "selection": "Empate",
-          "p": 0.23647584717499373,
-          "fairOdds": 4.228761676705162
+          "p": 0.24701016625792904,
+          "fairOdds": 4.048416367429168
         },
         {
           "market": "h2h",
-          "selection": "RC Lens gana",
-          "p": 0.23140063624146687,
-          "fairOdds": 4.321509293330113
-        },
-        {
-          "market": "double_chance",
-          "selection": "US Reipertswiller o empate",
-          "p": 0.7685993434215534,
-          "fairOdds": 1.3010679862779044
+          "selection": "US Reipertswiller gana",
+          "p": 0.48043292559453576,
+          "fairOdds": 2.081456009207737
         },
         {
           "market": "double_chance",
           "selection": "RC Lens o empate",
-          "p": 0.4678764834164606,
-          "fairOdds": 2.137316226491965
+          "p": 0.5195670659334336,
+          "fairOdds": 1.9246793447222057
+        },
+        {
+          "market": "double_chance",
+          "selection": "US Reipertswiller o empate",
+          "p": 0.7274430918524648,
+          "fairOdds": 1.37467797990006
         },
         {
           "market": "double_chance",
           "selection": "Sin empate",
-          "p": 0.7635241324880266,
-          "fairOdds": 1.3097162976910643
+          "p": 0.7529898252700403,
+          "fairOdds": 1.328039193147631
         },
         {
           "market": "totals",
           "selection": "Más de 1.5",
           "line": 1.5,
-          "p": 0.8244059486398578,
-          "fairOdds": 1.2129946437793724
+          "p": 0.8185022580675576,
+          "fairOdds": 1.2217437278193335
         },
         {
           "market": "totals",
           "selection": "Más de 2.5",
           "line": 2.5,
-          "p": 0.6131044896666976,
-          "fairOdds": 1.631043348815845
+          "p": 0.6038215068655959,
+          "fairOdds": 1.656118552634776
         },
         {
           "market": "totals",
           "selection": "Menos de 2.5",
           "line": 2.5,
-          "p": 0.3868955103333024,
-          "fairOdds": 2.5846771887803013
+          "p": 0.3961784931344041,
+          "fairOdds": 2.5241148051435203
         },
         {
           "market": "totals",
           "selection": "Más de 3.5",
           "line": 3.5,
-          "p": 0.39006126532827223,
-          "fairOdds": 2.563699830995545
+          "p": 0.3803300474482062,
+          "fairOdds": 2.6292952836869437
         },
         {
           "market": "totals",
           "selection": "Menos de 3.5",
           "line": 3.5,
-          "p": 0.6099387346717278,
-          "fairOdds": 1.6395089263156983
+          "p": 0.6196699525517938,
+          "fairOdds": 1.6137622872982809
         },
         {
           "market": "btts",
           "selection": "Sí",
-          "p": 0.6051228338118994,
-          "fairOdds": 1.6525570415193538
+          "p": 0.6119754881336682,
+          "fairOdds": 1.6340523752833367
         },
         {
           "market": "btts",
           "selection": "No",
-          "p": 0.39487716618810065,
-          "fairOdds": 2.5324330845801493
+          "p": 0.3880245118663318,
+          "fairOdds": 2.5771567759731733
         }
       ],
       "marketGroups": [
@@ -16942,23 +13962,23 @@
             {
               "market": "h2h",
               "selection": "home",
-              "label": "US Reipertswiller gana",
-              "p": 0.5321234962465597,
-              "fairOdds": 1.8792630038960907
+              "label": "RC Lens gana",
+              "p": 0.27255689967550456,
+              "fairOdds": 3.6689586695128993
             },
             {
               "market": "h2h",
               "selection": "draw",
               "label": "Empate",
-              "p": 0.23647584717499373,
-              "fairOdds": 4.228761676705162
+              "p": 0.24701016625792904,
+              "fairOdds": 4.048416367429168
             },
             {
               "market": "h2h",
               "selection": "away",
-              "label": "RC Lens gana",
-              "p": 0.23140063624146687,
-              "fairOdds": 4.321509293330113
+              "label": "US Reipertswiller gana",
+              "p": 0.48043292559453576,
+              "fairOdds": 2.081456009207737
             }
           ]
         },
@@ -16968,23 +13988,23 @@
             {
               "market": "double_chance",
               "selection": "1x",
-              "label": "US Reipertswiller o empate",
-              "p": 0.7685993434215534,
-              "fairOdds": 1.3010679862779044
+              "label": "RC Lens o empate",
+              "p": 0.5195670659334336,
+              "fairOdds": 1.9246793447222057
             },
             {
               "market": "double_chance",
               "selection": "x2",
-              "label": "RC Lens o empate",
-              "p": 0.4678764834164606,
-              "fairOdds": 2.137316226491965
+              "label": "US Reipertswiller o empate",
+              "p": 0.7274430918524648,
+              "fairOdds": 1.37467797990006
             },
             {
               "market": "double_chance",
               "selection": "12",
               "label": "Sin empate",
-              "p": 0.7635241324880266,
-              "fairOdds": 1.3097162976910643
+              "p": 0.7529898252700403,
+              "fairOdds": 1.328039193147631
             }
           ]
         },
@@ -16996,40 +14016,40 @@
               "selection": "over_1.5",
               "label": "Más de 1.5",
               "line": 1.5,
-              "p": 0.8244059486398578,
-              "fairOdds": 1.2129946437793724
+              "p": 0.8185022580675576,
+              "fairOdds": 1.2217437278193335
             },
             {
               "market": "totals",
               "selection": "over_2.5",
               "label": "Más de 2.5",
               "line": 2.5,
-              "p": 0.6131044896666976,
-              "fairOdds": 1.631043348815845
+              "p": 0.6038215068655959,
+              "fairOdds": 1.656118552634776
             },
             {
               "market": "totals",
               "selection": "under_2.5",
               "label": "Menos de 2.5",
               "line": 2.5,
-              "p": 0.3868955103333024,
-              "fairOdds": 2.5846771887803013
+              "p": 0.3961784931344041,
+              "fairOdds": 2.5241148051435203
             },
             {
               "market": "totals",
               "selection": "over_3.5",
               "label": "Más de 3.5",
               "line": 3.5,
-              "p": 0.39006126532827223,
-              "fairOdds": 2.563699830995545
+              "p": 0.3803300474482062,
+              "fairOdds": 2.6292952836869437
             },
             {
               "market": "totals",
               "selection": "under_3.5",
               "label": "Menos de 3.5",
               "line": 3.5,
-              "p": 0.6099387346717278,
-              "fairOdds": 1.6395089263156983
+              "p": 0.6196699525517938,
+              "fairOdds": 1.6137622872982809
             }
           ]
         },
@@ -17040,15 +14060,15 @@
               "market": "btts",
               "selection": "yes",
               "label": "Sí",
-              "p": 0.6051228338118994,
-              "fairOdds": 1.6525570415193538
+              "p": 0.6119754881336682,
+              "fairOdds": 1.6340523752833367
             },
             {
               "market": "btts",
               "selection": "no",
               "label": "No",
-              "p": 0.39487716618810065,
-              "fairOdds": 2.5324330845801493
+              "p": 0.3880245118663318,
+              "fairOdds": 2.5771567759731733
             }
           ]
         }
@@ -17056,32 +14076,32 @@
       "mostLikelyScore": {
         "home": 1,
         "away": 1,
-        "p": 0.10830090163498078
+        "p": 0.11312539541911014
       },
       "factors": [
         {
           "key": "home_attack",
           "label": "Ataque local",
-          "value": "3.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.96"
+          "value": "1.45 goles/partido",
+          "detail": "0 partidos · ajustado a 1.45"
         },
         {
           "key": "away_defense",
           "label": "Defensa visitante",
-          "value": "1.45 recibidos/partido",
-          "detail": "ajustado a 1.45"
+          "value": "0.50 recibidos/partido",
+          "detail": "ajustado a 1.21"
         },
         {
           "key": "away_attack",
           "label": "Ataque visitante",
-          "value": "1.45 goles/partido",
-          "detail": "ajustado a 1.45"
+          "value": "3.50 goles/partido",
+          "detail": "ajustado a 1.96"
         },
         {
           "key": "home_defense",
           "label": "Defensa local",
-          "value": "0.50 recibidos/partido",
-          "detail": "ajustado a 1.21"
+          "value": "1.45 recibidos/partido",
+          "detail": "ajustado a 1.45"
         },
         {
           "key": "home_advantage",
@@ -17092,40 +14112,153 @@
         {
           "key": "sample_size",
           "label": "Muestra",
-          "value": "2 y 0 partidos",
+          "value": "0 y 2 partidos",
           "detail": "Temporada actual"
         }
       ],
       "steps": [
-        "Sincronizando Coupe de France · corte 2 dic 2026, 08:29",
-        "Fuerza de ataque y defensa · REI 3.50 / 0.50 · LEN 1.45 / 1.45",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.94 – 1.23",
+        "Sincronizando Coupe de France · corte 19 dic 2026, 09:41",
+        "Fuerza de ataque y defensa · LEN 1.45 / 1.45 · REI 3.50 / 0.50",
+        "Ajuste por localía y tamaño de muestra (0 partidos)",
+        "Proyección de goles 1.32 – 1.80",
         "Evaluando 196 marcadores posibles",
         "13 mercados listos · marcador más probable 1–1"
       ],
-      "inputsAsOf": "2026-12-02T08:29:59.019Z",
-      "publishedAt": "2026-12-02T08:29:59.019Z",
+      "inputsAsOf": "2026-12-19T15:41:20.473Z",
+      "publishedAt": "2026-12-19T15:41:20.473Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "weather": {
+          "temperatureC": 6,
+          "windSpeedKmh": 43
+        },
         "stageName": "Round of 64"
       }
     }
   },
   "standings": [
     {
-      "teamId": "coupe-de-france.nantes",
-      "name": "Nantes",
-      "shortName": "Nantes",
-      "code": "NAN",
-      "played": 2,
-      "won": 2,
+      "teamId": "coupe-de-france.clermont-foot",
+      "name": "Clermont Foot",
+      "shortName": "Clermont Foot",
+      "code": "CLE",
+      "played": 3,
+      "won": 3,
       "drawn": 0,
       "lost": 0,
-      "goalsFor": 12,
-      "goalsAgainst": 2,
-      "points": 6,
+      "goalsFor": 13,
+      "goalsAgainst": 1,
+      "points": 9,
       "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.saint-etienne",
+      "name": "Saint-Étienne",
+      "shortName": "Saint-Étienne",
+      "code": "SAI",
+      "played": 3,
+      "won": 3,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 9,
+      "goalsAgainst": 2,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.aviron-bayonnais",
+      "name": "Aviron Bayonnais FC",
+      "shortName": "Aviron Bayonnais",
+      "code": "AVI",
+      "played": 3,
+      "won": 3,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 6,
+      "goalsAgainst": 0,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.versailles",
+      "name": "FC Versailles 78",
+      "shortName": "Versailles 78",
+      "code": "VER",
+      "played": 3,
+      "won": 3,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 7,
+      "goalsAgainst": 2,
+      "points": 9,
+      "form": [
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.stade-reims",
+      "name": "Stade de Reims",
+      "shortName": "Stade de Reims",
+      "code": "STA",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 2,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.nimes-olympique",
+      "name": "Nîmes Olympique",
+      "shortName": "Nîmes Olympique",
+      "code": "NIM",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 4,
+      "goalsAgainst": 1,
+      "points": 7,
+      "form": [
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.les-ulis",
+      "name": "Les Ulis",
+      "shortName": "Les Ulis",
+      "code": "LES",
+      "played": 3,
+      "won": 2,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 0,
+      "points": 7,
+      "form": [
+        "D",
         "W",
         "W"
       ]
@@ -17135,16 +14268,17 @@
       "name": "CA Pontarlier",
       "shortName": "Pontarlier",
       "code": "PON",
-      "played": 2,
+      "played": 3,
       "won": 2,
       "drawn": 0,
-      "lost": 0,
-      "goalsFor": 11,
-      "goalsAgainst": 1,
+      "lost": 1,
+      "goalsFor": 12,
+      "goalsAgainst": 3,
       "points": 6,
       "form": [
         "W",
-        "W"
+        "W",
+        "L"
       ]
     },
     {
@@ -17165,6 +14299,24 @@
       ]
     },
     {
+      "teamId": "coupe-de-france.nantes",
+      "name": "Nantes",
+      "shortName": "Nantes",
+      "code": "NAN",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 12,
+      "goalsAgainst": 5,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
       "teamId": "coupe-de-france.bourg-en-bresse",
       "name": "Bourg-en-Bresse",
       "shortName": "Bourg-en-Bresse",
@@ -17175,23 +14327,6 @@
       "lost": 0,
       "goalsFor": 8,
       "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.clermont-foot",
-      "name": "Clermont Foot",
-      "shortName": "Clermont Foot",
-      "code": "CLE",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 0,
       "points": 6,
       "form": [
         "W",
@@ -17220,23 +14355,6 @@
       "name": "Montpellier",
       "shortName": "Montpellier",
       "code": "MON",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.saint-etienne",
-      "name": "Saint-Étienne",
-      "shortName": "Saint-Étienne",
-      "code": "SAI",
       "played": 2,
       "won": 2,
       "drawn": 0,
@@ -17305,23 +14423,6 @@
       "name": "Quevilly - Rouen Métropole",
       "shortName": "Quevilly - Rouen Métro",
       "code": "QUE",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 6,
-      "goalsAgainst": 1,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.oberlauterbach-eberbach",
-      "name": "US Oberlauterbach Eberbach",
-      "shortName": "US Oberlauterbach Eber",
-      "code": "OBE",
       "played": 2,
       "won": 2,
       "drawn": 0,
@@ -17454,74 +14555,6 @@
       ]
     },
     {
-      "teamId": "coupe-de-france.aviron-bayonnais",
-      "name": "Aviron Bayonnais FC",
-      "shortName": "Aviron Bayonnais",
-      "code": "AVI",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.nimes-olympique",
-      "name": "Nîmes Olympique",
-      "shortName": "Nîmes Olympique",
-      "code": "NIM",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.red-star",
-      "name": "Red Star FC",
-      "shortName": "Red Star",
-      "code": "RED",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.stade-reims",
-      "name": "Stade de Reims",
-      "shortName": "Stade de Reims",
-      "code": "STA",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 0,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
       "teamId": "coupe-de-france.saint-pierre-milizac",
       "name": "Saint-Pierre Milizac",
       "shortName": "Saint-Pierre Milizac",
@@ -17543,23 +14576,6 @@
       "name": "FC Chambly Oise",
       "shortName": "Chambly Oise",
       "code": "CHA",
-      "played": 2,
-      "won": 2,
-      "drawn": 0,
-      "lost": 0,
-      "goalsFor": 4,
-      "goalsAgainst": 2,
-      "points": 6,
-      "form": [
-        "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.versailles",
-      "name": "FC Versailles 78",
-      "shortName": "Versailles 78",
-      "code": "VER",
       "played": 2,
       "won": 2,
       "drawn": 0,
@@ -17611,16 +14627,89 @@
       "name": "AS Saint-Ouen L'Aumône",
       "shortName": "Saint-Ouen L'Aumône",
       "code": "SAI",
-      "played": 2,
+      "played": 3,
       "won": 2,
       "drawn": 0,
-      "lost": 0,
+      "lost": 1,
       "goalsFor": 3,
-      "goalsAgainst": 1,
+      "goalsAgainst": 2,
       "points": 6,
       "form": [
         "W",
-        "W"
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.red-star",
+      "name": "Red Star FC",
+      "shortName": "Red Star",
+      "code": "RED",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 4,
+      "goalsAgainst": 6,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.oberlauterbach-eberbach",
+      "name": "US Oberlauterbach Eberbach",
+      "shortName": "US Oberlauterbach Eber",
+      "code": "OBE",
+      "played": 3,
+      "won": 2,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 6,
+      "goalsAgainst": 9,
+      "points": 6,
+      "form": [
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.cannes",
+      "name": "AS Cannes",
+      "shortName": "Cannes",
+      "code": "CAN",
+      "played": 3,
+      "won": 1,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 4,
+      "goalsAgainst": 2,
+      "points": 5,
+      "form": [
+        "W",
+        "D",
+        "D"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.rouen",
+      "name": "FC Rouen",
+      "shortName": "Rouen",
+      "code": "ROU",
+      "played": 3,
+      "won": 1,
+      "drawn": 2,
+      "lost": 0,
+      "goalsFor": 4,
+      "goalsAgainst": 3,
+      "points": 5,
+      "form": [
+        "D",
+        "W",
+        "D"
       ]
     },
     {
@@ -17709,23 +14798,6 @@
       ]
     },
     {
-      "teamId": "coupe-de-france.stade-bordelais",
-      "name": "Stade Bordelais",
-      "shortName": "Stade Bordelais",
-      "code": "STA",
-      "played": 2,
-      "won": 1,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 5,
-      "goalsAgainst": 2,
-      "points": 4,
-      "form": [
-        "D",
-        "W"
-      ]
-    },
-    {
       "teamId": "coupe-de-france.racing-besancon",
       "name": "Racing Besançon",
       "shortName": "Racing Besançon",
@@ -17774,23 +14846,6 @@
       "form": [
         "D",
         "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.cannes",
-      "name": "AS Cannes",
-      "shortName": "Cannes",
-      "code": "CAN",
-      "played": 2,
-      "won": 1,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 3,
-      "goalsAgainst": 1,
-      "points": 4,
-      "form": [
-        "W",
-        "D"
       ]
     },
     {
@@ -17896,40 +14951,6 @@
       ]
     },
     {
-      "teamId": "coupe-de-france.rouen",
-      "name": "FC Rouen",
-      "shortName": "Rouen",
-      "code": "ROU",
-      "played": 2,
-      "won": 1,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 2,
-      "goalsAgainst": 1,
-      "points": 4,
-      "form": [
-        "D",
-        "W"
-      ]
-    },
-    {
-      "teamId": "coupe-de-france.les-ulis",
-      "name": "Les Ulis",
-      "shortName": "Les Ulis",
-      "code": "LES",
-      "played": 2,
-      "won": 1,
-      "drawn": 1,
-      "lost": 0,
-      "goalsFor": 1,
-      "goalsAgainst": 0,
-      "points": 4,
-      "form": [
-        "D",
-        "W"
-      ]
-    },
-    {
       "teamId": "coupe-de-france.sr-saint-die-kellermann",
       "name": "SR Saint-Die Kellermann",
       "shortName": "SR Saint-Die Kellerman",
@@ -17947,6 +14968,40 @@
       ]
     },
     {
+      "teamId": "coupe-de-france.stade-bordelais",
+      "name": "Stade Bordelais",
+      "shortName": "Stade Bordelais",
+      "code": "STA",
+      "played": 3,
+      "won": 1,
+      "drawn": 1,
+      "lost": 1,
+      "goalsFor": 6,
+      "goalsAgainst": 7,
+      "points": 4,
+      "form": [
+        "D",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.strasbourg",
+      "name": "RC Strasbourg",
+      "shortName": "RC Strasbourg",
+      "code": "STR",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 8,
+      "goalsAgainst": 0,
+      "points": 3,
+      "form": [
+        "W"
+      ]
+    },
+    {
       "teamId": "coupe-de-france.vannes",
       "name": "Vannes",
       "shortName": "Vannes",
@@ -17961,6 +15016,22 @@
       "form": [
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.lorient",
+      "name": "Lorient",
+      "shortName": "Lorient",
+      "code": "LOR",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 5,
+      "goalsAgainst": 1,
+      "points": 3,
+      "form": [
+        "W"
       ]
     },
     {
@@ -18080,6 +15151,22 @@
       "form": [
         "W",
         "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.ogc-nice",
+      "name": "OGC Nice",
+      "shortName": "OGC Nice",
+      "code": "OGC",
+      "played": 1,
+      "won": 1,
+      "drawn": 0,
+      "lost": 0,
+      "goalsFor": 3,
+      "goalsAgainst": 1,
+      "points": 3,
+      "form": [
+        "W"
       ]
     },
     {
@@ -19412,6 +16499,22 @@
       ]
     },
     {
+      "teamId": "coupe-de-france.toulouse",
+      "name": "Toulouse",
+      "shortName": "Toulouse",
+      "code": "TOU",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 1,
+      "goalsAgainst": 3,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
       "teamId": "coupe-de-france.st-philbert-grandlieu",
       "name": "US St. Philbert de Grandlieu",
       "shortName": "US St. Philbert de Gra",
@@ -19710,6 +16813,22 @@
       "lost": 1,
       "goalsFor": 1,
       "goalsAgainst": 4,
+      "points": 0,
+      "form": [
+        "L"
+      ]
+    },
+    {
+      "teamId": "coupe-de-france.angers",
+      "name": "Angers",
+      "shortName": "Angers",
+      "code": "ANG",
+      "played": 1,
+      "won": 0,
+      "drawn": 0,
+      "lost": 1,
+      "goalsFor": 0,
+      "goalsAgainst": 3,
       "points": 0,
       "form": [
         "L"

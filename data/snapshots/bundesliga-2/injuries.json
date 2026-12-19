@@ -1,45 +1,63 @@
 {
   "schemaVersion": 1,
   "league": "bundesliga-2",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "bundesliga-2.karlsruher",
-      "player": "Moritz Broschinski",
-      "position": "Delantero",
+      "teamId": "bundesliga-2.st-pauli",
+      "player": "Arkadiusz Pyrka",
+      "position": "Mediocampista",
       "status": "Baja",
-      "detail": "Ankle Injury",
-      "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
-      "teamId": "bundesliga-2.nurnberg",
-      "player": "Finn Ole Becker",
+      "teamId": "bundesliga-2.heidenheim",
+      "player": "Jonas Föhrenbach",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Shin Injury",
+      "injuryType": "Shin Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "bundesliga-2.heidenheim",
+      "player": "Thomas Dähne",
+      "position": "Portero",
+      "status": "Baja",
+      "detail": "Abdominal Injury",
+      "injuryType": "Abdominal Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "bundesliga-2.darmstadt",
+      "player": "Fabian Nürnberger",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "bundesliga-2.darmstadt",
+      "player": "Lance Duijvestijn",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
-      "teamId": "bundesliga-2.nurnberg",
-      "player": "Mohamed Ali Zoma",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Dislocated Shoulder",
-      "injuryType": "Dislocated Shoulder",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "bundesliga-2.bochum",
-      "player": "Charalampos Drakas",
-      "position": "Delantero",
+      "teamId": "bundesliga-2.darmstadt",
+      "player": "Nicolas Verkooijen",
+      "position": "Mediocampista",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "bundesliga-2.kaiserslautern",
@@ -48,16 +66,43 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
-      "teamId": "bundesliga-2.greuther-furth",
-      "player": "Maxim Dal",
+      "teamId": "bundesliga-2.magdeburg",
+      "player": "Emmanuel Iyoha",
+      "position": "Mediocampista",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "bundesliga-2.magdeburg",
+      "player": "Lubambo Musonda",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "detail": "Achilles Tendon Injury",
+      "injuryType": "Achilles Tendon Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "bundesliga-2.magdeburg",
+      "player": "Torben Müsel",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "bundesliga-2.nurnberg",
+      "player": "Mohamed Ali Zoma",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Dislocated Shoulder",
+      "injuryType": "Dislocated Shoulder",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     }
   ]
 }

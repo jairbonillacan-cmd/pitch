@@ -1,189 +1,234 @@
 {
   "schemaVersion": 1,
   "league": "copa-del-rey",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "copa-del-rey.deportivo-a-coruna",
-      "player": "Bil Nsongo",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.deportivo-a-coruna",
-      "player": "Noé Carrillo",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.eldense",
-      "player": "Fidel",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.eldense",
-      "player": "Guillermo Macho",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.eldense",
-      "player": "Jesús Clemente",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Shoulder Injury",
-      "injuryType": "Shoulder Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.eldense",
-      "player": "Mariano Carmona",
-      "position": "Delantero",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.tenerife",
-      "player": "Baba",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.tenerife",
-      "player": "Víctor Moreno",
-      "position": "Mediocampista",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.ce-sabadell",
-      "player": "Nicholas Gioacchini",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.ce-sabadell",
-      "player": "Patrick Amiamo Nuamah",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.ce-sabadell",
-      "player": "Quadri Liameed",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.sporting-gijon",
-      "player": "Aimar Duñabeitia",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.sporting-gijon",
-      "player": "Alejo Sarco",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.sporting-gijon",
-      "player": "Andrés Ferrari",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.sporting-gijon",
-      "player": "Iker Martínez Martínez",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.sporting-gijon",
-      "player": "Jorge Sáenz",
-      "position": "Defensa",
-      "status": "Duda",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.sporting-gijon",
-      "player": "Manuel Rodríguez",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.castellon",
-      "player": "Fabrizio Brignani",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "copa-del-rey.castellon",
-      "player": "Francisco Castillo",
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Antony",
       "position": "Mediocampista",
       "status": "Baja",
       "detail": "Hamstring Injury",
       "injuryType": "Hamstring Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
-      "teamId": "copa-del-rey.castellon",
-      "player": "Rodrigo Rego",
-      "position": "Delantero",
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Dani Ceballos",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Giovani Lo Celso",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ligament Injury",
+      "injuryType": "Ligament Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Junior Firpo",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Illness",
+      "injuryType": "Illness",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Natan",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Pablo Fornals",
+      "position": "Mediocampista",
       "status": "Duda",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.real-betis",
+      "player": "Valentín Gómez",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Back Injury",
+      "injuryType": "Back Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Carlos Dotor",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Carlos Puga",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "yellow_card_accumulation_suspension",
+      "injuryType": "yellow_card_accumulation_suspension",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Dani Lorenzo",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Diego Murillo",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Jose Salinas",
+      "position": "Defensa",
+      "status": "Duda",
+      "detail": "Broken Nose",
+      "injuryType": "Broken Nose",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Julen Lobete",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.malaga",
+      "player": "Rafa Garrido",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.barcelona",
+      "player": "Andreas Christensen",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.barcelona",
+      "player": "Frenkie de Jong",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Calf Injury",
+      "injuryType": "Calf Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.barcelona",
+      "player": "Hamza Abdelkarim",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Thigh Injury",
+      "injuryType": "Thigh Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.barcelona",
+      "player": "Lamine Yamal",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.barcelona",
+      "player": "Pedri",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.barcelona",
+      "player": "Roony Bardghji",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Cruciate Ligament Injury",
+      "injuryType": "Cruciate Ligament Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.villarreal",
+      "player": "Alassane Diatta",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.villarreal",
+      "player": "Nathan-Dylan Saliba",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.villarreal",
+      "player": "Renato Veiga",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Knee Injury",
+      "injuryType": "Knee Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.villarreal",
+      "player": "Tajon Buchanan",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Hamstring Injury",
+      "injuryType": "Hamstring Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-del-rey.villarreal",
+      "player": "Tani Oluwaseyi",
+      "position": "Delantero",
+      "status": "Duda",
+      "detail": "Physical Discomfort",
+      "injuryType": "Physical Discomfort",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     }
   ]
 }

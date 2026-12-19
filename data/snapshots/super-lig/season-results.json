@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "super-lig",
   "season": "2026/27",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "matches": [
     {
       "id": "super-lig-2026-08-14-galatasaray-corum-55kt5k",
@@ -1475,6 +1475,61 @@
       "homeTeam": "super-lig.fenerbahce",
       "awayTeam": "super-lig.trabzonspor",
       "homeScore": 3,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-12-14-gaziantep-besiktas-jk-4zlpmm",
+      "date": "2026-12-14",
+      "startTime": "2026-12-14T17:00:00.000Z",
+      "round": "Regular season · Matchday 15",
+      "homeTeam": "super-lig.gaziantep",
+      "awayTeam": "super-lig.besiktas-jk",
+      "homeScore": 1,
+      "awayScore": 3,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-12-18-kas-mpasa-fenerbahce-iox6ai",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T17:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "super-lig.kas-mpasa",
+      "awayTeam": "super-lig.fenerbahce",
+      "homeScore": 0,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-12-18-amedspor-goztepe-x5w5yl",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T17:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "super-lig.amedspor",
+      "awayTeam": "super-lig.goztepe",
+      "homeScore": 3,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-12-19-konyaspor-eyupspor-ml65x3",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T10:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "super-lig.konyaspor",
+      "awayTeam": "super-lig.eyupspor",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "super-lig-2026-12-19-basaksehir-erzurumspor-adivwq",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T13:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "super-lig.basaksehir",
+      "awayTeam": "super-lig.erzurumspor",
+      "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
     }

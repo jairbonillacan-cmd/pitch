@@ -5,7 +5,7 @@
   "season": "mls-2026",
   "seasonLabel": "2026",
   "periodLabel": "League phase",
-  "updatedAt": "2026-12-18T16:37:00.083Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -15,11 +15,11 @@
       "name": "New England Revolution",
       "shortName": "New England Revolution",
       "code": "NEW",
-      "forPerGame": 1.64,
-      "againstPerGame": 1.28,
-      "gamesPlayed": 25,
-      "adjustedFor": 1.4231767570982279,
-      "adjustedAgainst": 1.1228602670676326
+      "forPerGame": 1.5769230769230769,
+      "againstPerGame": 1.2692307692307692,
+      "gamesPlayed": 26,
+      "adjustedFor": 1.3879280737088733,
+      "adjustedAgainst": 1.1007793317152683
     },
     "mls.toronto": {
       "teamId": "mls.toronto",
@@ -29,8 +29,8 @@
       "forPerGame": 1.5789473684210527,
       "againstPerGame": 2,
       "gamesPlayed": 19,
-      "adjustedFor": 1.4497548914211584,
-      "adjustedAgainst": 1.5812472731650287
+      "adjustedFor": 1.447550776924668,
+      "adjustedAgainst": 1.5807375443169418
     },
     "mls.philadelphia-union": {
       "teamId": "mls.philadelphia-union",
@@ -40,8 +40,8 @@
       "forPerGame": 2.272727272727273,
       "againstPerGame": 1.1818181818181819,
       "gamesPlayed": 22,
-      "adjustedFor": 1.7833236691478804,
-      "adjustedAgainst": 1.134449476696451
+      "adjustedFor": 1.7828379111991495,
+      "adjustedAgainst": 1.1362921116853508
     },
     "mls.new-york-red-bulls": {
       "teamId": "mls.new-york-red-bulls",
@@ -51,8 +51,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.5789473684210527,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1999845505365576,
-      "adjustedAgainst": 1.3232248425819262
+      "adjustedFor": 1.197294571727286,
+      "adjustedAgainst": 1.322080080092602
     },
     "mls.columbus-crew": {
       "teamId": "mls.columbus-crew",
@@ -62,8 +62,8 @@
       "forPerGame": 1.9545454545454546,
       "againstPerGame": 1.4090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.6330267879583766,
-      "adjustedAgainst": 1.226407323931056
+      "adjustedFor": 1.6307053732683927,
+      "adjustedAgainst": 1.226257435050185
     },
     "mls.new-york-city": {
       "teamId": "mls.new-york-city",
@@ -73,8 +73,8 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 1.263157894736842,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1854240949799306,
-      "adjustedAgainst": 1.1546089513368627
+      "adjustedFor": 1.183455080997127,
+      "adjustedAgainst": 1.1540993888193023
     },
     "mls.cincinnati": {
       "teamId": "mls.cincinnati",
@@ -84,19 +84,19 @@
       "forPerGame": 1.608695652173913,
       "againstPerGame": 1.826086956521739,
       "gamesPlayed": 23,
-      "adjustedFor": 1.491444077888515,
-      "adjustedAgainst": 1.44353350724644
+      "adjustedFor": 1.48986302982988,
+      "adjustedAgainst": 1.4425927391686841
     },
     "mls.vancouver-whitecaps": {
       "teamId": "mls.vancouver-whitecaps",
       "name": "Vancouver Whitecaps",
       "shortName": "Vancouver Whitecaps",
       "code": "VAN",
-      "forPerGame": 2.0416666666666665,
-      "againstPerGame": 1,
-      "gamesPlayed": 24,
-      "adjustedFor": 1.641121877921352,
-      "adjustedAgainst": 1.0344157019211944
+      "forPerGame": 2,
+      "againstPerGame": 0.96,
+      "gamesPlayed": 25,
+      "adjustedFor": 1.6164170477537696,
+      "adjustedAgainst": 0.9986331319145151
     },
     "mls.inter-miami": {
       "teamId": "mls.inter-miami",
@@ -106,8 +106,8 @@
       "forPerGame": 1.9523809523809523,
       "againstPerGame": 1.6666666666666667,
       "gamesPlayed": 21,
-      "adjustedFor": 1.6044128613106514,
-      "adjustedAgainst": 1.4071634939043922
+      "adjustedFor": 1.6009065593350922,
+      "adjustedAgainst": 1.4060432184052196
     },
     "mls.chicago-fire": {
       "teamId": "mls.chicago-fire",
@@ -117,8 +117,8 @@
       "forPerGame": 1.7727272727272727,
       "againstPerGame": 1.9090909090909092,
       "gamesPlayed": 22,
-      "adjustedFor": 1.5855752597444572,
-      "adjustedAgainst": 1.4858672362065193
+      "adjustedFor": 1.5850231434871966,
+      "adjustedAgainst": 1.4864052387945828
     },
     "mls.charlotte": {
       "teamId": "mls.charlotte",
@@ -128,8 +128,8 @@
       "forPerGame": 2.130434782608696,
       "againstPerGame": 1.434782608695652,
       "gamesPlayed": 23,
-      "adjustedFor": 1.7073285273907721,
-      "adjustedAgainst": 1.245418428871992
+      "adjustedFor": 1.7036701485911991,
+      "adjustedAgainst": 1.2440364949248892
     },
     "mls.atlanta-united": {
       "teamId": "mls.atlanta-united",
@@ -139,8 +139,8 @@
       "forPerGame": 1.5263157894736843,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.3230693963935714,
-      "adjustedAgainst": 1.5251874926601892
+      "adjustedFor": 1.3202336509826964,
+      "adjustedAgainst": 1.5238629816899836
     },
     "mls.houston-dynamo": {
       "teamId": "mls.houston-dynamo",
@@ -150,8 +150,8 @@
       "forPerGame": 1.2608695652173914,
       "againstPerGame": 1.173913043478261,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1048843302091056,
-      "adjustedAgainst": 1.1345575320587382
+      "adjustedFor": 1.1033706362778242,
+      "adjustedAgainst": 1.1336373224729819
     },
     "mls.dc-united": {
       "teamId": "mls.dc-united",
@@ -161,8 +161,8 @@
       "forPerGame": 0.9473684210526315,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.0139056135849185,
-      "adjustedAgainst": 1.5209349895796205
+      "adjustedFor": 1.0126305016111656,
+      "adjustedAgainst": 1.5204033881402668
     },
     "mls.sporting-kansas-city": {
       "teamId": "mls.sporting-kansas-city",
@@ -172,8 +172,8 @@
       "forPerGame": 1.263157894736842,
       "againstPerGame": 2.210526315789474,
       "gamesPlayed": 19,
-      "adjustedFor": 1.216265448944107,
-      "adjustedAgainst": 1.763069528293659
+      "adjustedFor": 1.2145384254194116,
+      "adjustedAgainst": 1.7605890503449426
     },
     "mls.minnesota-united": {
       "teamId": "mls.minnesota-united",
@@ -183,8 +183,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.5949648243387058,
-      "adjustedAgainst": 1.6042256786137437
+      "adjustedFor": 1.5927142437993136,
+      "adjustedAgainst": 1.6017606720747988
     },
     "mls.nashville": {
       "teamId": "mls.nashville",
@@ -194,8 +194,8 @@
       "forPerGame": 1.8571428571428572,
       "againstPerGame": 0.7619047619047619,
       "gamesPlayed": 21,
-      "adjustedFor": 1.481643691140243,
-      "adjustedAgainst": 0.861131557592463
+      "adjustedFor": 1.4777480613009346,
+      "adjustedAgainst": 0.8592525134049535
     },
     "mls.montreal": {
       "teamId": "mls.montreal",
@@ -205,8 +205,8 @@
       "forPerGame": 0.7894736842105263,
       "againstPerGame": 2,
       "gamesPlayed": 19,
-      "adjustedFor": 0.9366624282242996,
-      "adjustedAgainst": 1.5663521980662085
+      "adjustedFor": 0.9357264956112058,
+      "adjustedAgainst": 1.5656267508758932
     },
     "mls.colorado-rapids": {
       "teamId": "mls.colorado-rapids",
@@ -216,8 +216,8 @@
       "forPerGame": 1.1578947368421053,
       "againstPerGame": 1.368421052631579,
       "gamesPlayed": 19,
-      "adjustedFor": 1.067975497620227,
-      "adjustedAgainst": 1.2944217741366246
+      "adjustedFor": 1.0663265407484555,
+      "adjustedAgainst": 1.2924056211884223
     },
     "mls.san-diego": {
       "teamId": "mls.san-diego",
@@ -227,8 +227,8 @@
       "forPerGame": 1.4210526315789473,
       "againstPerGame": 1.894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.2858325542251452,
-      "adjustedAgainst": 1.553230712580642
+      "adjustedFor": 1.2838792604052445,
+      "adjustedAgainst": 1.5511447028625225
     },
     "mls.austin": {
       "teamId": "mls.austin",
@@ -238,8 +238,8 @@
       "forPerGame": 1.2105263157894737,
       "againstPerGame": 1.7894736842105263,
       "gamesPlayed": 19,
-      "adjustedFor": 1.1699414747821606,
-      "adjustedAgainst": 1.5453631296978279
+      "adjustedFor": 1.169387271244488,
+      "adjustedAgainst": 1.544327125720345
     },
     "mls.seattle-sounders": {
       "teamId": "mls.seattle-sounders",
@@ -249,8 +249,8 @@
       "forPerGame": 1.2857142857142858,
       "againstPerGame": 1.4761904761904763,
       "gamesPlayed": 21,
-      "adjustedFor": 1.1908982002270523,
-      "adjustedAgainst": 1.3306610289653862
+      "adjustedFor": 1.190406595092734,
+      "adjustedAgainst": 1.3306101334476748
     },
     "mls.portland-timbers": {
       "teamId": "mls.portland-timbers",
@@ -260,8 +260,8 @@
       "forPerGame": 1.7619047619047619,
       "againstPerGame": 1.7619047619047619,
       "gamesPlayed": 21,
-      "adjustedFor": 1.4427628302065727,
-      "adjustedAgainst": 1.5178226201112586
+      "adjustedFor": 1.4393271797093852,
+      "adjustedAgainst": 1.5146779603607
     },
     "mls.dallas": {
       "teamId": "mls.dallas",
@@ -271,8 +271,8 @@
       "forPerGame": 1.6818181818181819,
       "againstPerGame": 1.5,
       "gamesPlayed": 22,
-      "adjustedFor": 1.4037744020843728,
-      "adjustedAgainst": 1.3042330712067163
+      "adjustedFor": 1.4016149192108214,
+      "adjustedAgainst": 1.3022924680791284
     },
     "mls.san-jose-earthquakes": {
       "teamId": "mls.san-jose-earthquakes",
@@ -282,8 +282,8 @@
       "forPerGame": 1.391304347826087,
       "againstPerGame": 1.9565217391304348,
       "gamesPlayed": 23,
-      "adjustedFor": 1.308252973162164,
-      "adjustedAgainst": 1.66161519667491
+      "adjustedFor": 1.3062407955727326,
+      "adjustedAgainst": 1.6594561981006786
     },
     "mls.orlando-city": {
       "teamId": "mls.orlando-city",
@@ -293,8 +293,8 @@
       "forPerGame": 2.05,
       "againstPerGame": 1.85,
       "gamesPlayed": 20,
-      "adjustedFor": 1.642301792652166,
-      "adjustedAgainst": 1.5175086480330908
+      "adjustedFor": 1.6398608828825325,
+      "adjustedAgainst": 1.5172377081360493
     },
     "mls.la-galaxy": {
       "teamId": "mls.la-galaxy",
@@ -304,8 +304,8 @@
       "forPerGame": 1.5555555555555556,
       "againstPerGame": 1.7777777777777777,
       "gamesPlayed": 18,
-      "adjustedFor": 1.3660734699908665,
-      "adjustedAgainst": 1.533033994777855
+      "adjustedFor": 1.3648569962890753,
+      "adjustedAgainst": 1.5320415549757935
     },
     "mls.st-louis-city": {
       "teamId": "mls.st-louis-city",
@@ -315,8 +315,8 @@
       "forPerGame": 1.9583333333333333,
       "againstPerGame": 1.4166666666666667,
       "gamesPlayed": 24,
-      "adjustedFor": 1.603084612974301,
-      "adjustedAgainst": 1.2863656206937806
+      "adjustedFor": 1.6033520036145408,
+      "adjustedAgainst": 1.2859124740464636
     },
     "mls.los-angeles": {
       "teamId": "mls.los-angeles",
@@ -326,8 +326,8 @@
       "forPerGame": 1.4761904761904763,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 21,
-      "adjustedFor": 1.2935179137270234,
-      "adjustedAgainst": 1.2515099913044998
+      "adjustedFor": 1.2925194263375295,
+      "adjustedAgainst": 1.2499759210439936
     },
     "mls.real-salt-lake": {
       "teamId": "mls.real-salt-lake",
@@ -337,44 +337,11 @@
       "forPerGame": 1.2173913043478262,
       "againstPerGame": 1.608695652173913,
       "gamesPlayed": 23,
-      "adjustedFor": 1.1806842186984579,
-      "adjustedAgainst": 1.3453258986190517
+      "adjustedFor": 1.1817795041522596,
+      "adjustedAgainst": 1.3454189310435964
     }
   },
   "games": [
-    {
-      "id": "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10",
-      "league": "mls",
-      "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
-      "startTime": "2026-11-28T03:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "mls.real-salt-lake",
-        "league": "mls",
-        "name": "Real Salt Lake",
-        "shortName": "Real Salt Lake",
-        "code": "REA",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/279/?bg=transparent"
-      },
-      "away": {
-        "id": "mls.vancouver-whitecaps",
-        "league": "mls",
-        "name": "Vancouver Whitecaps",
-        "shortName": "Vancouver Whitecaps",
-        "code": "VAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/278/?bg=transparent"
-      },
-      "referee": "Rosendo Mendoza",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "mls-2026-11-28-charlotte-chicago-fire-4bqhcz",
       "league": "mls",
@@ -404,7 +371,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -437,7 +404,7 @@
       "result": {
         "home": 3,
         "away": 2,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -470,7 +437,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -503,7 +470,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -536,7 +503,7 @@
       "result": {
         "home": 4,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -569,7 +536,7 @@
       "result": {
         "home": 2,
         "away": 2,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -602,7 +569,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -635,7 +602,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -668,7 +635,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -702,7 +669,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -736,7 +703,7 @@
       "result": {
         "home": 3,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -770,7 +737,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -804,7 +771,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -838,7 +805,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -872,7 +839,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -880,10 +847,10 @@
       "id": "mls-2026-12-19-vancouver-whit-new-england-re-68uwoc",
       "league": "mls",
       "season": "mls-2026",
-      "round": "League phase",
-      "phase": "League phase",
+      "round": "MLS Cup",
+      "phase": "MLS Cup",
       "startTime": "2026-12-19T02:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "mls.vancouver-whitecaps",
         "league": "mls",
@@ -901,505 +868,16 @@
         "logoUrl": "https://sports.bzzoiro.com/img/team/285/?bg=transparent"
       },
       "referee": "Rosendo Mendoza",
-      "neutralSite": false
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 0,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     }
   ],
   "analyses": {
-    "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10": {
-      "game": "mls-2026-11-28-real-salt-lake-vancouver-whit-uaet10",
-      "model": {
-        "id": "pitchlab-statistical-mls",
-        "version": "2.0.0",
-        "status": "candidate",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.3344057683645918,
-        "away": 1.8812720693579679,
-        "total": 3.2156778377225597,
-        "margin": -0.5468663009933761
-      },
-      "x12": [
-        0.26628688284368707,
-        0.23687616540068096,
-        0.4968369517556314
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Real Salt Lake gana",
-          "p": 0.26628688284368707,
-          "fairOdds": 3.7553483270409886
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.23687616540068096,
-          "fairOdds": 4.221615113992069
-        },
-        {
-          "market": "h2h",
-          "selection": "Vancouver Whitecaps gana",
-          "p": 0.4968369517556314,
-          "fairOdds": 2.0127327415289527
-        },
-        {
-          "market": "double_chance",
-          "selection": "Real Salt Lake o empate",
-          "p": 0.5031630482443681,
-          "fairOdds": 1.9874273428646854
-        },
-        {
-          "market": "double_chance",
-          "selection": "Vancouver Whitecaps o empate",
-          "p": 0.7337131171563124,
-          "fairOdds": 1.3629305195956543
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7631238345993185,
-          "fairOdds": 1.3104033115740046
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8368761686138053,
-          "fairOdds": 1.1949199146827083
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6233567933972479,
-          "fairOdds": 1.6042176977811933
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.3766432066027521,
-          "fairOdds": 2.655032620977832
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.40096572946376907,
-          "fairOdds": 2.4939787281505295
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.5990342705362309,
-          "fairOdds": 1.6693535732185087
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6304610729916088,
-          "fairOdds": 1.586140751331224
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.3695389270083912,
-          "fairOdds": 2.706074859543262
-        },
-        {
-          "market": "team_totals",
-          "selection": "Real Salt Lake más de 1.5",
-          "line": 1.5,
-          "p": 0.3853167727223352,
-          "fairOdds": 2.5952672470881883
-        },
-        {
-          "market": "team_totals",
-          "selection": "Real Salt Lake menos de 1.5",
-          "line": 1.5,
-          "p": 0.6146832272776648,
-          "fairOdds": 1.6268542163234916
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vancouver Whitecaps más de 1.5",
-          "line": 1.5,
-          "p": 0.5609032329269898,
-          "fairOdds": 1.7828387167277486
-        },
-        {
-          "market": "team_totals",
-          "selection": "Vancouver Whitecaps menos de 1.5",
-          "line": 1.5,
-          "p": 0.43909676707301015,
-          "fairOdds": 2.277402329026318
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–1",
-          "p": 0.10678158648543243,
-          "fairOdds": 9.364910495466594
-        },
-        {
-          "market": "correct_score",
-          "selection": "1–2",
-          "p": 0.0947571774418756,
-          "fairOdds": 10.553290283613647
-        },
-        {
-          "market": "correct_score",
-          "selection": "0–2",
-          "p": 0.07101076725560561,
-          "fairOdds": 14.08237142968005
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Real Salt Lake gana",
-              "p": 0.26628688284368707,
-              "fairOdds": 3.7553483270409886
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.23687616540068096,
-              "fairOdds": 4.221615113992069
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Vancouver Whitecaps gana",
-              "p": 0.4968369517556314,
-              "fairOdds": 2.0127327415289527
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Real Salt Lake o empate",
-              "p": 0.5031630482443681,
-              "fairOdds": 1.9874273428646854
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Vancouver Whitecaps o empate",
-              "p": 0.7337131171563124,
-              "fairOdds": 1.3629305195956543
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7631238345993185,
-              "fairOdds": 1.3104033115740046
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8368761686138053,
-              "fairOdds": 1.1949199146827083
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6233567933972479,
-              "fairOdds": 1.6042176977811933
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.3766432066027521,
-              "fairOdds": 2.655032620977832
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.40096572946376907,
-              "fairOdds": 2.4939787281505295
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.5990342705362309,
-              "fairOdds": 1.6693535732185087
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6304610729916088,
-              "fairOdds": 1.586140751331224
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.3695389270083912,
-              "fairOdds": 2.706074859543262
-            }
-          ]
-        },
-        {
-          "group": "Goles por equipo (1.5)",
-          "rows": [
-            {
-              "market": "team_totals",
-              "selection": "home_over",
-              "label": "Real Salt Lake más de 1.5",
-              "line": 1.5,
-              "p": 0.3853167727223352,
-              "fairOdds": 2.5952672470881883
-            },
-            {
-              "market": "team_totals",
-              "selection": "home_under",
-              "label": "Real Salt Lake menos de 1.5",
-              "line": 1.5,
-              "p": 0.6146832272776648,
-              "fairOdds": 1.6268542163234916
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_over",
-              "label": "Vancouver Whitecaps más de 1.5",
-              "line": 1.5,
-              "p": 0.5609032329269898,
-              "fairOdds": 1.7828387167277486
-            },
-            {
-              "market": "team_totals",
-              "selection": "away_under",
-              "label": "Vancouver Whitecaps menos de 1.5",
-              "line": 1.5,
-              "p": 0.43909676707301015,
-              "fairOdds": 2.277402329026318
-            }
-          ]
-        },
-        {
-          "group": "Marcador exacto (más probables)",
-          "rows": [
-            {
-              "market": "correct_score",
-              "selection": "1-1",
-              "label": "1–1",
-              "p": 0.10678158648543243,
-              "fairOdds": 9.364910495466594
-            },
-            {
-              "market": "correct_score",
-              "selection": "1-2",
-              "label": "1–2",
-              "p": 0.0947571774418756,
-              "fairOdds": 10.553290283613647
-            },
-            {
-              "market": "correct_score",
-              "selection": "0-2",
-              "label": "0–2",
-              "p": 0.07101076725560561,
-              "fairOdds": 14.08237142968005
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.10678158648543243
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "1.09 goles/partido",
-          "detail": "10 % menos que la media · 21 partidos"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.21 concedidos/partido",
-          "detail": "20 % menos que la media · 20 partidos"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.88 goles/partido",
-          "detail": "21 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "1.55 concedidos/partido",
-          "detail": "3 % más que la media · ajustado por rival"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "×1.23",
-          "detail": "estimada de 294 partidos"
-        },
-        {
-          "key": "uncertainty",
-          "label": "Intervalo 90%",
-          "value": "goles 2.5–4.3",
-          "detail": "local 12%–45% · 294 partidos"
-        },
-        {
-          "key": "home_position",
-          "label": "Posición local",
-          "value": "24.º · 20 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "away_position",
-          "label": "Posición visitante",
-          "value": "7.º · 32 pts",
-          "detail": "de 30 equipos"
-        },
-        {
-          "key": "home_form",
-          "label": "Forma local",
-          "value": "G-G-P-G-E · 10 pts",
-          "detail": "9 goles a favor · 5 en contra"
-        },
-        {
-          "key": "away_form",
-          "label": "Forma visitante",
-          "value": "G-P-G-G-G · 12 pts",
-          "detail": "13 goles a favor · 4 en contra"
-        }
-      ],
-      "steps": [
-        "Sincronizando MLS · corte 20 nov 2026, 13:22",
-        "Fuerza ajustada por rival · REA 0.90 / 1.03 · VAN 1.21 / 0.80",
-        "Ponderando 260.2 partidos por antigüedad y calidad del rival",
-        "Proyección de goles 1.33 – 1.88 · total 3.22",
-        "Simulando 121 marcadores con incertidumbre del ajuste",
-        "20 mercados listos · marcador proyectado 1–2"
-      ],
-      "inputsAsOf": "2026-11-20T13:22:46.169Z",
-      "publishedAt": "2026-11-20T13:22:46.169Z",
-      "source": "pitchlab-football-v2",
-      "picks": [
-        {
-          "profile": "conservadora",
-          "market": "totals",
-          "selection": "over_1.5",
-          "label": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8368761686138053,
-          "fairOdds": 1.1949199146827083
-        },
-        {
-          "profile": "intermedia",
-          "market": "btts",
-          "selection": "yes",
-          "label": "Ambos anotan: Sí",
-          "p": 0.6304610729916088,
-          "fairOdds": 1.586140751331224
-        },
-        {
-          "profile": "arriesgada",
-          "market": "double_chance",
-          "selection": "1x",
-          "label": "Real Salt Lake o empate",
-          "p": 0.5031630482443681,
-          "fairOdds": 1.9874273428646854
-        }
-      ],
-      "confidence": {
-        "score": 55,
-        "level": "media",
-        "reasons": [
-          "Muestra suficiente"
-        ]
-      },
-      "projectedScore": {
-        "home": 1,
-        "away": 2,
-        "p": 0.0947571774418756
-      },
-      "insights": {
-        "why": [
-          "Se esperan 3.2 goles: 1.3 de Real Salt Lake y 1.9 de Vancouver Whitecaps.",
-          "Vancouver Whitecaps concede 20 % menos que la media.",
-          "Vancouver Whitecaps anota 21 % más que la media."
-        ],
-        "headToHead": [
-          {
-            "date": "2026-09-20",
-            "homeTeamId": "mls.real-salt-lake",
-            "awayTeamId": "mls.vancouver-whitecaps",
-            "homeGoals": 0,
-            "awayGoals": 3
-          }
-        ],
-        "restDays": {
-          "home": 8,
-          "away": 21
-        }
-      },
-      "picksAt": "2026-11-20T13:22:46.169Z",
-      "matchContext": {
-        "referee": "Rosendo Mendoza",
-        "refereeStats": {
-          "country": "USA",
-          "matches": 76,
-          "avgYellow": 4.83,
-          "avgRed": 0.25,
-          "avgFouls": 26.2,
-          "avgGoals": 3.21
-        },
-        "weather": {
-          "description": "cloudy",
-          "temperatureC": 3,
-          "windSpeedKmh": 28
-        },
-        "travelDistanceKm": 1309,
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "League phase",
-        "venueCity": "Sandy",
-        "venueCountry": "USA",
-        "venueCapacity": 20213
-      }
-    },
     "mls-2026-11-28-charlotte-chicago-fire-4bqhcz": {
       "game": "mls-2026-11-28-charlotte-chicago-fire-4bqhcz",
       "model": {
@@ -6226,11 +5704,11 @@
         "referee": "Rosendo Mendoza",
         "refereeStats": {
           "country": "USA",
-          "matches": 76,
-          "avgYellow": 4.83,
+          "matches": 77,
+          "avgYellow": 4.79,
           "avgRed": 0.25,
-          "avgFouls": 26.2,
-          "avgGoals": 3.21
+          "avgFouls": 26.1,
+          "avgGoals": 3.18
         },
         "weather": {
           "description": "cloudy",
@@ -8674,23 +8152,47 @@
         "referee": "Rosendo Mendoza",
         "refereeStats": {
           "country": "USA",
-          "matches": 76,
-          "avgYellow": 4.83,
+          "matches": 77,
+          "avgYellow": 4.79,
           "avgRed": 0.25,
-          "avgFouls": 26.2,
-          "avgGoals": 3.21
+          "avgFouls": 26.1,
+          "avgGoals": 3.18
         },
         "weather": {
-          "description": "rain",
+          "description": "clear",
           "temperatureC": 7,
           "windSpeedKmh": 34
         },
         "travelDistanceKm": 4032,
-        "stageName": "League phase"
+        "halfTimeScore": {
+          "home": 0,
+          "away": 0
+        },
+        "stageName": "MLS Cup"
       }
     }
   },
   "standings": [
+    {
+      "teamId": "mls.vancouver-whitecaps",
+      "name": "Vancouver Whitecaps",
+      "shortName": "Vancouver Whitecaps",
+      "code": "VAN",
+      "played": 25,
+      "won": 14,
+      "drawn": 5,
+      "lost": 6,
+      "goalsFor": 50,
+      "goalsAgainst": 24,
+      "points": 47,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
     {
       "teamId": "mls.philadelphia-union",
       "name": "Philadelphia Union",
@@ -8716,39 +8218,19 @@
       "name": "New England Revolution",
       "shortName": "New England Revolution",
       "code": "NEW",
-      "played": 25,
+      "played": 26,
       "won": 14,
       "drawn": 3,
-      "lost": 8,
+      "lost": 9,
       "goalsFor": 41,
-      "goalsAgainst": 32,
+      "goalsAgainst": 33,
       "points": 45,
       "form": [
-        "W",
         "L",
         "W",
         "W",
-        "W"
-      ]
-    },
-    {
-      "teamId": "mls.vancouver-whitecaps",
-      "name": "Vancouver Whitecaps",
-      "shortName": "Vancouver Whitecaps",
-      "code": "VAN",
-      "played": 24,
-      "won": 13,
-      "drawn": 5,
-      "lost": 6,
-      "goalsFor": 49,
-      "goalsAgainst": 24,
-      "points": 44,
-      "form": [
         "W",
-        "W",
-        "W",
-        "W",
-        "W"
+        "L"
       ]
     },
     {

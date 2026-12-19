@@ -5,7 +5,7 @@
   "season": "coppa-italia-2026-27",
   "seasonLabel": "2026/27",
   "periodLabel": "Round of 64",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
@@ -23,7 +23,7 @@
     },
     "coppa-italia.catania": {
       "teamId": "coppa-italia.catania",
-      "name": "Catania",
+      "name": "Catania FC",
       "shortName": "Catania",
       "code": "CAT",
       "forPerGame": 0.5,
@@ -89,7 +89,7 @@
     },
     "coppa-italia.ravenna": {
       "teamId": "coppa-italia.ravenna",
-      "name": "Ravenna",
+      "name": "Ravenna FC",
       "shortName": "Ravenna",
       "code": "RAV",
       "forPerGame": 3,
@@ -147,11 +147,11 @@
       "name": "Fiorentina",
       "shortName": "Fiorentina",
       "code": "FIO",
-      "forPerGame": 3.5,
-      "againstPerGame": 0.5,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.9625,
-      "adjustedAgainst": 1.2125
+      "forPerGame": 2.6666666666666665,
+      "againstPerGame": 0.6666666666666666,
+      "gamesPlayed": 3,
+      "adjustedFor": 1.8555555555555554,
+      "adjustedAgainst": 1.1888888888888889
     },
     "coppa-italia.catanzaro": {
       "teamId": "coppa-italia.catanzaro",
@@ -389,11 +389,11 @@
       "name": "Palermo",
       "shortName": "Palermo",
       "code": "PAL",
-      "forPerGame": 3.5,
+      "forPerGame": 2.6666666666666665,
       "againstPerGame": 1,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.9625,
-      "adjustedAgainst": 1.3375
+      "gamesPlayed": 3,
+      "adjustedFor": 1.8555555555555554,
+      "adjustedAgainst": 1.2999999999999998
     },
     "coppa-italia.lecce": {
       "teamId": "coppa-italia.lecce",
@@ -444,22 +444,22 @@
       "name": "Bologna",
       "shortName": "Bologna",
       "code": "BOL",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 1,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.3857142857142857,
+      "adjustedAgainst": 1.3857142857142857
     },
     "coppa-italia.napoli": {
       "teamId": "coppa-italia.napoli",
       "name": "SSC Napoli",
       "shortName": "SSC Napoli",
       "code": "NAP",
-      "forPerGame": 1.45,
-      "againstPerGame": 1.45,
-      "gamesPlayed": 0,
-      "adjustedFor": 1.45,
-      "adjustedAgainst": 1.45
+      "forPerGame": 1,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.3857142857142857,
+      "adjustedAgainst": 1.3857142857142857
     },
     "coppa-italia.roma": {
       "teamId": "coppa-italia.roma",
@@ -485,74 +485,6 @@
     }
   },
   "games": [
-    {
-      "id": "coppa-italia-2026-08-16-lazio-mantova-x2cntf",
-      "league": "coppa-italia",
-      "season": "coppa-italia-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-08-16T19:15:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coppa-italia.lazio",
-        "league": "coppa-italia",
-        "name": "Lazio",
-        "shortName": "Lazio",
-        "code": "LAZ",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/70/?bg=transparent"
-      },
-      "away": {
-        "id": "coppa-italia.mantova",
-        "league": "coppa-italia",
-        "name": "Mantova",
-        "shortName": "Mantova",
-        "code": "MAN",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1607/?bg=transparent"
-      },
-      "referee": "Giuseppe Mucera",
-      "neutralSite": false,
-      "result": {
-        "home": 0,
-        "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
-    {
-      "id": "coppa-italia-2026-08-17-pisa-empoli-sqt28d",
-      "league": "coppa-italia",
-      "season": "coppa-italia-2026-27",
-      "week": 32,
-      "round": "Round of 64",
-      "phase": "Round of 64",
-      "startTime": "2026-08-17T16:00:00.000Z",
-      "status": "final",
-      "home": {
-        "id": "coppa-italia.pisa",
-        "league": "coppa-italia",
-        "name": "Pisa",
-        "shortName": "Pisa",
-        "code": "PIS",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/72/?bg=transparent"
-      },
-      "away": {
-        "id": "coppa-italia.empoli",
-        "league": "coppa-italia",
-        "name": "Empoli",
-        "shortName": "Empoli",
-        "code": "EMP",
-        "logoUrl": "https://sports.bzzoiro.com/img/team/1276/?bg=transparent"
-      },
-      "referee": "Andrea Zanotti",
-      "neutralSite": false,
-      "result": {
-        "home": 1,
-        "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
-        "source": "pitchlab-feed"
-      }
-    },
     {
       "id": "coppa-italia-2026-08-17-sassuolo-cesena-0vhivd",
       "league": "coppa-italia",
@@ -583,7 +515,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -617,7 +549,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -651,7 +583,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -685,7 +617,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -719,7 +651,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -753,7 +685,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -787,7 +719,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -821,7 +753,7 @@
       "result": {
         "home": 5,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -855,7 +787,7 @@
       "result": {
         "home": 1,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -889,7 +821,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -923,7 +855,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -957,7 +889,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -991,7 +923,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1025,7 +957,7 @@
       "result": {
         "home": 2,
         "away": 1,
-        "observedAt": "2026-12-14T02:21:48.761Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -1037,7 +969,7 @@
       "round": "Round of 16",
       "phase": "Round of 16",
       "startTime": "2026-12-15T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coppa-italia.bologna",
         "league": "coppa-italia",
@@ -1054,7 +986,14 @@
         "code": "PAL",
         "logoUrl": "https://sports.bzzoiro.com/img/team/1393/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Alberto Ruben Arena",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coppa-italia-2026-12-16-napoli-fiorentina-qgmak2",
@@ -1064,7 +1003,7 @@
       "round": "Round of 16",
       "phase": "Round of 16",
       "startTime": "2026-12-16T20:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "home": {
         "id": "coppa-italia.napoli",
         "league": "coppa-italia",
@@ -1081,7 +1020,14 @@
         "code": "FIO",
         "logoUrl": "https://sports.bzzoiro.com/img/team/68/?bg=transparent"
       },
-      "neutralSite": false
+      "referee": "Gianluca Manganiello",
+      "neutralSite": false,
+      "result": {
+        "home": 1,
+        "away": 1,
+        "observedAt": "2026-12-19T15:41:20.473Z",
+        "source": "pitchlab-feed"
+      }
     },
     {
       "id": "coppa-italia-2027-01-12-roma-hellas-verona-xyg51u",
@@ -1139,610 +1085,6 @@
     }
   ],
   "analyses": {
-    "coppa-italia-2026-08-16-lazio-mantova-x2cntf": {
-      "game": "coppa-italia-2026-08-16-lazio-mantova-x2cntf",
-      "model": {
-        "id": "pitchlab-statistical-coppa-italia",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.5439801709722722,
-        "away": 1.5910123157408609,
-        "total": 3.1349924867131334
-      },
-      "x12": [
-        0.36284537965358316,
-        0.25402969327704683,
-        0.3831249241364529
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Lazio gana",
-          "p": 0.36284537965358316,
-          "fairOdds": 2.755994856417141
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.25402969327704683,
-          "fairOdds": 3.9365476810988076
-        },
-        {
-          "market": "h2h",
-          "selection": "Mantova gana",
-          "p": 0.3831249241364529,
-          "fairOdds": 2.6101147093313153
-        },
-        {
-          "market": "double_chance",
-          "selection": "Lazio o empate",
-          "p": 0.61687507293063,
-          "fairOdds": 1.6210737698465145
-        },
-        {
-          "market": "double_chance",
-          "selection": "Mantova o empate",
-          "p": 0.6371546174134997,
-          "fairOdds": 1.5694777573133736
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.745970303790036,
-          "fairOdds": 1.3405359367783416
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.8201274933132969,
-          "fairOdds": 1.2193226152680507
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.6063642278137826,
-          "fairOdds": 1.649173803681415
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.39363577218621737,
-          "fairOdds": 2.5404195214426033
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.38298215072170205,
-          "fairOdds": 2.6110877442083726
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.617017849278298,
-          "fairOdds": 1.6206986575342375
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.6262512777481484,
-          "fairOdds": 1.5968031292419294
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.37374872225185163,
-          "fairOdds": 2.6755944314002154
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Lazio gana",
-              "p": 0.36284537965358316,
-              "fairOdds": 2.755994856417141
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.25402969327704683,
-              "fairOdds": 3.9365476810988076
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Mantova gana",
-              "p": 0.3831249241364529,
-              "fairOdds": 2.6101147093313153
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Lazio o empate",
-              "p": 0.61687507293063,
-              "fairOdds": 1.6210737698465145
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Mantova o empate",
-              "p": 0.6371546174134997,
-              "fairOdds": 1.5694777573133736
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.745970303790036,
-              "fairOdds": 1.3405359367783416
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.8201274933132969,
-              "fairOdds": 1.2193226152680507
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.6063642278137826,
-              "fairOdds": 1.649173803681415
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.39363577218621737,
-              "fairOdds": 2.5404195214426033
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.38298215072170205,
-              "fairOdds": 2.6110877442083726
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.617017849278298,
-              "fairOdds": 1.6206986575342375
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.6262512777481484,
-              "fairOdds": 1.5968031292419294
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.37374872225185163,
-              "fairOdds": 2.6755944314002154
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.115406183115641
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.00 goles/partido",
-          "detail": "1 partidos · ajustado a 1.24"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "2.50 recibidos/partido",
-          "detail": "ajustado a 1.71"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "2.00 goles/partido",
-          "detail": "ajustado a 1.59"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.53"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "1 y 2 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coppa Italia · corte 16 ago 2026, 12:15",
-        "Fuerza de ataque y defensa · LAZ 0.00 / 2.00 · MAN 2.00 / 2.50",
-        "Ajuste por localía y tamaño de muestra (1 partidos)",
-        "Proyección de goles 1.54 – 1.59",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-08-16T18:15:00.000Z",
-      "publishedAt": "2026-08-16T18:15:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "referee": "Giuseppe Mucera",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 45,
-          "avgYellow": 3.04,
-          "avgRed": 0.38,
-          "avgFouls": 26.1,
-          "avgGoals": 2.29
-        },
-        "weather": {
-          "description": "unknown",
-          "temperatureC": 30,
-          "windSpeedKmh": 35
-        },
-        "halfTimeScore": {
-          "home": 0,
-          "away": 0
-        },
-        "stageName": "Round of 64",
-        "venueCity": "Rome",
-        "venueCountry": "Italy",
-        "venueCapacity": 72698
-      }
-    },
-    "coppa-italia-2026-08-17-pisa-empoli-sqt28d": {
-      "game": "coppa-italia-2026-08-17-pisa-empoli-sqt28d",
-      "model": {
-        "id": "pitchlab-statistical-coppa-italia",
-        "version": "1.0.0",
-        "status": "reference",
-        "label": "Modelo PitchLab · en validación"
-      },
-      "projection": {
-        "home": 1.2292019643432281,
-        "away": 1.43015668230906,
-        "total": 2.6593586466522883
-      },
-      "x12": [
-        0.31415646870301367,
-        0.27861016269780436,
-        0.4072333680794862
-      ],
-      "probabilities": [
-        {
-          "market": "h2h",
-          "selection": "Pisa gana",
-          "p": 0.31415646870301367,
-          "fairOdds": 3.1831271981394256
-        },
-        {
-          "market": "h2h",
-          "selection": "Empate",
-          "p": 0.27861016269780436,
-          "fairOdds": 3.589244521150702
-        },
-        {
-          "market": "h2h",
-          "selection": "Empoli gana",
-          "p": 0.4072333680794862,
-          "fairOdds": 2.455594453656887
-        },
-        {
-          "market": "double_chance",
-          "selection": "Pisa o empate",
-          "p": 0.592766631400818,
-          "fairOdds": 1.6870045428110785
-        },
-        {
-          "market": "double_chance",
-          "selection": "Empoli o empate",
-          "p": 0.6858435307772905,
-          "fairOdds": 1.4580585149890748
-        },
-        {
-          "market": "double_chance",
-          "selection": "Sin empate",
-          "p": 0.7213898367824998,
-          "fairOdds": 1.3862130418417602
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 1.5",
-          "line": 1.5,
-          "p": 0.7438701528720517,
-          "fairOdds": 1.3443206400190162
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 2.5",
-          "line": 2.5,
-          "p": 0.49636796579332754,
-          "fairOdds": 2.0146344424176026
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 2.5",
-          "line": 2.5,
-          "p": 0.5036320342066725,
-          "fairOdds": 1.9855766354799345
-        },
-        {
-          "market": "totals",
-          "selection": "Más de 3.5",
-          "line": 3.5,
-          "p": 0.276968938702275,
-          "fairOdds": 3.610513166875149
-        },
-        {
-          "market": "totals",
-          "selection": "Menos de 3.5",
-          "line": 3.5,
-          "p": 0.723031061297725,
-          "fairOdds": 1.3830664455897097
-        },
-        {
-          "market": "btts",
-          "selection": "Sí",
-          "p": 0.5381957372737538,
-          "fairOdds": 1.8580600527710032
-        },
-        {
-          "market": "btts",
-          "selection": "No",
-          "p": 0.4618042627262462,
-          "fairOdds": 2.1654195959485802
-        }
-      ],
-      "marketGroups": [
-        {
-          "group": "Resultado",
-          "rows": [
-            {
-              "market": "h2h",
-              "selection": "home",
-              "label": "Pisa gana",
-              "p": 0.31415646870301367,
-              "fairOdds": 3.1831271981394256
-            },
-            {
-              "market": "h2h",
-              "selection": "draw",
-              "label": "Empate",
-              "p": 0.27861016269780436,
-              "fairOdds": 3.589244521150702
-            },
-            {
-              "market": "h2h",
-              "selection": "away",
-              "label": "Empoli gana",
-              "p": 0.4072333680794862,
-              "fairOdds": 2.455594453656887
-            }
-          ]
-        },
-        {
-          "group": "Doble oportunidad",
-          "rows": [
-            {
-              "market": "double_chance",
-              "selection": "1x",
-              "label": "Pisa o empate",
-              "p": 0.592766631400818,
-              "fairOdds": 1.6870045428110785
-            },
-            {
-              "market": "double_chance",
-              "selection": "x2",
-              "label": "Empoli o empate",
-              "p": 0.6858435307772905,
-              "fairOdds": 1.4580585149890748
-            },
-            {
-              "market": "double_chance",
-              "selection": "12",
-              "label": "Sin empate",
-              "p": 0.7213898367824998,
-              "fairOdds": 1.3862130418417602
-            }
-          ]
-        },
-        {
-          "group": "Goles totales",
-          "rows": [
-            {
-              "market": "totals",
-              "selection": "over_1.5",
-              "label": "Más de 1.5",
-              "line": 1.5,
-              "p": 0.7438701528720517,
-              "fairOdds": 1.3443206400190162
-            },
-            {
-              "market": "totals",
-              "selection": "over_2.5",
-              "label": "Más de 2.5",
-              "line": 2.5,
-              "p": 0.49636796579332754,
-              "fairOdds": 2.0146344424176026
-            },
-            {
-              "market": "totals",
-              "selection": "under_2.5",
-              "label": "Menos de 2.5",
-              "line": 2.5,
-              "p": 0.5036320342066725,
-              "fairOdds": 1.9855766354799345
-            },
-            {
-              "market": "totals",
-              "selection": "over_3.5",
-              "label": "Más de 3.5",
-              "line": 3.5,
-              "p": 0.276968938702275,
-              "fairOdds": 3.610513166875149
-            },
-            {
-              "market": "totals",
-              "selection": "under_3.5",
-              "label": "Menos de 3.5",
-              "line": 3.5,
-              "p": 0.723031061297725,
-              "fairOdds": 1.3830664455897097
-            }
-          ]
-        },
-        {
-          "group": "Ambos anotan",
-          "rows": [
-            {
-              "market": "btts",
-              "selection": "yes",
-              "label": "Sí",
-              "p": 0.5381957372737538,
-              "fairOdds": 1.8580600527710032
-            },
-            {
-              "market": "btts",
-              "selection": "no",
-              "label": "No",
-              "p": 0.4618042627262462,
-              "fairOdds": 2.1654195959485802
-            }
-          ]
-        }
-      ],
-      "mostLikelyScore": {
-        "home": 1,
-        "away": 1,
-        "p": 0.1328880213862648
-      },
-      "factors": [
-        {
-          "key": "home_attack",
-          "label": "Ataque local",
-          "value": "0.50 goles/partido",
-          "detail": "2 partidos · ajustado a 1.21"
-        },
-        {
-          "key": "away_defense",
-          "label": "Defensa visitante",
-          "value": "1.00 recibidos/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "away_attack",
-          "label": "Ataque visitante",
-          "value": "1.00 goles/partido",
-          "detail": "ajustado a 1.39"
-        },
-        {
-          "key": "home_defense",
-          "label": "Defensa local",
-          "value": "2.00 recibidos/partido",
-          "detail": "ajustado a 1.59"
-        },
-        {
-          "key": "home_advantage",
-          "label": "Localía",
-          "value": "Incluida",
-          "detail": "Ajuste del modelo PitchLab"
-        },
-        {
-          "key": "sample_size",
-          "label": "Muestra",
-          "value": "2 y 1 partidos",
-          "detail": "Temporada actual"
-        }
-      ],
-      "steps": [
-        "Sincronizando Coppa Italia · corte 17 ago 2026, 09:00",
-        "Fuerza de ataque y defensa · PIS 0.50 / 2.00 · EMP 1.00 / 1.00",
-        "Ajuste por localía y tamaño de muestra (2 partidos)",
-        "Proyección de goles 1.23 – 1.43",
-        "Evaluando 196 marcadores posibles",
-        "13 mercados listos · marcador más probable 1–1"
-      ],
-      "inputsAsOf": "2026-08-17T15:00:00.000Z",
-      "publishedAt": "2026-08-17T15:00:00.000Z",
-      "source": "pitchlab-football-v2",
-      "matchContext": {
-        "referee": "Andrea Zanotti",
-        "refereeStats": {
-          "country": "Italy",
-          "matches": 41,
-          "avgYellow": 4.34,
-          "avgRed": 0.22,
-          "avgFouls": 29.7,
-          "avgGoals": 2.41
-        },
-        "weather": {
-          "description": "rain",
-          "temperatureC": 26,
-          "windSpeedKmh": 30
-        },
-        "halfTimeScore": {
-          "home": 1,
-          "away": 0
-        },
-        "penaltyShootout": {
-          "home": 4,
-          "away": 3
-        },
-        "stageName": "Round of 64",
-        "venueCity": "Pisa",
-        "venueCountry": "Italy",
-        "venueCapacity": 10442
-      }
-    },
     "coppa-italia-2026-08-17-sassuolo-cesena-0vhivd": {
       "game": "coppa-italia-2026-08-17-sassuolo-cesena-0vhivd",
       "model": {
@@ -2022,11 +1364,11 @@
         "referee": "Niccolo Turrini",
         "refereeStats": {
           "country": "Italy",
-          "matches": 38,
-          "avgYellow": 3.68,
-          "avgRed": 0.16,
+          "matches": 39,
+          "avgYellow": 3.67,
+          "avgRed": 0.18,
           "avgFouls": 25.6,
-          "avgGoals": 2.24
+          "avgGoals": 2.23
         },
         "weather": {
           "description": "rain",
@@ -2322,11 +1664,11 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 50,
-          "avgYellow": 4.12,
-          "avgRed": 0.28,
-          "avgFouls": 25.9,
-          "avgGoals": 2.28
+          "matches": 52,
+          "avgYellow": 4.15,
+          "avgRed": 0.29,
+          "avgFouls": 25.8,
+          "avgGoals": 2.29
         },
         "halfTimeScore": {
           "home": 1,
@@ -2617,11 +1959,11 @@
         "referee": "Alberto Ruben Arena",
         "refereeStats": {
           "country": "Italy",
-          "matches": 46,
-          "avgYellow": 3.72,
-          "avgRed": 0.13,
-          "avgFouls": 25.1,
-          "avgGoals": 2.72
+          "matches": 49,
+          "avgYellow": 3.94,
+          "avgRed": 0.12,
+          "avgFouls": 25.2,
+          "avgGoals": 2.61
         },
         "halfTimeScore": {
           "home": 2,
@@ -2912,11 +2254,11 @@
         "referee": "Kevin Bonacina",
         "refereeStats": {
           "country": "Italy",
-          "matches": 52,
-          "avgYellow": 3.9,
-          "avgRed": 0.23,
-          "avgFouls": 28.2,
-          "avgGoals": 2.79
+          "matches": 54,
+          "avgYellow": 3.91,
+          "avgRed": 0.22,
+          "avgFouls": 28.1,
+          "avgGoals": 2.74
         },
         "weather": {
           "description": "cloudy"
@@ -3211,11 +2553,11 @@
         "referee": "Daniele Perenzoni",
         "refereeStats": {
           "country": "Italy",
-          "matches": 50,
-          "avgYellow": 4.12,
-          "avgRed": 0.28,
-          "avgFouls": 25.9,
-          "avgGoals": 2.28
+          "matches": 52,
+          "avgYellow": 4.15,
+          "avgRed": 0.29,
+          "avgFouls": 25.8,
+          "avgGoals": 2.29
         },
         "weather": {
           "description": "cloudy"
@@ -3510,11 +2852,11 @@
         "referee": "Andrea Calzavara",
         "refereeStats": {
           "country": "Italy",
-          "matches": 45,
-          "avgYellow": 4.69,
-          "avgRed": 0.2,
+          "matches": 47,
+          "avgYellow": 4.72,
+          "avgRed": 0.19,
           "avgFouls": 30.2,
-          "avgGoals": 2.2
+          "avgGoals": 2.21
         },
         "weather": {
           "description": "cloudy",
@@ -3815,11 +3157,11 @@
         "referee": "Matteo Marchetti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 57,
-          "avgYellow": 3.98,
-          "avgRed": 0.33,
+          "matches": 59,
+          "avgYellow": 3.97,
+          "avgRed": 0.32,
           "avgFouls": 27.1,
-          "avgGoals": 2.39
+          "avgGoals": 2.36
         },
         "weather": {
           "description": "clear",
@@ -4116,11 +3458,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 3.95,
-          "avgRed": 0.17,
-          "avgFouls": 26.4,
-          "avgGoals": 2.88
+          "matches": 43,
+          "avgYellow": 3.98,
+          "avgRed": 0.16,
+          "avgFouls": 26.2,
+          "avgGoals": 2.93
         },
         "weather": {
           "description": "cloudy",
@@ -4416,11 +3758,11 @@
         "referee": "Andrea Zanotti",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 4.34,
-          "avgRed": 0.22,
+          "matches": 43,
+          "avgYellow": 4.3,
+          "avgRed": 0.23,
           "avgFouls": 29.7,
-          "avgGoals": 2.41
+          "avgGoals": 2.42
         },
         "weather": {
           "description": "cloudy",
@@ -4717,11 +4059,11 @@
         "referee": "Gianluca Manganiello",
         "refereeStats": {
           "country": "Italy",
-          "matches": 52,
-          "avgYellow": 3.48,
-          "avgRed": 0.19,
-          "avgFouls": 25.7,
-          "avgGoals": 2.38
+          "matches": 55,
+          "avgYellow": 3.45,
+          "avgRed": 0.22,
+          "avgFouls": 25.4,
+          "avgGoals": 2.36
         },
         "weather": {
           "description": "clear",
@@ -5018,10 +4360,10 @@
         "referee": "Livio Marinelli",
         "refereeStats": {
           "country": "Italy",
-          "matches": 55,
-          "avgYellow": 3.73,
-          "avgRed": 0.29,
-          "avgFouls": 26.9,
+          "matches": 57,
+          "avgYellow": 3.7,
+          "avgRed": 0.3,
+          "avgFouls": 26.6,
           "avgGoals": 2.53
         },
         "weather": {
@@ -5319,11 +4661,11 @@
         "referee": "Valerio Crezzini",
         "refereeStats": {
           "country": "Italy",
-          "matches": 46,
-          "avgYellow": 3.72,
+          "matches": 47,
+          "avgYellow": 3.77,
           "avgRed": 0.15,
           "avgFouls": 27.3,
-          "avgGoals": 2.65
+          "avgGoals": 2.68
         },
         "weather": {
           "description": "cloudy",
@@ -5620,11 +4962,11 @@
         "referee": "Claudio Giuseppe Allegretta",
         "refereeStats": {
           "country": "Italy",
-          "matches": 43,
-          "avgYellow": 4.44,
+          "matches": 44,
+          "avgYellow": 4.41,
           "avgRed": 0.16,
           "avgFouls": 27,
-          "avgGoals": 2.56
+          "avgGoals": 2.5
         },
         "weather": {
           "description": "cloudy",
@@ -5921,11 +5263,11 @@
         "referee": "Davide Di Marco",
         "refereeStats": {
           "country": "Italy",
-          "matches": 41,
-          "avgYellow": 3.95,
-          "avgRed": 0.17,
-          "avgFouls": 26.4,
-          "avgGoals": 2.88
+          "matches": 43,
+          "avgYellow": 3.98,
+          "avgRed": 0.16,
+          "avgFouls": 26.2,
+          "avgGoals": 2.93
         },
         "weather": {
           "description": "cloudy",
@@ -6219,7 +5561,29 @@
       "publishedAt": "2026-11-19T16:13:44.585Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "referee": "Alberto Ruben Arena",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 49,
+          "avgYellow": 3.94,
+          "avgRed": 0.12,
+          "avgFouls": 25.2,
+          "avgGoals": 2.61
+        },
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 4,
+          "windSpeedKmh": 9
+        },
         "travelDistanceKm": 727,
+        "halfTimeScore": {
+          "home": 1,
+          "away": 0
+        },
+        "penaltyShootout": {
+          "home": 2,
+          "away": 1
+        },
         "stageName": "Round of 16",
         "venueCity": "Bologna",
         "venueCountry": "Italy",
@@ -6502,6 +5866,29 @@
       "publishedAt": "2026-11-19T16:13:44.585Z",
       "source": "pitchlab-football-v2",
       "matchContext": {
+        "referee": "Gianluca Manganiello",
+        "refereeStats": {
+          "country": "Italy",
+          "matches": 55,
+          "avgYellow": 3.45,
+          "avgRed": 0.22,
+          "avgFouls": 25.4,
+          "avgGoals": 2.36
+        },
+        "weather": {
+          "description": "cloudy",
+          "temperatureC": 14,
+          "windSpeedKmh": 7
+        },
+        "travelDistanceKm": 407,
+        "halfTimeScore": {
+          "home": 0,
+          "away": 1
+        },
+        "penaltyShootout": {
+          "home": 4,
+          "away": 5
+        },
         "stageName": "Round of 16",
         "venueCity": "Naples",
         "venueCountry": "Italy",
@@ -7091,16 +6478,17 @@
       "name": "Fiorentina",
       "shortName": "Fiorentina",
       "code": "FIO",
-      "played": 2,
+      "played": 3,
       "won": 2,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 1,
-      "points": 6,
+      "goalsFor": 8,
+      "goalsAgainst": 2,
+      "points": 7,
       "form": [
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -7108,16 +6496,17 @@
       "name": "Palermo",
       "shortName": "Palermo",
       "code": "PAL",
-      "played": 2,
+      "played": 3,
       "won": 2,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 0,
-      "goalsFor": 7,
-      "goalsAgainst": 2,
-      "points": 6,
+      "goalsFor": 8,
+      "goalsAgainst": 3,
+      "points": 7,
       "form": [
         "W",
-        "W"
+        "W",
+        "D"
       ]
     },
     {
@@ -7425,6 +6814,22 @@
       ]
     },
     {
+      "teamId": "coppa-italia.bologna",
+      "name": "Bologna",
+      "shortName": "Bologna",
+      "code": "BOL",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
       "teamId": "coppa-italia.empoli",
       "name": "Empoli",
       "shortName": "Empoli",
@@ -7457,6 +6862,22 @@
       ]
     },
     {
+      "teamId": "coppa-italia.napoli",
+      "name": "SSC Napoli",
+      "shortName": "SSC Napoli",
+      "code": "NAP",
+      "played": 1,
+      "won": 0,
+      "drawn": 1,
+      "lost": 0,
+      "goalsFor": 1,
+      "goalsAgainst": 1,
+      "points": 1,
+      "form": [
+        "D"
+      ]
+    },
+    {
       "teamId": "coppa-italia.sudtirol",
       "name": "Südtirol",
       "shortName": "Südtirol",
@@ -7475,7 +6896,7 @@
     },
     {
       "teamId": "coppa-italia.catania",
-      "name": "Catania",
+      "name": "Catania FC",
       "shortName": "Catania",
       "code": "CAT",
       "played": 2,
@@ -7557,7 +6978,7 @@
     },
     {
       "teamId": "coppa-italia.ravenna",
-      "name": "Ravenna",
+      "name": "Ravenna FC",
       "shortName": "Ravenna",
       "code": "RAV",
       "played": 1,

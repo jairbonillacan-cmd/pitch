@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "europa-league",
   "seasonLabel": "2026/27",
-  "observedAt": "2026-12-18T16:37:00.083Z",
+  "observedAt": "2026-12-19T15:41:20.473Z",
   "teams": [
     {
       "teamId": "europa-league.milan",
@@ -3148,7 +3148,7 @@
       "teamName": "Celta Vigo",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.celta-vigo.abdoulaye-faye",
@@ -4157,7 +4157,7 @@
       "teamName": "Celtic",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.celtic.alex-oxlade-chamberlain",
@@ -5277,7 +5277,7 @@
       "teamName": "Crystal Palace",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.crystal-palace.adam-wharton",
@@ -5517,8 +5517,8 @@
           "nationality": "Mali",
           "nationalityCode": null,
           "photoKey": "pl-p:22883",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Knock Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -5924,8 +5924,8 @@
           "nationality": "Italy",
           "nationalityCode": null,
           "photoKey": "pl-p:1315",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Hamstring Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6220,8 +6220,8 @@
           "nationality": "Netherlands",
           "nationalityCode": null,
           "photoKey": "pl-p:3373",
-          "availability": "available",
-          "injuryDetail": null,
+          "availability": "injured",
+          "injuryDetail": "Ankle Injury",
           "expectedReturn": null,
           "stats": {
             "appearances": 0,
@@ -6368,7 +6368,7 @@
           "nationality": "England",
           "nationalityCode": null,
           "photoKey": "pl-p:429",
-          "availability": "available",
+          "availability": "injured",
           "injuryDetail": "Physical Discomfort",
           "expectedReturn": null,
           "stats": {
@@ -8711,7 +8711,7 @@
       "teamName": "Jagiellonia Białystok",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.jagiellonia-bia-ystok.adrian-damasiewicz",
@@ -10914,7 +10914,7 @@
       "teamName": "NK Celje",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.nk-celje.alpha-diounkou",
@@ -12025,43 +12025,6 @@
             "goalsConceded": 0
           },
           "candidatePicks": []
-        },
-        {
-          "id": "europa-league.nk-celje.ziga-kranjc",
-          "slug": "ziga-kranjc",
-          "name": "Ziga Kranjc",
-          "shortName": "Z. Kranjc",
-          "jersey": "99",
-          "positionGroup": "FWD",
-          "positionLabel": "Delantero",
-          "age": 18,
-          "birthDate": "2008-02-25",
-          "heightCm": null,
-          "weightKg": null,
-          "preferredFoot": null,
-          "nationality": "Slovenia",
-          "nationalityCode": null,
-          "photoKey": "pl-p:110258",
-          "availability": "available",
-          "injuryDetail": null,
-          "expectedReturn": null,
-          "stats": {
-            "appearances": 0,
-            "subIns": 0,
-            "goals": 0,
-            "assists": 0,
-            "shots": 0,
-            "shotsOnTarget": 0,
-            "foulsCommitted": 0,
-            "foulsSuffered": 0,
-            "yellowCards": 0,
-            "redCards": 0,
-            "offsides": 0,
-            "saves": 0,
-            "shotsFaced": 0,
-            "goalsConceded": 0
-          },
-          "candidatePicks": []
         }
       ]
     },
@@ -12071,7 +12034,7 @@
       "teamName": "Olympiacos FC",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.olympiacos.armando-gonzalez",
@@ -13265,7 +13228,7 @@
       "teamName": "Olympique de Marseille",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.olympique-marseille.alexi-koum",
@@ -14348,7 +14311,7 @@
       "teamName": "Omonia Nicosia",
       "coachName": null,
       "coach": null,
-      "updatedAt": "2026-12-18T16:37:00.083Z",
+      "updatedAt": "2026-12-19T15:41:20.473Z",
       "players": [
         {
           "id": "europa-league.omonia-nicosia.andreas-christou",

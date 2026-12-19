@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "laliga",
   "season": "laliga-2026-27",
-  "updatedAt": "2026-12-19T10:16:39.844Z",
+  "updatedAt": "2026-12-19T15:48:41.806Z",
   "matches": [
     {
       "id": "laliga-2026-27-md1-alaves-getafe",
@@ -2030,6 +2030,17 @@
       "awayTeam": "laliga.celta-vigo",
       "homeScore": 1,
       "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "laliga-2026-27-md17-sevilla-racing-santander",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T13:00:00.000Z",
+      "round": "Jornada 17",
+      "homeTeam": "laliga.sevilla",
+      "awayTeam": "laliga.racing-santander",
+      "homeScore": 4,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

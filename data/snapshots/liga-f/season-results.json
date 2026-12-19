@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "liga-f",
   "season": "2026/27",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "matches": [
     {
       "id": "liga-f-2026-08-29-real-sociedad-logrono-united-3z20hf",
@@ -1223,6 +1223,17 @@
       "awayTeam": "liga-f.real-deportivo-a-coruna",
       "homeScore": 2,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "liga-f-2026-12-16-costa-adeje-te-deportivo-alav-okoeef",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T19:00:00.000Z",
+      "round": "Regular season · Matchday 10",
+      "homeTeam": "liga-f.costa-adeje-tenerife",
+      "awayTeam": "liga-f.deportivo-alaves",
+      "homeScore": 1,
+      "awayScore": 0,
       "neutralSite": false
     }
   ]

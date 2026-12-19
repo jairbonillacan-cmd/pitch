@@ -1,55 +1,10 @@
 {
   "schemaVersion": 1,
   "league": "serie-b",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
-    {
-      "teamId": "serie-b.sampdoria",
-      "player": "Alessandro Di Pardo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Muscle Injury",
-      "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "serie-b.sampdoria",
-      "player": "Karim Diop",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "serie-b.sampdoria",
-      "player": "Manuel Cicconi",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Unknown",
-      "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Alessandro Sersanti",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "serie-b.modena",
-      "player": "Joris Manquant",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
     {
       "teamId": "serie-b.hellas-verona",
       "player": "Amin Sarr",
@@ -57,7 +12,7 @@
       "status": "Baja",
       "detail": "Physical Discomfort",
       "injuryType": "Physical Discomfort",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.hellas-verona",
@@ -66,7 +21,7 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.hellas-verona",
@@ -75,7 +30,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.hellas-verona",
@@ -84,16 +39,16 @@
       "status": "Baja",
       "detail": "Foot Injury",
       "injuryType": "Foot Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.hellas-verona",
-      "player": "Salvatore Cerbone",
-      "position": "Mediocampista",
+      "player": "Fallou Cham",
+      "position": "Defensa",
       "status": "Baja",
-      "detail": "Fever",
-      "injuryType": "Fever",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.avellino",
@@ -102,7 +57,43 @@
       "status": "Baja",
       "detail": "Calf Injury",
       "injuryType": "Calf Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Armando Izzo",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.avellino",
+      "player": "Filippo Missori",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Ligament Injury",
+      "injuryType": "Ligament Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.palermo",
+      "player": "Gabriel Strefezza",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.palermo",
+      "player": "Mattia Bani",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.palermo",
@@ -111,7 +102,7 @@
       "status": "Baja",
       "detail": "Dislocated Shoulder",
       "injuryType": "Dislocated Shoulder",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -120,7 +111,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -129,7 +120,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -138,7 +129,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -147,7 +138,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.cremonese",
@@ -156,7 +147,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.empoli",
@@ -165,7 +156,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.empoli",
@@ -174,7 +165,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.empoli",
@@ -183,7 +174,7 @@
       "status": "Baja",
       "detail": "Hernia",
       "injuryType": "Hernia",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.sudtirol",
@@ -192,7 +183,7 @@
       "status": "Baja",
       "detail": "Broken Foot",
       "injuryType": "Broken Foot",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "serie-b.sudtirol",
@@ -201,7 +192,61 @@
       "status": "Baja",
       "detail": "Strain Injury",
       "injuryType": "Strain Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.catanzaro",
+      "player": "Gabriele Alesi",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.catanzaro",
+      "player": "Nicolò Postiglione",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.virtus-entella",
+      "player": "Francesco Forte",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.virtus-entella",
+      "player": "Leonardo Benedetti",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Hip Injury",
+      "injuryType": "Hip Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.virtus-entella",
+      "player": "Mattia Motolese",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "Ankle Injury",
+      "injuryType": "Ankle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "serie-b.virtus-entella",
+      "player": "Mattia Tirelli",
+      "position": "Delantero",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     }
   ]
 }

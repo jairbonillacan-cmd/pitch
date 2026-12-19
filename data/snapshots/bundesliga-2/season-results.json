@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga-2",
   "season": "2026/27",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "matches": [
     {
       "id": "bundesliga-2-2026-08-07-bochum-hertha-bsc-1qv1vj",
@@ -1487,6 +1487,61 @@
       "awayTeam": "bundesliga-2.wolfsburg",
       "homeScore": 0,
       "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-18-energie-cottbu-holstein-kiel-4tcxyq",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T17:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "bundesliga-2.energie-cottbus",
+      "awayTeam": "bundesliga-2.holstein-kiel",
+      "homeScore": 1,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-18-nurnberg-osnabruck-20ate9",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T17:30:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "bundesliga-2.nurnberg",
+      "awayTeam": "bundesliga-2.osnabruck",
+      "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-19-wolfsburg-arminia-bielef-1ibu76",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "bundesliga-2.wolfsburg",
+      "awayTeam": "bundesliga-2.arminia-bielefeld",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-19-karlsruher-sg-dynamo-dres-2fflh4",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "bundesliga-2.karlsruher",
+      "awayTeam": "bundesliga-2.sg-dynamo-dresden",
+      "homeScore": 3,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2-2026-12-19-st-pauli-hertha-bsc-rohyd9",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:00:00.000Z",
+      "round": "Regular season · Matchday 16",
+      "homeTeam": "bundesliga-2.st-pauli",
+      "awayTeam": "bundesliga-2.hertha-bsc",
+      "homeScore": 1,
+      "awayScore": 4,
       "neutralSite": false
     }
   ]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "league": "copa-colombia",
-  "observedAt": "2026-12-18T16:37:00.083Z",
+  "observedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
@@ -12,7 +12,16 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-18T16:37:00.083Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "copa-colombia.america-cali",
+      "player": "Yhormar Hurtado",
+      "position": "Defensa",
+      "status": "Baja",
+      "detail": "other",
+      "injuryType": "other",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "copa-colombia.independiente-medellin",
@@ -21,7 +30,7 @@
       "status": "Baja",
       "detail": "Muscle Injury",
       "injuryType": "Muscle Injury",
-      "reportedAt": "2026-12-18T16:37:00.083Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "copa-colombia.independiente-medellin",
@@ -30,7 +39,7 @@
       "status": "Baja",
       "detail": "Knock Injury",
       "injuryType": "Knock Injury",
-      "reportedAt": "2026-12-18T16:37:00.083Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     }
   ]
 }

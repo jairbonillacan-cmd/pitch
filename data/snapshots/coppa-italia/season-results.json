@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "coppa-italia",
   "season": "2026/27",
-  "updatedAt": "2026-12-14T02:21:48.761Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "matches": [
     {
       "id": "coppa-italia-2026-08-08-l-r-vicenza-catania-ebh5yz",
@@ -342,6 +342,28 @@
       "homeTeam": "coppa-italia.juventus",
       "awayTeam": "coppa-italia.sassuolo",
       "homeScore": 2,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "coppa-italia-2026-12-15-bologna-palermo-rgfb24",
+      "date": "2026-12-15",
+      "startTime": "2026-12-15T20:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "coppa-italia.bologna",
+      "awayTeam": "coppa-italia.palermo",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "coppa-italia-2026-12-16-napoli-fiorentina-qgmak2",
+      "date": "2026-12-16",
+      "startTime": "2026-12-16T20:00:00.000Z",
+      "round": "Round of 16",
+      "homeTeam": "coppa-italia.napoli",
+      "awayTeam": "coppa-italia.fiorentina",
+      "homeScore": 1,
       "awayScore": 1,
       "neutralSite": false
     }

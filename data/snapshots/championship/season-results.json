@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "championship",
   "season": "2026/27",
-  "updatedAt": "2026-12-18T16:37:00.083Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "matches": [
     {
       "id": "championship-2026-08-14-wolverhampton-blackburn-rove-i5q670",
@@ -2773,6 +2773,72 @@
       "homeTeam": "championship.lincoln-city",
       "awayTeam": "championship.norwich-city",
       "homeScore": 2,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-18-west-bromwich--sheffield-unit-87kspd",
+      "date": "2026-12-18",
+      "startTime": "2026-12-18T20:00:00.000Z",
+      "round": "Regular season · Matchday 22",
+      "homeTeam": "championship.west-bromwich-albion",
+      "awayTeam": "championship.sheffield-united",
+      "homeScore": 2,
+      "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-19-watford-bolton-wandere-3ts0u7",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:30:00.000Z",
+      "round": "Regular season · Matchday 22",
+      "homeTeam": "championship.watford",
+      "awayTeam": "championship.bolton-wanderers",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-19-swansea-city-preston-north--mtugjr",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:30:00.000Z",
+      "round": "Regular season · Matchday 22",
+      "homeTeam": "championship.swansea-city",
+      "awayTeam": "championship.preston-north-end",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-19-millwall-charlton-athle-xwh7zp",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:30:00.000Z",
+      "round": "Regular season · Matchday 22",
+      "homeTeam": "championship.millwall",
+      "awayTeam": "championship.charlton-athletic",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-19-bristol-city-cardiff-city-wtxo6h",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:30:00.000Z",
+      "round": "Regular season · Matchday 22",
+      "homeTeam": "championship.bristol-city",
+      "awayTeam": "championship.cardiff-city",
+      "homeScore": 1,
+      "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "championship-2026-12-19-birmingham-cit-west-ham-unite-wnut6f",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T12:30:00.000Z",
+      "round": "Regular season · Matchday 22",
+      "homeTeam": "championship.birmingham-city",
+      "awayTeam": "championship.west-ham-united",
+      "homeScore": 0,
       "awayScore": 2,
       "neutralSite": false
     }

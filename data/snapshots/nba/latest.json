@@ -5,7 +5,7 @@
   "season": "nba-2026-27",
   "seasonLabel": "Temporada 2026-27",
   "periodLabel": "17 dic – 21 dic",
-  "updatedAt": "2026-12-19T10:16:21.912Z",
+  "updatedAt": "2026-12-19T15:41:13.268Z",
   "source": "bzzoiro",
   "provenance": "derived",
   "isDemo": false,
@@ -484,6 +484,7 @@
         "code": "OKC",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/15/?bg=transparent"
       },
+      "referee": "Bill Kennedy",
       "neutralSite": false,
       "result": {
         "home": 121,
@@ -586,6 +587,7 @@
         "code": "CLE",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/11/?bg=transparent"
       },
+      "referee": "Kevin Cutler",
       "neutralSite": false
     },
     {
@@ -610,6 +612,7 @@
         "code": "ORL",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/10/?bg=transparent"
       },
+      "referee": "Courtney Kirkland",
       "neutralSite": false
     },
     {
@@ -634,6 +637,7 @@
         "code": "LAC",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/20/?bg=transparent"
       },
+      "referee": "Nick Buchert",
       "neutralSite": false
     },
     {
@@ -658,6 +662,7 @@
         "code": "LAL",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/13/?bg=transparent"
       },
+      "referee": "Curtis Blair",
       "neutralSite": false
     },
     {
@@ -706,6 +711,7 @@
         "code": "PHX",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/16/?bg=transparent"
       },
+      "referee": "Marat Kogut",
       "neutralSite": false
     },
     {
@@ -730,6 +736,7 @@
         "code": "HOU",
         "logoUrl": "https://sports.bzzoiro.com/img/basketball/team/14/?bg=transparent"
       },
+      "referee": "John Goble",
       "neutralSite": false
     },
     {
@@ -2292,6 +2299,9 @@
           "Thunder gana en 63 % de los escenarios, por 4.2 puntos en promedio.",
           "Se esperan 214.1 pts: 105.0 de Hornets y 109.1 de Thunder."
         ]
+      },
+      "matchContext": {
+        "referee": "Bill Kennedy"
       }
     },
     "nba-2026-12-19-nyk-was": {
@@ -3307,6 +3317,9 @@
           "Pistons gana en 75 % de los escenarios, por 8.7 puntos en promedio.",
           "Se esperan 220.7 pts: 114.7 de Pistons y 106.0 de Cavaliers."
         ]
+      },
+      "matchContext": {
+        "referee": "Kevin Cutler"
       }
     },
     "nba-2026-12-19-orl-bkn": {
@@ -3560,6 +3573,9 @@
           "Magic gana en 67 % de los escenarios, por 5.9 puntos en promedio.",
           "Se esperan 218.5 pts: 106.3 de Nets y 112.2 de Magic."
         ]
+      },
+      "matchContext": {
+        "referee": "Courtney Kirkland"
       }
     },
     "nba-2026-12-19-lac-mia": {
@@ -3814,6 +3830,9 @@
           "Heat gana en 71 % de los escenarios, por 7.2 puntos en promedio.",
           "Se esperan 233.0 pts: 120.1 de Heat y 112.9 de Clippers."
         ]
+      },
+      "matchContext": {
+        "referee": "Nick Buchert"
       }
     },
     "nba-2026-12-19-lal-min": {
@@ -4067,6 +4086,9 @@
           "Timberwolves gana en 61 % de los escenarios, por 3.7 puntos en promedio.",
           "Se esperan 222.2 pts: 112.9 de Timberwolves y 109.2 de Lakers."
         ]
+      },
+      "matchContext": {
+        "referee": "Curtis Blair"
       }
     },
     "nba-2026-12-19-chi-sas": {
@@ -4583,6 +4605,9 @@
           "Suns gana en 66 % de los escenarios, por 5.3 puntos en promedio.",
           "Se esperan 231.0 pts: 112.8 de Bucks y 118.2 de Suns."
         ]
+      },
+      "matchContext": {
+        "referee": "Marat Kogut"
       }
     },
     "nba-2026-12-19-hou-mem": {
@@ -4837,6 +4862,9 @@
           "Rockets gana en 55 % de los escenarios, por 1.7 puntos en promedio.",
           "Se esperan 224.8 pts: 111.5 de Grizzlies y 113.2 de Rockets."
         ]
+      },
+      "matchContext": {
+        "referee": "John Goble"
       }
     },
     "nba-2026-12-19-sac-nop": {

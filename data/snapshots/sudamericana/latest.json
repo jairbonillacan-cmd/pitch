@@ -5,33 +5,11 @@
   "season": "sudamericana-2026",
   "seasonLabel": "2026",
   "periodLabel": "Round of 16",
-  "updatedAt": "2026-12-18T16:37:00.083Z",
+  "updatedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-football-v2",
   "provenance": "derived",
   "isDemo": false,
   "teamRates": {
-    "sudamericana.nacional": {
-      "teamId": "sudamericana.nacional",
-      "name": "Nacional",
-      "shortName": "Nacional",
-      "code": "NAC",
-      "forPerGame": 1,
-      "againstPerGame": 2,
-      "gamesPlayed": 2,
-      "adjustedFor": 1.0439109229054486,
-      "adjustedAgainst": 1.1764252745902488
-    },
-    "sudamericana.tigre": {
-      "teamId": "sudamericana.tigre",
-      "name": "Tigre",
-      "shortName": "Tigre",
-      "code": "TIG",
-      "forPerGame": 1.25,
-      "againstPerGame": 1.25,
-      "gamesPlayed": 4,
-      "adjustedFor": 1.0737193406129366,
-      "adjustedAgainst": 1.0840220799769833
-    },
     "sudamericana.universidad-central": {
       "teamId": "sudamericana.universidad-central",
       "name": "Universidad Central",
@@ -40,8 +18,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 4,
       "gamesPlayed": 2,
-      "adjustedFor": 1.1042926507885815,
-      "adjustedAgainst": 1.381883158313458
+      "adjustedFor": 1.0741724942650848,
+      "adjustedAgainst": 1.3492545099993498
     },
     "sudamericana.santos": {
       "teamId": "sudamericana.santos",
@@ -51,8 +29,8 @@
       "forPerGame": 2.3333333333333335,
       "againstPerGame": 1.3333333333333333,
       "gamesPlayed": 6,
-      "adjustedFor": 1.3605926364096337,
-      "adjustedAgainst": 1.1086363017476446
+      "adjustedFor": 1.3279848342262808,
+      "adjustedAgainst": 1.0794996603040836
     },
     "sudamericana.independiente-medellin": {
       "teamId": "sudamericana.independiente-medellin",
@@ -62,8 +40,8 @@
       "forPerGame": 1,
       "againstPerGame": 1.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.070495096977453,
-      "adjustedAgainst": 1.0976139598181345
+      "adjustedFor": 1.041000324092674,
+      "adjustedAgainst": 1.06696163608889
     },
     "sudamericana.vasco-gama": {
       "teamId": "sudamericana.vasco-gama",
@@ -73,8 +51,8 @@
       "forPerGame": 1.375,
       "againstPerGame": 0.75,
       "gamesPlayed": 8,
-      "adjustedFor": 1.168308194731495,
-      "adjustedAgainst": 0.8934600473808585
+      "adjustedFor": 1.139611368947549,
+      "adjustedAgainst": 0.866505183186132
     },
     "sudamericana.sporting-cristal": {
       "teamId": "sudamericana.sporting-cristal",
@@ -84,8 +62,8 @@
       "forPerGame": 0,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.9274254912883202,
-      "adjustedAgainst": 0.9976447266102221
+      "adjustedFor": 0.8984915696271019,
+      "adjustedAgainst": 0.9682081058387441
     },
     "sudamericana.red-bull-bragantino": {
       "teamId": "sudamericana.red-bull-bragantino",
@@ -95,8 +73,8 @@
       "forPerGame": 0.75,
       "againstPerGame": 0.75,
       "gamesPlayed": 4,
-      "adjustedFor": 0.9681934246737158,
-      "adjustedAgainst": 0.975826071360712
+      "adjustedFor": 0.9395052709648705,
+      "adjustedAgainst": 0.947436698477593
     },
     "sudamericana.lanus": {
       "teamId": "sudamericana.lanus",
@@ -106,8 +84,8 @@
       "forPerGame": 1,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0452517048543202,
-      "adjustedAgainst": 1.1464650064255144
+      "adjustedFor": 1.0153659950979734,
+      "adjustedAgainst": 1.1157336856534676
     },
     "sudamericana.cienciano": {
       "teamId": "sudamericana.cienciano",
@@ -117,8 +95,8 @@
       "forPerGame": 2,
       "againstPerGame": 1.1666666666666667,
       "gamesPlayed": 6,
-      "adjustedFor": 1.2790366063751943,
-      "adjustedAgainst": 1.0622651676684665
+      "adjustedFor": 1.2462626916862753,
+      "adjustedAgainst": 1.034712855946573
     },
     "sudamericana.bolivar": {
       "teamId": "sudamericana.bolivar",
@@ -128,8 +106,8 @@
       "forPerGame": 1.5,
       "againstPerGame": 1.5,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1310880440815383,
-      "adjustedAgainst": 1.1411677407066725
+      "adjustedFor": 1.1015825323172712,
+      "adjustedAgainst": 1.1111257824083611
     },
     "sudamericana.gremio": {
       "teamId": "sudamericana.gremio",
@@ -139,8 +117,8 @@
       "forPerGame": 1,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0335647196249373,
-      "adjustedAgainst": 1.167719042352594
+      "adjustedFor": 1.0038004089255528,
+      "adjustedAgainst": 1.1369887399627148
     },
     "sudamericana.independiente-santa-fe": {
       "teamId": "sudamericana.independiente-santa-fe",
@@ -150,8 +128,8 @@
       "forPerGame": 1,
       "againstPerGame": 0.5,
       "gamesPlayed": 6,
-      "adjustedFor": 1.0010487621696482,
-      "adjustedAgainst": 0.8633890946000156
+      "adjustedFor": 0.9730814324150842,
+      "adjustedAgainst": 0.8363987348351902
     },
     "sudamericana.caracas-f-c": {
       "teamId": "sudamericana.caracas-f-c",
@@ -161,8 +139,8 @@
       "forPerGame": 0,
       "againstPerGame": 2.5,
       "gamesPlayed": 2,
-      "adjustedFor": 0.9419689198210545,
-      "adjustedAgainst": 1.25642130714634
+      "adjustedFor": 0.9130704796945105,
+      "adjustedAgainst": 1.225553627924592
     },
     "sudamericana.boca-juniors": {
       "teamId": "sudamericana.boca-juniors",
@@ -172,8 +150,8 @@
       "forPerGame": 1.6666666666666667,
       "againstPerGame": 0.5555555555555556,
       "gamesPlayed": 9,
-      "adjustedFor": 1.271878955721843,
-      "adjustedAgainst": 0.7885203300814445
+      "adjustedFor": 1.2431069319099834,
+      "adjustedAgainst": 0.7623461259419902
     },
     "sudamericana.o-higgins": {
       "teamId": "sudamericana.o-higgins",
@@ -183,8 +161,30 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0203154400970016,
-      "adjustedAgainst": 0.9557410384828288
+      "adjustedFor": 0.9912457025550938,
+      "adjustedAgainst": 0.9257008400243791
+    },
+    "sudamericana.tigre": {
+      "teamId": "sudamericana.tigre",
+      "name": "Tigre",
+      "shortName": "Tigre",
+      "code": "TIG",
+      "forPerGame": 0.6666666666666666,
+      "againstPerGame": 1.6666666666666667,
+      "gamesPlayed": 3,
+      "adjustedFor": 0.9428369550609244,
+      "adjustedAgainst": 1.1334697598752996
+    },
+    "sudamericana.nacional": {
+      "teamId": "sudamericana.nacional",
+      "name": "Nacional",
+      "shortName": "Nacional",
+      "code": "NAC",
+      "forPerGame": 2,
+      "againstPerGame": 1,
+      "gamesPlayed": 1,
+      "adjustedFor": 1.1064134689797007,
+      "adjustedAgainst": 1.0281000111241878
     },
     "sudamericana.recoleta": {
       "teamId": "sudamericana.recoleta",
@@ -194,8 +194,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 3.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0176860374671526,
-      "adjustedAgainst": 1.344351681020746
+      "adjustedFor": 0.988667090101736,
+      "adjustedAgainst": 1.3117351951225957
     },
     "sudamericana.sao-paulo": {
       "teamId": "sudamericana.sao-paulo",
@@ -205,8 +205,8 @@
       "forPerGame": 1.25,
       "againstPerGame": 1,
       "gamesPlayed": 4,
-      "adjustedFor": 1.1056251449420116,
-      "adjustedAgainst": 0.9892557355935881
+      "adjustedFor": 1.0765289361414052,
+      "adjustedAgainst": 0.9597112627152506
     },
     "sudamericana.atletico-mineiro": {
       "teamId": "sudamericana.atletico-mineiro",
@@ -216,8 +216,8 @@
       "forPerGame": 1.4285714285714286,
       "againstPerGame": 1.4285714285714286,
       "gamesPlayed": 7,
-      "adjustedFor": 1.1651526129175809,
-      "adjustedAgainst": 1.1230060247653357
+      "adjustedFor": 1.1335126930266983,
+      "adjustedAgainst": 1.0958661923491246
     },
     "sudamericana.montevideo-city-torque": {
       "teamId": "sudamericana.montevideo-city-torque",
@@ -227,8 +227,8 @@
       "forPerGame": 1.3333333333333333,
       "againstPerGame": 1,
       "gamesPlayed": 6,
-      "adjustedFor": 1.096805400722344,
-      "adjustedAgainst": 0.9732253412262619
+      "adjustedFor": 1.0576846937613589,
+      "adjustedAgainst": 0.9556668444091589
     },
     "sudamericana.river-plate": {
       "teamId": "sudamericana.river-plate",
@@ -238,8 +238,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 0.5,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0062619087518199,
-      "adjustedAgainst": 0.9892676973345973
+      "adjustedFor": 0.9771663402249511,
+      "adjustedAgainst": 0.9597471033699531
     },
     "sudamericana.olimpia": {
       "teamId": "sudamericana.olimpia",
@@ -249,8 +249,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 2,
       "gamesPlayed": 2,
-      "adjustedFor": 1.002571615868332,
-      "adjustedAgainst": 1.1671846562555086
+      "adjustedFor": 0.9733672552403979,
+      "adjustedAgainst": 1.1361671757615273
     },
     "sudamericana.macara": {
       "teamId": "sudamericana.macara",
@@ -260,8 +260,8 @@
       "forPerGame": 0.5,
       "againstPerGame": 1,
       "gamesPlayed": 2,
-      "adjustedFor": 0.9706805476701932,
-      "adjustedAgainst": 1.0042984915736846
+      "adjustedFor": 0.9412575693523468,
+      "adjustedAgainst": 0.9742238840599285
     },
     "sudamericana.botafogo": {
       "teamId": "sudamericana.botafogo",
@@ -271,8 +271,8 @@
       "forPerGame": 1,
       "againstPerGame": 3,
       "gamesPlayed": 2,
-      "adjustedFor": 1.0447511626815558,
-      "adjustedAgainst": 1.275744743748937
+      "adjustedFor": 1.0148471198635496,
+      "adjustedAgainst": 1.244277275270629
     }
   },
   "games": [
@@ -306,7 +306,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -340,7 +340,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -374,7 +374,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -408,7 +408,7 @@
       "result": {
         "home": 0,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -442,7 +442,7 @@
       "result": {
         "home": 1,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -476,7 +476,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -510,7 +510,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -544,7 +544,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -578,7 +578,7 @@
       "result": {
         "home": 1,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -612,7 +612,7 @@
       "result": {
         "home": 4,
         "away": 2,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -646,7 +646,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -680,7 +680,7 @@
       "result": {
         "home": 0,
         "away": 1,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -714,7 +714,7 @@
       "result": {
         "home": 3,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -748,7 +748,7 @@
       "result": {
         "home": 1,
         "away": 3,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -782,7 +782,7 @@
       "result": {
         "home": 2,
         "away": 0,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     },
@@ -816,7 +816,7 @@
       "result": {
         "home": 0,
         "away": 2,
-        "observedAt": "2026-12-18T16:37:00.083Z",
+        "observedAt": "2026-12-19T15:41:20.473Z",
         "source": "pitchlab-feed"
       }
     }
@@ -8348,22 +8348,19 @@
       ]
     },
     {
-      "teamId": "sudamericana.tigre",
-      "name": "Tigre",
-      "shortName": "Tigre",
-      "code": "TIG",
-      "played": 4,
+      "teamId": "sudamericana.nacional",
+      "name": "Nacional",
+      "shortName": "Nacional",
+      "code": "NAC",
+      "played": 1,
       "won": 1,
       "drawn": 0,
-      "lost": 3,
-      "goalsFor": 5,
-      "goalsAgainst": 5,
+      "lost": 0,
+      "goalsFor": 2,
+      "goalsAgainst": 1,
       "points": 3,
       "form": [
-        "W",
-        "L",
-        "L",
-        "L"
+        "W"
       ]
     },
     {
@@ -8398,23 +8395,6 @@
       "form": [
         "W",
         "L"
-      ]
-    },
-    {
-      "teamId": "sudamericana.nacional",
-      "name": "Nacional",
-      "shortName": "Nacional",
-      "code": "NAC",
-      "played": 2,
-      "won": 1,
-      "drawn": 0,
-      "lost": 1,
-      "goalsFor": 2,
-      "goalsAgainst": 4,
-      "points": 3,
-      "form": [
-        "L",
-        "W"
       ]
     },
     {
@@ -8532,6 +8512,24 @@
       "goalsAgainst": 4,
       "points": 0,
       "form": [
+        "L",
+        "L"
+      ]
+    },
+    {
+      "teamId": "sudamericana.tigre",
+      "name": "Tigre",
+      "shortName": "Tigre",
+      "code": "TIG",
+      "played": 3,
+      "won": 0,
+      "drawn": 0,
+      "lost": 3,
+      "goalsFor": 2,
+      "goalsAgainst": 5,
+      "points": 0,
+      "form": [
+        "L",
         "L",
         "L"
       ]

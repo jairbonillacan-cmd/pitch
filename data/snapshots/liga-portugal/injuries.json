@@ -1,63 +1,18 @@
 {
   "schemaVersion": 1,
   "league": "liga-portugal",
-  "observedAt": "2026-12-14T02:21:48.761Z",
+  "observedAt": "2026-12-19T15:41:20.473Z",
   "source": "pitchlab-availability",
   "coverageStatus": "ok",
   "entries": [
     {
-      "teamId": "liga-portugal.nacional",
-      "player": "Filipe Soares",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Broken Ankle",
-      "injuryType": "Broken Ankle",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "liga-portugal.benfica",
-      "player": "Clément Lenglet",
+      "teamId": "liga-portugal.santa-clara",
+      "player": "Pedro Pacheco",
       "position": "Defensa",
       "status": "Baja",
-      "detail": "Overload",
-      "injuryType": "Overload",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "liga-portugal.benfica",
-      "player": "Enzo Barrenechea",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Knee Injury",
-      "injuryType": "Knee Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "liga-portugal.benfica",
-      "player": "Jhon Durán",
-      "position": "Delantero",
-      "status": "Baja",
-      "detail": "Leg Injury",
-      "injuryType": "Leg Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "liga-portugal.benfica",
-      "player": "Leandro Barreiro",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "Cruciate Ligament Injury",
-      "injuryType": "Cruciate Ligament Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "liga-portugal.benfica",
-      "player": "Tomás Araújo",
-      "position": "Defensa",
-      "status": "Baja",
-      "detail": "yellow_card_accumulation_suspension",
-      "injuryType": "yellow_card_accumulation_suspension",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "detail": "red_card_suspension",
+      "injuryType": "red_card_suspension",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "liga-portugal.porto",
@@ -66,25 +21,34 @@
       "status": "Baja",
       "detail": "Ankle Injury",
       "injuryType": "Ankle Injury",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "liga-portugal.sporting-braga",
-      "player": "Gabriel Martínez",
-      "position": "Mediocampista",
-      "status": "Baja",
-      "detail": "red_card_suspension",
-      "injuryType": "red_card_suspension",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
-    },
-    {
-      "teamId": "liga-portugal.sporting-braga",
-      "player": "Vítor Carvalho",
+      "player": "Gustaf Lagerbielke",
       "position": "Defensa",
+      "status": "Baja",
+      "detail": "Muscle Injury",
+      "injuryType": "Muscle Injury",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "liga-portugal.sporting-braga",
+      "player": "Jonas Wind",
+      "position": "Delantero",
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
+    },
+    {
+      "teamId": "liga-portugal.sporting-braga",
+      "player": "Tomás Marqués",
+      "position": "Mediocampista",
+      "status": "Baja",
+      "detail": "Unknown",
+      "injuryType": "Unknown",
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     },
     {
       "teamId": "liga-portugal.rio-ave",
@@ -93,7 +57,7 @@
       "status": "Baja",
       "detail": "Unknown",
       "injuryType": "Unknown",
-      "reportedAt": "2026-12-14T02:21:48.761Z"
+      "reportedAt": "2026-12-19T15:41:20.473Z"
     }
   ]
 }
