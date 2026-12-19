@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "bundesliga",
   "season": "bundesliga-2026-27",
-  "updatedAt": "2026-12-19T15:48:41.806Z",
+  "updatedAt": "2026-12-19T16:54:48.127Z",
   "matches": [
     {
       "id": "bundesliga-2026-27-md1-bayern-munchen-stuttgart",
@@ -1300,6 +1300,50 @@
       "awayTeam": "bundesliga.werder-bremen",
       "homeScore": 2,
       "awayScore": 0,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2026-27-md14-elversberg-hamburger",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T14:30:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "bundesliga.elversberg",
+      "awayTeam": "bundesliga.hamburger",
+      "homeScore": 1,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2026-27-md14-augsburg-paderborn",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T14:30:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "bundesliga.augsburg",
+      "awayTeam": "bundesliga.paderborn",
+      "homeScore": 3,
+      "awayScore": 2,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2026-27-md14-bayer-leverkusen-eintracht-frankfurt",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T14:30:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "bundesliga.bayer-leverkusen",
+      "awayTeam": "bundesliga.eintracht-frankfurt",
+      "homeScore": 4,
+      "awayScore": 1,
+      "neutralSite": false
+    },
+    {
+      "id": "bundesliga-2026-27-md14-mainz-koln",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T14:30:00.000Z",
+      "round": "Jornada 14",
+      "homeTeam": "bundesliga.mainz",
+      "awayTeam": "bundesliga.koln",
+      "homeScore": 2,
+      "awayScore": 2,
       "neutralSite": false
     }
   ]

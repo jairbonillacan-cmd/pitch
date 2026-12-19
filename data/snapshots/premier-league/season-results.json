@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "premier-league",
   "season": "premier-league-2026-27",
-  "updatedAt": "2026-12-19T15:48:41.806Z",
+  "updatedAt": "2026-12-19T16:54:48.127Z",
   "matches": [
     {
       "id": "pl-2026-27-md1-arsenal-coventry-city",
@@ -1644,7 +1644,7 @@
       "neutralSite": false
     },
     {
-      "id": "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951",
+      "id": "pl-2026-27-md15-hull-city-tottenham-hotspur",
       "date": "2026-12-14",
       "startTime": "2026-12-14T20:00:00.000Z",
       "round": "Jornada 15",
@@ -1654,7 +1654,7 @@
       "awayScore": 0,
       "neutralSite": false,
       "aliases": [
-        "pl-2026-27-md15-hull-city-tottenham-hotspur"
+        "pl-2026-27-md15-hull-city-tottenham-hotspur-bz642951"
       ]
     },
     {
@@ -1666,6 +1666,17 @@
       "awayTeam": "premier-league.newcastle-united",
       "homeScore": 1,
       "awayScore": 4,
+      "neutralSite": false
+    },
+    {
+      "id": "pl-2026-27-md16-afc-bournemouth-coventry-city",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T15:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "premier-league.afc-bournemouth",
+      "awayTeam": "premier-league.coventry-city",
+      "homeScore": 1,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]

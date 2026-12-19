@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "serie-a",
   "season": "serie-a-2026-27",
-  "updatedAt": "2026-12-19T15:48:41.806Z",
+  "updatedAt": "2026-12-19T16:54:48.127Z",
   "matches": [
     {
       "id": "serie-a-2026-27-md1-udinese-como",
@@ -1674,6 +1674,17 @@
       "awayTeam": "serie-a.internazionale-milano",
       "homeScore": 1,
       "awayScore": 5,
+      "neutralSite": false
+    },
+    {
+      "id": "serie-a-2026-27-md16-sassuolo-parma",
+      "date": "2026-12-19",
+      "startTime": "2026-12-19T14:00:00.000Z",
+      "round": "Jornada 16",
+      "homeTeam": "serie-a.sassuolo",
+      "awayTeam": "serie-a.parma",
+      "homeScore": 4,
+      "awayScore": 1,
       "neutralSite": false
     }
   ]
